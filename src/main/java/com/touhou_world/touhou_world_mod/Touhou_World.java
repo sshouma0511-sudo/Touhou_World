@@ -54,5 +54,4 @@ public class Touhou_World {
 }
 
 
-
 // Yangu
