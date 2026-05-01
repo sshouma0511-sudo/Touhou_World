@@ -1,0 +1,141 @@
+package com.touhou_world.touhou_world_mod;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatus;
+import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
+import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
+import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
+import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
+import com.touhou_world.touhou_world_mod.client.gui.BulletColorScreen;
+import com.touhou_world.touhou_world_mod.client.gui.PlayerStatusScreen;
+import com.touhou_world.touhou_world_mod.client.gui.SpellCardScreen;
+import com.touhou_world.touhou_world_mod.client.gui.TouhouWorldScreen;
+import com.touhou_world.touhou_world_mod.network.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.lwjgl.glfw.GLFW;
+
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import static com.touhou_world.touhou_world_mod.client.ClientEvents.*;
+import static com.touhou_world.touhou_world_mod.client.ClientKeybinds.*;
+
+@Mod.EventBusSubscriber(modid = "touhou_world", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public class KeyInputHandler {
+    private static int canShoot = 1; // 初期状態は撃てる
+    private static int bulletType = 1;
+
+    // 毎tickでキー入力を確認
+    @Mod.EventBusSubscriber(modid = "touhou_world", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+    public static class ForgeEvents {
+        @SubscribeEvent
+        public static void onClientTick(TickEvent.ClientTickEvent event) {
+            if (Minecraft.getInstance().player == null) return;
+
+            while (SHOOT_BULLET_KEY.consumeClick()) {
+                Player player = Minecraft.getInstance().player;
+                Level world = Minecraft.getInstance().level;
+                int key = SHOOT_BULLET_KEY.getKey().getValue();
+                if (key == GLFW.GLFW_MOUSE_BUTTON_RIGHT && !player.getMainHandItem().isEmpty()) {
+                    return;
+                }
+
+                AtomicBoolean bool = new AtomicBoolean(false);
+                player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
+                    bool.set(cap.getOffhandItem());
+                });
+
+                if (!bool.get() && !player.getOffhandItem().isEmpty()) return;
+
+                if (Touhou_World_Events.shotBullet == 0 && KeyInputHandler.canShoot() == 1) {
+                    // クライアントで右クリックを検知 → サーバーに通知
+                    NetworkHandler.sendToServer(new ShootBulletPacket());
+                    Touhou_World_Events.shotBullet = 15;
+                }
+
+                if (KeyInputHandler.canShoot() == 2) {
+                    player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                        int sg = cap.getSpellGauge();
+                        int sp = cap.getSpellPoint();
+                        String soul = cap.getSoul();
+                        if (Touhou_World_Events.lastClick && (sp >= 1 || sg >= 1) && !"Null".equals(soul)) {
+                            Touhou_World_Events.useSpell = !Touhou_World_Events.useSpell;
+                            Minecraft.getInstance().player.displayClientMessage(Component.literal(Touhou_World_Events.useSpell ? "on" : "off"), true);
+                            //System.out.println("toggle! useSpell = " + useSpell);
+
+                            if (Touhou_World_Events.useSpell && sg <= 0) {
+                                NetworkHandler.sendToServer(new RequestSetSpellGaugePacket(600));
+                                NetworkHandler.sendToServer(new RequestSetSpellPointPacket(sp - 1));
+                            }
+                        }
+                    });
+                    Touhou_World_Events.lastClick = false;
+                }
+
+                if (KeyInputHandler.canShoot() == 3) {
+                    NetworkHandler.sendToServer(new TacticalAbilityPacket());
+                }
+            }
+
+            // Nキーが押された瞬間
+            while (SHOOT_TOGGLE_KEY.consumeClick()) {
+                if (canShoot < 4) {
+                    canShoot += 1;
+                }else {
+                    canShoot = 1;
+                }
+                if (canShoot == 1) Minecraft.getInstance().player.displayClientMessage(Component.literal("Shoot Bullet"), true);
+                if (canShoot == 2) Minecraft.getInstance().player.displayClientMessage(Component.literal("Use Spell Card"), true);
+                if (canShoot == 3) Minecraft.getInstance().player.displayClientMessage(Component.literal("Use Tactical Ability"), true);
+                if (canShoot == 4) Minecraft.getInstance().player.displayClientMessage(Component.literal("OFF"), true);
+            }
+            // Bキーが押された瞬間
+            while (BILLET_TOGGLE_KEY.consumeClick()) {
+                if (canShoot == 1) {
+                    if (bulletType < 4) {
+                        bulletType += 1;
+                    } else {
+                        bulletType = 1;
+                    }
+                    NetworkHandler.sendToServer(new SyncSelectedBulletTypePacket(bulletType));
+                }
+                if (canShoot == 3) {
+                    Minecraft.getInstance().player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
+                        int type = cap.getType();
+                        if (type < 4) {
+                            NetworkHandler.sendToServer(new SyncTacticalAbilityTypePacket(type + 1));
+                        } else {
+                            NetworkHandler.sendToServer(new SyncTacticalAbilityTypePacket(1));
+                        }
+                    });
+                }
+            }
+            //U
+            if (OPEN_COLOR_GUI_KEY.consumeClick()) {
+                Minecraft.getInstance().setScreen(new BulletColorScreen());
+            }
+            //H
+            if (OPEN_STATUS_GUI_KEY.consumeClick()) {
+                Minecraft.getInstance().setScreen(new PlayerStatusScreen());
+            }
+            if (OPEN_SPELL_CARD_GUI_KEY.consumeClick()) {
+                Minecraft.getInstance().setScreen(new SpellCardScreen());
+            }
+            if (OPEN_TOUHOU_WORLD_SETTING_KEY.consumeClick()) {
+                Minecraft.getInstance().setScreen(new TouhouWorldScreen());
+            }
+        }
+    }
+
+    public static int canShoot() {return canShoot;}
+    public static void setBulletType(int type) {bulletType = type;}
+    public static int bulletType() {return bulletType;}
+}

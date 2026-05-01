@@ -1,0 +1,32 @@
+package com.touhou_world.touhou_world_mod;
+
+import com.touhou_world.touhou_world_mod.entity.*;
+import com.touhou_world.touhou_world_mod.entity.fairy.*;
+import com.touhou_world.touhou_world_mod.entity.maid.MaidDelivery;
+import com.touhou_world.touhou_world_mod.entity.maid.MaidFarmer;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.client.event.EntityRenderersEvent; // ←使わない（参考）
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+
+@Mod.EventBusSubscriber(modid = "touhou_world", bus = Mod.EventBusSubscriber.Bus.MOD)
+public class CommonModEventSubscriber {
+
+    @SubscribeEvent
+    public static void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(Touhou_World_Entities.FAIRY_BLUE.get(), FairyBlue.createAttributes().build());
+        event.put(Touhou_World_Entities.FAIRY_GREEN.get(), FairyGreen.createAttributes().build());
+        event.put(Touhou_World_Entities.FAIRY_PURPLE.get(), FairyPurple.createAttributes().build());
+        event.put(Touhou_World_Entities.FAIRY_RED.get(), FairyRed.createAttributes().build());
+        event.put(Touhou_World_Entities.FAIRY_YELLOW.get(), FairyYellow.createAttributes().build());
+
+        event.put(Touhou_World_Entities.MAID_FARMER.get(), MaidFarmer.createAttributes().build());
+        event.put(Touhou_World_Entities.MAID_DELIVERY.get(), MaidDelivery.createAttributes().build());
+
+        event.put(Touhou_World_Entities.VENGEFULSPIRIT.get(), VengefulSpirit.createAttributes().build());
+
+        event.put(Touhou_World_Entities.REIMU.get(), Reimu.createAttributes().build());
+        event.put(Touhou_World_Entities.RUMIA.get(), Rumia.createAttributes().build());
+        event.put(Touhou_World_Entities.CIRNO.get(), Cirno.createAttributes().build());
+    }
+}

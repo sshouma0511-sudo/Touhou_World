@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "facing=down":  { "model": "touhou_world:block/scarlet_devil_mansion_purple_concrete_pillar_block" },
+    "facing=up":    { "model": "touhou_world:block/scarlet_devil_mansion_purple_concrete_pillar_block" },
+
+    "facing=north": { "model": "touhou_world:block/scarlet_devil_mansion_purple_concrete_pillar_block", "x": 90 },
+    "facing=east":  { "model": "touhou_world:block/scarlet_devil_mansion_purple_concrete_pillar_block", "x": 90, "y": 90 },
+    "facing=south": { "model": "touhou_world:block/scarlet_devil_mansion_purple_concrete_pillar_block", "x": 90 },
+    "facing=west":  { "model": "touhou_world:block/scarlet_devil_mansion_purple_concrete_pillar_block", "x": 90, "y": 90 }
+  }
+}

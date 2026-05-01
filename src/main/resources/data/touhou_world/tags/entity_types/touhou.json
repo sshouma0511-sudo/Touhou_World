@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "touhou_world:fairy_blue",
+    "touhou_world:fairy_greem",
+    "touhou_world:fairy_purple",
+    "touhou_world:fairy_red",
+    "touhou_world:fairy_yellow",
+    "touhou_world:rumia",
+    "touhou_world:cirno"
+  ]
+}

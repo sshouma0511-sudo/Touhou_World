@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "touhou_world:reimu_badge",
+          "conditions": [
+            { "condition": "minecraft:killed_by_player" }
+          ]
+        }
+      ]
+    }
+  ]
+}

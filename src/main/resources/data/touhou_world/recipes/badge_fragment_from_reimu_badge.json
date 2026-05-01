@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "touhou_world:reimu_badge"
+  },
+  "result": "touhou_world:badge_fragment",
+  "experience": 0.35,
+  "cookingtime": 200
+}

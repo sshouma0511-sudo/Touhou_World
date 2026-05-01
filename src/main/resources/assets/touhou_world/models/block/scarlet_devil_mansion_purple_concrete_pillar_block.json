@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "1": "touhou_world:block/scarlet_devil_mansion_purple_concrete_pillar_block",
+    "2": "touhou_world:block/scarlet_devil_mansion_purple_concrete_block",
+    "particle": "touhou_world:block/scarlet_devil_mansion_red_wool_block"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to":   [16, 16, 16],
+      "faces": {
+        "up": { "texture": "#2" },
+        "down": { "texture": "#2" },
+        "north": { "texture": "#1" },
+        "east": { "texture": "#1" },
+        "south": { "texture": "#1" },
+        "west": { "texture": "#1" }
+      }
+    }
+  ]
+}

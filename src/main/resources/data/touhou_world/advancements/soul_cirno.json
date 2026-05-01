@@ -1,0 +1,21 @@
+{
+  "parent": "touhou_world:killed_cirno",
+
+  "display": {
+    "icon": { "item": "touhou_world:soul_cirno" },
+    "title": {
+      "translate": "advancement.touhou_world.soul_cirno"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.soul_cirno.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

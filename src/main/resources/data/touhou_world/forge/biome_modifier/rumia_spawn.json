@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": {
+    "type": "forge:any"
+  },
+  "spawners": {
+    "type": "touhou_world:rumia",
+    "weight": 3,  //def 2
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

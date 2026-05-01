@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BDB",
+    "BBB"
+  ],
+  "key": {
+    "D": {
+      "item": "touhou_world:doll"
+    },
+    "B": {
+      "item": "touhou_world:cirno_badge"
+    }
+  },
+  "result": {
+    "item": "touhou_world:cirno_trophy",
+    "count": 1
+  }
+}

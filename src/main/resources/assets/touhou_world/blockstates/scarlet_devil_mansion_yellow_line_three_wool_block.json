@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "touhou_world:block/scarlet_devil_mansion_yellow_line_three_wool_block/scarlet_devil_mansion_yellow_line_three_wool_block1" },
+    "facing=east":  { "model": "touhou_world:block/scarlet_devil_mansion_yellow_line_three_wool_block/scarlet_devil_mansion_yellow_line_three_wool_block2" },
+    "facing=south": { "model": "touhou_world:block/scarlet_devil_mansion_yellow_line_three_wool_block/scarlet_devil_mansion_yellow_line_three_wool_block3" },
+    "facing=west":  { "model": "touhou_world:block/scarlet_devil_mansion_yellow_line_three_wool_block/scarlet_devil_mansion_yellow_line_three_wool_block4" }
+  }
+}

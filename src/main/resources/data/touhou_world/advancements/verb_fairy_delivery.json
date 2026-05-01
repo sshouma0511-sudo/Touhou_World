@@ -1,0 +1,21 @@
+{
+  "parent": "touhou_world:killed_fairy",
+
+  "display": {
+    "icon": { "item": "touhou_world:spawn_maid_delivery_item" },
+    "title": {
+      "translate": "advancement.touhou_world.verb_fairy_delivery"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.verb_fairy_delivery.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

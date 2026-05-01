@@ -1,0 +1,21 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "0": "touhou_world:block/tatami",
+    "particle": "touhou_world:block/tatami"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to":   [16, 16, 16],
+      "faces": {
+        "up": { "texture": "#0" },
+        "down": { "texture": "#0" },
+        "north": { "texture": "#0" },
+        "east": { "texture": "#0", "rotation": 90 },
+        "south": { "texture": "#0" },
+        "west": { "texture": "#0", "rotation": 90 }
+      }
+    }
+  ]
+}

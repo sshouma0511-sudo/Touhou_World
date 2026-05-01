@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "touhou_world:block/tatami" },
+    "facing=east":  { "model": "touhou_world:block/tatami", "y": 90 },
+    "facing=south": { "model": "touhou_world:block/tatami" },
+    "facing=west":  { "model": "touhou_world:block/tatami", "y": 90 }
+  }
+}

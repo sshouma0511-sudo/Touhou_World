@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "touhou_world:block/scarlet_devil_mansion_brick_slab_block/scarlet_devil_mansion_brick_slab_block_bottom" },
+    "type=top":    { "model": "touhou_world:block/scarlet_devil_mansion_brick_slab_block/scarlet_devil_mansion_brick_slab_block_top" },
+    "type=double": { "model": "touhou_world:block/scarlet_devil_mansion_brick_block" }
+  }
+}

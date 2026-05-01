@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "touhou_world:block/shirakawa_gravel"
+  }
+}

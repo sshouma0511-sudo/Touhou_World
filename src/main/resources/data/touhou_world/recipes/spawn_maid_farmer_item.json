@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "SCS",
+    "BSB"
+  ],
+  "key": {
+    "B": {
+      "item": "touhou_world:badge_fragment"
+    },
+    "S": {
+      "item": "touhou_world:soul_clump"
+    },
+    "C": {
+      "item": "minecraft:composter"
+    }
+  },
+  "result": {
+    "item": "touhou_world:spawn_maid_farmer_item",
+    "count": 1
+  }
+}
