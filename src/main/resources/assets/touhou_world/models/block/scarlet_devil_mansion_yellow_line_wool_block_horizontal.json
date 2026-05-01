@@ -1,0 +1,23 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "0": "touhou_world:block/scarlet_devil_mansion_yellow_line_wool_block_vertical",
+    "1": "touhou_world:block/scarlet_devil_mansion_yellow_line_wool_block_horizontal",
+    "2": "touhou_world:block/scarlet_devil_mansion_red_wool_block",
+    "particle": "touhou_world:block/scarlet_devil_mansion_red_wool_block"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to":   [16, 16, 16],
+      "faces": {
+        "up": { "texture": "#1" },
+        "down": { "texture": "#1" },
+        "north": { "texture": "#1" },
+        "east": { "texture": "#2" },
+        "south": { "texture": "#1" },
+        "west": { "texture": "#2" }
+      }
+    }
+  ]
+}

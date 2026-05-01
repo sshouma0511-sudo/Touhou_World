@@ -1,0 +1,48 @@
+{
+  "parent": "touhou_world:welcome_to_gensokyo",
+
+  "display": {
+    "icon": {
+      "item": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancement.touhou_world.killed_fairy"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.killed_fairy.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill_blue": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:fairy_blue" } }
+    },
+    "kill_green": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:fairy_green" } }
+    },
+    "kill_purple": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:fairy_purple" } }
+    },
+    "kill_red": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:fairy_red" } }
+    },
+    "kill_yellow": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:fairy_yellow" } }
+    },
+    "kill_cirno": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:cirno" } }
+    }
+  },
+  "requirements": [
+    ["kill_blue", "kill_green", "kill_purple", "kill_red", "kill_yellow", "kill_cirno"]
+  ]
+}

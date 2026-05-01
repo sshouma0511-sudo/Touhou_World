@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DLD",
+    "DBD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "L": {
+      "item": "minecraft:leather_boots"
+    },
+    "B": {
+      "item": "touhou_world:cirno_badge"
+    }
+  },
+  "result": {
+    "item": "touhou_world:cirno_s_clothes_shoes",
+    "count": 1
+  }
+}

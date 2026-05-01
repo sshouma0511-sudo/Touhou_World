@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "touhou_world:block/roof/roof_slab_block_bottom" },
+    "type=top":    { "model": "touhou_world:block/roof/roof_slab_block_top" },
+    "type=double": { "model": "touhou_world:block/roof_block" }
+  }
+}

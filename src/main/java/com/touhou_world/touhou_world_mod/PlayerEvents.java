@@ -1,0 +1,426 @@
+package com.touhou_world.touhou_world_mod;
+
+import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorCapability;
+import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerTypeCapability;
+import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCapability;
+import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatus;
+import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
+import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
+import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
+import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
+import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
+import com.touhou_world.touhou_world_mod.entity.Cirno;
+import com.touhou_world.touhou_world_mod.entity.Reimu;
+import com.touhou_world.touhou_world_mod.entity.Rumia;
+import com.touhou_world.touhou_world_mod.network.*;
+import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
+import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
+import com.touhou_world.touhou_world_mod.network.Temperament.SyncEffectTemperamentMinusToClientPacket;
+import com.touhou_world.touhou_world_mod.network.Temperament.SyncEffectTemperamentPlusToClientPacket;
+import com.touhou_world.touhou_world_mod.network.Temperament.SyncTemperamentToClientPacket;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.network.PacketDistributor;
+
+@Mod.EventBusSubscriber(
+        modid = "touhou_world",
+        bus = Mod.EventBusSubscriber.Bus.FORGE
+)
+public class PlayerEvents {
+    @SubscribeEvent
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        event.getOriginal().reviveCaps();
+
+        // MagicalPower コピー
+        event.getOriginal().getCapability(MagicalPowerCapability.INSTANCE).ifPresent(oldStore -> {
+            event.getEntity().getCapability(MagicalPowerCapability.INSTANCE).ifPresent(newStore -> {
+                newStore.setMagicalPower(oldStore.getMagicalPower());
+                newStore.setCoolDown(oldStore.getCoolDown());
+            });
+        });
+
+        event.getOriginal().getCapability(SpellPointCapability.INSTANCE).ifPresent(oldStore -> {
+            event.getEntity().getCapability(SpellPointCapability.INSTANCE).ifPresent(newStore -> {
+                newStore.setSpellGauge(oldStore.getSpellGauge());
+                newStore.setSpellPoint(oldStore.getSpellPoint());
+                newStore.setSoul(oldStore.getSoul());
+            });
+        });
+
+        // BulletColor コピー
+        event.getOriginal().getCapability(BulletColorCapability.INSTANCE).ifPresent(oldCap -> {
+            event.getEntity().getCapability(BulletColorCapability.INSTANCE).ifPresent(newCap -> {
+                for (int i = 0; i < 4; i++) {
+                    newCap.setColor(i, oldCap.getColor(i));
+                }
+                newCap.setSelectedBulletType(oldCap.getSelectedBulletType());
+            });
+        });
+
+        // PlayerStatus コピー
+        event.getOriginal().getCapability(PlayerStatusCapability.INSTANCE).ifPresent(oldCap -> {
+            event.getEntity().getCapability(PlayerStatusCapability.INSTANCE).ifPresent(newCap -> {
+                for (int i = 0; i < 8; i++) {
+                    newCap.setStatus(i, oldCap.getStatus(i));
+                }
+                newCap.setCompatibilityRumia(oldCap.getCompatibilityRumia());
+                newCap.setCompatibilityCirno(oldCap.getCompatibilityCirno());
+            });
+        });
+
+        // BulletPowerType コピー
+        event.getOriginal().getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(oldCap -> {
+            event.getEntity().getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(newCap -> {
+                for (int i = 0; i < 4; i++) {
+                    newCap.setBulletPowerType(i, oldCap.getBulletPowerType(i));
+                }
+            });
+        });
+
+        // SelectedBulletType コピー
+        event.getOriginal().getCapability(BulletColorCapability.INSTANCE).ifPresent(oldStore -> {
+            event.getEntity().getCapability(BulletColorCapability.INSTANCE).ifPresent(newStore -> {
+                newStore.setSelectedBulletType(oldStore.getSelectedBulletType());
+            });
+        });
+
+        // Temperament コピー
+        event.getOriginal().getCapability(TemperamentCapability.INSTANCE).ifPresent(oldCap -> {
+            event.getEntity().getCapability(TemperamentCapability.INSTANCE).ifPresent(newCap -> {
+                for (int i = 0; i < 7; i++) {
+                    newCap.setTemperament(i, oldCap.getTemperament(i));
+                    newCap.setEffectTemperamentPlus(i, oldCap.getEffectTemperamentPlus(i));
+                    newCap.setEffectTemperamentMinus(i, oldCap.getEffectTemperamentMinus(i));
+                }
+            });
+        });
+
+        // TouhouWorldSetting コピー
+        event.getOriginal().getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(oldStore -> {
+            event.getEntity().getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(newStore -> {
+                newStore.setNotification(oldStore.getNotification());
+                newStore.setCompactUI(oldStore.getCompactUI());
+                newStore.setOffhandItem(oldStore.getOffhandItem());
+            });
+        });
+
+        // TacticalAbilityType コピー
+        event.getOriginal().getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(oldStore -> {
+            event.getEntity().getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(newStore -> {
+                newStore.setType(oldStore.getType());
+            });
+        });
+
+
+        event.getOriginal().invalidateCaps();
+
+        // ✅ 死亡後にクライアントへ同期（これが重要）
+        if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+            serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 4; slot++) {
+                    NetworkHandler.INSTANCE.send(
+                            PacketDistributor.PLAYER.with(() -> serverPlayer),
+                            new SyncBulletColorToClientPacket(slot, cap.getColor(slot))
+                    );
+                }
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncSelectedBulletTypeToClientPacket(cap.getSelectedBulletType())
+                );
+            });
+            serverPlayer.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 8; slot++) {
+                    NetworkHandler.INSTANCE.send(
+                            PacketDistributor.PLAYER.with(() -> serverPlayer),
+                            new SyncPlayerStatusToClientPacket(slot, cap.getStatus(slot))
+                    );
+                }
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
+            });
+            serverPlayer.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 4; slot++) {
+                    NetworkHandler.INSTANCE.send(
+                            PacketDistributor.PLAYER.with(() -> serverPlayer),
+                            new SyncBulletPowerTypeToClientPacket(slot, cap.getBulletPowerType(slot))
+                    );
+                }
+            });
+            serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
+                int type = cap.getSelectedBulletType();
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncSelectedBulletTypePacket(type)
+                );
+            });
+            serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 7; slot++) {
+                    int t = cap.getTemperament(slot);
+                    int eP = cap.getEffectTemperamentPlus(slot);
+                    int eM = cap.getEffectTemperamentMinus(slot);
+                    NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncTemperamentToClientPacket(slot, t));
+                    NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncEffectTemperamentPlusToClientPacket(slot, eP));
+                    NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncEffectTemperamentMinusToClientPacket(slot, eM));
+                }
+            });
+            serverPlayer.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                String soul = cap.getSoul();
+                int gauge = cap.getSpellGauge();
+                int spellPoint = cap.getSpellPoint();
+                int point = cap.getPoint();
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSoulPacket(soul));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellGaugePacket(gauge));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellPointPacket(spellPoint));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncPointPacket(point));
+            });
+            serverPlayer.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
+                boolean notification = cap.getNotification();
+                boolean compactUI = cap.getCompactUI();
+                boolean offhandItem = cap.getOffhandItem();
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncTouhouWorldSettingToClientPacket(notification, compactUI, offhandItem)
+                );
+            });
+            serverPlayer.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
+                int type = cap.getType();
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncTacticalAbilityTypeToClientPacket(type)
+                );
+            });
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+            serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 4; slot++) {
+                    NetworkHandler.INSTANCE.send(
+                            PacketDistributor.PLAYER.with(() -> serverPlayer),
+                            new SyncBulletColorToClientPacket(slot, cap.getColor(slot))
+                    );
+                }
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncSelectedBulletTypeToClientPacket(cap.getSelectedBulletType())
+                );
+            });
+            serverPlayer.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 8; slot++) {
+                    NetworkHandler.INSTANCE.send(
+                            PacketDistributor.PLAYER.with(() -> serverPlayer),
+                            new SyncPlayerStatusToClientPacket(slot, cap.getStatus(slot))
+                    );
+                }
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
+            });
+            serverPlayer.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 4; slot++) {
+                    NetworkHandler.INSTANCE.send(
+                            PacketDistributor.PLAYER.with(() -> serverPlayer),
+                            new SyncBulletPowerTypeToClientPacket(slot, cap.getBulletPowerType(slot))
+                    );
+                }
+            });
+            serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
+                int type = cap.getSelectedBulletType();
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncSelectedBulletTypePacket(type)
+                );
+            });
+            serverPlayer.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                String soul = cap.getSoul();
+                int gauge = cap.getSpellGauge();
+                int spellPoint = cap.getSpellPoint();
+                int point = cap.getPoint();
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSoulPacket(soul));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellGaugePacket(gauge));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellPointPacket(spellPoint));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncPointPacket(point));
+            });
+            serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 7; slot++) {
+                    int t = cap.getTemperament(slot);
+                    int eP = cap.getEffectTemperamentPlus(slot);
+                    int eM = cap.getEffectTemperamentMinus(slot);
+                    NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncTemperamentToClientPacket(slot, t));
+                    NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncEffectTemperamentPlusToClientPacket(slot, eP));
+                    NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncEffectTemperamentMinusToClientPacket(slot, eM));
+                }
+            });
+            serverPlayer.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
+                boolean notification = cap.getNotification();
+                boolean compactUI = cap.getCompactUI();
+                boolean offhandItem = cap.getOffhandItem();
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncTouhouWorldSettingToClientPacket(notification, compactUI, offhandItem)
+                );
+            });
+            serverPlayer.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
+                int type = cap.getType();
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncTacticalAbilityTypeToClientPacket(type)
+                );
+            });
+        }
+        if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
+        //HP設定
+        serverPlayer.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+            int statusHP = cap.getStatus(4);
+            AttributeInstance maxHealth = serverPlayer.getAttribute(Attributes.MAX_HEALTH);
+            if (maxHealth != null) {
+                maxHealth.setBaseValue(statusHP);
+            }
+            // 現在体力も最大に合わせて回復
+            serverPlayer.setHealth(serverPlayer.getMaxHealth());
+        });
+    }
+
+    @SubscribeEvent
+    public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+            serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 4; slot++) {
+                    NetworkHandler.INSTANCE.send(
+                            PacketDistributor.PLAYER.with(() -> serverPlayer),
+                            new SyncBulletColorToClientPacket(slot, cap.getColor(slot))
+                    );
+                }
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncSelectedBulletTypeToClientPacket(cap.getSelectedBulletType())
+                );
+            });
+            serverPlayer.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 8; slot++) {
+                    NetworkHandler.INSTANCE.send(
+                            PacketDistributor.PLAYER.with(() -> serverPlayer),
+                            new SyncPlayerStatusToClientPacket(slot, cap.getStatus(slot))
+                    );
+                }
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
+            });
+            serverPlayer.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 4; slot++) {
+                    NetworkHandler.INSTANCE.send(
+                            PacketDistributor.PLAYER.with(() -> serverPlayer),
+                            new SyncBulletPowerTypeToClientPacket(slot, cap.getBulletPowerType(slot))
+                    );
+                }
+            });
+            serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
+                int type = cap.getSelectedBulletType();
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncSelectedBulletTypePacket(type)
+                );
+            });
+            serverPlayer.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                String soul = cap.getSoul();
+                int gauge = cap.getSpellGauge();
+                int spellPoint = cap.getSpellPoint();
+                int point = cap.getPoint();
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSoulPacket(soul));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellGaugePacket(gauge));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellPointPacket(spellPoint));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncPointPacket(point));
+            });
+            serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
+                for (int slot = 0; slot < 7; slot++) {
+                    int t = cap.getTemperament(slot);
+                    int eP = cap.getEffectTemperamentPlus(slot);
+                    int eM = cap.getEffectTemperamentMinus(slot);
+                    NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncTemperamentToClientPacket(slot, t));
+                    NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncEffectTemperamentPlusToClientPacket(slot, eP));
+                    NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncEffectTemperamentMinusToClientPacket(slot, eM));
+                }
+            });
+            serverPlayer.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
+                boolean notification = cap.getNotification();
+                boolean compactUI = cap.getCompactUI();
+                boolean offhandItem = cap.getOffhandItem();
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncTouhouWorldSettingToClientPacket(notification, compactUI, offhandItem)
+                );
+            });
+            serverPlayer.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
+                int type = cap.getType();
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncTacticalAbilityTypeToClientPacket(type)
+                );
+            });
+        }
+    }
+
+    @SubscribeEvent
+    public static void onKill(LivingDeathEvent event) {
+        // 倒したのがプレイヤーか？
+        if (!(event.getSource().getEntity() instanceof Player player)) return;
+
+        String entityName;
+        if ((event.getEntity() instanceof Rumia)) entityName = "Rumia";
+        else if ((event.getEntity() instanceof Cirno)) entityName = "Cirno";
+        else if ((event.getEntity() instanceof Reimu)) entityName = "Reimu";
+        else {
+            entityName = "";
+        }
+
+        // Capability をチェック
+        player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+
+            if ("Rumia".equals(cap.getSoul()) && "Rumia".equals(entityName)) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_rumia_by_rumia")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
+            if ("Cirno".equals(cap.getSoul()) && "Cirno".equals(entityName)) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_cirno_by_cirno")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
+            if ("Reimu".equals(cap.getSoul()) && "Reimu".equals(entityName)) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_reimu_by_reimu")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
+        });
+    }
+}

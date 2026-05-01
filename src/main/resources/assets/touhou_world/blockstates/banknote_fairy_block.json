@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "facing=down":  { "model": "touhou_world:block/banknote_fairy_block", "x": 270 },
+    "facing=up":    { "model": "touhou_world:block/banknote_fairy_block", "x": 90 },
+
+    "facing=north": { "model": "touhou_world:block/banknote_fairy_block", "y": 180 },
+    "facing=south": { "model": "touhou_world:block/banknote_fairy_block" },
+    "facing=east":  { "model": "touhou_world:block/banknote_fairy_block", "y": 270 },
+    "facing=west":  { "model": "touhou_world:block/banknote_fairy_block", "y": 90 }
+  }
+}

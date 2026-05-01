@@ -1,0 +1,83 @@
+package com.touhou_world.touhou_world_mod.entity;
+
+import com.touhou_world.touhou_world_mod.entity.fairy.*;
+import com.touhou_world.touhou_world_mod.entity.maid.MaidDelivery;
+import com.touhou_world.touhou_world_mod.entity.maid.MaidFarmer;
+import net.minecraft.world.entity.Entity;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+
+public class Touhou_World_Entities {
+    private static int bulletTimeMax = 100;
+
+    public static final DeferredRegister<EntityType<?>> ENTITIES =
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "touhou_world");
+
+    public static final RegistryObject<EntityType<PPointEntity>> P_POINT =
+            ENTITIES.register("p_point", () -> EntityType.Builder.<PPointEntity>of(PPointEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(15).build("p_point"));
+    public static final RegistryObject<EntityType<VengefulSpirit>> VENGEFULSPIRIT =
+            ENTITIES.register("vengeful_spirit", () -> EntityType.Builder.<VengefulSpirit>of(VengefulSpirit::new, MobCategory.MONSTER).sized(1.0F, 1.0F).clientTrackingRange(8).build("vengeful_spirit"));
+
+    public static final RegistryObject<EntityType<SmallBullet>> SMALL_BULLET =
+            ENTITIES.register("small_bullet", () -> EntityType.Builder.<SmallBullet>of(SmallBullet::new, MobCategory.MISC).sized(0.5F, 0.5F).build("small_bullet"));
+    public static final RegistryObject<EntityType<NormalBullet>> NORMAL_BULLET =
+            ENTITIES.register("normal_bullet", () -> EntityType.Builder.<NormalBullet>of(NormalBullet::new, MobCategory.MISC).sized(1.0F, 1.0F).build("normal_bullet"));
+    public static final RegistryObject<EntityType<BigBullet>> BIG_BULLET =
+            ENTITIES.register("big_bullet", () -> EntityType.Builder.<BigBullet>of(BigBullet::new, MobCategory.MISC).sized(2.0F, 2.0F).build("big_bullet"));
+    public static final RegistryObject<EntityType<AuraBullet>> AURA_BULLET =
+            ENTITIES.register("aura_bullet", () -> EntityType.Builder.<AuraBullet>of(AuraBullet::new, MobCategory.MISC).sized(1.0F, 1.0F).build("aura_bullet"));
+    public static final RegistryObject<EntityType<NormalLaser>> NORMAL_LASER =
+            ENTITIES.register("normal_laser", () -> EntityType.Builder.<NormalLaser>of(NormalLaser::new, MobCategory.MISC).sized(0.25F, 0.25F).build("normal_laser"));
+    public static final RegistryObject<EntityType<PeerlessSealBullet>> PEERLESS_SEAL_BULLET =
+            ENTITIES.register("peerless_seal_bullet", () -> EntityType.Builder.<PeerlessSealBullet>of(PeerlessSealBullet::new, MobCategory.MISC).sized(4.0F, 4.0F).build("peerless_seal_bullet"));
+    public static final RegistryObject<EntityType<DarkAura>> DARK_AURA =
+            ENTITIES.register("dark_aura", () -> EntityType.Builder.<DarkAura>of(DarkAura::new, MobCategory.MISC).sized(2.0F, 2.0F).build("dark_aura"));
+
+    //MOB
+    public static final RegistryObject<EntityType<FairyBlue>> FAIRY_BLUE =
+            ENTITIES.register("fairy_blue", () -> EntityType.Builder.<FairyBlue>of(FairyBlue::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(8).build("fairy_blue"));
+    public static final RegistryObject<EntityType<FairyGreen>> FAIRY_GREEN =
+            ENTITIES.register("fairy_green", () -> EntityType.Builder.<FairyGreen>of(FairyGreen::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(8).build("fairy_green"));
+    public static final RegistryObject<EntityType<FairyPurple>> FAIRY_PURPLE =
+            ENTITIES.register("fairy_purple", () -> EntityType.Builder.<FairyPurple>of(FairyPurple::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(8).build("fairy_purple"));
+    public static final RegistryObject<EntityType<FairyRed>> FAIRY_RED =
+            ENTITIES.register("fairy_red", () -> EntityType.Builder.<FairyRed>of(FairyRed::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(8).build("fairy_red"));
+    public static final RegistryObject<EntityType<FairyYellow>> FAIRY_YELLOW =
+            ENTITIES.register("fairy_yellow", () -> EntityType.Builder.<FairyYellow>of(FairyYellow::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(8).build("fairy_yellow"));
+
+    public static final RegistryObject<EntityType<MaidFarmer>> MAID_FARMER =
+            ENTITIES.register("maid_farmer", () -> EntityType.Builder.<MaidFarmer>of(MaidFarmer::new, MobCategory.MISC).sized(0.5F, 1.4F).clientTrackingRange(8).build("maid_farmer"));
+    public static final RegistryObject<EntityType<MaidDelivery>> MAID_DELIVERY =
+            ENTITIES.register("maid_delivery", () -> EntityType.Builder.<MaidDelivery>of(MaidDelivery::new, MobCategory.MISC).sized(0.5F, 1.4F).clientTrackingRange(8).build("maid_delivery"));
+
+    public static final RegistryObject<EntityType<Reimu>> REIMU =
+            ENTITIES.register("reimu", () -> EntityType.Builder.<Reimu>of(Reimu::new, MobCategory.MISC).sized(0.8F, 1.8F).clientTrackingRange(32).build("reimu"));
+    public static final RegistryObject<EntityType<Rumia>> RUMIA =
+            ENTITIES.register("rumia", () -> EntityType.Builder.<Rumia>of(Rumia::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(32).build("rumia"));
+    public static final RegistryObject<EntityType<Cirno>> CIRNO =
+            ENTITIES.register("cirno", () -> EntityType.Builder.<Cirno>of(Cirno::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(32).build("cirno"));
+
+
+    public static void register(IEventBus bus) {
+        ENTITIES.register(bus);
+    }
+
+    public static int bulletTimeMax() {
+        return bulletTimeMax;
+    }
+
+    public static boolean isTouhouEntity(Entity entity) {
+        EntityType<?> type = entity.getType();
+        return type == RUMIA.get()
+                || type == CIRNO.get()
+                || type == FAIRY_BLUE.get()
+                || type == FAIRY_GREEN.get()
+                || type == FAIRY_PURPLE.get()
+                || type == FAIRY_RED.get()
+                || type == FAIRY_YELLOW.get();
+    }
+}

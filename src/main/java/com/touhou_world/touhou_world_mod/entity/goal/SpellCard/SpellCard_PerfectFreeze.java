@@ -1,0 +1,124 @@
+package com.touhou_world.touhou_world_mod.entity.goal.SpellCard;
+
+import com.touhou_world.touhou_world_mod.entity.*;
+import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.phys.Vec3;
+
+public class SpellCard_PerfectFreeze extends Goal {
+    private final PathfinderMob mob;
+    private int cooldown = 0;
+
+    public SpellCard_PerfectFreeze(PathfinderMob mob) {
+        this.mob = mob;
+    }
+/*
+    @Override
+    public void start() {
+        if (mob instanceof Cirno cirno) {
+            cirno.activateSpellcard(200); // 200tick = 10秒間スペカ状態
+        }
+    }
+*/
+    @Override
+    public boolean canUse() {
+        LivingEntity tgt = mob.getTarget();
+        return tgt != null && mob.distanceTo(tgt) > 20.0D;
+    }
+
+    @Override
+    public boolean canContinueToUse() {
+        // ターゲットが生きている間は継続可能
+        LivingEntity target = mob.getTarget();
+        return target != null && target.isAlive();
+    }
+
+    private int bulletCount = 1;
+    private int cooldown2 = 0;
+    @Override
+    public void tick() {
+        if (cooldown > 0) {
+            cooldown--;
+        }
+        if (cooldown2 > 0) {
+            cooldown2 --;
+            return;
+        }
+        if (cooldown <= 0 && bulletCount < 30) {
+            LivingEntity target = mob.getTarget();
+            float ramRotX = (float)(Math.random() * 45.0);
+            float ramRotY = (float)(Math.random() * 45.0);
+            if (target != null) {
+                int n = 64;
+                double goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+                for (int i = 0; i < n; i++) {
+                    double y = 1 - (i / (double) (n - 1)) * 2;
+                    double radius = Math.sqrt(1 - y * y);
+                    double theta = goldenAngle * i;
+
+                    double x = Math.cos(theta) * radius;
+                    double z = Math.sin(theta) * radius;
+
+                    Vec3 dir = new Vec3(x, y, z);
+
+
+                    Vec3 rotatedDir = dir
+                            .yRot((float) Math.toRadians(-mob.getYRot() + ramRotX))
+                            .xRot((float) Math.toRadians(-mob.getXRot() + ramRotY));
+
+                    AuraBullet bullet = new AuraBullet(
+                            Touhou_World_Entities.AURA_BULLET.get(),
+                            mob.level()
+                    );
+
+                    bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                    bullet.setDeltaMovement(rotatedDir.scale(2.0));
+                    int color;
+                        color = 0x0016FF; //Blue
+                    bullet.setTemperament("Sui");
+                    if (bulletCount % 2 == 0) {
+                        color = 0xFF0000; //Red
+                        bullet.setTemperament("Ka");
+                    }
+                    if (bulletCount % 3 == 0) {
+                        color = 0x02DD00; //Green
+                        bullet.setTemperament("Moku");
+                    }
+                    if (bulletCount % 4 == 0) {
+                        color = 0xFFFB00; //Yellow
+                        bullet.setTemperament("Niti");
+                    }
+                    if (bulletCount % 5 == 0) {
+                        color = 0xFFD000; //Orange
+                        bullet.setTemperament("Do");
+                    }
+                    bullet.setColor(color);
+                    bullet.takeDamageTouhou(false);
+                    bullet.setOwner(mob);
+                    float ramRotM2 = (float)(Math.random() * 360.0);
+                    bullet.moveStopMove((35 - bulletCount) * 2, 20, 0xDBDEE0, 100, 1.0F, ramRotM2);
+                    mob.level().addFreshEntity(bullet);
+                }
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
+            }
+            cooldown = 2;
+            bulletCount ++;
+        }
+        if (bulletCount >= 30) {
+            cooldown2 = 60;
+            bulletCount = 1;
+        }
+    }
+}
+

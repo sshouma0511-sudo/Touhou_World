@@ -1,0 +1,28 @@
+{
+  "parent": "touhou_world:welcome_to_gensokyo",
+
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.touhou_world.killed_yokai"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.killed_yokai.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill_rumia": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:rumia" } }
+    }
+  },
+  "requirements": [
+    ["kill_rumia"]
+  ]
+}

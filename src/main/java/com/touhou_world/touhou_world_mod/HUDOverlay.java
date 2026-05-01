@@ -1,0 +1,510 @@
+package com.touhou_world.touhou_world_mod;
+
+import com.mojang.blaze3d.platform.Window;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorCapability;
+import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerTypeCapability;
+import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCapability;
+import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
+import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
+import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
+import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
+import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import static com.touhou_world.touhou_world_mod.Touhou_World_Events.useSpell;
+
+@Mod.EventBusSubscriber(modid = "touhou_world", value = Dist.CLIENT)
+public class HUDOverlay {
+
+    private static float[] red = new float[4];
+    private static float[] green = new float[4];
+    private static float[] blue = new float[4];
+
+    public static void setBulletRGB() {
+        Minecraft mc = Minecraft.getInstance();
+        var player = mc.player;
+        player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
+            for (int i = 0; i < 4; i ++) {
+                String hex = cap.getColor(i); // ← slot0 の色を UI に反映
+                int r = Integer.parseInt(hex.substring(1, 3), 16);
+                int g = Integer.parseInt(hex.substring(3, 5), 16);
+                int b = Integer.parseInt(hex.substring(5, 7), 16);
+                red[i] = r / 255.0f;
+                green[i] = g / 255.0f;
+                blue[i] = b / 255.0f;
+            }
+        });
+    }
+
+    public static int cooldown1 = 0;
+    public static int cooldown2 = 0;
+    public static int cooldown3 = 0;
+    public static int cooldown4 = 0;
+
+
+    private static boolean compuctUI = false;
+    private static int bulletType = 1;
+    private static int beforeP = 0;
+    public static int beforePTime = 0;
+
+    @SubscribeEvent
+    public static void onRenderGui(RenderGuiOverlayEvent.Post event) {
+        if (event.getOverlay() == VanillaGuiOverlay.BOSS_EVENT_PROGRESS.type()) return;
+        GuiGraphics guiGraphics = event.getGuiGraphics();
+        Minecraft mc = Minecraft.getInstance();
+        Window window = mc.getWindow();
+        int screenWidth = window.getGuiScaledWidth();
+        int screenHeight = window.getGuiScaledHeight();
+
+        PoseStack poseStack = guiGraphics.pose();
+        int bulletIconSize = 16;
+
+
+        var player = mc.player;
+        if (player != null) {
+            player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
+                boolean boolC = cap.getCompactUI();
+                compuctUI = boolC;
+            });
+            //Dynamic UI
+            if (!compuctUI) {
+                //Small
+                float r1 = red[0];
+                float g1 = green[0];
+                float b1 = blue[0];
+
+                RenderSystem.setShaderColor(r1, g1, b1, 1.0F);
+                ResourceLocation UI_BULLETO = new ResourceLocation("touhou_world", "textures/gui/small_bullet_out.png");
+                guiGraphics.blit(UI_BULLETO, 10, screenHeight - 80, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
+                ResourceLocation UI_BULLETM = new ResourceLocation("touhou_world", "textures/gui/small_bullet_mid.png");
+                guiGraphics.blit(UI_BULLETM, 10, screenHeight - 80, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                //Normal
+                float r2 = red[1];
+                float g2 = green[1];
+                float b2 = blue[1];
+
+                RenderSystem.setShaderColor(r2, g2, b2, 1.0F);
+                UI_BULLETO = new ResourceLocation("touhou_world", "textures/gui/normal_bullet_out.png");
+                guiGraphics.blit(UI_BULLETO, 10, screenHeight - 60, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
+                UI_BULLETM = new ResourceLocation("touhou_world", "textures/gui/normal_bullet_mid.png");
+                guiGraphics.blit(UI_BULLETM, 10, screenHeight - 60, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                //Big
+                float r3 = red[2];
+                float g3 = green[2];
+                float b3 = blue[2];
+
+                RenderSystem.setShaderColor(r3, g3, b3, 1.0F);
+                UI_BULLETM = new ResourceLocation("touhou_world", "textures/gui/big_bullet_mid.png");
+                guiGraphics.blit(UI_BULLETM, 10, screenHeight - 40, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
+                UI_BULLETO = new ResourceLocation("touhou_world", "textures/gui/big_bullet_out.png");
+                guiGraphics.blit(UI_BULLETO, 10, screenHeight - 40, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                //Aura
+                float r4 = red[3];
+                float g4 = green[3];
+                float b4 = blue[3];
+
+                RenderSystem.setShaderColor(r4, g4, b4, 1.0F);
+                UI_BULLETO = new ResourceLocation("touhou_world", "textures/gui/aura_bullet_out.png");
+                guiGraphics.blit(UI_BULLETO, 10, screenHeight - 20, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
+                UI_BULLETM = new ResourceLocation("touhou_world", "textures/gui/aura_bullet_mid.png");
+                guiGraphics.blit(UI_BULLETM, 10, screenHeight - 20, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                //Select
+                player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
+                    Integer type = cap.getSelectedBulletType();
+                    int safeType = (type == null) ? 1 : type;
+                    ResourceLocation UI_BULLET5;
+                    if (KeyInputHandler.canShoot() == 1) {
+                        UI_BULLET5 = new ResourceLocation("touhou_world", "textures/gui/bullet_select.png");
+                    }else {
+                        UI_BULLET5 = new ResourceLocation("touhou_world", "textures/gui/bullet_select_off.png");
+                    }
+                    guiGraphics.blit(UI_BULLET5, 40, screenHeight - 100 + 20*safeType, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                });
+                player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                    int sp = cap.getSpellPoint();
+                    for (int i = 1; i <= 8; i++) {
+                        if (i <= sp) {
+                            ResourceLocation UI_BULLET5 = new ResourceLocation("touhou_world", "textures/gui/spell_point.png");
+                            guiGraphics.blit(UI_BULLET5, 15, screenHeight - 120 - 20 * i, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                        }
+                    }
+                });
+                poseStack.pushPose();
+                poseStack.scale(0.5F, 0.5F, 1.0F);
+                player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
+                    String[] temperamentName = {"niti", "getu", "ka", "sui", "moku", "kin", "do"};
+                    for (int i = 0; i < 7; i ++) {
+                        ResourceLocation UI_TEMPERAMENT = new ResourceLocation("touhou_world", "textures/gui/" + temperamentName[i] + ".png");
+                        guiGraphics.blit(UI_TEMPERAMENT, screenWidth*2 - 32, 200 + 42*i, 0, 0, 32, 32, 32, 32);
+                        int t = capT.getTemperament(i);
+                        int eP = capT.getEffectTemperamentPlus(i);
+                        int eM = capT.getEffectTemperamentMinus(i);
+                        /*
+                        if (i == 1) {
+                            System.out.println("Temperament: " + t);
+                            System.out.println("EffectTemperamentPlus: " + eP);
+                            System.out.println("EffectTemperamentMinus: " + eM);
+                        }
+                         */
+                        int temperament = t + eP + eM;
+                        if (temperament != 0) {
+                            ResourceLocation UI_TEMPERAMENT_EFFECT = null;
+                            if (temperament <= -2) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/down_minus.png");
+                            if (temperament == -1) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/down.png");
+                            if (temperament == 1) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/up.png");
+                            if (temperament >= 2) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/up_plus.png");
+                            if (UI_TEMPERAMENT_EFFECT != null) guiGraphics.blit(UI_TEMPERAMENT_EFFECT, screenWidth*2 - 67, 200 + 42*i, 0, 0, 32, 32, 32, 32);
+                        }
+                    }
+                });
+                poseStack.popPose();
+                poseStack.pushPose();
+                poseStack.scale(0.75F, 0.75F, 1.0F);
+                player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                    String soul = cap.getSoul();
+                    ResourceLocation UI_ABILITY = null;
+                    for (int i = 0; i < 4; i++) {
+                        if ("Null".equals(soul)) {
+                            UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/frame.png");
+                        }
+                        if ("Rumia".equals(soul)) {
+                            if (i == 0) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_darkness_room.png");
+                            if (i == 1) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_collect_darkness.png");
+                            if (i == 2) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_dark_aura.png");
+                            if (i == 3) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_dark_side.png");
+
+                        }
+
+                        if (UI_ABILITY != null) guiGraphics.blit(UI_ABILITY, (int) (screenWidth / 0.75) - 35, (int) ((screenHeight - 110) / 0.75) + 35 * i, 0, 0, 32, 32, 32, 32);
+                        final int number = i;
+                        player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(capT -> {
+                            int type = capT.getType();
+                            ResourceLocation UI_SELECT = new ResourceLocation("touhou_world", "textures/gui/ability/frame_select.png");
+                            if (type - 1 == number) guiGraphics.blit(UI_SELECT, (int) (screenWidth / 0.75) - 35, (int) ((screenHeight - 110) / 0.75) + 35 * number, 0, 0, 32, 32, 32, 32);
+                        });
+                    }
+                });
+                poseStack.popPose();
+            }
+            //Compuct UI
+            else {
+                player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
+                    int type = cap.getSelectedBulletType();
+                    ResourceLocation UI_BULLET_D = null;
+                    ResourceLocation UI_BULLET_C = null;
+                    bulletType = type;
+                    if (type == 1) {
+                        UI_BULLET_D = new ResourceLocation("touhou_world", "textures/gui/small_bullet_mid.png");
+                        UI_BULLET_C = new ResourceLocation("touhou_world", "textures/gui/small_bullet_out.png");
+                    }
+                    if (type == 2) {
+                        UI_BULLET_D = new ResourceLocation("touhou_world", "textures/gui/normal_bullet_mid.png");
+                        UI_BULLET_C = new ResourceLocation("touhou_world", "textures/gui/normal_bullet_out.png");
+                    }
+                    if (type == 3) {
+                        UI_BULLET_D = new ResourceLocation("touhou_world", "textures/gui/big_bullet_out.png");
+                        UI_BULLET_C = new ResourceLocation("touhou_world", "textures/gui/big_bullet_mid.png");
+                    }
+                    if (type == 4) {
+                        UI_BULLET_D = new ResourceLocation("touhou_world", "textures/gui/aura_bullet_mid.png");
+                        UI_BULLET_C = new ResourceLocation("touhou_world", "textures/gui/aura_bullet_out.png");
+                    }
+                    if (UI_BULLET_D == null || UI_BULLET_C == null) return;
+                    float r = red[type - 1];
+                    float g = green[type - 1];
+                    float b = blue[type - 1];
+                    RenderSystem.setShaderColor(r, g, b, 1.0F);
+                    guiGraphics.blit(UI_BULLET_C, 10, screenHeight - 20, 0, 0, 16, 16, 16, 16);
+                    RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
+                    guiGraphics.blit(UI_BULLET_D, 10, screenHeight - 20, 0, 0, 16, 16, 16, 16);
+                });
+                player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                    Font font = mc.font;
+                    int sp = cap.getSpellPoint();
+
+                    ResourceLocation UI_BULLET5 = new ResourceLocation("touhou_world", "textures/gui/spell_point.png");
+                    guiGraphics.blit(UI_BULLET5, 40, screenHeight - 20, 0, 0, 16, 16, 16, 16);
+
+                    event.getGuiGraphics().drawString(font, "× " + String.valueOf(sp), 58, screenHeight - 16, 0xFFFFFFFF, false);
+                });
+                poseStack.pushPose();
+                poseStack.scale(0.5F, 0.5F, 1.0F);
+                player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
+                    String[] temperamentName = {"niti", "getu", "ka", "sui", "moku", "kin", "do"};
+                    int count = 0;
+                    for (int i = 0; i < 7; i ++) {
+                        int t = capT.getTemperament(i);
+                        int eP = capT.getEffectTemperamentPlus(i);
+                        int eM = capT.getEffectTemperamentMinus(i);
+                        int temperament = t + eP + eM;
+                        if (temperament != 0) {
+                            ResourceLocation UI_TEMPERAMENT = new ResourceLocation("touhou_world", "textures/gui/" + temperamentName[i] + ".png");
+                            guiGraphics.blit(UI_TEMPERAMENT, 160*2 + 40*count, (screenHeight - 20)*2, 0, 0, 32, 32, 32, 32);
+
+                            ResourceLocation UI_TEMPERAMENT_EFFECT = null;
+                            if (temperament <= -2) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/down_minus.png");
+                            if (temperament == -1) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/down.png");
+                            if (temperament == 1) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/up.png");
+                            if (temperament >= 2) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/up_plus.png");
+                            if (UI_TEMPERAMENT_EFFECT != null) guiGraphics.blit(UI_TEMPERAMENT_EFFECT, 160*2 + 40*count, (screenHeight - 20)*2 - 40, 0, 0, 32, 32, 32, 32);
+                            count ++;
+                        }
+                    }
+                });
+                poseStack.popPose();
+                poseStack.pushPose();
+                poseStack.scale(0.75F, 0.75F, 1.0F);
+                player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                    String soul = cap.getSoul();
+                    ResourceLocation UI_ABILITY = null;
+                    for (int i = 0; i < 4; i++) {
+                        if ("Null".equals(soul)) {
+                            UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/frame.png");
+                        }
+                        if ("Rumia".equals(soul)) {
+                            if (i == 0) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_darkness_room.png");
+                            if (i == 1) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_collect_darkness.png");
+                            if (i == 2) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_dark_aura.png");
+                            if (i == 3) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_dark_side.png");
+
+                        }
+
+                        if (UI_ABILITY != null) guiGraphics.blit(UI_ABILITY, (int) (45 / 0.75) + 35 * i, (int) ((screenHeight - 60) / 0.75), 0, 0, 32, 32, 32, 32);
+                        final int number = i;
+                        player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(capT -> {
+                            int type = capT.getType();
+                            ResourceLocation UI_SELECT = new ResourceLocation("touhou_world", "textures/gui/ability/frame_select.png");
+                            if (type - 1 == number) guiGraphics.blit(UI_SELECT, (int) (45 / 0.75) + 35 * number, (int) ((screenHeight - 60) / 0.75), 0, 0, 32, 32, 32, 32);
+                        });
+                        Font font = mc.font;
+                        if (cooldown1 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown1 /20)), (int)(45/ 0.75) + 6, (int) ((screenHeight - 45) / 0.75), 0xFFFFFFFF, false);
+                        if (cooldown2 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown2 /20)), (int)(45/ 0.75) + 6 + 35, (int) ((screenHeight - 45) / 0.75), 0xFFFFFFFF, false);
+                        if (cooldown3 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown3 /20)), (int)(45/ 0.75) + 6 + 35*2, (int) ((screenHeight - 45) / 0.75), 0xFFFFFFFF, false);
+                        if (cooldown4 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown4 /20)), (int)(45/ 0.75) + 6 + 35*3, (int) ((screenHeight - 45) / 0.75), 0xFFFFFFFF, false);
+                    }
+                });
+                poseStack.popPose();
+            }
+
+            int badgeX = 10;
+            int badgeY;
+            if (compuctUI) {
+                badgeY = screenHeight - 60;
+            } else {
+                badgeY = 10;
+            }
+            player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                String soul = cap.getSoul();
+                ResourceLocation UI_BADGE;
+                if ("Rumia".equals(soul)) {
+                    UI_BADGE = new ResourceLocation("touhou_world", "textures/item/rumia_badge.png");
+                    guiGraphics.blit(UI_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
+                }
+                if ("Cirno".equals(soul)) {
+                    UI_BADGE = new ResourceLocation("touhou_world", "textures/item/cirno_badge.png");
+                    guiGraphics.blit(UI_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
+                }
+                if ("Reimu".equals(soul)) {
+                    UI_BADGE = new ResourceLocation("touhou_world", "textures/item/reimu_badge.png");
+                    guiGraphics.blit(UI_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
+                }
+            });
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRenderGuiOverlay(RenderGuiOverlayEvent.Post event) {
+        var mc = Minecraft.getInstance();
+        var player = mc.player;
+        if (player == null) return;
+
+        player.getCapability(MagicalPowerCapability.INSTANCE).ifPresent(cap -> {
+            player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(capPS -> {
+                int mp = cap.getMagicalPower();
+                int mpMax = capPS.getStatus(7);
+
+                var guiGraphics = event.getGuiGraphics();
+                Window window = mc.getWindow();
+                int screenHeight = window.getGuiScaledHeight();
+                int x = 3, y = screenHeight - 4, width = 5, height = 100;
+                if (compuctUI) {
+                    x = 6; width = 3;
+                }
+                if (!compuctUI || mp != mpMax) {
+                    guiGraphics.fill(x, y, x + width, y - height, 0xFF555555);
+                    int barHeight = (int) (((double) mp / mpMax) * height);
+                    guiGraphics.fill(x, y, x + width, y - barHeight, 0xFF800080);
+                    int needMP = 0;
+                    if (KeyInputHandler.bulletType() == 1) needMP = ShootBulletPacket.mpCost1;
+                    if (KeyInputHandler.bulletType() == 2) needMP = ShootBulletPacket.mpCost2;
+                    if (KeyInputHandler.bulletType() == 3) needMP = ShootBulletPacket.mpCost3;
+                    if (KeyInputHandler.bulletType() == 4) needMP = ShootBulletPacket.mpCost4;
+                    int barMpHeight = (int) (((double) needMP / mpMax) * height);
+                    guiGraphics.fill(x, y, x + width, y - barMpHeight, 0x40FF0000);
+                }
+            });
+        });
+        player.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
+            Window window = mc.getWindow();
+            int screenHeight = window.getGuiScaledHeight();
+            var guiGraphics = event.getGuiGraphics();
+            if (!compuctUI) {
+                for (int i = 0; i < 4; i++) {
+                    String type = cap.getBulletPowerType(i);
+                    if ("陽気".equals(type)) {
+                        guiGraphics.fill(30, screenHeight - 64 + 20 * i, 35, screenHeight - 80 + 20 * i, 0xFFFFFFFF);
+                    } else {
+                        guiGraphics.fill(30, screenHeight - 64 + 20 * i, 35, screenHeight - 80 + 20 * i, 0xFF000000);
+                    }
+                }
+            }else {
+                String type = cap.getBulletPowerType(bulletType - 1);
+                if ("陽気".equals(type)) {
+                    guiGraphics.fill(30, screenHeight - 4, 35, screenHeight - 20, 0xFFFFFFFF);
+                } else {
+                    guiGraphics.fill(30, screenHeight - 4, 35, screenHeight - 20, 0xFF000000);
+                }
+            }
+        });
+        //Spell
+        player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+            int sg = cap.getSpellGauge();
+
+            var guiGraphics = event.getGuiGraphics();
+            Window window = mc.getWindow();
+            int screenHeight = window.getGuiScaledHeight();
+            int x = 3, y = screenHeight - 120, width = 5, height = 160;
+            if (compuctUI) {
+                x = 1; y = screenHeight - 4; width = 3; height = 160;
+            }
+
+            if (!compuctUI || sg != 0) {
+                guiGraphics.fill(x, y, x + width, y - height, 0xFF2E6B32);
+                int barHeight = (int) ((sg / 600.0) * height);
+                guiGraphics.fill(x, y, x + width, y - barHeight, useSpell() ? 0xFF28C532 : 0xFF1B8622);
+            }
+
+            //point
+            int p = cap.getPoint();
+            x = 10; y = screenHeight - 120; width = 3; height = 160;
+            if (compuctUI) {
+                x = 4; y = screenHeight - 4; width = 2; height = 160;
+            }
+
+            if (beforeP != p) beforePTime = 0;
+            if (!compuctUI || beforePTime < 20) {
+                guiGraphics.fill(x, y, x + width, y - height, 0xFF350000);
+                int barHeight = (int) ((p / 100.0) * height);
+                guiGraphics.fill(x, y, x + width, y - barHeight, 0xFFFF0000);
+                if (compuctUI) {
+                    beforeP = p;
+                }
+            }
+        });
+        //上部経験値
+        int screenWidth = mc.getWindow().getGuiScaledWidth();
+        int screenHeight = mc.getWindow().getGuiScaledHeight();
+        GuiGraphics guiGraphics = event.getGuiGraphics();
+        PoseStack poseStack = guiGraphics.pose();
+        int x = screenWidth / 2;
+        if (!compuctUI) {
+            ResourceLocation UI_BULLET5 = new ResourceLocation("touhou_world", "textures/gui/xp_gage.png");
+            guiGraphics.blit(UI_BULLET5, screenWidth - 64, 0, 0, 0, 64, 64, 64, 64);
+            player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+                Font font = mc.font;
+                int s0 = cap.getStatus(0);
+                int s2 = cap.getStatus(2);
+                //ゲージ
+                guiGraphics.fill(screenWidth - 64, 0, screenWidth, 64, 0x40000000);
+                guiGraphics.fill(screenWidth - 64, 0, screenWidth, 64 - (64 * s0 / s2), 0x40000000);
+                // 表示したいテキスト
+                String text = s0 + "/" + s2;
+                int textWidth = font.width(text);
+                // 色 (ARGB) 0xAARRGGBB
+                int color = 0xFFFFFFFF; // 白
+                event.getGuiGraphics().drawString(font, text, screenWidth - 32 - textWidth / 2, 30, color, false);
+            });
+        }else {
+            player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+                Font font = mc.font;
+                int s0 = cap.getStatus(0);
+                int s2 = cap.getStatus(2);
+                //ゲージ
+                guiGraphics.fill(80, screenHeight - 4, 150, screenHeight - 20, 0xFFFFFFFF);
+                guiGraphics.fill(80, screenHeight - 4, 150, screenHeight - 20, 0x40000000);
+                guiGraphics.fill(80, screenHeight - 4, 150 - (70*s0/s2), screenHeight - 20, 0x40000000);
+                // 表示したいテキスト
+                String text = s0 + "/" + s2;
+                int textWidth = font.width(text);
+                // 色 (ARGB) 0xAARRGGBB
+                int color = 0xFFFFFFFF; // 白
+                event.getGuiGraphics().drawString(font, text, 115 - textWidth / 2, screenHeight - 15, color, false);
+            });
+        }
+
+        if (compuctUI) {
+            Font font = mc.font;
+            String text = "";
+            if (KeyInputHandler.canShoot() == 1) text = "Mode: Shoot Bullet";
+            if (KeyInputHandler.canShoot() == 2) text = "Mode: Use Spell Card";
+            if (KeyInputHandler.canShoot() == 3) text = "Mode: Use Tactical Ability";
+            if (KeyInputHandler.canShoot() == 4) text = "Mode: OFF";
+            event.getGuiGraphics().drawString(font, text, 50, screenHeight - 30, 0xFFFFFFFF, false);
+
+            player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                String soul = cap.getSoul();
+                player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(capT -> {
+                    int type = capT.getType();
+                    String textA = "";
+                    if ("Rumia".equals(soul)) {
+                        if (type == 1) textA = "Ability: Darkness Room";
+                        if (type == 2) textA = "Ability: Collect Darkness";
+                        if (type == 3) textA = "Ability: Dark Aura";
+                        if (type == 4) textA = "Ability: Dark Side";
+                    }
+                    event.getGuiGraphics().drawString(font, textA, 50, screenHeight - 70, 0xFFFFFFFF, false);
+                });
+            });
+        }
+    }
+
+
+    /*
+    @Mod.EventBusSubscriber(modid = "touhou_world", value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
+    public static class ClientOverlay {
+        @SubscribeEvent
+        public static void onRenderOverlay(RenderGuiOverlayEvent.Pre event) {
+            if (event.getOverlay() == VanillaGuiOverlay.BOSS_EVENT_PROGRESS.type()) {
+
+                // 描画位置を下にずらす
+                PoseStack pose = event.getGuiGraphics().pose();
+                pose.pushPose();
+                pose.translate(0, 64, 0); // ← ここでY座標を40px下げる
+            }
+        }
+        @SubscribeEvent
+        public static void onRenderOverlay(RenderGuiOverlayEvent.Post event) {
+            if (event.getOverlay() == VanillaGuiOverlay.BOSS_EVENT_PROGRESS.type()) {
+                PoseStack pose = event.getGuiGraphics().pose();
+                pose.popPose();
+            }
+        }
+    }
+    */
+}

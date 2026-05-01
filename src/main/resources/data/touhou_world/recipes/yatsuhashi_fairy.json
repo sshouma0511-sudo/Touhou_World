@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:wheat" },
+    { "item": "minecraft:sweet_berries" },
+    { "item": "touhou_world:fairy_dust" }
+  ],
+  "result": {
+    "item": "touhou_world:yatsuhashi_fairy",
+    "count": 1
+  }
+}

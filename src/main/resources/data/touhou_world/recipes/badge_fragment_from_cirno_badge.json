@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "touhou_world:cirno_badge"
+  },
+  "result": "touhou_world:badge_fragment",
+  "experience": 0.35,
+  "cookingtime": 200
+}

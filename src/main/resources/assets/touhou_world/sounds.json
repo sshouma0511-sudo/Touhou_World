@@ -1,0 +1,21 @@
+{
+  "shot_bullet": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "touhou_world:shot_bullet",
+        "stream": false
+      }
+    ]
+  },
+
+  "peerless_seal_bullet_hit": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "touhou_world:peerless_seal_bullet_hit",
+        "stream": false
+      }
+    ]
+  }
+}

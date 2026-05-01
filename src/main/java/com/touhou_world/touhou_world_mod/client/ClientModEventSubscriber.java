@@ -1,0 +1,82 @@
+package com.touhou_world.touhou_world_mod.client;
+
+import com.touhou_world.touhou_world_mod.client.model.*;
+import com.touhou_world.touhou_world_mod.client.model.armor.CirnoSClothes;
+import com.touhou_world.touhou_world_mod.client.model.armor.RumiaSClothes;
+import com.touhou_world.touhou_world_mod.client.renderer.*;
+import com.touhou_world.touhou_world_mod.client.renderer.fairy.*;
+import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidDeliveryRenderer;
+import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidFarmerRenderer;
+import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
+import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+@Mod.EventBusSubscriber(modid = "touhou_world", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public class ClientModEventSubscriber {
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        // エンティティレンダラー登録
+        event.registerEntityRenderer(Touhou_World_Entities.P_POINT.get(), PPointRenderer::new);
+
+        event.registerEntityRenderer(Touhou_World_Entities.VENGEFULSPIRIT.get(), VengefulSpiritRenderer::new);
+
+        event.registerEntityRenderer(Touhou_World_Entities.SMALL_BULLET.get(), SmallBulletRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.NORMAL_BULLET.get(), NormalBulletRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.BIG_BULLET.get(), BigBulletRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.AURA_BULLET.get(), AuraBulletRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.NORMAL_LASER.get(), NormalLaserRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.PEERLESS_SEAL_BULLET.get(), PeerlessSealBulletRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.DARK_AURA.get(), DarkAuraRenderer::new);
+
+        event.registerEntityRenderer(Touhou_World_Entities.FAIRY_BLUE.get(), FairyBlueRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.FAIRY_GREEN.get(), FairyGreenRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.FAIRY_PURPLE.get(), FairyPurpleRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.FAIRY_RED.get(), FairyRedRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.FAIRY_YELLOW.get(), FairyYellowRenderer::new);
+
+        event.registerEntityRenderer(Touhou_World_Entities.MAID_FARMER.get(), MaidFarmerRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.MAID_DELIVERY.get(), MaidDeliveryRenderer::new);
+
+        event.registerEntityRenderer(Touhou_World_Entities.REIMU.get(), ReimuRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.RUMIA.get(), RumiaRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.CIRNO.get(), CirnoRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(LaserModel.LAYER_LOCATION, LaserModel::createBodyLayer);
+        event.registerLayerDefinition(DarkAuraModel.LAYER_LOCATION, DarkAuraModel::createBodyLayer);
+
+        event.registerLayerDefinition(FairyModel.LAYER_LOCATION, FairyModel::createBodyLayer);
+
+        event.registerLayerDefinition(MaidFarmerModel.LAYER_LOCATION, MaidFarmerModel::createBodyLayer);
+        event.registerLayerDefinition(MaidDeliveryModel.LAYER_LOCATION, MaidDeliveryModel::createBodyLayer);
+
+        event.registerLayerDefinition(ReimuModel.LAYER_LOCATION, ReimuModel::createBodyLayer);
+        event.registerLayerDefinition(RumiaModel.LAYER_LOCATION, RumiaModel::createBodyLayer);
+        event.registerLayerDefinition(CirnoModel.LAYER_LOCATION, CirnoModel::createBodyLayer);
+
+        event.registerLayerDefinition(RumiaSClothes.LAYER_LOCATION, RumiaSClothes::createBodyLayer);
+        event.registerLayerDefinition(CirnoSClothes.LAYER_LOCATION, CirnoSClothes::createBodyLayer);
+    }
+
+    @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            Item rumiaTrophy = Touhou_World_Items.RUMIA_TROPHY.get();
+            ItemProperties.register(rumiaTrophy, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
+            Item cirnoTrophy = Touhou_World_Items.CIRNO_TROPHY.get();
+            ItemProperties.register(cirnoTrophy, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
+            Item reimuTrophy = Touhou_World_Items.REIMU_TROPHY.get();
+            ItemProperties.register(reimuTrophy, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
+        });
+    }
+}

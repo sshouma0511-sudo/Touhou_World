@@ -1,0 +1,188 @@
+package com.touhou_world.touhou_world_mod.item;
+
+import com.touhou_world.touhou_world_mod.armorItem.CirnoSClothesArmorItem;
+import com.touhou_world.touhou_world_mod.armorItem.RumiaSClothesArmorItem;
+import com.touhou_world.touhou_world_mod.block.Touhou_World_Blocks;
+import com.touhou_world.touhou_world_mod.material.CirnoArmorMaterials;
+import com.touhou_world.touhou_world_mod.material.RumiaArmorMaterials;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public class Touhou_World_Items {
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, "touhou_world");
+
+    public static final RegistryObject<Item> FAIRYDUST =
+            ITEMS.register("fairy_dust", () -> new FairyDust(new Item.Properties().stacksTo(64)));
+    //FOOD
+    public static final RegistryObject<Item> YATSUHASHI =
+            ITEMS.register("yatsuhashi",
+                    () -> new Item(new Item.Properties()
+                            .food(new FoodProperties.Builder()
+                                    .nutrition(6)        // 満腹度（肉1つ=2）
+                                    .saturationMod(0.4F) // 隠し満腹度
+                                    .build())));
+    public static final RegistryObject<Item> YATSUHASHI_FAIRY =
+            ITEMS.register("yatsuhashi_fairy",
+                    () -> new Item(new Item.Properties()
+                            .food(new FoodProperties.Builder()
+                                    .nutrition(12)        // 満腹度（肉1つ=2）
+                                    .saturationMod(0.8F) // 隠し満腹度
+                                    .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200, 1), 1.0F)
+                                    .build())));
+
+    //ARMOR
+    public static final RegistryObject<Item> RUMIA_S_CLOTHES_HAT =
+            ITEMS.register("rumia_s_clothes_hat", () -> new RumiaSClothesArmorItem(RumiaArmorMaterials.RUMIA_S_CLOTHES, ArmorItem.Type.HELMET, new Item.Properties()));
+    public static final RegistryObject<Item> RUMIA_S_CLOTHES_UPPER_PART =
+            ITEMS.register("rumia_s_clothes_upper_part", () -> new RumiaSClothesArmorItem(RumiaArmorMaterials.RUMIA_S_CLOTHES, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+    public static final RegistryObject<Item> RUMIA_S_CLOTHES_BOTTOM =
+            ITEMS.register("rumia_s_clothes_bottom", () -> new RumiaSClothesArmorItem(RumiaArmorMaterials.RUMIA_S_CLOTHES, ArmorItem.Type.LEGGINGS, new Item.Properties()));
+    public static final RegistryObject<Item> RUMIA_S_CLOTHES_SHOES =
+            ITEMS.register("rumia_s_clothes_shoes", () -> new RumiaSClothesArmorItem(RumiaArmorMaterials.RUMIA_S_CLOTHES, ArmorItem.Type.BOOTS, new Item.Properties()));
+
+    public static final RegistryObject<Item> CIRNO_S_CLOTHES_HAT =
+            ITEMS.register("cirno_s_clothes_hat", () -> new CirnoSClothesArmorItem(CirnoArmorMaterials.CIRNO_S_CLOTHES, ArmorItem.Type.HELMET, new Item.Properties()));
+    public static final RegistryObject<Item> CIRNO_S_CLOTHES_UPPER_PART =
+            ITEMS.register("cirno_s_clothes_upper_part", () -> new CirnoSClothesArmorItem(CirnoArmorMaterials.CIRNO_S_CLOTHES, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+    public static final RegistryObject<Item> CIRNO_S_CLOTHES_BOTTOM =
+            ITEMS.register("cirno_s_clothes_bottom", () -> new CirnoSClothesArmorItem(CirnoArmorMaterials.CIRNO_S_CLOTHES, ArmorItem.Type.LEGGINGS, new Item.Properties()));
+    public static final RegistryObject<Item> CIRNO_S_CLOTHES_SHOES =
+            ITEMS.register("cirno_s_clothes_shoes", () -> new CirnoSClothesArmorItem(CirnoArmorMaterials.CIRNO_S_CLOTHES, ArmorItem.Type.BOOTS, new Item.Properties()));
+
+
+    public static final RegistryObject<Item> SPAWN_MAID_FARMER_ITEM =
+            ITEMS.register("spawn_maid_farmer_item", () -> new SpawnMaidFarmerItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SPAWN_MAID_DELIVERY_ITEM =
+            ITEMS.register("spawn_maid_delivery_item", () -> new SpawnMaidDeliveryItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> SOULFRAGMENT =
+            ITEMS.register("soul_fragment", () -> new SoulFragment(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> SOUL =
+            ITEMS.register("soul", () -> new Soul(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> Soul_Clump =
+            ITEMS.register("soul_clump", () -> new SoulClump(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> SOUL_RUMIA =
+            ITEMS.register("soul_rumia", () -> new SoulRumia(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SOUL_CIRNO =
+            ITEMS.register("soul_cirno", () -> new SoulCirno(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SOUL_REIMU =
+            ITEMS.register("soul_reimu", () -> new SoulReimu(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> MINI_BAGUA_FURNACE =
+            ITEMS.register("mini_bagua_furnace", () -> new MiniBaguaFurnaceItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> BADGE_FRAGMENT =
+            ITEMS.register("badge_fragment", () -> new BadgeFragment(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> RUMIA_BADGE =
+            ITEMS.register("rumia_badge", () -> new RumiaBadge(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> CIRNO_BADGE =
+            ITEMS.register("cirno_badge", () -> new CirnoBadge(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> REIMU_BADGE =
+            ITEMS.register("reimu_badge", () -> new ReimuBadge(new Item.Properties().stacksTo(64)));
+
+    public static final RegistryObject<Item> DOLL =
+            ITEMS.register("doll", () -> new Doll(new Item.Properties().stacksTo(64)));
+
+    public static final RegistryObject<Item> RUMIA_TROPHY =
+            ITEMS.register("rumia_trophy", () -> new RumiaTrophy(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> CIRNO_TROPHY =
+            ITEMS.register("cirno_trophy", () -> new CirnoTrophy(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> REIMU_TROPHY =
+            ITEMS.register("reimu_trophy", () -> new ReimuTrophy(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> BANKNOTE_FAIRY_BLOCK_ITEM =
+            ITEMS.register("banknote_fairy_block", () -> new BlockItem(Touhou_World_Blocks.BANKNOTE_FAIRY_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> CHUNK_LOADER_BLOCK_ITEM =
+            ITEMS.register("chunk_loader_block", () -> new BlockItem(Touhou_World_Blocks.CHUNK_LOADER.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_BRICK_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_brick_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_BRICK_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_BRICK_STAIR_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_brick_stair_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_BRICK_STAIR_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_BRICK_BOARD_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_brick_board_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_BRICK_BOARD_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_BRICK_SLAB_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_brick_slab_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_BRICK_SLAB_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_CONCRETE_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_concrete_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_CONCRETE_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_PURPLE_CONCRETE_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_purple_concrete_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_PURPLE_CONCRETE_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_PURPLE_CONCRETE_PILLAR_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_purple_concrete_pillar_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_PURPLE_CONCRETE_PILLAR_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_WOOD_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_wood_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_WOOD_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_WOOD_BOARD_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_wood_board_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_WOOD_BOARD_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_DARK_WOOD_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_dark_wood_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_DARK_WOOD_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_DARK_WOOD_BOARD_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_dark_wood_board_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_DARK_WOOD_BOARD_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_WHITE_WOOD_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_white_wood_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_WHITE_WOOD_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_WHITE_WOOD_STAIR_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_white_wood_stair_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_WHITE_WOOD_STAIR_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_WHITE_WOOL_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_white_wool_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_WHITE_WOOL_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_WHITE_WOOL_STAIR_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_white_wool_stair_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_WHITE_WOOL_STAIR_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_RED_WOOL_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_red_wool_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_RED_WOOL_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_RED_WOOL_STAIR_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_red_wool_stair_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_RED_WOOL_STAIR_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_YELLOW_LINE_WOOL_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_yellow_line_wool_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_YELLOW_LINE_WOOL_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_YELLOW_LINE_WOOL_STAIR_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_yellow_line_wool_stair_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_YELLOW_LINE_WOOL_STAIR_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_YELLOW_LINE_CORNER_WOOL_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_yellow_line_corner_wool_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_YELLOW_LINE_CORNER_WOOL_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_YELLOW_LINE_THREE_WOOL_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_yellow_line_three_wool_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_YELLOW_LINE_THREE_WOOL_BLOCK.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> SHIRAKAWA_GRAVEL_ITEM =
+            ITEMS.register("shirakawa_gravel", () -> new BlockItem(Touhou_World_Blocks.SHIRAKAWA_GRAVEL.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROOF_BLOCK_ITEM =
+            ITEMS.register("roof_block", () -> new BlockItem(Touhou_World_Blocks.ROOF_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROOF_BLOCK2_ITEM =
+            ITEMS.register("roof_block2", () -> new BlockItem(Touhou_World_Blocks.ROOF_BLOCK2.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROOF_BLOCK3_ITEM =
+            ITEMS.register("roof_block3", () -> new BlockItem(Touhou_World_Blocks.ROOF_BLOCK3.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROOF_BLOCK4_ITEM =
+            ITEMS.register("roof_block4", () -> new BlockItem(Touhou_World_Blocks.ROOF_BLOCK4.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROOF_SLAB_BLOCK_ITEM =
+            ITEMS.register("roof_slab_block", () -> new BlockItem(Touhou_World_Blocks.ROOF_SLAB_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROOF_SLAB_BLOCK2_ITEM =
+            ITEMS.register("roof_slab_block2", () -> new BlockItem(Touhou_World_Blocks.ROOF_SLAB_BLOCK2.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROOF_SLAB_BLOCK3_ITEM =
+            ITEMS.register("roof_slab_block3", () -> new BlockItem(Touhou_World_Blocks.ROOF_SLAB_BLOCK3.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROOF_SLAB_BLOCK4_ITEM =
+            ITEMS.register("roof_slab_block4", () -> new BlockItem(Touhou_World_Blocks.ROOF_SLAB_BLOCK4.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROOF_STAIR_BLOCK_ITEM =
+            ITEMS.register("roof_stair_block", () -> new BlockItem(Touhou_World_Blocks.ROOF_STAIR_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> TATAMI_ITEM =
+            ITEMS.register("tatami", () -> new BlockItem(Touhou_World_Blocks.TATAMI.get(), new Item.Properties()));
+
+
+    public static void register(IEventBus bus) {
+            ITEMS.register(bus);
+    }
+
+    public static ItemStack SoulExe(String soul) {
+        return switch (soul) {
+            case "Null" -> new ItemStack(Touhou_World_Items.SOUL.get());
+            case "Rumia" -> new ItemStack(Touhou_World_Items.SOUL_RUMIA.get());
+            case "Cirno" -> new ItemStack(Touhou_World_Items.SOUL_CIRNO.get());
+            case "Reimu" -> new ItemStack(Touhou_World_Items.SOUL_REIMU.get());
+            default -> ItemStack.EMPTY; // 不正値対策
+        };
+    }
+}

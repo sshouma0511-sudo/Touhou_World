@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BSB",
+    "BBB"
+  ],
+  "key": {
+    "S": {
+      "item": "touhou_world:soul"
+    },
+    "B": {
+      "item": "touhou_world:rumia_badge"
+    }
+  },
+  "result": {
+    "item": "touhou_world:soul_rumia",
+    "count": 1
+  }
+}

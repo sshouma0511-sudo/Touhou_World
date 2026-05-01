@@ -1,0 +1,25 @@
+{
+  "parent": "touhou_world:killed_yokai",
+
+  "display": {
+    "icon": {
+      "item": "touhou_world:rumia_badge"
+    },
+    "title": {
+      "translate": "advancement.touhou_world.killed_rumia"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.killed_rumia.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill_blue": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:rumia" } }
+    }
+  }
+}

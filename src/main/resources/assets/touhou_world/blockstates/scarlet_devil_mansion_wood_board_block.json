@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "touhou_world:block/scarlet_devil_mansion_wood_board_block/board_block_north" },
+    "facing=east":  { "model": "touhou_world:block/scarlet_devil_mansion_wood_board_block/board_block_east" },
+    "facing=south": { "model": "touhou_world:block/scarlet_devil_mansion_wood_board_block/board_block_south" },
+    "facing=west":  { "model": "touhou_world:block/scarlet_devil_mansion_wood_board_block/board_block_west" }
+  }
+}

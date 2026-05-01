@@ -1,0 +1,17 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "texture": "touhou_world:block/banknote_fairy",
+    "particle": "touhou_world:block/banknote_fairy"
+  },
+  "elements": [
+    {
+      "from": [4, 0, 0],
+      "to":   [12, 16, 0.5],
+      "faces": {
+        "north": { "texture": "#texture" },
+        "south": { "texture": "#texture" }
+      }
+    }
+  ]
+}
