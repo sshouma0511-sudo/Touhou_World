@@ -52,5 +52,7 @@ public class Touhou_World {
     }
 }
 
+//Kota
 
+//S.Kota
 // Yangu
