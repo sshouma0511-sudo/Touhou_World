@@ -51,8 +51,3 @@ public class Touhou_World {
         NetworkHandler.register();
     }
 }
-
-//Kota
-//a
-//S.Kota
-// Yangu
