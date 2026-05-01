@@ -47,6 +47,7 @@ public class Touhou_World {
         modEventBus.addListener(this::setup);
     }
 
+
     private void setup(final FMLCommonSetupEvent event) {
         NetworkHandler.register();
     }
