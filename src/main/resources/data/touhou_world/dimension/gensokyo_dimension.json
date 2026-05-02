@@ -3,10 +3,35 @@
   "generator": {
     "type": "minecraft:noise",
     "seed": 0,
-    "settings": "minecraft:overworld",
+    "settings": "touhou_world:gensokyo",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "touhou_world:gensokyo_biome"
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "touhou_world:gensokyo_biome",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "touhou_world:misty_lake",
+          "parameters": {
+            "temperature": -0.7,
+            "humidity": 0.5,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.5,
+            "depth": -0.5,
+            "offset": 0.0
+          }
+        }
+      ]
     }
   }
 }
