@@ -10,6 +10,7 @@ import com.touhou_world.touhou_world_mod.item.*;
 import com.touhou_world.touhou_world_mod.particle.Touhou_World_Particles;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
