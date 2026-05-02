@@ -2,6 +2,9 @@ package com.touhou_world.touhou_world_mod.spawn;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -48,11 +51,13 @@ public class TouhouSpawnRules {
         Level world = level.getLevel();
 
         // ✅ 森バイオーム限定
+        TagKey<Biome> RUMIA_FOREST = TagKey.create(
+                Registries.BIOME,
+                new ResourceLocation("touhou_world", "rumia_spawn_forest")
+        );
+
         Holder<Biome> biome = world.getBiome(pos);
-        boolean isForest = biome.is(Biomes.FOREST)
-                || biome.is(Biomes.BIRCH_FOREST)
-                || biome.is(Biomes.DARK_FOREST)
-                || biome.is(Biomes.OLD_GROWTH_BIRCH_FOREST);
+        boolean isForest = biome.is(RUMIA_FOREST);
 
         // ✅ 明るさが低い場所（薄暗い）
         // 0〜15のうち、7以下くらいが「薄暗い」

@@ -1,15 +1,15 @@
 {
+  "temperature": 0.8,
+  "downfall": 0.4,
   "has_precipitation": true,
-  "temperature": 0.7,
-  "downfall": 0.8,
 
   "effects": {
-    "sky_color": 7907327,
-    "fog_color": 4210752,
-    "water_color": 4159204,
-    "water_fog_color": 329011,
-    "foliage_color": 588876,
-    "grass_color": 588876
+    "sky_color": 4210752,
+    "fog_color": 2631720,
+    "water_color": 2302743,
+    "water_fog_color": 1842204,
+    "foliage_color": 3158064,
+    "grass_color": 3158064
   },
 
   "spawners": {},
@@ -21,12 +21,12 @@
   },
 
   "features": [
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
+    [], // RAW_GENERATION
+    [], // LAKES
+    [], // LOCAL_MODIFICATIONS
+    [], // UNDERGROUND_STRUCTURES
+    [], // SURFACE_STRUCTURES
+    [], // STALAGMITES
     [
       "minecraft:ore_coal_upper",
       "minecraft:ore_iron_upper",
@@ -35,15 +35,15 @@
       "minecraft:ore_redstone",
       "minecraft:ore_lapis",
       "minecraft:ore_diamond"
-    ],
-    [],
-    [],
+    ], // UNDERGROUND_ORES
+    [], // UNDERGROUND_DECORATION
+    [], // FLUID_SPRINGS
     [
       "minecraft:trees_birch_and_oak",
       "minecraft:forest_flowers",
       "minecraft:patch_grass_forest",
       "minecraft:patch_berry_bush"
-    ],
-    []
+    ], // VEGETAL_DECORATION
+    []  // TOP_LAYER_MODIFICATION
   ]
 }
