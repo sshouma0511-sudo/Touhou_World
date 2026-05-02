@@ -20,6 +20,18 @@
           }
         },
         {
+          "biome": "touhou_world:magic_forest",
+          "parameters": {
+            "temperature": 0.5,
+            "humidity": 0.8,
+            "continentalness": 0.0,
+            "erosion": 0.5,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
           "biome": "touhou_world:misty_lake",
           "parameters": {
             "temperature": -0.7,
@@ -32,6 +44,7 @@
           }
         }
       ]
-    }
+    },
+    "features": "minecraft:overworld"
   }
 }

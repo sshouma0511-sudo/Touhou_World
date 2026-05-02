@@ -1,0 +1,49 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.7,
+  "downfall": 0.8,
+
+  "effects": {
+    "sky_color": 7907327,
+    "fog_color": 4210752,
+    "water_color": 4159204,
+    "water_fog_color": 329011,
+    "foliage_color": 588876,
+    "grass_color": 588876
+  },
+
+  "spawners": {},
+  "spawn_costs": {},
+
+  "carvers": {
+    "air": [],
+    "liquid": []
+  },
+
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_copper",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_lapis",
+      "minecraft:ore_diamond"
+    ],
+    [],
+    [],
+    [
+      "minecraft:trees_birch_and_oak",
+      "minecraft:forest_flowers",
+      "minecraft:patch_grass_forest",
+      "minecraft:patch_berry_bush"
+    ],
+    []
+  ]
+}

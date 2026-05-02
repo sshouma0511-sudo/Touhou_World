@@ -18,6 +18,16 @@ public class Touhou_World_Blocks {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, Touhou_World.MOD_ID);
 
+    public static final RegistryObject<Block> GENSOKYO_PORTAL_BLOCK =
+            BLOCKS.register("gensokyo_portal",
+                    () -> new GensokyoPortalBlock(
+                            BlockBehaviour.Properties.of()
+                                    .noOcclusion()
+                                    .strength(100.0F)
+                                    .lightLevel(state -> 0)
+                    )
+            );
+
     public static final RegistryObject<Block> BANKNOTE_FAIRY_BLOCK =
             BLOCKS.register("banknote_fairy_block",
                     () -> new BanknoteFairyBlock(
