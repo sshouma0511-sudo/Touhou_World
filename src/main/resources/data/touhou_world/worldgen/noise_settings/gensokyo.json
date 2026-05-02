@@ -21,9 +21,9 @@
       "xz_scale": 1.0,
       "y_scale": 0.5
     },
-    "continents": "minecraft:overworld/continents",
-    "depth": "minecraft:overworld/depth",
-    "erosion": "minecraft:overworld/erosion",
+    "continents": "touhou_world:flat",
+    "depth": "touhou_world:flat",
+    "erosion": "touhou_world:flat",
     "final_density": {
       "type": "minecraft:min",
       "argument1": {
@@ -241,7 +241,7 @@
       "xz_scale": 1.0,
       "y_scale": 1.0
     },
-    "ridges": "minecraft:overworld/ridges",
+    "ridges": "touhou_world:flat",
     "temperature": {
       "type": "minecraft:shifted_noise",
       "noise": "minecraft:temperature",
