@@ -19,8 +19,9 @@
     ]
   },
 
-  "record_the_damned_stalkers": {
+  "record.the_embodiment_of_scarlet_devil.the_damned_stalkers": {
     "category": "record",
+    "type": "event",
     "sounds": [
       {
         "name": "touhou_world:records/the_embodiment_of_scarlet_devil/the_damned_stalkers",

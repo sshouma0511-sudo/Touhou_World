@@ -24,9 +24,9 @@ public class Touhou_World_Sounds {
 
     //Record
     public static final RegistryObject<SoundEvent> THE_DAMNED_STALKERS =
-            SOUNDS.register("record_the_damned_stalkers",
+            SOUNDS.register("record.the_embodiment_of_scarlet_devil.the_damned_stalkers",
                     () -> SoundEvent.createVariableRangeEvent(
-                            new ResourceLocation("touhou_world", "record_the_damned_stalkers")));
+                            new ResourceLocation("touhou_world", "record.the_embodiment_of_scarlet_devil.the_damned_stalkers")));
 
     public static void register(IEventBus eventBus) {
         SOUNDS.register(eventBus);
