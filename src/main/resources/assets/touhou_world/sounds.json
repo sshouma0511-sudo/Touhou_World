@@ -4,7 +4,7 @@
     "sounds": [
       {
         "name": "touhou_world:shot_bullet",
-        "stream": false
+        "stream": true
       }
     ]
   },
@@ -14,7 +14,17 @@
     "sounds": [
       {
         "name": "touhou_world:peerless_seal_bullet_hit",
-        "stream": false
+        "stream": true
+      }
+    ]
+  },
+
+  "record_the_damned_stalkers": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "touhou_world:records/the_embodiment_of_scarlet_devil/the_damned_stalkers",
+        "stream": true
       }
     ]
   }
