@@ -1,4 +1,6 @@
 {
-  "type": "minecraft:constant",
-  "argument": 0.0
+  "type": "minecraft:noise",
+  "noise": "touhou_world:flat",
+  "xz_scale": 1.0,
+  "y_scale": 1.0
 }

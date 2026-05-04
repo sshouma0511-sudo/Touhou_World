@@ -1,13 +1,20 @@
 {
   "has_precipitation": true,
-  "precipitation": "snow",
-  "temperature": -0.7,
+  "temperature": 0.1,
   "downfall": 0.9,
   "effects": {
     "fog_color": 10518688,
     "water_color": 4159204,
     "water_fog_color": 329011,
-    "sky_color": 8364543
+    "sky_color": 8364543,
+
+    "particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.02
+    }
+
   },
   "spawn_costs": {},
   "spawners": {},

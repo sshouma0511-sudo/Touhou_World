@@ -17,6 +17,31 @@
     "liquid": []
   },
 
-  "features": []
+  "features": [
+    [], // RAW_GENERATION
+    [], // LAKES
+    [], // LOCAL_MODIFICATIONS
+    [], // UNDERGROUND_STRUCTURES
+    [], // SURFACE_STRUCTURES
+    [], // STALAGMITES
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_copper",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_lapis",
+      "minecraft:ore_diamond"
+    ], // UNDERGROUND_ORES
+    [], // UNDERGROUND_DECORATION
+    [], // FLUID_SPRINGS
+    [
+      "minecraft:trees_plains",
+      "minecraft:forest_flowers",
+      "minecraft:patch_grass_forest",
+      "minecraft:patch_berry_bush"
+    ], // VEGETAL_DECORATION
+    []  // TOP_LAYER_MODIFICATION
+  ]
 }
 

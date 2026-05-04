@@ -1,0 +1,6 @@
+{
+  "feature": "touhou_world:giant_lake",
+  "placement": [
+    { "type": "minecraft:biome" }
+  ]
+}

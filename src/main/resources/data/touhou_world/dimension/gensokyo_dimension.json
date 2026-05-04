@@ -10,8 +10,8 @@
         {
           "biome": "touhou_world:gensokyo_biome",
           "parameters": {
-            "temperature": 0.0,
-            "humidity": 0.0,
+            "temperature": 0.5,
+            "humidity": 0.3,
             "continentalness": 0.0,
             "erosion": 0.0,
             "weirdness": 0.0,
@@ -22,25 +22,25 @@
         {
           "biome": "touhou_world:magic_forest",
           "parameters": {
-            "temperature": 0.5,
-            "humidity": 0.8,
+            "temperature": 0.3,
+            "humidity": 0.5,
             "continentalness": 0.0,
             "erosion": 0.5,
             "weirdness": 0.0,
             "depth": 0.0,
-            "offset": 0.0
+            "offset": 0.2
           }
         },
         {
           "biome": "touhou_world:misty_lake",
           "parameters": {
-            "temperature": -0.7,
-            "humidity": 0.5,
+            "temperature": 0.1,
+            "humidity": 0.8,
             "continentalness": 0.0,
             "erosion": 0.0,
-            "weirdness": 0.5,
-            "depth": -0.5,
-            "offset": 0.0
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.5
           }
         }
       ]
