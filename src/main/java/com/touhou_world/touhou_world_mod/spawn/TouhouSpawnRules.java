@@ -86,27 +86,21 @@ public class TouhouSpawnRules {
             RandomSource random
     ) {
         Level world = level.getLevel();
-        Holder<Biome> biome = world.getBiome(pos);
-
         boolean isDay = world.getDayTime() % 24000 < 12000;
 
-        boolean isPlains =
-                biome.is(Biomes.PLAINS) ||
-                        biome.is(Biomes.SNOWY_PLAINS);
+        TagKey<Biome> CIRNO_LAKE = TagKey.create(
+                Registries.BIOME,
+                new ResourceLocation("touhou_world", "cirno_spawn_lake")
+        );
 
-        // ✅ 地上（草・土・苔むした土など）
-        boolean validGround =
-                world.getBlockState(pos.below()).is(Blocks.GRASS_BLOCK) ||
-                        world.getBlockState(pos.below()).is(Blocks.DIRT) ||
-                        world.getBlockState(pos.below()).is(Blocks.COARSE_DIRT) ||
-                        world.getBlockState(pos.below()).is(Blocks.PODZOL) ||
-                        world.getBlockState(pos.below()).is(Blocks.MOSS_BLOCK);
+        Holder<Biome> biome = world.getBiome(pos);
+        boolean isLake = biome.is(CIRNO_LAKE);
 
         // ★ 高さ条件
         int y = pos.getY();
         boolean validHeight = y >= 64;
 
-        return isPlains && isDay && validGround && validHeight;
+        return isLake && isDay && validHeight;
     }
 
     public static <T extends net.minecraft.world.entity.Entity> boolean vengefulSpiritDaytimeRule(
