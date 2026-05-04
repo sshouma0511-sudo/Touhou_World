@@ -27,6 +27,20 @@ public class Touhou_World_Blocks {
                     )
             );
 
+    public static final RegistryObject<Block> GENSOKYO_PORTAL_FRAME_BLOCK =
+            BLOCKS.register("gensokyo_portal_frame_block",
+                    () -> new GensokyoPortalFrameBlock(
+                            BlockBehaviour.Properties.of()
+                                    .strength(50.0F, 1200.0F)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.STONE)
+                    )
+            );
+    public static final RegistryObject<Block> GENSOKYO_FIRE_BLOCK =
+            BLOCKS.register("gensokyo_fire_block",
+                    () -> new GensokyoFireBlock(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel(s -> 15).randomTicks()));
+
+
     public static final RegistryObject<Block> BANKNOTE_FAIRY_BLOCK =
             BLOCKS.register("banknote_fairy_block",
                     () -> new BanknoteFairyBlock(
@@ -338,17 +352,5 @@ public class Touhou_World_Blocks {
                                     .sound(SoundType.MOSS)
                     )
             );
-    public static final RegistryObject<Block> GENSOKYO_PORTAL_FRAME_BLOCK =
-            BLOCKS.register("gensokyo_portal_frame_block",
-                    () -> new GensokyoPortalFrameBlock(
-                            BlockBehaviour.Properties.of()
-                                    .strength(50.0F, 1200.0F)
-                                    .requiresCorrectToolForDrops()
-                                    .sound(SoundType.STONE)
-                    )
-            );
-    public static final RegistryObject<Block> GENSOKYO_FIRE_BLOCK =
-            BLOCKS.register("gensokyo_fire_block",
-                    () -> new GensokyoFireBlock(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel(s -> 15)));
 
 }

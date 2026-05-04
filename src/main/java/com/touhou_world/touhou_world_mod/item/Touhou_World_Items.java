@@ -186,6 +186,9 @@ public class Touhou_World_Items {
     public static final RegistryObject<Item> TATAMI_ITEM =
             ITEMS.register("tatami", () -> new BlockItem(Touhou_World_Blocks.TATAMI.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> GENSOKYO_PORTAL_FRAME_BLOCK_ITEM =
+            ITEMS.register("gensokyo_portal_frame_block", () -> new BlockItem(Touhou_World_Blocks.GENSOKYO_PORTAL_FRAME_BLOCK.get(), new Item.Properties()));
+
 
     public static void register(IEventBus bus) {
             ITEMS.register(bus);

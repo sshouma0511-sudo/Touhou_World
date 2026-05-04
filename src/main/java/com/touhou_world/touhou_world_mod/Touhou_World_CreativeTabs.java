@@ -88,6 +88,8 @@ public class Touhou_World_CreativeTabs {
                                 output.accept(Touhou_World_Items.ROOF_SLAB_BLOCK3_ITEM.get());
                                 output.accept(Touhou_World_Items.ROOF_SLAB_BLOCK4_ITEM.get());
                                 output.accept(Touhou_World_Items.TATAMI_ITEM.get());
+
+                                output.accept(Touhou_World_Items.GENSOKYO_PORTAL_FRAME_BLOCK_ITEM.get());
                             })
                             .build()
             );

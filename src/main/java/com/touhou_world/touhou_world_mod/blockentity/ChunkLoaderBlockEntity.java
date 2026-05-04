@@ -28,7 +28,7 @@ public class ChunkLoaderBlockEntity extends BlockEntity {
 
         ServerLevel server = (ServerLevel) level;
         ChunkPos chunkPos = new ChunkPos(pos);
-        System.out.println("ChunkLoader active at " + pos);
+        //System.out.println("ChunkLoader active at " + pos);
 
         //    TouhouWorldClientData.addChunkToRender(chunkPos);
 

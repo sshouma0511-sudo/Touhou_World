@@ -1,9 +1,11 @@
 package com.touhou_world.touhou_world_mod.portal;
 
+import com.touhou_world.touhou_world_mod.block.GensokyoPortalBlock;
 import com.touhou_world.touhou_world_mod.block.Touhou_World_Blocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class PortalShape {
 
@@ -15,12 +17,26 @@ public class PortalShape {
 
     public PortalShape(Level level, BlockPos firePos) {
         this.level = level;
-
+        System.out.println("PortalShape");
         // X軸かZ軸か判定
-        if (isFrame(firePos.relative(Direction.EAST)) || isFrame(firePos.relative(Direction.WEST))) {
+        boolean xFrame =
+                isFrame(firePos.relative(Direction.EAST)) ||
+                        isFrame(firePos.relative(Direction.WEST));
+
+        boolean zFrame =
+                isFrame(firePos.relative(Direction.NORTH)) ||
+                        isFrame(firePos.relative(Direction.SOUTH));
+
+        if (xFrame && !zFrame) {
             this.axis = Direction.Axis.X;
-        } else {
+            System.out.println("axis X");
+        } else if (zFrame && !xFrame) {
             this.axis = Direction.Axis.Z;
+            System.out.println("axis Z");
+        } else {
+            // 両方ある or 両方ない → バニラ同様に X を優先
+            this.axis = Direction.Axis.X;
+            System.out.println("axis XZ");
         }
 
         // 左下を探す
@@ -49,7 +65,7 @@ public class PortalShape {
         while (isFrame(pos.relative(left))) {
             pos = pos.relative(left);
         }
-
+        System.out.println("BottomLeft: " + pos);
         return pos;
     }
 
@@ -60,7 +76,7 @@ public class PortalShape {
         while (isFrame(bottomLeft.relative(right, count + 1))) {
             count++;
         }
-
+        System.out.println("Width: " + count);
         return count;
     }
 
@@ -70,7 +86,7 @@ public class PortalShape {
         while (isFrame(bottomLeft.above(count + 1))) {
             count++;
         }
-
+        System.out.println("Height: " + count);
         return count;
     }
 
@@ -79,7 +95,7 @@ public class PortalShape {
         if (width < 2 || height < 3) {
             return false;
         }
-
+        System.out.println("Allow");
         Direction right = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
 
         // 内側が空気 or 火 ならOK
@@ -88,9 +104,12 @@ public class PortalShape {
                 BlockPos inside = bottomLeft.relative(right, x).above(y);
 
                 if (!level.getBlockState(inside).isAir()
-                        && !level.getBlockState(inside).is(net.minecraft.world.level.block.Blocks.FIRE)) {
+                        && !level.getBlockState(inside).is(net.minecraft.world.level.block.Blocks.FIRE)
+                        && !level.getBlockState(inside).is(Touhou_World_Blocks.GENSOKYO_FIRE_BLOCK.get())
+                ) {
                     return false;
                 }
+                System.out.println("X: " + x + " Y: " + y + " Com");
             }
         }
 
@@ -100,16 +119,23 @@ public class PortalShape {
     public void createPortal() {
         Direction right = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
 
+        // ★ ポータルの向きを決定（バニラと同じ）
+        Direction facing = (axis == Direction.Axis.X)
+                ? Direction.NORTH   // X軸ポータル → 南北向き
+                : Direction.EAST;   // Z軸ポータル → 東西向き
+
+        BlockState portalState =
+                Touhou_World_Blocks.GENSOKYO_PORTAL_BLOCK.get()
+                        .defaultBlockState()
+                        .setValue(GensokyoPortalBlock.FACING, facing);
+
         for (int x = 1; x < width; x++) {
             for (int y = 1; y < height; y++) {
                 BlockPos portalPos = bottomLeft.relative(right, x).above(y);
 
-                level.setBlock(
-                        portalPos,
-                        Touhou_World_Blocks.GENSOKYO_PORTAL_BLOCK.get().defaultBlockState(),
-                        3
-                );
+                level.setBlock(portalPos, portalState, 3);
             }
         }
     }
+
 }

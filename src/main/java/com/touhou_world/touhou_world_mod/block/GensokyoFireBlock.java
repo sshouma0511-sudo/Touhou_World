@@ -17,6 +17,7 @@ public class GensokyoFireBlock extends FireBlock {
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
         super.onPlace(state, level, pos, oldState, isMoving);
         if (level.isClientSide) return;
+        System.out.println("block");
 
         // ★ PortalShape を使ってフレーム判定
         PortalShape shape = new PortalShape(level, pos);
@@ -25,7 +26,7 @@ public class GensokyoFireBlock extends FireBlock {
             // ★ 内側にだけポータルを生成
             shape.createPortal();
 
-            // 火のブロックは不要になるので削除
+        }else {
             level.removeBlock(pos, false);
         }
     }

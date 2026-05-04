@@ -1,5 +1,8 @@
 {
   "variants": {
-    "": { "model": "touhou_world:block/gensokyo_portal_block" }
+    "facing=north": { "model": "touhou_world:block/gensokyo_portal_block" },
+    "facing=east":  { "model": "touhou_world:block/gensokyo_portal_block", "y" : 90 },
+    "facing=south": { "model": "touhou_world:block/gensokyo_portal_block" },
+    "facing=west":  { "model": "touhou_world:block/gensokyo_portal_block", "y" : 90 }
   }
 }
