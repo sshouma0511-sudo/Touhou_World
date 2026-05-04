@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:fill_layer",
+  "config": {
+    "height": 60,
+    "state": {
+      "Name": "minecraft:water"
+    }
+  }
+}

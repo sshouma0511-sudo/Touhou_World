@@ -50,6 +50,7 @@ public class Touhou_World_CreativeTabs {
                                 output.accept(Touhou_World_Items.CIRNO_S_CLOTHES_BOTTOM.get());
                                 output.accept(Touhou_World_Items.CIRNO_S_CLOTHES_SHOES.get());
 
+                                output.accept(Touhou_World_Items.THE_DAMNED_STALKERS_RECORD.get());
 
                                 output.accept(Touhou_World_Items.BANKNOTE_FAIRY_BLOCK_ITEM.get());
                                 output.accept(Touhou_World_Items.CHUNK_LOADER_BLOCK_ITEM.get());

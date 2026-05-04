@@ -5,7 +5,7 @@
   },
   "spawners": {
     "type": "touhou_world:rumia",
-    "weight": 3,  //def 2
+    "weight": 3,  //def 3
     "minCount": 1,
     "maxCount": 1
   }

@@ -5,17 +5,16 @@ import com.touhou_world.touhou_world_mod.armorItem.RumiaSClothesArmorItem;
 import com.touhou_world.touhou_world_mod.block.Touhou_World_Blocks;
 import com.touhou_world.touhou_world_mod.material.CirnoArmorMaterials;
 import com.touhou_world.touhou_world_mod.material.RumiaArmorMaterials;
+import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+
 
 public class Touhou_World_Items {
     public static final DeferredRegister<Item> ITEMS =
@@ -23,6 +22,8 @@ public class Touhou_World_Items {
 
     public static final RegistryObject<Item> FAIRYDUST =
             ITEMS.register("fairy_dust", () -> new FairyDust(new Item.Properties().stacksTo(64)));
+
+
     //FOOD
     public static final RegistryObject<Item> YATSUHASHI =
             ITEMS.register("yatsuhashi",
@@ -39,6 +40,7 @@ public class Touhou_World_Items {
                                     .saturationMod(0.8F) // 隠し満腹度
                                     .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200, 1), 1.0F)
                                     .build())));
+
 
     //ARMOR
     public static final RegistryObject<Item> RUMIA_S_CLOTHES_HAT =
@@ -60,10 +62,23 @@ public class Touhou_World_Items {
             ITEMS.register("cirno_s_clothes_shoes", () -> new CirnoSClothesArmorItem(CirnoArmorMaterials.CIRNO_S_CLOTHES, ArmorItem.Type.BOOTS, new Item.Properties()));
 
 
+    //Recoed
+    public static final RegistryObject<Item> THE_DAMNED_STALKERS_RECORD = ITEMS.register("record_the_embodiment_of_scarlet_devil_the_damned_stalkers",
+            () -> new RecordItem(
+                    15, // コンパレーターの出力強度 (0-15)
+                    Touhou_World_Sounds.THE_DAMNED_STALKERS, // サウンドイベント
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE), // プロパティ
+                    3700 // 185秒 * 20
+            ));
+
+
+
     public static final RegistryObject<Item> SPAWN_MAID_FARMER_ITEM =
             ITEMS.register("spawn_maid_farmer_item", () -> new SpawnMaidFarmerItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> SPAWN_MAID_DELIVERY_ITEM =
             ITEMS.register("spawn_maid_delivery_item", () -> new SpawnMaidDeliveryItem(new Item.Properties().stacksTo(1)));
+
+
 
     public static final RegistryObject<Item> SOULFRAGMENT =
             ITEMS.register("soul_fragment", () -> new SoulFragment(new Item.Properties().stacksTo(64)));

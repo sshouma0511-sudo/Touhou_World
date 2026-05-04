@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IBI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "touhou_world:rumia_badge"
+    }
+  },
+  "result": {
+    "item": "touhou_world:record_the_embodiment_of_scarlet_devil_the_damned_stalkers",
+    "count": 1
+  }
+}
