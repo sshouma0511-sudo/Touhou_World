@@ -17,7 +17,6 @@ public class GensokyoFireBlock extends FireBlock {
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
         super.onPlace(state, level, pos, oldState, isMoving);
         if (level.isClientSide) return;
-        System.out.println("block");
 
         // ★ PortalShape を使ってフレーム判定
         PortalShape shape = new PortalShape(level, pos);

@@ -17,7 +17,6 @@ public class PortalShape {
 
     public PortalShape(Level level, BlockPos firePos) {
         this.level = level;
-        System.out.println("PortalShape");
         // X軸かZ軸か判定
         boolean xFrame =
                 isFrame(firePos.relative(Direction.EAST)) ||
@@ -29,14 +28,11 @@ public class PortalShape {
 
         if (xFrame && !zFrame) {
             this.axis = Direction.Axis.X;
-            System.out.println("axis X");
         } else if (zFrame && !xFrame) {
             this.axis = Direction.Axis.Z;
-            System.out.println("axis Z");
         } else {
             // 両方ある or 両方ない → バニラ同様に X を優先
             this.axis = Direction.Axis.X;
-            System.out.println("axis XZ");
         }
 
         // 左下を探す
@@ -65,7 +61,6 @@ public class PortalShape {
         while (isFrame(pos.relative(left))) {
             pos = pos.relative(left);
         }
-        System.out.println("BottomLeft: " + pos);
         return pos;
     }
 
@@ -76,7 +71,6 @@ public class PortalShape {
         while (isFrame(bottomLeft.relative(right, count + 1))) {
             count++;
         }
-        System.out.println("Width: " + count);
         return count;
     }
 
@@ -86,7 +80,6 @@ public class PortalShape {
         while (isFrame(bottomLeft.above(count + 1))) {
             count++;
         }
-        System.out.println("Height: " + count);
         return count;
     }
 
@@ -95,7 +88,6 @@ public class PortalShape {
         if (width < 2 || height < 3) {
             return false;
         }
-        System.out.println("Allow");
         Direction right = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
 
         // 内側が空気 or 火 ならOK
@@ -109,7 +101,6 @@ public class PortalShape {
                 ) {
                     return false;
                 }
-                System.out.println("X: " + x + " Y: " + y + " Com");
             }
         }
 
