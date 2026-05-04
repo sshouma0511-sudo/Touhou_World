@@ -8,7 +8,6 @@ import com.touhou_world.touhou_world_mod.block.scarlet_devil_mansion.wool.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -19,7 +18,7 @@ public class Touhou_World_Blocks {
             DeferredRegister.create(ForgeRegistries.BLOCKS, Touhou_World.MOD_ID);
 
     public static final RegistryObject<Block> GENSOKYO_PORTAL_BLOCK =
-            BLOCKS.register("gensokyo_portal",
+            BLOCKS.register("gensokyo_portal_block",
                     () -> new GensokyoPortalBlock(
                             BlockBehaviour.Properties.of()
                                     .noOcclusion()
@@ -339,4 +338,17 @@ public class Touhou_World_Blocks {
                                     .sound(SoundType.MOSS)
                     )
             );
+    public static final RegistryObject<Block> GENSOKYO_PORTAL_FRAME_BLOCK =
+            BLOCKS.register("gensokyo_portal_frame_block",
+                    () -> new GensokyoPortalFrameBlock(
+                            BlockBehaviour.Properties.of()
+                                    .strength(50.0F, 1200.0F)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.STONE)
+                    )
+            );
+    public static final RegistryObject<Block> GENSOKYO_FIRE_BLOCK =
+            BLOCKS.register("gensokyo_fire_block",
+                    () -> new GensokyoFireBlock(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel(s -> 15)));
+
 }
