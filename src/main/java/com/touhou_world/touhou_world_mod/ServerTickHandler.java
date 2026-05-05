@@ -43,7 +43,7 @@ public class ServerTickHandler {
         handler.onArmorTick(ItemStack.EMPTY, event.player.level(), event.player);
         //Portal
         ServerPlayer playerS = (ServerPlayer) event.player;
-        var data = event.player.getPersistentData();
+        var data = playerS.getPersistentData();
         boolean inPortal = data.getBoolean("inGensokyoPortal");
 
         if (inPortal) {
