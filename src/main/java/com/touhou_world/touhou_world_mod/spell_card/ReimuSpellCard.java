@@ -56,7 +56,7 @@ public class ReimuSpellCard {
                 bullet.setTemperament("Niti");
                 bullet.userStatus(lightPower, darkPower);
                 bullet.powerType("陽気");
-                bullet.takeDamagePlayer(false);
+                //bullet.takeDamagePlayer(false);
                 user.level().addFreshEntity(bullet);
                 user.level().playSound(
                         null,
@@ -76,7 +76,7 @@ public class ReimuSpellCard {
                 bullet.setTemperament("Niti");
                 bullet.userStatus(lightPower, darkPower);
                 bullet.powerType("陽気");
-                bullet.takeDamagePlayer(false);
+                //bullet.takeDamagePlayer(false);
                 user.level().addFreshEntity(bullet);
                 user.level().playSound(
                         null,
@@ -96,7 +96,7 @@ public class ReimuSpellCard {
                 bullet.setTemperament("Niti");
                 bullet.userStatus(lightPower, darkPower);
                 bullet.powerType("陽気");
-                bullet.takeDamagePlayer(false);
+                //bullet.takeDamagePlayer(false);
                 user.level().addFreshEntity(bullet);
                 bulletCount.replaceAll((uuid, value) -> 0);
                 count.replaceAll((uuid, value) -> c + 1);

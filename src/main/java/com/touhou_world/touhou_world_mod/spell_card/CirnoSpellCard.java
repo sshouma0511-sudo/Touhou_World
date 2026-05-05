@@ -93,7 +93,7 @@ public class CirnoSpellCard {
                         bullet.setTemperament("Do");
                     }
                     bullet.setColor(color);
-                    bullet.takeDamagePlayer(false);
+                    //bullet.takeDamagePlayer(false);
                     bullet.userStatus(lightPower, darkPower);
                     bullet.setOwner(user);
                     float ramRotM2 = (float) (Math.random() * 360.0);
