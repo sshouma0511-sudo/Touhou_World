@@ -112,8 +112,8 @@ public class ServerTickHandler {
                     cap.setCoolDown(0);
 
                     NetworkHandler.INSTANCE.send(
-                        PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
-                        new SyncMagicalPowerPacket(cap.getMagicalPower())
+                            PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                            new SyncMagicalPowerPacket(cap.getMagicalPower())
                     );
                 } else {
                     cap.setCoolDown(cd + 1);
@@ -125,8 +125,8 @@ public class ServerTickHandler {
             int sg = cap.getSpellGauge();
             cap.setSpellGauge(Math.max(0, sg - 1));
             NetworkHandler.INSTANCE.send(
-                PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
-                new SyncSpellGaugePacket(cap.getSpellGauge())
+                    PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                    new SyncSpellGaugePacket(cap.getSpellGauge())
             );
         });
         event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
@@ -143,8 +143,8 @@ public class ServerTickHandler {
             }
             //System.out.println("add" + p);
             NetworkHandler.INSTANCE.send(
-                PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
-                new SyncPointPacket(cap.getPoint())
+                    PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                    new SyncPointPacket(cap.getPoint())
             );
             NetworkHandler.INSTANCE.send(
                     PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
@@ -171,9 +171,9 @@ public class ServerTickHandler {
                 temperament = new int[] {0, 0, 0, 0, 0, 0, 0};
                 int[] finalTemperament = temperament;
                 event.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                for (int i = 0; i < 7; i ++) {
-                    int index = i;
-                    int value = finalTemperament[i];
+                    for (int i = 0; i < 7; i ++) {
+                        int index = i;
+                        int value = finalTemperament[i];
 
                         capT.setTemperament(index, value);
                         NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
@@ -233,9 +233,9 @@ public class ServerTickHandler {
                 event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capS -> {
                     if (event.player instanceof ServerPlayer sp) {
                         if (("Rumia".equals(capS.getSoul()) && capP.getCompatibilityRumia() >= 100.0F) ||
-                            ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F) ||
-                            ("Reimu".equals(capS.getSoul())) ||
-                            sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE
+                                ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F) ||
+                                ("Reimu".equals(capS.getSoul())) ||
+                                sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE
                         ) {
                             sp.getAbilities().mayfly = true;
                             sp.onUpdateAbilities();
