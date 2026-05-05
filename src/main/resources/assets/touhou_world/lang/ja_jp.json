@@ -46,9 +46,11 @@
   "block.touhou_world.roof_slab_block3": "瓦のハーフブロック3",
   "block.touhou_world.roof_slab_block4": "瓦のハーフブロック4",
   "block.touhou_world.tatami": "畳",
+  "block.touhou_world.gensokyo_portal_frame_block": "幻想郷ポータルフレームブロック",
 
 
-  "effect.touhou_world.temperament_up_sunday": "気質アップ（日曜日）",
+
+"effect.touhou_world.temperament_up_sunday": "気質アップ（日曜日）",
   "effect.touhou_world.temperament_up_monday": "気質アップ（月曜日）",
   "effect.touhou_world.temperament_up_tuesday": "気質アップ（火曜日）",
   "effect.touhou_world.temperament_up_wednesday": "気質アップ（水曜日）",
