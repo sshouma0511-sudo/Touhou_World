@@ -2,6 +2,8 @@ package com.touhou_world.touhou_world_mod;
 
 import com.touhou_world.touhou_world_mod.armorItem.CirnoSClothesArmorItem;
 import com.touhou_world.touhou_world_mod.armorItem.RumiaSClothesArmorItem;
+import com.touhou_world.touhou_world_mod.block.GensokyoPortalBlock;
+import com.touhou_world.touhou_world_mod.block.Touhou_World_Blocks;
 import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCapability;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatus;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
@@ -13,6 +15,8 @@ import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.Temperament.SyncTemperamentToClientPacket;
 import com.touhou_world.touhou_world_mod.world.Touhou_World_Dimensions;
 import com.touhou_world.touhou_world_mod.world.Touhou_World_Teleporters;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -51,17 +55,44 @@ public class ServerTickHandler {
             data.putInt("portalTime", time);
 
             if (time > 40) {
-                if (playerS.level().dimension() == Level.OVERWORLD) {
-                    // オーバーワールド → 幻想郷
-                    Touhou_World_Teleporters.teleportToMyDimension(playerS);
-                    data.putInt("portalTime", 0);
 
-                } else if (playerS.level().dimension() == Touhou_World_Dimensions.GENSOKYO_DIMENSION_KEY) {
-                    // 幻想郷 → オーバーワールド
+                boolean fromOverworld = playerS.level().dimension() == Level.OVERWORLD;
+                boolean fromGensokyo = playerS.level().dimension() == Touhou_World_Dimensions.GENSOKYO_DIMENSION_KEY;
+
+                // ★ ワープ
+                if (fromOverworld) {
+                    Touhou_World_Teleporters.teleportToMyDimension(playerS);
+                } else if (fromGensokyo) {
                     Touhou_World_Teleporters.teleportToOverworld(playerS);
-                    data.putInt("portalTime", 0);
                 }
+
+                // ★ ワープ後の位置
+                BlockPos newPos = playerS.blockPosition();
+                Direction facing = playerS.getDirection();
+
+                // ★ 半径20ブロック以内に既存ポータルがあるか探す
+                BlockPos existingPortal = findNearbyPortal(playerS.level(), newPos, 20);
+
+                if (existingPortal != null) {
+
+                    // ★ 既存ポータルへワープ（中心へ移動）
+                    playerS.teleportTo(
+                            existingPortal.getX() + 0.5,
+                            existingPortal.getY() + 1,
+                            existingPortal.getZ() + 0.5
+                    );
+
+                } else {
+
+                    // ★ 既存ポータルがない → 新規生成
+                    BlockPos portalBase = newPos.below(1);
+                    createPortalAt(playerS.level(), portalBase, facing);
+                }
+
+                data.putInt("portalTime", 0);
             }
+
+
 
             // 次の tick のために false に戻す
             data.putBoolean("inGensokyoPortal", false);
@@ -254,6 +285,65 @@ public class ServerTickHandler {
         } else {
             exe--;
         }
+    }
+    private static void createPortalAt(Level level, BlockPos basePos, Direction facing) {
+
+        int dx = 0;
+        int dz = 0;
+
+        // ★ ポータルの横幅方向を facing から決める
+        if (facing == Direction.NORTH || facing == Direction.SOUTH) {
+            dx = 1;  // X方向に4ブロック
+            dz = 0;
+        } else {
+            dx = 0;
+            dz = 1;  // Z方向に4ブロック
+        }
+
+        // ★ 4×5 のポータル生成
+        for (int y = 0; y < 5; y++) {
+            for (int w = 0; w < 4; w++) {
+
+                // ★ 向きに応じて X/Z を切り替える
+                BlockPos pos = basePos.offset(w * dx, y, w * dz);
+
+                boolean isFrame =
+                        y == 0 || y == 4 ||
+                                w == 0 || w == 3;
+
+                if (isFrame) {
+                    level.setBlock(pos,
+                            Touhou_World_Blocks.GENSOKYO_PORTAL_FRAME_BLOCK.get().defaultBlockState(),
+                            3);
+                } else {
+                    level.setBlock(pos,
+                            Touhou_World_Blocks.GENSOKYO_PORTAL_BLOCK.get().defaultBlockState()
+                                    .setValue(GensokyoPortalBlock.FACING, facing),
+                            3);
+                }
+            }
+        }
+    }
+
+    private static BlockPos findNearbyPortal(Level level, BlockPos center, int radius) {
+
+        int r = radius;
+
+        for (int x = -r; x <= r; x++) {
+            for (int y = -r; y <= r; y++) {
+                for (int z = -r; z <= r; z++) {
+
+                    BlockPos pos = center.offset(x, y, z);
+
+                    // ★ ポータルブロックを発見したらその位置を返す
+                    if (level.getBlockState(pos).is(Touhou_World_Blocks.GENSOKYO_PORTAL_BLOCK.get())) {
+                        return pos;
+                    }
+                }
+            }
+        }
+
+        return null; // 見つからなかった
     }
 
 }
