@@ -70,8 +70,9 @@ public class PortalShape {
         }
 
         Direction left = axis == Direction.Axis.X ? Direction.WEST : Direction.NORTH;
+        Direction right = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
 
-        if (!isFrame(pos.relative(left))) {
+        if (!isFrame(pos.relative(left)) && !isFrame(pos.relative(right)) && axis == Direction.Axis.X) {
             this.axis = Direction.Axis.Z;
         }
 

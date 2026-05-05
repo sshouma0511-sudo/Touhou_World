@@ -64,7 +64,7 @@ public class RumiaSpellCard {
                 bullet.moveTo(user.getX(), user.getEyeY(), user.getZ(), user.getYRot(), user.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(1.5));
                 bullet.setColor(0x00FFFF);
-                bullet.takeDamagePlayer(false);
+                //bullet.takeDamagePlayer(false);
                 bullet.bulletType("Rumia");
                 bullet.powerType("陰気");
                 bullet.userStatus(lightPower, darkPower);
@@ -107,7 +107,7 @@ public class RumiaSpellCard {
             leftLaser.moveTo(user.getX(), user.getEyeY(), user.getZ(), baseYaw - 30.0F, pitch);
             leftLaser.setRotation(-20.0F, 60);
             leftLaser.setColor(0x00FFFF);
-            leftLaser.takeDamagePlayer(false);
+            //leftLaser.takeDamagePlayer(false);
             leftLaser.powerType("陽気");
             leftLaser.userStatus(lightPower, darkPower);
             world.addFreshEntity(leftLaser);
@@ -118,7 +118,7 @@ public class RumiaSpellCard {
             rightLaser.moveTo(user.getX(), user.getEyeY(), user.getZ(), baseYaw + 30.0F, pitch);
             rightLaser.setRotation(20.0F, 60);
             rightLaser.setColor(0x00FFFF);
-            rightLaser.takeDamagePlayer(false);
+            //rightLaser.takeDamagePlayer(false);
             rightLaser.powerType("陽気");
             rightLaser.userStatus(lightPower, darkPower);
             world.addFreshEntity(rightLaser);
