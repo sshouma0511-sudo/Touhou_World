@@ -2,8 +2,8 @@ package com.touhou_world.touhou_world_mod.entity;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
-import com.touhou_world.touhou_world_mod.entity.goal.ShootBulletGoal;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.SpellCardGoal;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_MoonKnightRay;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_NightBirds;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -34,7 +34,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Rumia extends Monster {
-    private int spellcardTicks = 0;
+    public boolean nightBirdsUsed = false;
+    public boolean moonKnightRayUsed = false;
 
     private final ServerBossEvent bossEvent =
             new ServerBossEvent(
@@ -57,13 +58,6 @@ public class Rumia extends Monster {
                 .add(Attributes.FOLLOW_RANGE, 32.0D)
                 .add(Attributes.ARMOR, 0.0D)
                 .add(Attributes.FLYING_SPEED, 8.0D);
-    }
-
-    public boolean isSpellcardActive() {
-        return spellcardTicks > 0;
-    }
-    public void activateSpellcard(int duration) {
-        this.spellcardTicks = duration;
     }
 
     @Override
@@ -100,8 +94,8 @@ public class Rumia extends Monster {
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(0, new ShadowSeekGoal(this, 1.0D));
         // 弾幕を打つ
-        this.goalSelector.addGoal(2, new ShootBulletGoal(this, 2.0D,50.0D, 5, 0xFF0000));
-        this.goalSelector.addGoal(1, new SpellCardGoal(this));
+        //this.goalSelector.addGoal(2, new ShootBulletGoal(this, 2.0D,50.0D, 5, 0xFF0000));
+
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
@@ -111,8 +105,21 @@ public class Rumia extends Monster {
     @Override
     public void tick() {
         super.tick();
-        if (spellcardTicks > 0) {
-            spellcardTicks--;
+        if (this.getHealth() / this.getMaxHealth() > 1/6f*5f) {
+            if (!nightBirdsUsed) this.goalSelector.addGoal(1, new SpellCardGoal_NightBirds(this));
+            nightBirdsUsed = true;
+        }else if (this.getHealth() / this.getMaxHealth() > 1/6f*4f) {
+            if (!moonKnightRayUsed) this.goalSelector.addGoal(1, new SpellCardGoal_MoonKnightRay(this));
+            moonKnightRayUsed = true;
+            nightBirdsUsed = false;
+        }else if (this.getHealth() / this.getMaxHealth() > 1/6f*3f) {
+
+        }else if (this.getHealth() / this.getMaxHealth() > 1/6f*2f) {
+
+        }else if (this.getHealth() / this.getMaxHealth() > 1/6f) {
+
+        }else {
+
         }
     }
 
@@ -120,7 +127,10 @@ public class Rumia extends Monster {
     public void aiStep() {
         super.aiStep();
 
+        bossEvent.setOverlay(BossEvent.BossBarOverlay.NOTCHED_6);
+
         bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
+
 
         if (!this.level().isClientSide) {
             double range = 48.0;

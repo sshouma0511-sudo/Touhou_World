@@ -1,4 +1,4 @@
-package com.touhou_world.touhou_world_mod.entity.goal.SpellCard;
+package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia;
 
 import com.touhou_world.touhou_world_mod.entity.NormalLaser;
 import com.touhou_world.touhou_world_mod.entity.Rumia;
@@ -11,26 +11,22 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
 
-public class SpellCardGoal extends Goal {
+public class SpellCardGoal_MoonKnightRay extends Goal {
+    private final Rumia rumia;
     private final PathfinderMob mob;
     private int cooldown = 0;
     private int cooldownL = 0;
 
-    public SpellCardGoal(PathfinderMob mob) {
-        this.mob = mob;
+    public SpellCardGoal_MoonKnightRay(Rumia rumia) {
+        this.rumia = rumia;
+        this.mob = rumia;
     }
 
-    @Override
-    public void start() {
-        if (mob instanceof Rumia rumia) {
-            rumia.activateSpellcard(200); // 200tick = 10秒間スペカ状態
-        }
-    }
 
     @Override
     public boolean canUse() {
         LivingEntity tgt = mob.getTarget();
-        return tgt != null && mob.distanceTo(tgt) > 10.0D;
+        return tgt != null && mob.distanceTo(tgt) > 2.0D && rumia.moonKnightRayUsed;
     }
 
     @Override
@@ -74,7 +70,7 @@ public class SpellCardGoal extends Goal {
                 );
 
                 bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
-                bullet.setDeltaMovement(rotatedDir.scale(2.0));
+                bullet.setDeltaMovement(rotatedDir.scale(1.0));
                 bullet.setColor(0x00FFFF);
                 bullet.takeDamageTouhou(false);
                 bullet.bulletType("Rumia");
@@ -99,7 +95,7 @@ public class SpellCardGoal extends Goal {
                 NormalLaser leftLaser = new NormalLaser(Touhou_World_Entities.NORMAL_LASER.get(), mob.level());
                 leftLaser.setOwner(mob);
                 leftLaser.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), baseYaw - 30.0F, pitch);
-                leftLaser.setRotation(-20.0F, 60);
+                leftLaser.setRotation(20.0F, 60);
                 leftLaser.setColor(0x00FFFF);
                 leftLaser.takeDamageTouhou(false);
                 mob.level().addFreshEntity(leftLaser);
@@ -108,7 +104,7 @@ public class SpellCardGoal extends Goal {
                 NormalLaser rightLaser = new NormalLaser(Touhou_World_Entities.NORMAL_LASER.get(), mob.level());
                 rightLaser.setOwner(mob);
                 rightLaser.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), baseYaw + 30.0F, pitch);
-                leftLaser.setRotation(20.0F, 60);
+                leftLaser.setRotation(-20.0F, 60);
                 rightLaser.setColor(0x00FFFF);
                 rightLaser.takeDamageTouhou(false);
                 mob.level().addFreshEntity(rightLaser);
