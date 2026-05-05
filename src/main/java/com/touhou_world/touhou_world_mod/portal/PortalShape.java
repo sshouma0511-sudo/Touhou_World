@@ -10,8 +10,10 @@ import net.minecraft.world.level.block.state.BlockState;
 public class PortalShape {
 
     private final Level level;
-    private final Direction.Axis axis;
+    private Direction.Axis axis;
     private final BlockPos bottomLeft;
+    private final BlockPos fLeft;
+    private final BlockPos fBottom;
     private final int width;
     private final int height;
 
@@ -36,6 +38,8 @@ public class PortalShape {
         }
 
         // 左下を探す
+        this.fBottom = findBottom(firePos);
+        this.fLeft = findLeft(firePos);
         this.bottomLeft = findBottomLeft(firePos);
 
         // 幅と高さを測る
@@ -49,6 +53,15 @@ public class PortalShape {
     }
 
     private BlockPos findBottomLeft(BlockPos firePos) {
+        BlockPos pos = this.fBottom;
+
+        Direction left = axis == Direction.Axis.X ? Direction.WEST : Direction.NORTH;
+        pos = pos.relative(left);
+        System.out.println("BottomLeft: " + pos);
+        return pos;
+    }
+
+    private BlockPos findBottom(BlockPos firePos) {
         BlockPos pos = firePos;
 
         // 下へ
@@ -56,30 +69,54 @@ public class PortalShape {
             pos = pos.below();
         }
 
-        // 左へ
         Direction left = axis == Direction.Axis.X ? Direction.WEST : Direction.NORTH;
-        while (isFrame(pos.relative(left))) {
+
+        if (!isFrame(pos.relative(left))) {
+            this.axis = Direction.Axis.Z;
+        }
+
+        // 左へ
+        left = axis == Direction.Axis.X ? Direction.WEST : Direction.NORTH;
+        while (isFrame(pos.relative(left)) && !isFrame(pos.relative(left).above())) {
             pos = pos.relative(left);
         }
+        System.out.println("Bottom: " + pos);
         return pos;
+    }
+
+    private BlockPos findLeft(BlockPos firePos) {
+        BlockPos pos = this.fBottom;
+
+        Direction left = axis == Direction.Axis.X ? Direction.WEST : Direction.NORTH;
+
+        if (isFrame(pos.relative(left).above())) {
+            pos = pos.relative(left).above();
+            System.out.println("Left: " + pos);
+            return pos;
+        }else {
+            return pos;
+        }
     }
 
     private int countWidth() {
         int count = 0;
         Direction right = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
 
-        while (isFrame(bottomLeft.relative(right, count + 1))) {
+        while (isFrame(fBottom.relative(right, count)) && !isFrame(fBottom.relative(right, count).above())) {
             count++;
         }
+        System.out.println("Width: " + count);
         return count;
     }
 
     private int countHeight() {
         int count = 0;
+        Direction right = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
 
-        while (isFrame(bottomLeft.above(count + 1))) {
+        while (isFrame(fLeft.above(count)) && !isFrame(fLeft.above(count).relative(right))) {
             count++;
         }
+        System.out.println("Height: " + count);
         return count;
     }
 
@@ -91,8 +128,8 @@ public class PortalShape {
         Direction right = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
 
         // 内側が空気 or 火 ならOK
-        for (int x = 1; x < width; x++) {
-            for (int y = 1; y < height; y++) {
+        for (int x = 1; x <= width; x++) {
+            for (int y = 1; y <= height; y++) {
                 BlockPos inside = bottomLeft.relative(right, x).above(y);
 
                 if (!level.getBlockState(inside).isAir()
@@ -103,7 +140,6 @@ public class PortalShape {
                 }
             }
         }
-
         return true;
     }
 
@@ -120,8 +156,8 @@ public class PortalShape {
                         .defaultBlockState()
                         .setValue(GensokyoPortalBlock.FACING, facing);
 
-        for (int x = 1; x < width; x++) {
-            for (int y = 1; y < height; y++) {
+        for (int x = 1; x <= width; x++) {
+            for (int y = 1; y <= height; y++) {
                 BlockPos portalPos = bottomLeft.relative(right, x).above(y);
 
                 level.setBlock(portalPos, portalState, 3);

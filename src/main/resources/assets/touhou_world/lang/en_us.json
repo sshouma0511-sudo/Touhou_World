@@ -140,8 +140,11 @@
   "setting.touhou_world.shoot_bullet": "Shoot Bullet",
   "setting.touhou_world.shoot_bullet_toggle": "Shoot Bullet Toggle",
   "setting.touhou_world.change_bullet_toggle": "Change Bullet Toggle",
+  "setting.touhou_world.change_tactical_ability_toggle": "Change Tactical Ability Toggle",
+  "setting.touhou_world.use_tactical_ability": "Use Tactical Ability",
   "setting.touhou_world.open_bullet_color_detting": "Open Bullet Color Setting",
   "setting.touhou_world.open_player_status_setting": "Open Player Status Setting",
   "setting.touhou_world.open_spell_card_information": "Open Spell Card Information",
   "setting.touhou_world.open_touhou_world_setting": "Open Touhou World Setting"
 }
+

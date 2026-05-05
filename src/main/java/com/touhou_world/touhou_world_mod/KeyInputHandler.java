@@ -85,6 +85,21 @@ public class KeyInputHandler {
                 }
             }
 
+            while (TACTICAL_ABILITY_TOGGLE_KEY.consumeClick()) {
+                Minecraft.getInstance().player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
+                    int type = cap.getType();
+                    if (type < 4) {
+                        NetworkHandler.sendToServer(new SyncTacticalAbilityTypePacket(type + 1));
+                    } else {
+                        NetworkHandler.sendToServer(new SyncTacticalAbilityTypePacket(1));
+                    }
+                });
+            }
+
+            while (USE_TACTICAL_ABILITY_KEY.consumeClick()) {
+                NetworkHandler.sendToServer(new TacticalAbilityPacket());
+            }
+
             // Nキーが押された瞬間
             while (SHOOT_TOGGLE_KEY.consumeClick()) {
                 if (canShoot < 4) {

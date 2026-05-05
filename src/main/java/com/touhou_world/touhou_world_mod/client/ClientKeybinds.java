@@ -32,6 +32,20 @@ ClientKeybinds {
             "Touhou World"
     );
 
+    public static final KeyMapping TACTICAL_ABILITY_TOGGLE_KEY = new KeyMapping(
+            "setting.touhou_world.change_tactical_ability_toggle",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_UNKNOWN,
+            "Touhou World"
+    );
+
+    public static final KeyMapping USE_TACTICAL_ABILITY_KEY = new KeyMapping(
+            "setting.touhou_world.use_tactical_ability",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_UNKNOWN,
+            "Touhou World"
+    );
+
     public static final KeyMapping OPEN_COLOR_GUI_KEY = new KeyMapping(
             "setting.touhou_world.open_bullet_color_detting",
             InputConstants.Type.KEYSYM,
@@ -65,6 +79,8 @@ ClientKeybinds {
         event.register(SHOOT_BULLET_KEY);
         event.register(SHOOT_TOGGLE_KEY);
         event.register(BILLET_TOGGLE_KEY);
+        event.register(TACTICAL_ABILITY_TOGGLE_KEY);
+        event.register(USE_TACTICAL_ABILITY_KEY);
         event.register(OPEN_COLOR_GUI_KEY);
         event.register(OPEN_STATUS_GUI_KEY);
         event.register(OPEN_SPELL_CARD_GUI_KEY);

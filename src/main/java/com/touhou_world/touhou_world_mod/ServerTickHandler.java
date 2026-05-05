@@ -11,6 +11,8 @@ import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapab
 import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.Temperament.SyncTemperamentToClientPacket;
+import com.touhou_world.touhou_world_mod.world.Touhou_World_Dimensions;
+import com.touhou_world.touhou_world_mod.world.Touhou_World_Teleporters;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -39,6 +41,35 @@ public class ServerTickHandler {
         if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide()) return;
         ServerTickHandler handler = new ServerTickHandler();
         handler.onArmorTick(ItemStack.EMPTY, event.player.level(), event.player);
+        //Portal
+        ServerPlayer playerS = (ServerPlayer) event.player;
+        var data = event.player.getPersistentData();
+        boolean inPortal = data.getBoolean("inGensokyoPortal");
+
+        if (inPortal) {
+            int time = data.getInt("portalTime") + 1;
+            data.putInt("portalTime", time);
+
+            if (time > 40) {
+                if (playerS.level().dimension() == Level.OVERWORLD) {
+                    // オーバーワールド → 幻想郷
+                    Touhou_World_Teleporters.teleportToMyDimension(playerS);
+                    data.putInt("portalTime", 0);
+
+                } else if (playerS.level().dimension() == Touhou_World_Dimensions.GENSOKYO_DIMENSION_KEY) {
+                    // 幻想郷 → オーバーワールド
+                    Touhou_World_Teleporters.teleportToOverworld(playerS);
+                    data.putInt("portalTime", 0);
+                }
+            }
+
+            // 次の tick のために false に戻す
+            data.putBoolean("inGensokyoPortal", false);
+
+        } else {
+            // ポータルにいない → リセット
+            data.putInt("portalTime", 0);
+        }
 
         event.player.getCapability(MagicalPowerCapability.INSTANCE).ifPresent(cap -> {
             event.player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(capPS -> {

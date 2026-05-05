@@ -50,15 +50,8 @@ public class GensokyoPortalBlock extends HorizontalDirectionalBlock {
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!level.isClientSide && entity instanceof ServerPlayer player) {
-
-            if (player.level().dimension() == Level.OVERWORLD) {
-                // オーバーワールド → 幻想郷
-                Touhou_World_Teleporters.teleportToMyDimension(player);
-
-            } else if (player.level().dimension() == Touhou_World_Dimensions.GENSOKYO_DIMENSION_KEY) {
-                // 幻想郷 → オーバーワールド
-                Touhou_World_Teleporters.teleportToOverworld(player);
-            }
+            player.getPersistentData().putBoolean("inGensokyoPortal", true);
+            //処理はServerTickHandler
         }
     }
 

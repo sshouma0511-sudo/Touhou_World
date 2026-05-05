@@ -141,6 +141,8 @@
   "setting.touhou_world.shoot_bullet": "射撃",
   "setting.touhou_world.shoot_bullet_toggle": "射撃切り替え",
   "setting.touhou_world.change_bullet_toggle": "弾幕切り替え",
+  "setting.touhou_world.change_tactical_ability_toggle": "戦術アビリティ切り替え",
+  "setting.touhou_world.use_tactical_ability": "戦術アビリティを使用",
   "setting.touhou_world.open_bullet_color_detting": "弾色設定を開く",
   "setting.touhou_world.open_player_status_setting": "プレイヤーステータス設定を開く",
   "setting.touhou_world.open_spell_card_information": "スペルカード情報を開く",
