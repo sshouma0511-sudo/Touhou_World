@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FFF",
+    "FOF",
+    "FFF"
+  ],
+  "key": {
+    "O": { "item": "minecraft:obsidian" },
+    "F": { "item": "touhou_world:fairy_dust" }
+  },
+  "result": {
+    "item": "touhou_world_mod:gensokyo_portal_frame_block",
+    "count": 1
+  }
+}

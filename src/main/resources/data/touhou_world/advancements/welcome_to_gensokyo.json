@@ -1,17 +1,32 @@
 {
   "display": {
-    "icon": { "item": "touhou_world:mini_bagua_furnace" },
-    "title": { "translate": "advancement.touhou_world.welcome_to_gensokyo" },
-    "description": { "translate": "advancement.touhou_world.welcome_to_gensokyo.desc" },
-    "background": "touhou_world:textures/gui/adv_background.png",
-    "frame": "task",
+    "icon": {
+      "item": "touhou_world:gensokyo_portal_frame_block"
+    },
+    "title": {
+      "text": "博麗大結界に穴をあけた"
+    },
+    "description": {
+      "text": "幻想郷ポータルを開通した"
+    },
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
-    "joined": {
-      "trigger": "minecraft:tick"
+    "trigger_portal": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "touhou_world:gensokyo_dimension"
+            }
+          }
+        ]
+      }
     }
   }
 }
