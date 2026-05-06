@@ -26,6 +26,14 @@ public class TouhouSpawnRules {
         // ServerLevelAccessor → Level を取得
         Level world = level.getLevel();
 
+        TagKey<Biome> NOT_FAIRY = TagKey.create(
+                Registries.BIOME,
+                new ResourceLocation("touhou_world", "fairy_not_spawn")
+        );
+
+        Holder<Biome> biome = world.getBiome(pos);
+        boolean isNotBiome = biome.is(NOT_FAIRY);
+
         // 昼間限定 (0〜12000 tick)
         boolean isDay = world.getDayTime() % 24000 < 12000;
 
@@ -38,7 +46,7 @@ public class TouhouSpawnRules {
         int y = pos.getY();
         boolean validHeight = y >= 64;
 
-        return isDay && validBlock && validHeight;
+        return isDay && validBlock && validHeight && !isNotBiome;
     }
 
     public static <T extends net.minecraft.world.entity.Entity> boolean rumiaDaytimeRule(
