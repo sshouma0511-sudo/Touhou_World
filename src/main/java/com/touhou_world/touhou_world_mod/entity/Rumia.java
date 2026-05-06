@@ -4,6 +4,7 @@ import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapab
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_MoonKnightRay;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_NightBirds;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_Shot1;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -34,6 +35,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Rumia extends Monster {
+    public boolean shot1 = false;
     public boolean nightBirdsUsed = false;
     public boolean moonKnightRayUsed = false;
 
@@ -106,14 +108,20 @@ public class Rumia extends Monster {
     public void tick() {
         super.tick();
         if (this.getHealth() / this.getMaxHealth() > 1/6f*5f) {
-            if (!nightBirdsUsed) this.goalSelector.addGoal(1, new SpellCardGoal_NightBirds(this));
-            nightBirdsUsed = true;
-        }else if (this.getHealth() / this.getMaxHealth() > 1/6f*4f) {
-            if (!moonKnightRayUsed) this.goalSelector.addGoal(1, new SpellCardGoal_MoonKnightRay(this));
-            moonKnightRayUsed = true;
+            if (!shot1) this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this));
+            shot1 = true;
             nightBirdsUsed = false;
+            moonKnightRayUsed = false;
+        }else if (this.getHealth() / this.getMaxHealth() > 1/6f*4f) {
+            if (!nightBirdsUsed) this.goalSelector.addGoal(1, new SpellCardGoal_NightBirds(this));
+            shot1 = false;
+            nightBirdsUsed = true;
+            moonKnightRayUsed = false;
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*3f) {
-
+            if (!moonKnightRayUsed) this.goalSelector.addGoal(1, new SpellCardGoal_MoonKnightRay(this));
+            shot1 = false;
+            nightBirdsUsed = false;
+            moonKnightRayUsed = true;
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*2f) {
 
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f) {

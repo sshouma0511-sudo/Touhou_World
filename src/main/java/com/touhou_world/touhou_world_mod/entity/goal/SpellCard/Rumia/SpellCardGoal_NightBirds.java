@@ -1,9 +1,6 @@
 package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia;
 
-import com.touhou_world.touhou_world_mod.entity.NormalLaser;
-import com.touhou_world.touhou_world_mod.entity.Rumia;
-import com.touhou_world.touhou_world_mod.entity.SmallBullet;
-import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
+import com.touhou_world.touhou_world_mod.entity.*;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -70,12 +67,12 @@ public class SpellCardGoal_NightBirds extends Goal {
                             .yRot((float) Math.toRadians(-mob.getYRot()))
                             .xRot((float) Math.toRadians(-mob.getXRot()));
 
-                    SmallBullet bullet = new SmallBullet(
-                            Touhou_World_Entities.SMALL_BULLET.get(),
+                    AuraBullet bullet = new AuraBullet(
+                            Touhou_World_Entities.AURA_BULLET.get(),
                             mob.level()
                     );
-                    SmallBullet bullet2 = new SmallBullet(
-                            Touhou_World_Entities.SMALL_BULLET.get(),
+                    AuraBullet bullet2 = new AuraBullet(
+                            Touhou_World_Entities.AURA_BULLET.get(),
                             mob.level()
                     );
 
@@ -118,12 +115,12 @@ public class SpellCardGoal_NightBirds extends Goal {
                             .yRot((float) Math.toRadians(-mob.getYRot()))
                             .xRot((float) Math.toRadians(-mob.getXRot()));
 
-                    SmallBullet bullet = new SmallBullet(
-                            Touhou_World_Entities.SMALL_BULLET.get(),
+                    AuraBullet bullet = new AuraBullet(
+                            Touhou_World_Entities.AURA_BULLET.get(),
                             mob.level()
                     );
-                    SmallBullet bullet2 = new SmallBullet(
-                            Touhou_World_Entities.SMALL_BULLET.get(),
+                    AuraBullet bullet2 = new AuraBullet(
+                            Touhou_World_Entities.AURA_BULLET.get(),
                             mob.level()
                     );
 
