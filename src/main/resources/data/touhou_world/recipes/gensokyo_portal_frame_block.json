@@ -10,7 +10,7 @@
     "F": { "item": "touhou_world:fairy_dust" }
   },
   "result": {
-    "item": "touhou_world_mod:gensokyo_portal_frame_block",
+    "item": "touhou_world:gensokyo_portal_frame_block",
     "count": 1
   }
 }
