@@ -103,7 +103,7 @@ public class PPointEntity extends Entity {
                                 new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia() + 0.1F));
                     }
                     if ("Cirno".equals(soul)) {
-                        cap.setCompatibilityRumia(cap.getCompatibilityCirno() + 0.1F);
+                        cap.setCompatibilityCirno(cap.getCompatibilityCirno() + 0.1F);
                         NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                                 new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno() + 0.1F));
                     }
