@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Cirno extends Monster {
+    private int doingNothing = 0;
     private int spellcardTicks = 0;
 
     private final ServerBossEvent bossEvent =
@@ -140,6 +141,29 @@ public class Cirno extends Monster {
         super.tick();
         if (spellcardTicks > 0) {
             spellcardTicks--;
+        }
+        if (this.getHealth() == this.getMaxHealth()) {
+            if (doingNothing >= 90*20) {
+                this.discard();
+                for (ServerPlayer p : new ArrayList<>(bossEvent.getPlayers())) {
+                    bossEvent.removePlayer(p);
+                }
+            }
+            if (doingNothing >= 60*20) {
+                bossEvent.setName(
+                        Component.literal("")
+                                .append(Component.translatable("entity.touhou_world.cirno"))
+                                .append(" ")
+                                .append(String.valueOf(90 - doingNothing / 20))
+                                .append("s")
+                );
+            }
+            doingNothing ++;
+        }else {
+            doingNothing = 0;
+            bossEvent.setName(
+                    Component.literal("").append(Component.translatable("entity.touhou_world.cirno"))
+            );
         }
     }
 

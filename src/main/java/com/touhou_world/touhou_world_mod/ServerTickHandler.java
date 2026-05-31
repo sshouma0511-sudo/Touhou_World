@@ -154,17 +154,14 @@ public class ServerTickHandler {
 
         UUID id = event.player.getUUID();
         soulS.putIfAbsent(id, "Null");
-        String soulSTH = soulS.get(id);
         if (event.player instanceof ServerPlayer sp) {
             if (sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE) {
                 sp.getAbilities().mayfly = true;
                 sp.onUpdateAbilities();
             }
         }
-        if (soulSTH == null) return;
         event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capSP -> {
             String soul = capSP.getSoul();
-            if (soul.equals(soulSTH)) return;
             int[] temperament;
             if ("Null".equals(soul)) {
                 soulS.replaceAll((uuid, value) -> "Null");
@@ -226,8 +223,8 @@ public class ServerTickHandler {
                                 new SyncTemperamentToClientPacket(index, value));
                     }
                 });
-
             }
+            if (event.phase != TickEvent.Phase.END) return;
             // Can Fly
             event.player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(capP -> {
                 event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capS -> {
@@ -238,11 +235,10 @@ public class ServerTickHandler {
                                 sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE
                         ) {
                             sp.getAbilities().mayfly = true;
-                            sp.onUpdateAbilities();
                         }else {
                             sp.getAbilities().mayfly = false;
-                            sp.onUpdateAbilities();
                         }
+                        sp.onUpdateAbilities();
                     }
                 });
             });

@@ -1,10 +1,12 @@
 package com.touhou_world.touhou_world_mod.entity;
 
 import com.touhou_world.touhou_world_mod.NetworkHandler;
+import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCapability;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
+import com.touhou_world.touhou_world_mod.network.SyncMagicalPowerPacket;
 import com.touhou_world.touhou_world_mod.network.SyncPlayerStatusToClientPacket;
 import com.touhou_world.touhou_world_mod.network.SyncPointPacket;
 import net.minecraft.core.particles.ParticleTypes;
@@ -81,6 +83,17 @@ public class PPointEntity extends Entity {
                 NetworkHandler.INSTANCE.send(
                         PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncPointPacket(cap.getPoint())
+                );
+            }
+        });
+        player.getCapability(MagicalPowerCapability.INSTANCE).ifPresent(cap -> {
+            cap.setMagicalPower(cap.getMagicalPower() + 5);
+
+            // クライアントへ同期
+            if (player instanceof ServerPlayer serverPlayer) {
+                NetworkHandler.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncMagicalPowerPacket(cap.getMagicalPower())
                 );
             }
         });

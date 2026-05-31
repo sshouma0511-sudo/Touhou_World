@@ -35,6 +35,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Rumia extends Monster {
+    private int doingNothing = 0;
     public boolean shot1 = false;
     public boolean nightBirdsUsed = false;
     public boolean moonKnightRayUsed = false;
@@ -107,6 +108,29 @@ public class Rumia extends Monster {
     @Override
     public void tick() {
         super.tick();
+        if (this.getHealth() == this.getMaxHealth()) {
+            if (doingNothing >= 90*20) {
+                this.discard();
+                for (ServerPlayer p : new ArrayList<>(bossEvent.getPlayers())) {
+                    bossEvent.removePlayer(p);
+                }
+            }
+            if (doingNothing >= 60*20) {
+                bossEvent.setName(
+                        Component.literal("")
+                                .append(Component.translatable("entity.touhou_world.rumia"))
+                                .append(" ")
+                                .append(String.valueOf(90 - doingNothing / 20))
+                                .append("s")
+                );
+            }
+            doingNothing ++;
+        }else {
+            doingNothing = 0;
+            bossEvent.setName(
+                    Component.literal("").append(Component.translatable("entity.touhou_world.rumia"))
+            );
+        }
         if (this.getHealth() / this.getMaxHealth() > 1/6f*5f) {
             if (!shot1) this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this));
             shot1 = true;
