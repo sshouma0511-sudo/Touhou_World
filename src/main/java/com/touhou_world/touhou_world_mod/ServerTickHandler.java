@@ -39,6 +39,7 @@ import java.util.UUID;
 public class ServerTickHandler {
 
     private static final Map<UUID, String> soulS = new HashMap<>();
+    private static final Map<UUID, Integer> flyingTime = new HashMap<>();
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
@@ -54,7 +55,7 @@ public class ServerTickHandler {
             int time = data.getInt("portalTime") + 1;
             data.putInt("portalTime", time);
 
-            if (time > 40) {
+            if (time > 100 && time < 140) {
 
                 boolean fromOverworld = playerS.level().dimension() == Level.OVERWORLD;
                 boolean fromGensokyo = playerS.level().dimension() == Touhou_World_Dimensions.GENSOKYO_DIMENSION_KEY;
@@ -89,10 +90,8 @@ public class ServerTickHandler {
                     createPortalAt(playerS.level(), portalBase, facing);
                 }
 
-                data.putInt("portalTime", 0);
+                data.putInt("portalTime", 200);
             }
-
-
 
             // 次の tick のために false に戻す
             data.putBoolean("inGensokyoPortal", false);
@@ -153,6 +152,7 @@ public class ServerTickHandler {
         });
 
         UUID id = event.player.getUUID();
+        flyingTime.putIfAbsent(id, 0);
         soulS.putIfAbsent(id, "Null");
         if (event.player instanceof ServerPlayer sp) {
             if (sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE) {
@@ -230,13 +230,38 @@ public class ServerTickHandler {
                 event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capS -> {
                     if (event.player instanceof ServerPlayer sp) {
                         if (("Rumia".equals(capS.getSoul()) && capP.getCompatibilityRumia() >= 100.0F) ||
-                                ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F) ||
-                                ("Reimu".equals(capS.getSoul())) ||
-                                sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE
+                            ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F) ||
+                            "Reimu".equals(capS.getSoul()) || sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE || sp.gameMode.getGameModeForPlayer() == GameType.SPECTATOR
                         ) {
-                            sp.getAbilities().mayfly = true;
+                            if ("Reimu".equals(capS.getSoul()) || sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE) {
+                                sp.getAbilities().mayfly = true;
+                            }
+                            event.player.getCapability(MagicalPowerCapability.INSTANCE).ifPresent(capM -> {
+                                if ((sp.gameMode.getGameModeForPlayer() != GameType.CREATIVE && sp.gameMode.getGameModeForPlayer() != GameType.SPECTATOR) &&
+                                    (("Rumia".equals(capS.getSoul()) && capP.getCompatibilityRumia() >= 100.0F) ||
+                                    ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F))) {
+                                    if (capM.getMagicalPower() < 10) {
+                                        sp.getAbilities().mayfly = false;
+                                        if (capM.getMagicalPower() <= 0) {
+                                            sp.getAbilities().flying = false;
+                                        }
+                                    }else {
+                                        sp.getAbilities().mayfly = true;
+                                    }
+                                    if (sp.getAbilities().flying) {
+                                        flyingTime.replaceAll((uuid, value) -> flyingTime.get(id) + 1);
+                                        if (flyingTime.get(id) >= 4) {
+                                            capM.setMagicalPower(capM.getMagicalPower() - 1);
+                                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                                                    new SyncMagicalPowerPacket(capM.getMagicalPower()));
+                                            flyingTime.replaceAll((uuid, value) -> 0);
+                                        }
+                                    }
+                                }
+                            });
                         }else {
                             sp.getAbilities().mayfly = false;
+                            sp.getAbilities().flying = false;
                         }
                         sp.onUpdateAbilities();
                     }

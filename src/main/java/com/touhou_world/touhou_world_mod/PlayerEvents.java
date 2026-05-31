@@ -24,7 +24,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.border.WorldBorder;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -36,8 +40,24 @@ import net.minecraftforge.network.PacketDistributor;
 )
 public class PlayerEvents {
     @SubscribeEvent
+    public static void onPlayerAboutToDie(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+
+        float hp = player.getHealth();
+        float dmg = event.getAmount();
+
+        // ★ ダメージ後に死ぬかどうか判定
+        if (hp - dmg <= 0) {
+            // 死ぬ直前にボスバーを消す（これが最も確実）
+            removeBossBar(player, player.level());
+        }
+    }
+
+    @SubscribeEvent
     public static void onPlayerClone(PlayerEvent.Clone event) {
         event.getOriginal().reviveCaps();
+
+        removeBossBar(event.getOriginal(), event.getOriginal().level());
 
         // MagicalPower コピー
         event.getOriginal().getCapability(MagicalPowerCapability.INSTANCE).ifPresent(oldStore -> {
@@ -204,6 +224,9 @@ public class PlayerEvents {
 
     @SubscribeEvent
     public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+
+        removeBossBar(event.getEntity(), event.getEntity().level());
+
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
             serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
                 for (int slot = 0; slot < 4; slot++) {
@@ -296,6 +319,15 @@ public class PlayerEvents {
 
     @SubscribeEvent
     public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        ServerPlayer player = (ServerPlayer) event.getEntity();
+        // ★ 移動前のディメンション
+        Level fromLevel = player.server.getLevel(event.getFrom());
+        if (fromLevel != null) {
+            removeBossBar(player, fromLevel);
+        }
+        // ★ 移動後のディメンション（安全策）
+        removeBossBar(player, player.level());
+
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
             serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
                 for (int slot = 0; slot < 4; slot++) {
@@ -423,4 +455,27 @@ public class PlayerEvents {
             }
         });
     }
+
+    private static void removeBossBar(Player player, Level level) {
+        if (!(player instanceof ServerPlayer oldPlayer)) return;
+
+        WorldBorder border = level.getWorldBorder();
+
+        double centerX = border.getCenterX();
+        double centerZ = border.getCenterZ();
+        double size = border.getSize() / 2.0;
+
+        AABB borderBox = new AABB(
+                centerX - size, level.getMinBuildHeight(), centerZ - size,
+                centerX + size, level.getMaxBuildHeight(), centerZ + size
+        );
+
+        for (Rumia rumia : level.getEntitiesOfClass(Rumia.class, borderBox)) {
+            rumia.bossEvent.removePlayer(oldPlayer);
+        }
+        for (Cirno cirno : level.getEntitiesOfClass(Cirno.class, borderBox)) {
+            cirno.bossEvent.removePlayer(oldPlayer);
+        }
+    }
+
 }

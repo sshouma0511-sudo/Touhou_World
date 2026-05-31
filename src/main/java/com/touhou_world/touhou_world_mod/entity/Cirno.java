@@ -36,7 +36,7 @@ public class Cirno extends Monster {
     private int doingNothing = 0;
     private int spellcardTicks = 0;
 
-    private final ServerBossEvent bossEvent =
+    public final ServerBossEvent bossEvent =
             new ServerBossEvent(
                     Component.translatable("entity.touhou_world.cirno"),
                     BossEvent.BossBarColor.BLUE,
@@ -118,8 +118,14 @@ public class Cirno extends Monster {
             // ★ 1. プレイヤーを距離順にソート（順番を安定させる）
             List<ServerPlayer> nearby = new ArrayList<>();
             for (Player p : this.level().players()) {
-                if (p instanceof ServerPlayer sp && sp.distanceTo(this) <= range) {
-                    nearby.add(sp);
+                if (p instanceof ServerPlayer sp) {
+
+                    // ★ 死んでいるプレイヤーはボスバーに追加しない（重要）
+                    if (sp.isDeadOrDying()) continue;
+
+                    if (sp.distanceTo(this) <= range) {
+                        nearby.add(sp);
+                    }
                 }
             }
             nearby.sort((a, b) -> Double.compare(a.distanceTo(this), b.distanceTo(this)));
