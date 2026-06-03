@@ -54,7 +54,7 @@ public class Cirno extends Monster {
                 .add(Attributes.MAX_HEALTH, 120.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.5D)
                 .add(Attributes.ATTACK_DAMAGE, 18.0D)
-                .add(Attributes.FOLLOW_RANGE, 32.0D)
+                .add(Attributes.FOLLOW_RANGE, 64.0D)
                 .add(Attributes.ARMOR, 0.0D)
                 .add(Attributes.FLYING_SPEED, 8.0D);
     }

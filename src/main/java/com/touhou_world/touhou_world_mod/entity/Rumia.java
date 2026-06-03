@@ -59,10 +59,12 @@ public class Rumia extends Monster {
                 .add(Attributes.MAX_HEALTH, 120.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.5D)
                 .add(Attributes.ATTACK_DAMAGE, 18.0D)
-                .add(Attributes.FOLLOW_RANGE, 32.0D)
+                .add(Attributes.FOLLOW_RANGE, 64.0D)
                 .add(Attributes.ARMOR, 0.0D)
                 .add(Attributes.FLYING_SPEED, 8.0D);
     }
+    ;
+
 
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
@@ -102,8 +104,11 @@ public class Rumia extends Monster {
 
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, true));
+        NearestAttackableTargetGoal<Player> goal =
+            new NearestAttackableTargetGoal<>(this, Player.class, true);
+            goal.setUnseenMemoryTicks(600); // 10秒間見失っても追う
+            this.targetSelector.addGoal(2, goal);
     }
 
     @Override

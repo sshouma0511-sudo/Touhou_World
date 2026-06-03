@@ -35,14 +35,21 @@ public class SpellCardGoal_NightBirds extends Goal {
 
     @Override
     public void tick() {
+        LivingEntity target = mob.getTarget();
+        if (target != null) {
+            mob.getLookControl().setLookAt(target, 30, 30);
+            // ② 距離が遠いなら近寄る
+            double dist = mob.distanceTo(target);
+            if (dist > 32.0D) { // 好きな距離に調整
+                mob.getNavigation().moveTo(target, 1.2D); // ← 近寄る
+            }
+        }
         if (cooldown > 0) {
             cooldown--;
             count = 0;
             partCount = 1;
             return;
         }
-
-        LivingEntity target = mob.getTarget();
         if (target != null) {
             int n = 16;
             double goldenAngle = Math.PI * (3 - Math.sqrt(5));

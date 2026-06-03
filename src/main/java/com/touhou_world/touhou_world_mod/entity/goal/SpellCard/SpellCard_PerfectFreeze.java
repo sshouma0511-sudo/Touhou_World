@@ -40,6 +40,15 @@ public class SpellCard_PerfectFreeze extends Goal {
     private int cooldown2 = 0;
     @Override
     public void tick() {
+        LivingEntity target = mob.getTarget();
+        if (target != null) {
+            mob.getLookControl().setLookAt(target, 30, 30);
+            // ② 距離が遠いなら近寄る
+            double dist = mob.distanceTo(target);
+            if (dist > 32.0D) { // 好きな距離に調整
+                mob.getNavigation().moveTo(target, 1.2D); // ← 近寄る
+            }
+        }
         if (cooldown > 0) {
             cooldown--;
         }
@@ -48,7 +57,6 @@ public class SpellCard_PerfectFreeze extends Goal {
             return;
         }
         if (cooldown <= 0 && bulletCount < 30) {
-            LivingEntity target = mob.getTarget();
             float ramRotX = (float)(Math.random() * 45.0);
             float ramRotY = (float)(Math.random() * 45.0);
             if (target != null) {

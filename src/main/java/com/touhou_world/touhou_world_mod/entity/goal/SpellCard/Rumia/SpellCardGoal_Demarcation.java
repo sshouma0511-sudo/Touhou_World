@@ -33,12 +33,19 @@ public class SpellCardGoal_Demarcation extends Goal {
 
     @Override
     public void tick() {
+        LivingEntity target = mob.getTarget();
+        if (target != null) {
+            mob.getLookControl().setLookAt(target, 30, 30);
+            // ② 距離が遠いなら近寄る
+            double dist = mob.distanceTo(target);
+            if (dist > 32.0D) { // 好きな距離に調整
+                mob.getNavigation().moveTo(target, 1.2D); // ← 近寄る
+            }
+        }
         if (cooldown > 0) {
             cooldown--;
             return;
         }
-
-        LivingEntity target = mob.getTarget();
         if (target != null) {
             float baseYaw = mob.getYRot();
             float pitch = mob.getXRot();
