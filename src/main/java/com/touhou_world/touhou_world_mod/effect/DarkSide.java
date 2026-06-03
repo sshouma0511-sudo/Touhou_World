@@ -32,17 +32,17 @@ public class DarkSide extends MobEffect {
     public void addAttributeModifiers(LivingEntity entity, AttributeMap map, int amplifier) {
         super.addAttributeModifiers(entity, map, amplifier);
 
-        //if (!entity.level().isClientSide()) {
-            //entity.setInvisible(true);
-        //}
+        if (!entity.level().isClientSide()) {
+            entity.setInvisible(true);
+        }
     }
 
     @Override
     public void removeAttributeModifiers(LivingEntity entity, AttributeMap map, int amplifier) {
         super.removeAttributeModifiers(entity, map, amplifier);
 
-        //if (!entity.level().isClientSide()) {
-            //entity.setInvisible(false);
-        //}
+        if (!entity.level().isClientSide()) {
+            entity.setInvisible(false);
+        }
     }
 }

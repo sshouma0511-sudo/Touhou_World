@@ -27,6 +27,7 @@ public class NormalLaserRenderer extends EntityRenderer<NormalLaser> {
         this.model = new LaserModel<>(context.bakeLayer(LaserModel.LAYER_LOCATION));
     }
 
+
     @Override
     public ResourceLocation getTextureLocation(NormalLaser entity) {
         return TEXTURE;
@@ -41,14 +42,15 @@ public class NormalLaserRenderer extends EntityRenderer<NormalLaser> {
 
         poseStack.pushPose();
 
+        float size = entity.getSize();
         // エンティティの向きに合わせて回転
         poseStack.mulPose(Axis.YP.rotationDegrees(-entity.getYRot())); // 水平方向
         poseStack.mulPose(Axis.XP.rotationDegrees(entity.getXRot()));  // 垂直方向
         float time = (entity.tickCount + partialTicks); // 経過時間
         poseStack.mulPose(Axis.ZP.rotationDegrees(time * 37.0F));
 
-        poseStack.translate(0.0F, -1.0F, 16.0F);
-        poseStack.scale(1.0F, 1.0F, 32.0F);
+        poseStack.translate(0.0F, -1.0F*size, 16.0F);
+        poseStack.scale(size, size, 32.0F);
 
         // ★ ここで entity.getColor() を使って RGB を取り出す
         int rgb = entity.getColor();

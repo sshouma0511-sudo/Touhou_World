@@ -2,9 +2,7 @@ package com.touhou_world.touhou_world_mod.entity;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_MoonKnightRay;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_NightBirds;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_Shot1;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -38,6 +36,9 @@ public class Rumia extends Monster {
     private int doingNothing = 0;
     public boolean shot1 = false;
     public boolean nightBirdsUsed = false;
+    public boolean shot2 = false;
+    public boolean demarcationUsed = false;
+    public boolean shot3 = false;
     public boolean moonKnightRayUsed = false;
 
     public final ServerBossEvent bossEvent =
@@ -135,23 +136,50 @@ public class Rumia extends Monster {
             if (!shot1) this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this));
             shot1 = true;
             nightBirdsUsed = false;
+            shot2 = false;
+            demarcationUsed = false;
+            shot3 = false;
             moonKnightRayUsed = false;
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*4f) {
             if (!nightBirdsUsed) this.goalSelector.addGoal(1, new SpellCardGoal_NightBirds(this));
             shot1 = false;
             nightBirdsUsed = true;
+            shot2 = false;
+            demarcationUsed = false;
+            shot3 = false;
             moonKnightRayUsed = false;
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*3f) {
+            if (!shot2) this.goalSelector.addGoal(1, new SpellCardGoal_Shot2(this));
+            shot1 = false;
+            nightBirdsUsed = false;
+            shot2 = true;
+            demarcationUsed = false;
+            shot3 = false;
+            moonKnightRayUsed = false;
+        }else if (this.getHealth() / this.getMaxHealth() > 1/6f*2f) {
+            if (!demarcationUsed) this.goalSelector.addGoal(1, new SpellCardGoal_Demarcation(this));
+            shot1 = false;
+            nightBirdsUsed = false;
+            shot2 = false;
+            demarcationUsed = true;
+            shot3 = false;
+            moonKnightRayUsed = false;
+        }else if (this.getHealth() / this.getMaxHealth() > 1/6f) {
+            if (!shot3) this.goalSelector.addGoal(1, new SpellCardGoal_Shot3(this));
+            shot1 = false;
+            nightBirdsUsed = false;
+            shot2 = false;
+            demarcationUsed = false;
+            shot3 = true;
+            moonKnightRayUsed = false;
+        }else {
             if (!moonKnightRayUsed) this.goalSelector.addGoal(1, new SpellCardGoal_MoonKnightRay(this));
             shot1 = false;
             nightBirdsUsed = false;
+            shot2 = false;
+            demarcationUsed = false;
+            shot3 = false;
             moonKnightRayUsed = true;
-        }else if (this.getHealth() / this.getMaxHealth() > 1/6f*2f) {
-
-        }else if (this.getHealth() / this.getMaxHealth() > 1/6f) {
-
-        }else {
-
         }
     }
 

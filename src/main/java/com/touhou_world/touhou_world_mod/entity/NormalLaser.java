@@ -14,12 +14,14 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,6 +31,10 @@ import java.util.UUID;
 
 public class NormalLaser extends Entity {
     private static final Logger LOGGER = LoggerFactory.getLogger("TouhouLaser");
+
+    private static final EntityDataAccessor<Float> SIZE =
+            SynchedEntityData.defineId(NormalLaser.class, EntityDataSerializers.FLOAT);
+
     private int lifeTicks = 60;
 
     public NormalLaser(EntityType<? extends NormalLaser> type, Level level) {
@@ -90,6 +96,12 @@ public class NormalLaser extends Entity {
     private static final EntityDataAccessor<Float> ROT_X =
             SynchedEntityData.defineId(NormalLaser.class, EntityDataSerializers.FLOAT);
 
+    private int focusTime = 0;
+    public float size = 1.0F;
+    public void focusLaser(int focusTime) {
+        this.focusTime = focusTime;
+    }
+
 
     @Override
     public void tick() {
@@ -132,59 +144,77 @@ public class NormalLaser extends Entity {
             if (e != null) owner = e;
         }
 
-        lifeTicks--;
-        if (lifeTicks <= 0) {
-            this.discard();
-            return;
-        }
-
-        // 以下ダメージ処理（サーバー側のみ）
-        Vec3 start = this.position();
-        Vec3 end = start.add(dir.scale(32));
-
-        AABB hitbox = new AABB(start, end).inflate(0.1);
-
-        for (LivingEntity target : this.level().getEntitiesOfClass(LivingEntity.class, hitbox)) {
-
-            if (target == owner) continue;
-            if (!takeDamageTouhou && Touhou_World_Entities.isTouhouEntity(target)) continue;
-            if (!takeDamagePlayer && target instanceof Player) continue;
-
-            float damage = 10.0F;
-            if (powerType != null) {
-                if ("陽気".equals(powerType)) damage += lightPower;
-                if ("陰気".equals(powerType)) damage += darkPower;
+        if (focusTime <= 0) {
+            setSize(1.0F);
+            lifeTicks--;
+            if (lifeTicks <= 0) {
+                this.discard();
+                return;
             }
-            final float[] powerDamage = {damage};
-            if (!"Mu".equals(temperament)) {
-                target.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                    int slot = 0;
-                    if ("Getu".equals(temperament)) slot = 1;
-                    if ("Ka".equals(temperament)) slot = 2;
-                    if ("Sui".equals(temperament)) slot = 3;
-                    if ("Moku".equals(temperament)) slot = 4;
-                    if ("Kin".equals(temperament)) slot = 5;
-                    if ("Do".equals(temperament)) slot = 6;
-                    if (!"None".equals(temperament)) {
-                        int t = capT.getTemperament(slot);
-                        int eP = capT.getEffectTemperamentPlus(slot);
-                        int eM = capT.getEffectTemperamentMinus(slot);
-                        int damegeT = t + eP + eM;
-                        if (damegeT <= -2) powerDamage[0] *= 2;
-                        if (damegeT == -1) powerDamage[0] *= 1.5F;
-                        if (damegeT == 1) powerDamage[0] *= 0.5F;
-                        if (damegeT >= 2) powerDamage[0] = 0;
+
+            Vec3 start = this.position();
+            Vec3 end = start.add(dir.scale(32));
+            double maxDistance = 3.0; // レーザーの太さ（半径）
+
+            // 範囲内のエンティティを取得（AABBは広めでOK）
+            AABB searchBox = new AABB(start, end).inflate(1.0);
+
+            for (LivingEntity target : this.level().getEntitiesOfClass(LivingEntity.class, searchBox)) {
+
+                if (target == owner) continue;
+                if (!takeDamageTouhou && Touhou_World_Entities.isTouhouEntity(target)) continue;
+                if (!takeDamagePlayer && target instanceof Player) continue;
+
+                // エンティティの中心
+                Vec3 p = target.getBoundingBox().getCenter();
+
+                // 線分と点の最短距離を計算
+                double distance = p.subtract(start)
+                        .cross(end.subtract(start))
+                        .length() / end.subtract(start).length();
+
+                if (distance <= maxDistance) {
+                    float damage = 10.0F;
+                    if (powerType != null) {
+                        if ("陽気".equals(powerType)) damage += lightPower;
+                        if ("陰気".equals(powerType)) damage += darkPower;
                     }
-                });
+                    final float[] powerDamage = {damage};
+                    if (!"Mu".equals(temperament)) {
+                        target.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
+                            int slot = 0;
+                            if ("Getu".equals(temperament)) slot = 1;
+                            if ("Ka".equals(temperament)) slot = 2;
+                            if ("Sui".equals(temperament)) slot = 3;
+                            if ("Moku".equals(temperament)) slot = 4;
+                            if ("Kin".equals(temperament)) slot = 5;
+                            if ("Do".equals(temperament)) slot = 6;
+                            if (!"None".equals(temperament)) {
+                                int t = capT.getTemperament(slot);
+                                int eP = capT.getEffectTemperamentPlus(slot);
+                                int eM = capT.getEffectTemperamentMinus(slot);
+                                int damegeT = t + eP + eM;
+                                if (damegeT <= -2) powerDamage[0] *= 2;
+                                if (damegeT == -1) powerDamage[0] *= 1.5F;
+                                if (damegeT == 1) powerDamage[0] *= 0.5F;
+                                if (damegeT >= 2) powerDamage[0] = 0;
+                            }
+                        });
+                    }
+                    if (owner instanceof Player player) {
+                        target.hurt(this.damageSources().playerAttack(player), powerDamage[0]);
+                    } else if (owner instanceof LivingEntity mob) {
+                        target.hurt(this.damageSources().mobAttack(mob), powerDamage[0]);
+                    } else {
+                        target.hurt(this.damageSources().indirectMagic(this, null), powerDamage[0]);
+                    }
+                    if ("Rumia".equals(bulletType))
+                        target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 35, 0));
+                }
             }
-            if (owner instanceof Player player) {
-                target.hurt(this.damageSources().playerAttack(player), powerDamage[0]);
-            } else if (owner instanceof LivingEntity mob) {
-                target.hurt(this.damageSources().mobAttack(mob), powerDamage[0]);
-            } else {
-                target.hurt(this.damageSources().indirectMagic(this, null), powerDamage[0]);
-            }
-            if ("Rumia".equals(bulletType)) target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 35, 0));
+        }else {
+            setSize(0.1F);
+            focusTime --;
         }
     }
 
@@ -201,11 +231,21 @@ public class NormalLaser extends Entity {
         return this.entityData.get(COLOR);
     }
 
+    public void setSize(float s) {
+        this.entityData.set(SIZE, s);
+    }
+
+    public float getSize() {
+        return this.entityData.get(SIZE);
+    }
+
+
     @Override
     protected void defineSynchedData() {
         this.entityData.define(COLOR, 0xFFFFFF); // 初期値は白
         this.entityData.define(ROT_Y, 0f);
         this.entityData.define(ROT_X, 0f);
+        this.entityData.define(SIZE, 1.0F);
     }
 
     @Override
