@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:cooked_chicken" },
+    { "item": "minecraft:stick" },
+    { "item": "touhou_world:fairy_dust" }
+  ],
+  "result": {
+    "item": "touhou_world:yakitori_fairy",
+    "count": 1
+  }
+}

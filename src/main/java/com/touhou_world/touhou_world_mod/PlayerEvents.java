@@ -12,6 +12,7 @@ import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWor
 import com.touhou_world.touhou_world_mod.entity.Cirno;
 import com.touhou_world.touhou_world_mod.entity.Reimu;
 import com.touhou_world.touhou_world_mod.entity.Rumia;
+import com.touhou_world.touhou_world_mod.entity.RumiaFriendly;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
@@ -470,8 +471,14 @@ public class PlayerEvents {
                 centerX + size, level.getMaxBuildHeight(), centerZ + size
         );
 
+        for (Reimu reimu : level.getEntitiesOfClass(Reimu.class, borderBox)) {
+            reimu.bossEvent.removePlayer(oldPlayer);
+        }
         for (Rumia rumia : level.getEntitiesOfClass(Rumia.class, borderBox)) {
             rumia.bossEvent.removePlayer(oldPlayer);
+        }
+        for (RumiaFriendly rumiaFriendly : level.getEntitiesOfClass(RumiaFriendly.class, borderBox)) {
+            rumiaFriendly.bossEvent.removePlayer(oldPlayer);
         }
         for (Cirno cirno : level.getEntitiesOfClass(Cirno.class, borderBox)) {
             cirno.bossEvent.removePlayer(oldPlayer);

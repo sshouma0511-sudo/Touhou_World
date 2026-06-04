@@ -34,7 +34,7 @@ public class Reimu extends PathfinderMob {
 
     private int spellcardTicks = 0;
 
-    private final ServerBossEvent bossEvent =
+    public final ServerBossEvent bossEvent =
             new ServerBossEvent(
                     Component.translatable("entity.touhou_world.reimu"),
                     BossEvent.BossBarColor.RED,

@@ -48,6 +48,7 @@ public class ClientModEventSubscriber {
 
         event.registerEntityRenderer(Touhou_World_Entities.REIMU.get(), ReimuRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.RUMIA.get(), RumiaRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.RUMIA_FRIENDLY.get(), RumiaFriendlyRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.CIRNO.get(), CirnoRenderer::new);
     }
 

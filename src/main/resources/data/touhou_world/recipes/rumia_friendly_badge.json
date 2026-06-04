@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "SCS",
+    "BSB"
+  ],
+  "key": {
+    "B": {
+      "item": "touhou_world:badge_fragment"
+    },
+    "S": {
+      "item": "touhou_world:soul_clump"
+    },
+    "C": {
+      "item": "touhou_world:rumia_badge"
+    }
+  },
+  "result": {
+    "item": "touhou_world:rumia_friendly_badge",
+    "count": 1
+  }
+}

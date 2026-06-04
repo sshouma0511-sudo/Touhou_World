@@ -10,19 +10,24 @@ import com.touhou_world.touhou_world_mod.client.gui.BulletColorScreen;
 import com.touhou_world.touhou_world_mod.client.gui.PlayerStatusScreen;
 import com.touhou_world.touhou_world_mod.client.gui.SpellCardScreen;
 import com.touhou_world.touhou_world_mod.client.gui.TouhouWorldScreen;
+import com.touhou_world.touhou_world_mod.entity.Rumia;
+import com.touhou_world.touhou_world_mod.entity.RumiaFriendly;
 import com.touhou_world.touhou_world_mod.network.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
+import java.util.Random;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import static com.touhou_world.touhou_world_mod.client.ClientEvents.*;
@@ -36,9 +41,14 @@ public class KeyInputHandler {
     // 毎tickでキー入力を確認
     @Mod.EventBusSubscriber(modid = "touhou_world", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
     public static class ForgeEvents {
+        private static final Random RAND = new Random();
+        private static int rightCrick = 0;
         @SubscribeEvent
         public static void onClientTick(TickEvent.ClientTickEvent event) {
             if (Minecraft.getInstance().player == null) return;
+            if (rightCrick > 0) {
+                rightCrick --;
+            }
 
             while (SHOOT_BULLET_KEY.consumeClick()) {
                 Player player = Minecraft.getInstance().player;
@@ -146,6 +156,21 @@ public class KeyInputHandler {
             }
             if (OPEN_TOUHOU_WORLD_SETTING_KEY.consumeClick()) {
                 Minecraft.getInstance().setScreen(new TouhouWorldScreen());
+            }
+        }
+        @SubscribeEvent
+        public static void onEntityRightClick(PlayerInteractEvent.EntityInteract event) {
+            Player player = event.getEntity();
+            Level level = event.getLevel();
+
+            if (level.isClientSide || rightCrick > 0) return;
+
+            Entity target = event.getTarget();
+
+            if (target instanceof RumiaFriendly rumiaFriendly) {
+                int num = RAND.nextInt(5);
+                player.sendSystemMessage(Component.translatable("saying.touhou_world.rumia." + (num + 1)));
+                rightCrick = 20;
             }
         }
     }

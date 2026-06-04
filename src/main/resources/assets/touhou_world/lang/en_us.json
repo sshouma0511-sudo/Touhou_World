@@ -49,6 +49,7 @@
   "block.touhou_world.gensokyo_portal_frame_block": "Gensokyo Portal Frame Block",
 
 
+  "effect.touhou_world.recovery_magical_power": "Recovery Magical Power",
   "effect.touhou_world.temperament_up_sunday": "Temperament Up (Sunday)",
   "effect.touhou_world.temperament_up_monday": "Temperament Up (Monday)",
   "effect.touhou_world.temperament_up_tuesday": "Temperament Up (Tuesday)",
@@ -80,6 +81,7 @@
   "entity.touhou_world.maid_delivery": "Fairy Maid (Delivery)",
   "entity.touhou_world.reimu": "Reimu Hakurei",
   "entity.touhou_world.rumia": "Rumia",
+  "entity.touhou_world.rumia_friendly": "Rumia (Friendly)",
   "entity.touhou_world.cirno": "Cirno",
 
 
@@ -104,9 +106,11 @@
   "item.touhou_world.spawn_maid_delivery_item": "Maid Spawn Badge (Delivery)",
   "item.touhou_world.yatsuhashi": "Yatsuhashi",
   "item.touhou_world.yatsuhashi_fairy": "Yatsuhashi (fairy)",
+  "item.touhou_world.yakitori_fairy": "Yakitori (fairy)",
   "item.touhou_world.doll": "Doll",
   "item.touhou_world.badge_fragment": "Badge Fragment",
   "item.touhou_world.rumia_badge": "Rumia Badge",
+  "item.touhou_world.rumia_friendly_badge": "Friendly Rumia Spawn Badge",
   "item.touhou_world.cirno_badge": "Cirno Badge",
   "item.touhou_world.reimu_badge": "Reimu Badge",
   "item.touhou_world.rumia_trophy": "Rumia Trophy",
@@ -146,6 +150,12 @@
   "setting.touhou_world.open_bullet_color_detting": "Open Bullet Color Setting",
   "setting.touhou_world.open_player_status_setting": "Open Player Status Setting",
   "setting.touhou_world.open_spell_card_information": "Open Spell Card Information",
-  "setting.touhou_world.open_touhou_world_setting": "Open Touhou World Setting"
+  "setting.touhou_world.open_touhou_world_setting": "Open Touhou World Setting",
+
+  "saying.touhou_world.rumia.1": "I can control darkness, but… I kinda disappear in it too, y’know~",
+  "saying.touhou_world.rumia.2": "Not many outsiders come around these days… so I’m super hungryyy~",
+  "saying.touhou_world.rumia.3": "If you don’t wanna get sunburned, you can count on me~",
+  "saying.touhou_world.rumia.4": "This thing on my head? It’s not a ribbon… it’s actually a charm tag~",
+  "saying.touhou_world.rumia.5": "You keep coming back no matter how much I eat you… so can you be my food buddy~?"
 }
 

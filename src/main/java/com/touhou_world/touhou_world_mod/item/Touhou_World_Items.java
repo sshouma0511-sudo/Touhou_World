@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod.item;
 import com.touhou_world.touhou_world_mod.armorItem.CirnoSClothesArmorItem;
 import com.touhou_world.touhou_world_mod.armorItem.RumiaSClothesArmorItem;
 import com.touhou_world.touhou_world_mod.block.Touhou_World_Blocks;
+import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
 import com.touhou_world.touhou_world_mod.material.CirnoArmorMaterials;
 import com.touhou_world.touhou_world_mod.material.RumiaArmorMaterials;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
@@ -39,6 +40,14 @@ public class Touhou_World_Items {
                                     .nutrition(12)        // 満腹度（肉1つ=2）
                                     .saturationMod(0.8F) // 隠し満腹度
                                     .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200, 1), 1.0F)
+                                    .build())));
+    public static final RegistryObject<Item> YAKITORI_FAIRY =
+            ITEMS.register("yakitori_fairy",
+                    () -> new Item(new Item.Properties()
+                            .food(new FoodProperties.Builder()
+                                    .nutrition(12)        // 満腹度（肉1つ=2）
+                                    .saturationMod(0.8F) // 隠し満腹度
+                                    .effect(() -> new MobEffectInstance(Touhou_World_Effects.RECOVERYMAGICALPOWER.get(), 100, 0), 1.0F)
                                     .build())));
 
 
@@ -100,6 +109,8 @@ public class Touhou_World_Items {
             ITEMS.register("badge_fragment", () -> new BadgeFragment(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> RUMIA_BADGE =
             ITEMS.register("rumia_badge", () -> new RumiaBadge(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> RUMIA_FRIENDLY_BADGE =
+            ITEMS.register("rumia_friendly_badge", () -> new RumiaFriendlyBadge(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> CIRNO_BADGE =
             ITEMS.register("cirno_badge", () -> new CirnoBadge(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> REIMU_BADGE =

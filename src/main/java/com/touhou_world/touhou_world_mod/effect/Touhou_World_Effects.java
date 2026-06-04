@@ -14,6 +14,9 @@ public class Touhou_World_Effects {
     public static final RegistryObject<MobEffect> DARK_SIDE =
             EFFECTS.register("dark_side", DarkSide::new);
 
+    public static final RegistryObject<MobEffect> RECOVERYMAGICALPOWER =
+            EFFECTS.register("recovery_magical_power", RecoveryMagicalPower::new);
+
     public static final RegistryObject<MobEffect> TEMPERAMENT_UP_SUNDAY =
             EFFECTS.register("temperament_up_sunday", TemperamentNitiUp::new);
     public static final RegistryObject<MobEffect> TEMPERAMENT_UP_MONDAY =

@@ -49,8 +49,8 @@
   "block.touhou_world.gensokyo_portal_frame_block": "幻想郷ポータルフレームブロック",
 
 
-
-"effect.touhou_world.temperament_up_sunday": "気質アップ（日曜日）",
+  "effect.touhou_world.recovery_magical_power": "魔力再生",
+  "effect.touhou_world.temperament_up_sunday": "気質アップ（日曜日）",
   "effect.touhou_world.temperament_up_monday": "気質アップ（月曜日）",
   "effect.touhou_world.temperament_up_tuesday": "気質アップ（火曜日）",
   "effect.touhou_world.temperament_up_wednesday": "気質アップ（水曜日）",
@@ -81,6 +81,7 @@
   "entity.touhou_world.maid_delivery": "妖精メイド (配達者)",
   "entity.touhou_world.reimu": "博麗霊夢",
   "entity.touhou_world.rumia": "ルーミア",
+  "entity.touhou_world.rumia_friendly": "ルーミア (フレンドリー)",
   "entity.touhou_world.cirno": "チルノ",
 
 
@@ -105,9 +106,11 @@
   "item.touhou_world.spawn_maid_delivery_item": "メイドスポーンバッチ(配達者)",
   "item.touhou_world.yatsuhashi": "八つ橋",
   "item.touhou_world.yatsuhashi_fairy": "八つ橋(妖精ブレンド)",
+  "item.touhou_world.yakitori_fairy": "焼き鳥(妖精ブレンド)",
   "item.touhou_world.doll": "人形代",
   "item.touhou_world.badge_fragment": "バッチのかけら",
   "item.touhou_world.rumia_badge": "バッチ(ルーミア)",
+  "item.touhou_world.rumia_friendly_badge": "ルーミア(フレンドリー)スポーンバッチ",
   "item.touhou_world.cirno_badge": "バッチ(チルノ)",
   "item.touhou_world.reimu_badge": "バッチ(霊夢)",
   "item.touhou_world.rumia_trophy": "トロフィー(ルーミア)",
@@ -148,5 +151,11 @@
   "setting.touhou_world.open_bullet_color_detting": "弾色設定を開く",
   "setting.touhou_world.open_player_status_setting": "プレイヤーステータス設定を開く",
   "setting.touhou_world.open_spell_card_information": "スペルカード情報を開く",
-  "setting.touhou_world.open_touhou_world_setting": "東方ワールド設定を開く"
+  "setting.touhou_world.open_touhou_world_setting": "東方ワールド設定を開く",
+
+  "saying.touhou_world.rumia.1": "私は闇を操るけど、自分自身も闇で見えなくなっちゃうんだよね～",
+  "saying.touhou_world.rumia.2": "最近、外来人が少ないからお腹空いちゃった",
+  "saying.touhou_world.rumia.3": "日焼けしたくないときは私に頼ってね",
+  "saying.touhou_world.rumia.4": "私の頭についてるこれは、実はリボンじゃなくて、御札なんだよ～",
+  "saying.touhou_world.rumia.5": "君って食べても食べても復活するよね、私のご飯役になってくれない？"
 }

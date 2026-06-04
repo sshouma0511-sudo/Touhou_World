@@ -60,6 +60,8 @@ public class Touhou_World_Entities {
             ENTITIES.register("reimu", () -> EntityType.Builder.<Reimu>of(Reimu::new, MobCategory.MISC).sized(0.8F, 1.8F).clientTrackingRange(32).build("reimu"));
     public static final RegistryObject<EntityType<Rumia>> RUMIA =
             ENTITIES.register("rumia", () -> EntityType.Builder.<Rumia>of(Rumia::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(32).build("rumia"));
+    public static final RegistryObject<EntityType<RumiaFriendly>> RUMIA_FRIENDLY =
+            ENTITIES.register("rumia_friendly", () -> EntityType.Builder.<RumiaFriendly>of(RumiaFriendly::new, MobCategory.MISC).sized(0.5F, 1.4F).clientTrackingRange(32).build("rumia_friendly"));
     public static final RegistryObject<EntityType<Cirno>> CIRNO =
             ENTITIES.register("cirno", () -> EntityType.Builder.<Cirno>of(Cirno::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(32).build("cirno"));
 

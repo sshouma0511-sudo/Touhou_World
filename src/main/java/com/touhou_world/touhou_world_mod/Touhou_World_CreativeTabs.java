@@ -22,6 +22,7 @@ public class Touhou_World_CreativeTabs {
                                 output.accept(Touhou_World_Items.FAIRYDUST.get());
                                 output.accept(Touhou_World_Items.YATSUHASHI.get());
                                 output.accept(Touhou_World_Items.YATSUHASHI_FAIRY.get());
+                                output.accept(Touhou_World_Items.YAKITORI_FAIRY.get());
                                 output.accept(Touhou_World_Items.SPAWN_MAID_FARMER_ITEM.get());
                                 output.accept(Touhou_World_Items.SPAWN_MAID_DELIVERY_ITEM.get());
                                 output.accept(Touhou_World_Items.SOULFRAGMENT.get());
@@ -33,6 +34,7 @@ public class Touhou_World_CreativeTabs {
                                 //output.accept(Touhou_World_Items.MINI_BAGUA_FURNACE.get());
                                 output.accept(Touhou_World_Items.BADGE_FRAGMENT.get());
                                 output.accept(Touhou_World_Items.RUMIA_BADGE.get());
+                                output.accept(Touhou_World_Items.RUMIA_FRIENDLY_BADGE.get());
                                 output.accept(Touhou_World_Items.CIRNO_BADGE.get());
                                 output.accept(Touhou_World_Items.REIMU_BADGE.get());
                                 output.accept(Touhou_World_Items.DOLL.get());
