@@ -64,6 +64,10 @@ public class Touhou_World_Entities {
             ENTITIES.register("rumia_friendly", () -> EntityType.Builder.<RumiaFriendly>of(RumiaFriendly::new, MobCategory.MISC).sized(0.5F, 1.4F).clientTrackingRange(32).build("rumia_friendly"));
     public static final RegistryObject<EntityType<Cirno>> CIRNO =
             ENTITIES.register("cirno", () -> EntityType.Builder.<Cirno>of(Cirno::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(32).build("cirno"));
+    public static final RegistryObject<EntityType<Meirin>> MEIRIN =
+            ENTITIES.register("meirin", () -> EntityType.Builder.<Meirin>of(Meirin::new, MobCategory.MONSTER).sized(0.8F, 2.3F).clientTrackingRange(32).build("meirin"));
+    public static final RegistryObject<EntityType<Patchouli>> PATCHOULI =
+            ENTITIES.register("patchouli", () -> EntityType.Builder.<Patchouli>of(Patchouli::new, MobCategory.MONSTER).sized(0.8F, 2.1F).clientTrackingRange(32).build("patchouli"));
 
 
     public static void register(IEventBus bus) {

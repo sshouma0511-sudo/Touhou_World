@@ -126,6 +126,9 @@ public class Touhou_World_Items {
     public static final RegistryObject<Item> REIMU_TROPHY =
             ITEMS.register("reimu_trophy", () -> new ReimuTrophy(new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Item> LEVATEIN =
+            ITEMS.register("levatein", () -> new Levatein(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> BANKNOTE_FAIRY_BLOCK_ITEM =
             ITEMS.register("banknote_fairy_block", () -> new BlockItem(Touhou_World_Blocks.BANKNOTE_FAIRY_BLOCK.get(), new Item.Properties()));
     public static final RegistryObject<Item> CHUNK_LOADER_BLOCK_ITEM =

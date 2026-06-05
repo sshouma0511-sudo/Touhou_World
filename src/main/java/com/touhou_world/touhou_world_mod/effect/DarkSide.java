@@ -26,6 +26,9 @@ public class DarkSide extends MobEffect {
                 entity.getZ(),
                 0, 0.01, 0
         );
+        if (!entity.level().isClientSide()) {
+            entity.setInvisible(true);
+        }
     }
 
     @Override

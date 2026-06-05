@@ -83,6 +83,8 @@
   "entity.touhou_world.rumia": "Rumia",
   "entity.touhou_world.rumia_friendly": "Rumia (Friendly)",
   "entity.touhou_world.cirno": "Cirno",
+  "entity.touhou_world.meirin": "Hong Meiling",
+  "entity.touhou_world.patchouli": "Patchouli Knowledge",
 
 
   "gui.touhou_world.player_status.balance_status_value": "Balance status value",

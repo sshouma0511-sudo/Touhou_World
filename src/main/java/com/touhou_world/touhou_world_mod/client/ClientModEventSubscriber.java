@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod.client;
 import com.touhou_world.touhou_world_mod.client.model.*;
 import com.touhou_world.touhou_world_mod.client.model.armor.CirnoSClothes;
 import com.touhou_world.touhou_world_mod.client.model.armor.RumiaSClothes;
+import com.touhou_world.touhou_world_mod.client.model.item.LevateinModel;
 import com.touhou_world.touhou_world_mod.client.renderer.*;
 import com.touhou_world.touhou_world_mod.client.renderer.fairy.*;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidDeliveryRenderer;
@@ -50,6 +51,8 @@ public class ClientModEventSubscriber {
         event.registerEntityRenderer(Touhou_World_Entities.RUMIA.get(), RumiaRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.RUMIA_FRIENDLY.get(), RumiaFriendlyRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.CIRNO.get(), CirnoRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.MEIRIN.get(), MeirinRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.PATCHOULI.get(), PatchouliRenderer::new);
     }
 
     @SubscribeEvent
@@ -65,6 +68,10 @@ public class ClientModEventSubscriber {
         event.registerLayerDefinition(ReimuModel.LAYER_LOCATION, ReimuModel::createBodyLayer);
         event.registerLayerDefinition(RumiaModel.LAYER_LOCATION, RumiaModel::createBodyLayer);
         event.registerLayerDefinition(CirnoModel.LAYER_LOCATION, CirnoModel::createBodyLayer);
+        event.registerLayerDefinition(MeirinModel.LAYER_LOCATION, MeirinModel::createBodyLayer);
+        event.registerLayerDefinition(PatchouliModel.LAYER_LOCATION, PatchouliModel::createBodyLayer);
+
+        event.registerLayerDefinition(LevateinModel.LAYER_LOCATION, LevateinModel::createBodyLayer);
 
         event.registerLayerDefinition(RumiaSClothes.LAYER_LOCATION, RumiaSClothes::createBodyLayer);
         event.registerLayerDefinition(CirnoSClothes.LAYER_LOCATION, CirnoSClothes::createBodyLayer);
@@ -79,6 +86,9 @@ public class ClientModEventSubscriber {
             ItemProperties.register(cirnoTrophy, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
             Item reimuTrophy = Touhou_World_Items.REIMU_TROPHY.get();
             ItemProperties.register(reimuTrophy, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
+
+            Item Levatein = Touhou_World_Items.LEVATEIN.get();
+            ItemProperties.register(Levatein, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
         });
     }
 }

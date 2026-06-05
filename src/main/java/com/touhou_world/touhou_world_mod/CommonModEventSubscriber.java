@@ -29,5 +29,7 @@ public class CommonModEventSubscriber {
         event.put(Touhou_World_Entities.RUMIA.get(), Rumia.createAttributes().build());
         event.put(Touhou_World_Entities.RUMIA_FRIENDLY.get(), Rumia.createAttributes().build());
         event.put(Touhou_World_Entities.CIRNO.get(), Cirno.createAttributes().build());
+        event.put(Touhou_World_Entities.MEIRIN.get(), Meirin.createAttributes().build());
+        event.put(Touhou_World_Entities.PATCHOULI.get(), Patchouli.createAttributes().build());
     }
 }

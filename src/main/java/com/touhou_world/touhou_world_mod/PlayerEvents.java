@@ -9,10 +9,7 @@ import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapabil
 import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
-import com.touhou_world.touhou_world_mod.entity.Cirno;
-import com.touhou_world.touhou_world_mod.entity.Reimu;
-import com.touhou_world.touhou_world_mod.entity.Rumia;
-import com.touhou_world.touhou_world_mod.entity.RumiaFriendly;
+import com.touhou_world.touhou_world_mod.entity.*;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
@@ -482,6 +479,12 @@ public class PlayerEvents {
         }
         for (Cirno cirno : level.getEntitiesOfClass(Cirno.class, borderBox)) {
             cirno.bossEvent.removePlayer(oldPlayer);
+        }
+        for (Meirin meirin : level.getEntitiesOfClass(Meirin.class, borderBox)) {
+            meirin.bossEvent.removePlayer(oldPlayer);
+        }
+        for (Patchouli patchouli : level.getEntitiesOfClass(Patchouli.class, borderBox)) {
+            patchouli.bossEvent.removePlayer(oldPlayer);
         }
     }
 

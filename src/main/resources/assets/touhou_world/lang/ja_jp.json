@@ -83,6 +83,8 @@
   "entity.touhou_world.rumia": "ルーミア",
   "entity.touhou_world.rumia_friendly": "ルーミア (フレンドリー)",
   "entity.touhou_world.cirno": "チルノ",
+  "entity.touhou_world.meirin": "紅美鈴",
+  "entity.touhou_world.patchouli": "パチュリー・ノーレッジ",
 
 
   "gui.touhou_world.player_status.balance_status_value": "残高ステータス値",
