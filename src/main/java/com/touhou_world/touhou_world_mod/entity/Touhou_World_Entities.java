@@ -11,6 +11,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
+
 public class Touhou_World_Entities {
     private static int bulletTimeMax = 100;
 
@@ -68,6 +69,8 @@ public class Touhou_World_Entities {
             ENTITIES.register("meirin", () -> EntityType.Builder.<Meirin>of(Meirin::new, MobCategory.MONSTER).sized(0.8F, 2.3F).clientTrackingRange(32).build("meirin"));
     public static final RegistryObject<EntityType<Patchouli>> PATCHOULI =
             ENTITIES.register("patchouli", () -> EntityType.Builder.<Patchouli>of(Patchouli::new, MobCategory.MONSTER).sized(0.8F, 2.1F).clientTrackingRange(32).build("patchouli"));
+    public static final RegistryObject<EntityType<Sakuya>> SAKUYA =
+            ENTITIES.register("sakuya", () -> EntityType.Builder.<Sakuya>of(Sakuya::new, MobCategory.MONSTER).sized(0.8F, 2.1F).clientTrackingRange(32).build("sakuya"));
 
 
     public static void register(IEventBus bus) {
