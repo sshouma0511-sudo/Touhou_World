@@ -54,7 +54,7 @@ public class ClientModEventSubscriber {
         event.registerEntityRenderer(Touhou_World_Entities.MEIRIN.get(), MeirinRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.PATCHOULI.get(), PatchouliRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.SAKUYA.get(), SakuyaRenderer::new);
-
+        event.registerEntityRenderer(Touhou_World_Entities.REMILIA.get(), RemiliaRenderer::new);
     }
 
     @SubscribeEvent
@@ -73,7 +73,7 @@ public class ClientModEventSubscriber {
         event.registerLayerDefinition(MeirinModel.LAYER_LOCATION, MeirinModel::createBodyLayer);
         event.registerLayerDefinition(PatchouliModel.LAYER_LOCATION, PatchouliModel::createBodyLayer);
         event.registerLayerDefinition(SakuyaModel.LAYER_LOCATION, SakuyaModel::createBodyLayer);
-
+        event.registerLayerDefinition(RemiliaModel.LAYER_LOCATION, RemiliaModel::createBodyLayer);
 
         event.registerLayerDefinition(LevateinModel.LAYER_LOCATION, LevateinModel::createBodyLayer);
 

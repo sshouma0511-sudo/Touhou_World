@@ -486,6 +486,11 @@ public class PlayerEvents {
         for (Patchouli patchouli : level.getEntitiesOfClass(Patchouli.class, borderBox)) {
             patchouli.bossEvent.removePlayer(oldPlayer);
         }
+        for (Sakuya sakuya : level.getEntitiesOfClass(Sakuya.class, borderBox)) {
+            sakuya.bossEvent.removePlayer(oldPlayer);
+        }
+        for (Remilia remilia : level.getEntitiesOfClass(Remilia.class, borderBox)) {
+            remilia.bossEvent.removePlayer(oldPlayer);
+        }
     }
-
 }

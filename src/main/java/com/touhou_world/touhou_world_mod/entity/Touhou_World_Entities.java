@@ -71,6 +71,8 @@ public class Touhou_World_Entities {
             ENTITIES.register("patchouli", () -> EntityType.Builder.<Patchouli>of(Patchouli::new, MobCategory.MONSTER).sized(0.8F, 2.1F).clientTrackingRange(32).build("patchouli"));
     public static final RegistryObject<EntityType<Sakuya>> SAKUYA =
             ENTITIES.register("sakuya", () -> EntityType.Builder.<Sakuya>of(Sakuya::new, MobCategory.MONSTER).sized(0.8F, 2.1F).clientTrackingRange(32).build("sakuya"));
+    public static final RegistryObject<EntityType<Remilia>> REMILIA =
+            ENTITIES.register("remilia", () -> EntityType.Builder.<Remilia>of(Remilia::new, MobCategory.MONSTER).sized(0.7F, 1.6F).clientTrackingRange(32).build("remilia"));
 
 
     public static void register(IEventBus bus) {

@@ -38,7 +38,7 @@ import java.util.List;
 
 public class Sakuya extends Monster {
 
-    private final ServerBossEvent bossEvent =
+    public final ServerBossEvent bossEvent =
             new ServerBossEvent(
                     Component.translatable("entity.touhou_world.sakuya"),
                     BossEvent.BossBarColor.BLUE,

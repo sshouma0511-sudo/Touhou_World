@@ -32,5 +32,6 @@ public class CommonModEventSubscriber {
         event.put(Touhou_World_Entities.MEIRIN.get(), Meirin.createAttributes().build());
         event.put(Touhou_World_Entities.PATCHOULI.get(), Patchouli.createAttributes().build());
         event.put(Touhou_World_Entities.SAKUYA.get(), Sakuya.createAttributes().build());
+        event.put(Touhou_World_Entities.REMILIA.get(), Remilia.createAttributes().build());
     }
 }
