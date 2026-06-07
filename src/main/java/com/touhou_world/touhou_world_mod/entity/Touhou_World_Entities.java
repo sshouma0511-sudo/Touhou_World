@@ -93,6 +93,11 @@ public class Touhou_World_Entities {
                 || type == FAIRY_GREEN.get()
                 || type == FAIRY_PURPLE.get()
                 || type == FAIRY_RED.get()
-                || type == FAIRY_YELLOW.get();
+                || type == FAIRY_YELLOW.get()
+                || type == MEIRIN.get()
+                || type == PATCHOULI.get()
+                || type == SAKUYA.get()
+                || type == REMILIA.get()
+                || type == FLANDRE.get();
     }
 }

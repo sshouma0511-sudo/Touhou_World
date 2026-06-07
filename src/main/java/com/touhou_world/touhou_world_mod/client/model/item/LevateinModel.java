@@ -14,7 +14,7 @@ import net.minecraft.world.entity.Entity;
 public class LevateinModel<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("modid", "levateinmodel"), "main");
-	private final ModelPart Levatein;
+	public final ModelPart Levatein;
 	public final ModelPart flont;
 
 	public LevateinModel(ModelPart root) {

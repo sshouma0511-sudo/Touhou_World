@@ -20,6 +20,7 @@ public class Touhou_World_CreativeTabs {
                             .title(Component.translatable("itemGroup.touhou_tab"))
                             .displayItems((params, output) -> {
                                 output.accept(Touhou_World_Items.FAIRYDUST.get());
+                                output.accept(Touhou_World_Items.TICKETOFGACHA.get());
                                 output.accept(Touhou_World_Items.YATSUHASHI.get());
                                 output.accept(Touhou_World_Items.YATSUHASHI_FAIRY.get());
                                 output.accept(Touhou_World_Items.YAKITORI_FAIRY.get());

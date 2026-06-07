@@ -59,6 +59,9 @@ public class LevateinRenderer extends BlockEntityWithoutLevelRenderer {
         poseStack.pushPose();
 
         model.flont.yScale = 0.5F;
+        model.Levatein.xScale = 0.75F;
+        model.Levatein.yScale = 0.75F;
+        model.Levatein.zScale = 0.75F;
 
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         // ✅ 1人称視点
