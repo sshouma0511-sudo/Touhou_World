@@ -33,6 +33,8 @@ public class Touhou_World_Entities {
             ENTITIES.register("aura_bullet", () -> EntityType.Builder.<AuraBullet>of(AuraBullet::new, MobCategory.MISC).sized(1.0F, 1.0F).build("aura_bullet"));
     public static final RegistryObject<EntityType<RiceBullet>> RICE_BULLET =
             ENTITIES.register("rice_bullet", () -> EntityType.Builder.<RiceBullet>of(RiceBullet::new, MobCategory.MISC).sized(0.5F, 0.5F).build("rice_bullet"));
+    public static final RegistryObject<EntityType<KnifeBullet>> KNIFE_BULLET =
+            ENTITIES.register("knife_bullet", () -> EntityType.Builder.<KnifeBullet>of(KnifeBullet::new, MobCategory.MISC).sized(1F, 1F).build("knife_bullet"));
     public static final RegistryObject<EntityType<NormalLaser>> NORMAL_LASER =
             ENTITIES.register("normal_laser", () -> EntityType.Builder.<NormalLaser>of(NormalLaser::new, MobCategory.MISC).sized(0.25F, 0.25F).build("normal_laser"));
     public static final RegistryObject<EntityType<PeerlessSealBullet>> PEERLESS_SEAL_BULLET =

@@ -1,0 +1,202 @@
+package com.touhou_world.touhou_world_mod.entity;
+
+import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+public class KnifeBullet extends ThrowableItemProjectile {
+
+    private static final EntityDataAccessor<Integer> COLOR =
+            SynchedEntityData.defineId(KnifeBullet.class, EntityDataSerializers.INT);
+
+    // 登録用コンストラクタ
+    public KnifeBullet(EntityType<? extends KnifeBullet> type, Level world) {
+        super(type, world);
+    }
+
+    // 座標付きコンストラクタ
+    public KnifeBullet(EntityType<? extends KnifeBullet> type, Level world, double x, double y, double z) {
+        super(type, world);
+        this.setPos(x, y, z);
+    }
+
+    @Override
+    protected Item getDefaultItem() {
+        return Items.AIR;
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(COLOR, 0xFFFFFF); // 初期色：白
+    }
+
+    public void setColor(int rgb) {
+        this.entityData.set(COLOR, rgb);
+    }
+
+    public int getColor() {
+        return this.entityData.get(COLOR);
+    }
+
+    // 移動パターン（RiceBullet と同じ）
+    private boolean moveStopMove = false;
+    private int moveTime1 = 0;
+    private int stopTime = 0;
+    private int moveTime2 = 0;
+    private float speed = 0.0F;
+    private float rotation = 0.0F;
+
+    public void moveStopMove(int moveTime1, int stopTime, int moveTime2, float speed, float rotation) {
+        moveStopMove = true;
+        this.moveTime1 = moveTime1;
+        this.stopTime = stopTime;
+        this.moveTime2 = moveTime2;
+        this.speed = speed;
+        this.rotation = rotation;
+    }
+
+    // 東方タグ
+    public static final TagKey<EntityType<?>> TOUHOU_TAG =
+            TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("touhou_world", "touhou"));
+
+    private boolean takeDamageTouhou = true;
+    public void takeDamageTouhou(boolean take) { this.takeDamageTouhou = take; }
+
+    private boolean takeDamagePlayer = true;
+    public void takeDamagePlayer(boolean take) { this.takeDamagePlayer = take; }
+
+    private String powerType = null;
+    public void powerType(String powerType) { this.powerType = powerType; }
+
+    private int lightPower = 0;
+    private int darkPower = 0;
+    public void userStatus(int lightPower, int darkPower) {
+        this.lightPower = lightPower;
+        this.darkPower = darkPower;
+    }
+
+    private String temperament = "Mu";
+    public void setTemperament(String temperament) { this.temperament = temperament; }
+
+    private String bulletType = "Knife";
+    public void bulletType(String bulletType) { this.bulletType = bulletType; }
+
+    @Override
+    protected void onHitEntity(EntityHitResult result) {
+        super.onHitEntity(result);
+
+        Entity target = result.getEntity();
+        Entity owner = this.getOwner();
+
+        if (target == owner) return;
+        if (!takeDamageTouhou && Touhou_World_Entities.isTouhouEntity(target)) return;
+        if (!takeDamagePlayer && target instanceof Player) return;
+
+        if (target instanceof LivingEntity living) {
+            float damage = 6.0F;
+
+            if (powerType != null) {
+                if ("陽気".equals(powerType)) damage += lightPower;
+                if ("陰気".equals(powerType)) damage += darkPower;
+            }
+
+            final float[] powerDamage = {damage};
+
+            if (!"Mu".equals(temperament)) {
+                living.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
+                    int slot = switch (temperament) {
+                        case "Getu" -> 1;
+                        case "Ka" -> 2;
+                        case "Sui" -> 3;
+                        case "Moku" -> 4;
+                        case "Kin" -> 5;
+                        case "Do" -> 6;
+                        default -> 0;
+                    };
+
+                    if (!"None".equals(temperament)) {
+                        int t = capT.getTemperament(slot);
+                        int eP = capT.getEffectTemperamentPlus(slot);
+                        int eM = capT.getEffectTemperamentMinus(slot);
+                        int dT = t + eP + eM;
+
+                        if (dT <= -2) powerDamage[0] *= 2;
+                        if (dT == -1) powerDamage[0] *= 1.5F;
+                        if (dT == 1) powerDamage[0] *= 0.5F;
+                        if (dT >= 2) powerDamage[0] = 0;
+                    }
+                });
+            }
+
+            if (owner instanceof Player player) {
+                living.hurt(this.damageSources().playerAttack(player), powerDamage[0]);
+            } else if (owner instanceof LivingEntity mob) {
+                living.hurt(this.damageSources().mobAttack(mob), powerDamage[0]);
+            } else {
+                living.hurt(this.damageSources().indirectMagic(this, null), powerDamage[0]);
+            }
+        }
+
+        this.discard();
+    }
+
+    @Override
+    protected void onHit(HitResult result) {
+        super.onHit(result);
+        if (!this.level().isClientSide) this.discard();
+    }
+
+    @Override public boolean isNoGravity() { return true; }
+    @Override public boolean isInWater() { return false; }
+    @Override public boolean isPushedByFluid() { return false; }
+    @Override public boolean isOnFire() { return false; }
+
+    public int tickCount;
+    private Vec3 savedDirection = null;
+
+    @Override
+    public void tick() {
+        super.tick();
+        tickCount++;
+
+        if (moveStopMove) {
+            if (tickCount == moveTime1 - 1) {
+                savedDirection = this.getDeltaMovement().normalize();
+            }
+            if (tickCount >= moveTime1 && tickCount < moveTime1 + stopTime) {
+                this.setDeltaMovement(Vec3.ZERO);
+                return;
+            }
+            if (tickCount == moveTime1 + stopTime) {
+                if (savedDirection == null) savedDirection = new Vec3(0, 0, 1);
+                Vec3 dir = savedDirection.yRot((float) Math.toRadians(rotation));
+                this.setDeltaMovement(dir.scale(speed));
+            }
+            if (tickCount > moveTime1 + stopTime + moveTime2) {
+                this.discard();
+            }
+        }
+
+        if (tickCount > Touhou_World_Entities.bulletTimeMax()) {
+            this.discard();
+        }
+    }
+}
