@@ -492,5 +492,8 @@ public class PlayerEvents {
         for (Remilia remilia : level.getEntitiesOfClass(Remilia.class, borderBox)) {
             remilia.bossEvent.removePlayer(oldPlayer);
         }
+        for (Flandre flandre : level.getEntitiesOfClass(Flandre.class, borderBox)) {
+            flandre.bossEvent.removePlayer(oldPlayer);
+        }
     }
 }
