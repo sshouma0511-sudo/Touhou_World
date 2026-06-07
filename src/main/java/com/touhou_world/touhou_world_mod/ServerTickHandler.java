@@ -5,9 +5,7 @@ import com.touhou_world.touhou_world_mod.armorItem.RumiaSClothesArmorItem;
 import com.touhou_world.touhou_world_mod.block.GensokyoPortalBlock;
 import com.touhou_world.touhou_world_mod.block.Touhou_World_Blocks;
 import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCapability;
-import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatus;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
-import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPoint;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
@@ -18,9 +16,7 @@ import com.touhou_world.touhou_world_mod.world.Touhou_World_Teleporters;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -40,6 +36,7 @@ public class ServerTickHandler {
 
     private static final Map<UUID, String> soulS = new HashMap<>();
     private static final Map<UUID, Integer> flyingTime = new HashMap<>();
+    private static int tickStatusCheck = 0;
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
@@ -119,6 +116,77 @@ public class ServerTickHandler {
                 }
             });
         });
+        //StatusCheck
+        if (tickStatusCheck >= 20) {
+            event.player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+                // 経験値 必要経験値増加量　必要経験値 残高ステータス値 最大体力 陽攻 陰攻 最大魔力
+                int ex = cap.getStatus(0);
+                int a = 100;
+                int b = 100;
+                int statusP = 0;
+                for (int i = 0; a <= ex; i++) {
+                    statusP++;
+                    a += b;
+                    b += 50;
+                }
+                if (statusP < cap.getStatus(3) + (cap.getStatus(4) - 20) / 4 + cap.getStatus(5) + cap.getStatus(6) + (cap.getStatus(7) - 100) / 50) {
+                    int overStatusP = cap.getStatus(3) + (cap.getStatus(4) - 20) / 4 + cap.getStatus(5) + cap.getStatus(6) + (cap.getStatus(7) - 100) / 50 - statusP;
+                    if (cap.getStatus(3) >= (cap.getStatus(4) - 20) / 4 &&
+                            cap.getStatus(3) >= cap.getStatus(5) &&
+                            cap.getStatus(3) >= cap.getStatus(6) &&
+                            cap.getStatus(3) >= (cap.getStatus(7) - 100) / 50) {
+                        cap.setStatus(3, cap.getStatus(3) - overStatusP);
+                        NetworkHandler.INSTANCE.send(
+                                PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                                new SyncPlayerStatusToClientPacket(3, cap.getStatus(3))
+                        );
+                    }
+                    if ((cap.getStatus(4) - 20) / 4 >= cap.getStatus(3) &&
+                            (cap.getStatus(4) - 20) / 4 >= cap.getStatus(5) &&
+                            (cap.getStatus(4) - 20) / 4 >= cap.getStatus(6) &&
+                            (cap.getStatus(4) - 20) / 4 >= (cap.getStatus(7) - 100) / 50) {
+                        cap.setStatus(4, cap.getStatus(4) - overStatusP * 4);
+                        NetworkHandler.INSTANCE.send(
+                                PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                                new SyncPlayerStatusToClientPacket(4, cap.getStatus(4))
+                        );
+                    }
+                    if (cap.getStatus(5) >= cap.getStatus(3) &&
+                            cap.getStatus(5) >= (cap.getStatus(4) - 20) / 4 &&
+                            cap.getStatus(5) >= cap.getStatus(6) &&
+                            cap.getStatus(5) >= (cap.getStatus(7) - 100) / 50) {
+                        cap.setStatus(5, cap.getStatus(5) - overStatusP);
+                        NetworkHandler.INSTANCE.send(
+                                PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                                new SyncPlayerStatusToClientPacket(5, cap.getStatus(5))
+                        );
+                    }
+                    if (cap.getStatus(6) >= cap.getStatus(3) &&
+                            cap.getStatus(6) >= (cap.getStatus(4) - 20) / 4 &&
+                            cap.getStatus(6) >= cap.getStatus(5) &&
+                            cap.getStatus(6) >= (cap.getStatus(7) - 100) / 50) {
+                        cap.setStatus(6, cap.getStatus(6) - overStatusP);
+                        NetworkHandler.INSTANCE.send(
+                                PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                                new SyncPlayerStatusToClientPacket(6, cap.getStatus(6))
+                        );
+                    }
+                    if ((cap.getStatus(7) - 100) / 50 >= cap.getStatus(3) &&
+                            (cap.getStatus(7) - 100) / 50 >= (cap.getStatus(4) - 20) / 4 &&
+                            (cap.getStatus(7) - 100) / 50 >= cap.getStatus(5) &&
+                            (cap.getStatus(7) - 100) / 50 >= cap.getStatus(6)) {
+                        cap.setStatus(7, cap.getStatus(7) - overStatusP * 50);
+                        NetworkHandler.INSTANCE.send(
+                                PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                                new SyncPlayerStatusToClientPacket(7, cap.getStatus(7))
+                        );
+                    }
+                }
+            });
+            tickStatusCheck = 0;
+        }else {
+            tickStatusCheck ++;
+        }
         //Spell
         event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
             int sg = cap.getSpellGauge();
