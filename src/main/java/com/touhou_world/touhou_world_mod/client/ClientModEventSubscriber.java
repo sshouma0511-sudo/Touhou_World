@@ -35,6 +35,8 @@ public class ClientModEventSubscriber {
         event.registerEntityRenderer(Touhou_World_Entities.AURA_BULLET.get(), AuraBulletRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.RICE_BULLET.get(), RiceBulletRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.KNIFE_BULLET.get(), KnifeBulletRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.KUNAI_BULLET.get(), KunaiBulletRenderer::new);
+
 
         event.registerEntityRenderer(Touhou_World_Entities.NORMAL_LASER.get(), NormalLaserRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.PEERLESS_SEAL_BULLET.get(), PeerlessSealBulletRenderer::new);
