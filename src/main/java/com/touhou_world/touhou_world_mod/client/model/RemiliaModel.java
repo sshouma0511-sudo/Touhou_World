@@ -316,6 +316,19 @@ public class RemiliaModel<T extends Entity> extends EntityModel<T> {
             // 腕（足と逆のタイミングで振る）
             this.right_arm.xRot = Mth.cos(limbSwing * 0.6662F + (float)Math.PI) * 0.5F * limbSwingAmount;
             this.left_arm.xRot  = Mth.cos(limbSwing * 0.6662F) * 0.5F * limbSwingAmount;
+
+            this.left_wing.yRot  = -0.4F;
+            this.right_wing.yRot = 0.4F;
+            this.left_wing.zRot  = 0F;
+            this.right_wing.zRot = 0F;
+        } else {
+            float flap = Mth.sin(ageInTicks * 1.5F) * 0.1F;
+            this.left_wing.yRot  = -flap;
+            this.right_wing.yRot = flap;
+
+            // 上下にも少し動きをつけると自然
+            this.left_wing.zRot  = -flap * 0.3F;
+            this.right_wing.zRot = flap * 0.3F;
         }
 
         // --- 待機アニメ（ゆらゆら） ---
