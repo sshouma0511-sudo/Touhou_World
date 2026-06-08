@@ -11,7 +11,7 @@ public class DarkSide extends MobEffect {
     public DarkSide() {
         super(MobEffectCategory.HARMFUL, 0x000000);
     }
-
+/*
     @Override
     public boolean isDurationEffectTick(int tickCount, int amplifier) {
         return true;
@@ -19,7 +19,6 @@ public class DarkSide extends MobEffect {
 
     @Override
     public void applyEffectTick(LivingEntity entity, int amplifier) {
-        /*
         entity.level().addParticle(
                 ParticleTypes.DRAGON_BREATH, // ← 黒い煙
                 entity.getX(),
@@ -30,7 +29,6 @@ public class DarkSide extends MobEffect {
         if (!entity.level().isClientSide()) {
             entity.setInvisible(true);
         }
-         */
     }
 
     @Override
@@ -50,4 +48,5 @@ public class DarkSide extends MobEffect {
             entity.setInvisible(false);
         }
     }
+    */
 }

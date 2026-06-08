@@ -1,8 +1,11 @@
 package com.touhou_world.touhou_world_mod.client;
 
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -21,6 +24,17 @@ public class ClientTickHandler {
                     }
                 }
             });
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null) return;
+            for (Player player : mc.level.players()) {
+                mc.level.addParticle(
+                        ParticleTypes.DRAGON_BREATH,
+                        player.getX(),
+                        player.getY() + 1.0,
+                        player.getZ(),
+                        0, 0.02, 0
+                );
+            }
         }
     }
 }
