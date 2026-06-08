@@ -1,6 +1,7 @@
 package com.touhou_world.touhou_world_mod.client;
 
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
+import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
@@ -27,13 +28,15 @@ public class ClientTickHandler {
             Minecraft mc = Minecraft.getInstance();
             if (mc.level == null) return;
             for (Player player : mc.level.players()) {
-                mc.level.addParticle(
-                        ParticleTypes.DRAGON_BREATH,
-                        player.getX(),
-                        player.getY() + 1.0,
-                        player.getZ(),
-                        0, 0.02, 0
-                );
+                if (player.hasEffect(Touhou_World_Effects.DARK_SIDE.get())) {
+                    mc.level.addParticle(
+                            ParticleTypes.DRAGON_BREATH,
+                            player.getX(),
+                            player.getY() + 1.0,
+                            player.getZ(),
+                            0, 0.02, 0
+                    );
+                }
             }
         }
     }
