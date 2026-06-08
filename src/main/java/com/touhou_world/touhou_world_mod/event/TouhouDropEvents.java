@@ -27,7 +27,7 @@ public class TouhouDropEvents {
 
         ServerLevel level = (ServerLevel) mob.level();
 
-        double dropChance = 0.002;
+        double dropChance = 0.05;
 
         if (level.random.nextDouble() < dropChance) {
             ItemEntity drop = new ItemEntity(
