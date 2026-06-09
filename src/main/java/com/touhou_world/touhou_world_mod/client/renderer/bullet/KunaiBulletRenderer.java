@@ -1,9 +1,9 @@
-package com.touhou_world.touhou_world_mod.client.renderer;
+package com.touhou_world.touhou_world_mod.client.renderer.bullet;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.touhou_world.touhou_world_mod.entity.KunaiBullet;
+import com.touhou_world.touhou_world_mod.entity.bullet.KunaiBullet;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

@@ -1,6 +1,7 @@
-package com.touhou_world.touhou_world_mod.entity;
+package com.touhou_world.touhou_world_mod.entity.bullet;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
+import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -19,19 +20,18 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 
-public class AuraBullet extends ThrowableItemProjectile {
+public class BigBullet extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Integer> COLOR =
-            SynchedEntityData.defineId(AuraBullet.class, EntityDataSerializers.INT);
+            SynchedEntityData.defineId(BigBullet.class, EntityDataSerializers.INT);
 
     // 登録用コンストラクタ（必須）
-    public AuraBullet(EntityType<? extends AuraBullet> type, Level world) {
+    public BigBullet(EntityType<? extends BigBullet> type, Level world) {
         super(type, world);
     }
 
     // 座標付きコンストラクタ（便利用）
-    public AuraBullet(EntityType<? extends AuraBullet> type, Level world, double x, double y, double z) {
+    public BigBullet(EntityType<? extends BigBullet> type, Level world, double x, double y, double z) {
         super(type, world);
         this.setPos(x, y, z);
     }
@@ -49,23 +49,6 @@ public class AuraBullet extends ThrowableItemProjectile {
 
     public void setColor(int rgb) {
         this.entityData.set(COLOR, rgb);
-    }
-
-    private boolean moveStopMove = false;
-    private int moveTime1 = 0;
-    private int stopTime = 0;
-    private int color = 0;
-    private int moveTime2 = 0;
-    private float speed = 0.0F;
-    private float rotation = 0.0F;
-    public void moveStopMove(int moveTime1, int stopTime,int color, int moveTime2, float speed, float rotation) {
-        moveStopMove = true;
-        this.moveTime1 = moveTime1;
-        this.stopTime = stopTime;
-        this.color = color;
-        this.moveTime2 = moveTime2;
-        this.speed = speed;
-        this.rotation = rotation;
     }
 
     public static final TagKey<EntityType<?>> TOUHOU_TAG = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("touhou_world", "touhou"));
@@ -115,7 +98,7 @@ public class AuraBullet extends ThrowableItemProjectile {
         if (!takeDamagePlayer && target instanceof Player) return;
 
         if (target instanceof LivingEntity living) {
-            float damage = 9.0F;
+            float damage = 19.0F;
             if (powerType != null) {
                 if ("陽気".equals(powerType)) damage += lightPower;
                 if ("陰気".equals(powerType)) damage += darkPower;
@@ -177,43 +160,13 @@ public class AuraBullet extends ThrowableItemProjectile {
     public boolean isOnFire() {
         return false; // 常に燃えていない扱い
     }
-
     private int tickCount;
-    private Vec3 savedDirection = null;
     @Override
     public void tick() {
         super.tick();
         tickCount++;
-
-        if (moveStopMove) {
-            // ① 停止前に元の方向を保存
-            if (tickCount == moveTime1 - 1) {
-                savedDirection = this.getDeltaMovement().normalize();
-            }
-            // ② 停止フェーズ
-            if (tickCount >= moveTime1 && tickCount < moveTime1 + stopTime) {
-                this.setDeltaMovement(Vec3.ZERO);
-                this.entityData.set(COLOR, color);
-                return;
-            }
-            // ③ 停止後に savedDirection を使って再加速
-            if (tickCount == moveTime1 + stopTime) {
-                if (savedDirection == null) {
-                    savedDirection = new Vec3(0, 0, 1); // 念のための保険
-                }
-                Vec3 dir = savedDirection;
-                dir = dir.yRot((float) Math.toRadians(rotation));
-                this.setDeltaMovement(dir.scale(speed));
-            }
-            // ④ moveTime2 終了後に消す
-            if (tickCount > moveTime1 + stopTime + moveTime2) {
-                this.discard();
-            }
-        }
-        else {
-            if (tickCount > Touhou_World_Entities.bulletTimeMax()) {
-                this.discard();
-            }
+        if (tickCount > Touhou_World_Entities.bulletTimeMax()) {
+            this.discard();
         }
     }
 }

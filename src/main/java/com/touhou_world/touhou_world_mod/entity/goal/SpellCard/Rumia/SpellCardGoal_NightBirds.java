@@ -1,6 +1,7 @@
 package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia;
 
 import com.touhou_world.touhou_world_mod.entity.*;
+import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;

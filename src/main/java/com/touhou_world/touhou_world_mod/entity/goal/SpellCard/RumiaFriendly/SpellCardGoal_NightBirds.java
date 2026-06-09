@@ -1,7 +1,6 @@
 package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.RumiaFriendly;
 
-import com.touhou_world.touhou_world_mod.entity.AuraBullet;
-import com.touhou_world.touhou_world_mod.entity.Rumia;
+import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
 import com.touhou_world.touhou_world_mod.entity.RumiaFriendly;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;

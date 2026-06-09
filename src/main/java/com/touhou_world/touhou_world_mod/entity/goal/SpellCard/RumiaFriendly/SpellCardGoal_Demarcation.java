@@ -1,6 +1,10 @@
 package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.RumiaFriendly;
 
 import com.touhou_world.touhou_world_mod.entity.*;
+import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
+import com.touhou_world.touhou_world_mod.entity.bullet.RiceBullet;
+import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -86,6 +90,14 @@ public class SpellCardGoal_Demarcation extends Goal {
                 }
                 count ++;
                 cooldown = 10;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 return;
             }
             if (count == 2) {
@@ -124,6 +136,14 @@ public class SpellCardGoal_Demarcation extends Goal {
                 }
                 count ++;
                 cooldown = 10;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 return;
             }
             if (count == 3) {
@@ -163,6 +183,14 @@ public class SpellCardGoal_Demarcation extends Goal {
                 count ++;
                 cooldown = 10;
                 partCount = 0;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 return;
             }
             if (count >= 4 && count <= 9) {
@@ -214,6 +242,14 @@ public class SpellCardGoal_Demarcation extends Goal {
                 }
                 count++;
                 partCount ++;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 return;
             }
         }
@@ -267,6 +303,14 @@ public class SpellCardGoal_Demarcation extends Goal {
             }
             count++;
             partCount++;
+            mob.level().playSound(
+                    null,
+                    mob.blockPosition(),
+                    Touhou_World_Sounds.SHOTBULLET.get(),
+                    SoundSource.PLAYERS,
+                    1.0F,
+                    1.0F
+            );
             return;
         }
         if (count == 15) partCount = 0;
@@ -319,6 +363,14 @@ public class SpellCardGoal_Demarcation extends Goal {
             }
             count++;
             partCount++;
+            mob.level().playSound(
+                    null,
+                    mob.blockPosition(),
+                    Touhou_World_Sounds.SHOTBULLET.get(),
+                    SoundSource.PLAYERS,
+                    1.0F,
+                    1.0F
+            );
             return;
         }
         if (count == 20) partCount = 0;
@@ -371,6 +423,14 @@ public class SpellCardGoal_Demarcation extends Goal {
             }
             count++;
             partCount++;
+            mob.level().playSound(
+                    null,
+                    mob.blockPosition(),
+                    Touhou_World_Sounds.SHOTBULLET.get(),
+                    SoundSource.PLAYERS,
+                    1.0F,
+                    1.0F
+            );
             return;
         }
         if (count == 25) partCount = 0;
@@ -423,6 +483,14 @@ public class SpellCardGoal_Demarcation extends Goal {
             }
             count++;
             partCount++;
+            mob.level().playSound(
+                    null,
+                    mob.blockPosition(),
+                    Touhou_World_Sounds.SHOTBULLET.get(),
+                    SoundSource.PLAYERS,
+                    1.0F,
+                    1.0F
+            );
         }
         if (count == 30) {
             count = 1;

@@ -2,6 +2,7 @@ package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya;
 
 // Sakuya の弾幕 AI に必要なクラスを読み込み
 import com.touhou_world.touhou_world_mod.entity.*;
+import com.touhou_world.touhou_world_mod.entity.bullet.KnifeBullet;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;

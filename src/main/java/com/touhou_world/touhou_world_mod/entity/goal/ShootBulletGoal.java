@@ -1,7 +1,6 @@
 package com.touhou_world.touhou_world_mod.entity.goal;
 
-import com.touhou_world.touhou_world_mod.entity.Rumia;
-import com.touhou_world.touhou_world_mod.entity.SmallBullet;
+import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.sounds.SoundSource;
@@ -9,12 +8,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.Comparator;
 import java.util.EnumSet;
-import java.util.List;
 
 public class ShootBulletGoal extends Goal {
     private final PathfinderMob mob;

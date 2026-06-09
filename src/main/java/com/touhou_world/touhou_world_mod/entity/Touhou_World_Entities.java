@@ -1,13 +1,10 @@
 package com.touhou_world.touhou_world_mod.entity;
 
+import com.touhou_world.touhou_world_mod.entity.bullet.*;
 import com.touhou_world.touhou_world_mod.entity.fairy.*;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidDelivery;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidFarmer;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -27,6 +24,8 @@ public class Touhou_World_Entities {
     public static final RegistryObject<EntityType<VengefulSpirit>> VENGEFULSPIRIT =
             ENTITIES.register("vengeful_spirit", () -> EntityType.Builder.<VengefulSpirit>of(VengefulSpirit::new, MobCategory.MONSTER).sized(1.0F, 1.0F).clientTrackingRange(8).build("vengeful_spirit"));
 
+    public static final RegistryObject<EntityType<GrainBullet>> GRAIN_BULLET =
+            ENTITIES.register("grain_bullet", () -> EntityType.Builder.<GrainBullet>of(GrainBullet::new, MobCategory.MISC).sized(0.25F, 0.25F).build("grain_bullet"));
     public static final RegistryObject<EntityType<SmallBullet>> SMALL_BULLET =
             ENTITIES.register("small_bullet", () -> EntityType.Builder.<SmallBullet>of(SmallBullet::new, MobCategory.MISC).sized(0.5F, 0.5F).build("small_bullet"));
     public static final RegistryObject<EntityType<NormalBullet>> NORMAL_BULLET =
@@ -34,7 +33,7 @@ public class Touhou_World_Entities {
     public static final RegistryObject<EntityType<BigBullet>> BIG_BULLET =
             ENTITIES.register("big_bullet", () -> EntityType.Builder.<BigBullet>of(BigBullet::new, MobCategory.MISC).sized(2.0F, 2.0F).build("big_bullet"));
     public static final RegistryObject<EntityType<AuraBullet>> AURA_BULLET =
-            ENTITIES.register("aura_bullet", () -> EntityType.Builder.<AuraBullet>of(AuraBullet::new, MobCategory.MISC).sized(1.0F, 1.0F).build("aura_bullet"));
+            ENTITIES.register("aura_bullet", () -> EntityType.Builder.<AuraBullet>of(AuraBullet::new, MobCategory.MISC).sized(0.5F, 0.5F).build("aura_bullet"));
     public static final RegistryObject<EntityType<RiceBullet>> RICE_BULLET =
             ENTITIES.register("rice_bullet", () -> EntityType.Builder.<RiceBullet>of(RiceBullet::new, MobCategory.MISC).sized(0.5F, 0.5F).build("rice_bullet"));
     public static final RegistryObject<EntityType<KnifeBullet>> KNIFE_BULLET =

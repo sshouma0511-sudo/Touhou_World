@@ -1,19 +1,14 @@
-package com.touhou_world.touhou_world_mod.client.renderer;
+package com.touhou_world.touhou_world_mod.client.renderer.bullet;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.touhou_world.touhou_world_mod.client.model.CirnoModel;
-import com.touhou_world.touhou_world_mod.client.model.DarkAuraModel;
-import com.touhou_world.touhou_world_mod.entity.Cirno;
 import com.touhou_world.touhou_world_mod.entity.DarkAura;
-import com.touhou_world.touhou_world_mod.entity.NormalBullet;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix3f;

@@ -5,6 +5,7 @@ import com.touhou_world.touhou_world_mod.client.model.armor.CirnoSClothes;
 import com.touhou_world.touhou_world_mod.client.model.armor.RumiaSClothes;
 import com.touhou_world.touhou_world_mod.client.model.item.LevateinModel;
 import com.touhou_world.touhou_world_mod.client.renderer.*;
+import com.touhou_world.touhou_world_mod.client.renderer.bullet.*;
 import com.touhou_world.touhou_world_mod.client.renderer.fairy.*;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidDeliveryRenderer;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidFarmerRenderer;
@@ -29,6 +30,7 @@ public class ClientModEventSubscriber {
 
         event.registerEntityRenderer(Touhou_World_Entities.VENGEFULSPIRIT.get(), VengefulSpiritRenderer::new);
 
+        event.registerEntityRenderer(Touhou_World_Entities.GRAIN_BULLET.get(), GrainBulletRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.SMALL_BULLET.get(), SmallBulletRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.NORMAL_BULLET.get(), NormalBulletRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.BIG_BULLET.get(), BigBulletRenderer::new);

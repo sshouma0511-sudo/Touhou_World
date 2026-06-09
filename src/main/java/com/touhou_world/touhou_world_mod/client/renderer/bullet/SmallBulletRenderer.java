@@ -1,10 +1,9 @@
-package com.touhou_world.touhou_world_mod.client.renderer;
+package com.touhou_world.touhou_world_mod.client.renderer.bullet;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.touhou_world.touhou_world_mod.entity.BigBullet;
+import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -15,16 +14,16 @@ import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-public class BigBulletRenderer extends EntityRenderer<BigBullet> {
+public class SmallBulletRenderer extends EntityRenderer<SmallBullet> {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation("touhou_world", "textures/entity/big_bullet.png");
+            new ResourceLocation("touhou_world", "textures/entity/small_bullet.png");
 
-    public BigBulletRenderer(EntityRendererProvider.Context context) {
+    public SmallBulletRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    public void render(BigBullet entity, float yaw, float partialTicks,
+    public void render(SmallBullet entity, float yaw, float partialTicks,
                        PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
 
@@ -46,39 +45,39 @@ public class BigBulletRenderer extends EntityRenderer<BigBullet> {
         Matrix4f matrix = poseStack.last().pose();
         Matrix3f normal = poseStack.last().normal();
 
-        float size = 2F;
+        float size = 0.5F;
 
-        vertexconsumer.vertex(matrix, -size, -size + size, 0).color(255, 255, 255, 255)
+        vertexconsumer.vertex(matrix, -size, -size + size, 0).color(r, g, b, 255)
                 .uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, size, -size + size, 0).color(255, 255, 255, 255)
+        vertexconsumer.vertex(matrix, size, -size + size, 0).color(r, g, b, 255)
                 .uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, size, size + size, 0).color(255, 255, 255, 255)
+        vertexconsumer.vertex(matrix, size, size + size, 0).color(r, g, b, 255)
                 .uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, -size, size + size, 0).color(255, 255, 255, 255)
+        vertexconsumer.vertex(matrix, -size, size + size, 0).color(r, g, b, 255)
                 .uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        float innerSize = size * 0.65F;
+        float innerSize = size * 0.7F;
         float zOffset = 0.001F;
-        vertexconsumer.vertex(matrix, -innerSize, -innerSize + size, zOffset).color(r, g, b, 255)
+        vertexconsumer.vertex(matrix, -innerSize, -innerSize + size, zOffset).color(255, 255, 255, 255)
                 .uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, innerSize, -innerSize + size, zOffset).color(r, g, b, 255)
+        vertexconsumer.vertex(matrix, innerSize, -innerSize + size, zOffset).color(255, 255, 255, 255)
                 .uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, innerSize, innerSize + size, zOffset).color(r, g, b, 255)
+        vertexconsumer.vertex(matrix, innerSize, innerSize + size, zOffset).color(255, 255, 255, 255)
                 .uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, -innerSize, innerSize + size, zOffset).color(r, g, b, 255)
+        vertexconsumer.vertex(matrix, -innerSize, innerSize + size, zOffset).color(255, 255, 255, 255)
                 .uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
@@ -88,7 +87,7 @@ public class BigBulletRenderer extends EntityRenderer<BigBullet> {
 
 
     @Override
-    public ResourceLocation getTextureLocation(BigBullet entity) {
+    public ResourceLocation getTextureLocation(SmallBullet entity) {
         return TEXTURE;
     }
 }

@@ -1,6 +1,11 @@
 package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.RumiaFriendly;
 
 import com.touhou_world.touhou_world_mod.entity.*;
+import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
+import com.touhou_world.touhou_world_mod.entity.bullet.GrainBullet;
+import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
+import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -86,6 +91,14 @@ public class SpellCardGoal_Shot3 extends Goal {
                 }
                 count++;
                 cooldown = 10;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 return;
             }
             if (count == 2) {
@@ -107,8 +120,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                             .yRot((float) Math.toRadians(-mob.getYRot()))
                             .xRot((float) Math.toRadians(-mob.getXRot()));
 
-                    SmallBullet bullet = new SmallBullet(
-                            Touhou_World_Entities.SMALL_BULLET.get(),
+                    GrainBullet bullet = new GrainBullet(
+                            Touhou_World_Entities.GRAIN_BULLET.get(),
                             mob.level()
                     );
 
@@ -123,6 +136,14 @@ public class SpellCardGoal_Shot3 extends Goal {
                 }
                 count++;
                 cooldown = 1;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 return;
             }
             if (count == 3) {
@@ -144,8 +165,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                             .yRot((float) Math.toRadians(-mob.getYRot()))
                             .xRot((float) Math.toRadians(-mob.getXRot()));
 
-                    SmallBullet bullet = new SmallBullet(
-                            Touhou_World_Entities.SMALL_BULLET.get(),
+                    GrainBullet bullet = new GrainBullet(
+                            Touhou_World_Entities.GRAIN_BULLET.get(),
                             mob.level()
                     );
 
@@ -160,6 +181,14 @@ public class SpellCardGoal_Shot3 extends Goal {
                 }
                 count++;
                 cooldown = 1;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 return;
             }
             if (count == 4) {
@@ -181,8 +210,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                             .yRot((float) Math.toRadians(-mob.getYRot()))
                             .xRot((float) Math.toRadians(-mob.getXRot()));
 
-                    SmallBullet bullet = new SmallBullet(
-                            Touhou_World_Entities.SMALL_BULLET.get(),
+                    GrainBullet bullet = new GrainBullet(
+                            Touhou_World_Entities.GRAIN_BULLET.get(),
                             mob.level()
                     );
 
@@ -197,6 +226,14 @@ public class SpellCardGoal_Shot3 extends Goal {
                 }
                 count++;
                 cooldown = 1;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 return;
             }
             if (count == 5) {
@@ -218,8 +255,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                             .yRot((float) Math.toRadians(-mob.getYRot()))
                             .xRot((float) Math.toRadians(-mob.getXRot()));
 
-                    SmallBullet bullet = new SmallBullet(
-                            Touhou_World_Entities.SMALL_BULLET.get(),
+                    GrainBullet bullet = new GrainBullet(
+                            Touhou_World_Entities.GRAIN_BULLET.get(),
                             mob.level()
                     );
 
@@ -234,6 +271,14 @@ public class SpellCardGoal_Shot3 extends Goal {
                 }
                 count++;
                 cooldown = 1;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 return;
             }
             if (count == 6) {
@@ -271,6 +316,14 @@ public class SpellCardGoal_Shot3 extends Goal {
                 }
                 count ++;
                 cooldown = 10;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 return;
             }
             if (count == 7) {
@@ -309,6 +362,14 @@ public class SpellCardGoal_Shot3 extends Goal {
                 }
                 count++;
                 cooldown = 10;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 return;
             }
             if (count == 8) {
@@ -347,6 +408,14 @@ public class SpellCardGoal_Shot3 extends Goal {
                 }
                 count = 1;
                 cooldown = 20;
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
             }
         }
     }

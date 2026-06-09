@@ -1,6 +1,7 @@
-package com.touhou_world.touhou_world_mod.entity;
+package com.touhou_world.touhou_world_mod.entity.bullet;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
+import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -20,17 +21,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
-public class BigBullet extends ThrowableItemProjectile {
+public class GrainBullet extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Integer> COLOR =
-            SynchedEntityData.defineId(BigBullet.class, EntityDataSerializers.INT);
+            SynchedEntityData.defineId(GrainBullet.class, EntityDataSerializers.INT);
 
     // 登録用コンストラクタ（必須）
-    public BigBullet(EntityType<? extends BigBullet> type, Level world) {
+    public GrainBullet(EntityType<? extends GrainBullet> type, Level world) {
         super(type, world);
     }
 
     // 座標付きコンストラクタ（便利用）
-    public BigBullet(EntityType<? extends BigBullet> type, Level world, double x, double y, double z) {
+    public GrainBullet(EntityType<? extends GrainBullet> type, Level world, double x, double y, double z) {
         super(type, world);
         this.setPos(x, y, z);
     }
@@ -97,7 +98,7 @@ public class BigBullet extends ThrowableItemProjectile {
         if (!takeDamagePlayer && target instanceof Player) return;
 
         if (target instanceof LivingEntity living) {
-            float damage = 19.0F;
+            float damage = 4.0F;
             if (powerType != null) {
                 if ("陽気".equals(powerType)) damage += lightPower;
                 if ("陰気".equals(powerType)) damage += darkPower;

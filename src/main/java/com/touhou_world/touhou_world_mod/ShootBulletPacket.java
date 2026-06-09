@@ -6,10 +6,13 @@ import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCap
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.entity.*;
+import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
+import com.touhou_world.touhou_world_mod.entity.bullet.BigBullet;
+import com.touhou_world.touhou_world_mod.entity.bullet.NormalBullet;
+import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
 import com.touhou_world.touhou_world_mod.network.SyncMagicalPowerPacket;
-import com.touhou_world.touhou_world_mod.network.Temperament.SyncTemperamentToClientPacket;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
