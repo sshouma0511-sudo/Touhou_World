@@ -7,6 +7,7 @@ import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerT
 import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerTypeProvider;
 import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCapability;
 import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerProvider;
+import com.touhou_world.touhou_world_mod.capability.PlayerInvisible.PlayerInvisibleProvider;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusProvider;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
@@ -46,6 +47,7 @@ public class CapabilityEvents {
             event.addCapability(new ResourceLocation("touhou_world", "bullet_power_type"), new BulletPowerTypeProvider());
             event.addCapability(new ResourceLocation("touhou_world", "touhou_world_setting"), new TouhouWorldSettingProvider());
             event.addCapability(new ResourceLocation("touhou_world", "tactical_ability_type"), new TacticalAbilityTypeProvider());
+            event.addCapability(new ResourceLocation("touhou_world", "player_invisible"), new PlayerInvisibleProvider());
         }
         if (event.getObject() instanceof LivingEntity) {
             event.addCapability(new ResourceLocation("touhou_world", "temperament"), new TemperamentProvider());

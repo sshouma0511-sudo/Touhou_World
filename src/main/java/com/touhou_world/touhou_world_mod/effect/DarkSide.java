@@ -11,7 +11,7 @@ public class DarkSide extends MobEffect {
     public DarkSide() {
         super(MobEffectCategory.HARMFUL, 0x000000);
     }
-
+/*
     @Override
     public boolean isDurationEffectTick(int tickCount, int amplifier) {
         return true;
@@ -48,4 +48,5 @@ public class DarkSide extends MobEffect {
             entity.setInvisible(false);
         }
     }
+    */
 }
