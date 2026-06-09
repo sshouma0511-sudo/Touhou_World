@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod.entity;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShootBulletGoal;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya.SpellCardGoal_Straight;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.SpellCard_PerfectFreeze;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
@@ -37,6 +38,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Sakuya extends Monster {
+
+    public boolean knife = true;
 
     public final ServerBossEvent bossEvent =
             new ServerBossEvent(
@@ -94,8 +97,7 @@ public class Sakuya extends Monster {
         this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         // 弾幕を打つ
-        this.goalSelector.addGoal(2, new ShootBulletGoal(this, 2.0D,50.0D, 5, 0x4791C9));
-        this.goalSelector.addGoal(1, new SpellCard_PerfectFreeze(this));
+        this.goalSelector.addGoal(1, new SpellCardGoal_Straight(this));
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
