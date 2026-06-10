@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya;
 // Sakuya の弾幕 AI に必要なクラスを読み込み
 import com.touhou_world.touhou_world_mod.entity.*;
 import com.touhou_world.touhou_world_mod.entity.bullet.KnifeBullet;
+import com.touhou_world.touhou_world_mod.entity.bullet.KunaiBullet;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -112,34 +113,44 @@ public class SpellCardGoal_Straight extends Goal {
                         mob.level().addFreshEntity(bullet);
                     }
                 }
+                for (int dirIndex = 0; dirIndex < 16; dirIndex++) {
+
+                    double baseAngle = dirIndex * 22.5; // 16方向（22.5°刻み）
+
+                    // 角度ずらし（5発）±1.5°
+                    double[] offsets = {-1.5, -0.75, 0, 0.75, 1.5};
+
+                    for (double off : offsets) {
+
+                        double angle = Math.toRadians(baseAngle + off);
+
+                        double x = Math.cos(angle);
+                        double z = Math.sin(angle);
+
+                        Vec3 dir = new Vec3(x, 0, z).normalize().scale(0.6);
+
+                        KunaiBullet bullet = new KunaiBullet(
+                                Touhou_World_Entities.KUNAI_BULLET.get(),
+                                mob.level()
+                        );
+
+                        bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                        bullet.setDeltaMovement(dir);
+                        bullet.setColor(0x00FFFF);
+                        bullet.takeDamageTouhou(false);
+                        bullet.bulletType("Sakuya");
+                        bullet.setOwner(mob);
+                        bullet.setTemperament("Mu");
+
+                        mob.level().addFreshEntity(bullet);
+                    }
+                }
 
                 count++;
-                cooldown = 10; // 次の弾幕までの待ち時間
-                return;
+                cooldown = 8; // 次の弾幕までの待ち時間
+                count=1;
             }
 
-            // count == 2〜6：色違いの KunaiBullet を球状にばら撒く
-            if (count == 2) {
-                shootSmallSphere(0x00FFFF, "Mu"); // 水色
-                return;
-            }
-            if (count == 3) {
-                shootSmallSphere(0x00FFFF, "Ka"); // 赤
-                return;
-            }
-            if (count == 4) {
-                shootSmallSphere(0x00FFFF, "Moku"); // 緑
-                return;
-            }
-            if (count == 5) {
-                shootSmallSphere(0x00FFFF, "Kin"); // 黄
-                return;
-            }
-            if (count == 6) {
-                shootSmallSphere(0x00FFFF, "Ka"); // 赤（再び）
-                cooldown = 10;
-                count = 1;
-            }
 
         }
     }

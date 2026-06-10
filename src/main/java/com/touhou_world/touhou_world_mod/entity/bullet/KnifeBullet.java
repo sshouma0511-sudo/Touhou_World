@@ -110,7 +110,7 @@ public class KnifeBullet extends ThrowableItemProjectile {
         if (!takeDamagePlayer && target instanceof Player) return;
 
         if (target instanceof LivingEntity living) {
-            float damage = 6.0F;
+            float damage = 20.0F;
 
             if (powerType != null) {
                 if ("陽気".equals(powerType)) damage += lightPower;
