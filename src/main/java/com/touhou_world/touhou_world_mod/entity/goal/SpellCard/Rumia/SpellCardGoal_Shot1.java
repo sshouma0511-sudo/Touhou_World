@@ -12,15 +12,17 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
 
 public class SpellCardGoal_Shot1 extends Goal {
-    private final Rumia rumia;
+    private final IRumiaSpellCardUsed user;
     private final PathfinderMob mob;
+    private final boolean takePlayer;
     private int cooldown = 0;
     private int count = 0;
     private int partCount = 1;
 
-    public SpellCardGoal_Shot1(Rumia rumia) {
-        this.rumia = rumia;
-        this.mob = rumia;
+    public SpellCardGoal_Shot1(IRumiaSpellCardUsed user, PathfinderMob mob, boolean takePlayer) {
+        this.user = user;
+        this.mob = mob;
+        this.takePlayer = takePlayer;
     }
 
     @Override
@@ -33,7 +35,7 @@ public class SpellCardGoal_Shot1 extends Goal {
     @Override
     public boolean canUse() {
         LivingEntity tgt = mob.getTarget();
-        return tgt != null && mob.distanceTo(tgt) > 2.0D  && rumia.shot1;
+        return tgt != null && mob.distanceTo(tgt) > 2.0D  && user.isShot1Used();
     }
 
     @Override
@@ -74,7 +76,8 @@ public class SpellCardGoal_Shot1 extends Goal {
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5 + 0.1*i));
                     bullet.setColor(0xFF0000);
-                    bullet.takeDamageTouhou(false);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
                     bullet.bulletType("Rumia");
                     bullet.setOwner(mob);
                     bullet.setTemperament("Getu");
@@ -138,7 +141,8 @@ public class SpellCardGoal_Shot1 extends Goal {
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5 + 0.1*i));
                     bullet.setColor(0xFF0000);
-                    bullet.takeDamageTouhou(false);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
                     bullet.bulletType("Rumia");
                     bullet.setOwner(mob);
                     bullet.setTemperament("Getu");
@@ -147,7 +151,8 @@ public class SpellCardGoal_Shot1 extends Goal {
                     bullet2.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet2.setDeltaMovement(rotatedDir2.scale(0.5 + 0.1*i));
                     bullet2.setColor(0xFF0000);
-                    bullet2.takeDamageTouhou(false);
+                    bullet2.takeDamageTouhou(!takePlayer);
+                    bullet2.takeDamagePlayer(takePlayer);
                     bullet2.bulletType("Rumia");
                     bullet2.setOwner(mob);
                     bullet2.setTemperament("Getu");
@@ -156,7 +161,8 @@ public class SpellCardGoal_Shot1 extends Goal {
                     bullet3.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet3.setDeltaMovement(rotatedDir3.scale(0.5 + 0.1*i));
                     bullet3.setColor(0xFF0000);
-                    bullet3.takeDamageTouhou(false);
+                    bullet3.takeDamageTouhou(!takePlayer);
+                    bullet3.takeDamagePlayer(takePlayer);
                     bullet3.bulletType("Rumia");
                     bullet3.setOwner(mob);
                     bullet3.setTemperament("Getu");
@@ -188,7 +194,8 @@ public class SpellCardGoal_Shot1 extends Goal {
                         bullet4.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                         bullet4.setDeltaMovement(rotatedDir4.scale(1.0));
                         bullet4.setColor(0x4B00FF);
-                        bullet4.takeDamageTouhou(false);
+                        bullet4.takeDamageTouhou(!takePlayer);
+                        bullet4.takeDamagePlayer(takePlayer);
                         bullet4.bulletType("Rumia");
                         bullet4.setOwner(mob);
                         bullet4.setTemperament("Mu");

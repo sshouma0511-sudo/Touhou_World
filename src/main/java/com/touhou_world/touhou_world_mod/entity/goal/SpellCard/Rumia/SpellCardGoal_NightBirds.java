@@ -10,21 +10,23 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
 
 public class SpellCardGoal_NightBirds extends Goal {
-    private final Rumia rumia;
+    private final IRumiaSpellCardUsed user;
     private final PathfinderMob mob;
+    private final boolean takePlayer;
     private int cooldown = 0;
     private int count = 0;
     private int partCount = 1;
 
-    public SpellCardGoal_NightBirds(Rumia rumia) {
-        this.rumia = rumia;
-        this.mob = rumia;
+    public SpellCardGoal_NightBirds(IRumiaSpellCardUsed user, PathfinderMob mob, boolean takePlayer) {
+        this.user = user;
+        this.mob = mob;
+        this.takePlayer = takePlayer;
     }
 
     @Override
     public boolean canUse() {
         LivingEntity tgt = mob.getTarget();
-        return tgt != null && mob.distanceTo(tgt) > 2.0D && rumia.nightBirdsUsed;
+        return tgt != null && mob.distanceTo(tgt) > 2.0D && user.isNightBirdsUsed();
     }
 
     @Override
@@ -87,7 +89,8 @@ public class SpellCardGoal_NightBirds extends Goal {
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
                     bullet.setColor(0x4B00FF);
-                    bullet.takeDamageTouhou(false);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
                     bullet.bulletType("Rumia");
                     bullet.setOwner(mob);
                     bullet.setTemperament("Getu");
@@ -135,7 +138,8 @@ public class SpellCardGoal_NightBirds extends Goal {
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
                     bullet.setColor(0x00FFFF);
-                    bullet.takeDamageTouhou(false);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
                     bullet.bulletType("Rumia");
                     bullet.setOwner(mob);
                     bullet.setTemperament("Getu");

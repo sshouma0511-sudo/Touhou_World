@@ -6,7 +6,7 @@ import com.touhou_world.touhou_world_mod.entity.fairy.FairyGreen;
 import com.touhou_world.touhou_world_mod.entity.fairy.FairyPurple;
 import com.touhou_world.touhou_world_mod.entity.fairy.FairyRed;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.RumiaFriendly.*;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -37,13 +37,25 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RumiaFriendly extends PathfinderMob {
+public class RumiaFriendly extends PathfinderMob implements IRumiaSpellCardUsed {
     public boolean shot1 = false;
     public boolean nightBirdsUsed = false;
     public boolean shot2 = false;
     public boolean demarcationUsed = false;
     public boolean shot3 = false;
     public boolean moonKnightRayUsed = false;
+    @Override public boolean isShot1Used() { return shot1; }
+    @Override public void setShot1Used(boolean v) { shot1 = v; }
+    @Override public boolean isNightBirdsUsed() { return demarcationUsed; }
+    @Override public void setNightBirdsUsed(boolean v) { demarcationUsed = v; }
+    @Override public boolean isShot2Used() { return demarcationUsed; }
+    @Override public void setShot2Used(boolean v) { demarcationUsed = v; }
+    @Override public boolean isDemarcationUsed() { return demarcationUsed; }
+    @Override public void setDemarcationUsed(boolean v) { demarcationUsed = v; }
+    @Override public boolean isShot3Used() { return demarcationUsed; }
+    @Override public void setShot3Used(boolean v) { demarcationUsed = v; }
+    @Override public boolean isMoonKnightRayUsed() { return moonKnightRayUsed; }
+    @Override public void setMoonKnightRayUsed(boolean v) { moonKnightRayUsed = v; }
 
     public final ServerBossEvent bossEvent =
             new ServerBossEvent(
@@ -121,7 +133,7 @@ public class RumiaFriendly extends PathfinderMob {
     public void tick() {
         super.tick();
         if (this.getHealth() / this.getMaxHealth() > 1/6f*5f) {
-            if (!shot1) this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this));
+            if (!shot1) this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this, this, false));
             shot1 = true;
             nightBirdsUsed = false;
             shot2 = false;
@@ -129,7 +141,7 @@ public class RumiaFriendly extends PathfinderMob {
             shot3 = false;
             moonKnightRayUsed = false;
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*4f) {
-            if (!nightBirdsUsed) this.goalSelector.addGoal(1, new SpellCardGoal_NightBirds(this));
+            if (!nightBirdsUsed) this.goalSelector.addGoal(1, new SpellCardGoal_NightBirds(this, this, false));
             shot1 = false;
             nightBirdsUsed = true;
             shot2 = false;
@@ -137,7 +149,7 @@ public class RumiaFriendly extends PathfinderMob {
             shot3 = false;
             moonKnightRayUsed = false;
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*3f) {
-            if (!shot2) this.goalSelector.addGoal(1, new SpellCardGoal_Shot2(this));
+            if (!shot2) this.goalSelector.addGoal(1, new SpellCardGoal_Shot2(this, this, false));
             shot1 = false;
             nightBirdsUsed = false;
             shot2 = true;
@@ -145,7 +157,7 @@ public class RumiaFriendly extends PathfinderMob {
             shot3 = false;
             moonKnightRayUsed = false;
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*2f) {
-            if (!demarcationUsed) this.goalSelector.addGoal(1, new SpellCardGoal_Demarcation(this));
+            if (!demarcationUsed) this.goalSelector.addGoal(1, new SpellCardGoal_Demarcation(this, this, false));
             shot1 = false;
             nightBirdsUsed = false;
             shot2 = false;
@@ -153,7 +165,7 @@ public class RumiaFriendly extends PathfinderMob {
             shot3 = false;
             moonKnightRayUsed = false;
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f) {
-            if (!shot3) this.goalSelector.addGoal(1, new SpellCardGoal_Shot3(this));
+            if (!shot3) this.goalSelector.addGoal(1, new SpellCardGoal_Shot3(this, this, false));
             shot1 = false;
             nightBirdsUsed = false;
             shot2 = false;
@@ -161,7 +173,7 @@ public class RumiaFriendly extends PathfinderMob {
             shot3 = true;
             moonKnightRayUsed = false;
         }else {
-            if (!moonKnightRayUsed) this.goalSelector.addGoal(1, new SpellCardGoal_MoonKnightRay(this));
+            if (!moonKnightRayUsed) this.goalSelector.addGoal(1, new SpellCardGoal_MoonKnightRay(this, this, false));
             shot1 = false;
             nightBirdsUsed = false;
             shot2 = false;

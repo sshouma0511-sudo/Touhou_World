@@ -9,15 +9,17 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
 
 public class SpellCardGoal_Shot3 extends Goal {
-    private final Rumia rumia;
+    private final IRumiaSpellCardUsed user;
     private final PathfinderMob mob;
+    private final boolean takePlayer;
     private int cooldown = 0;
     private int count = 1;
     private int partCount = 1;
 
-    public SpellCardGoal_Shot3(Rumia rumia) {
-        this.rumia = rumia;
-        this.mob = rumia;
+    public SpellCardGoal_Shot3(IRumiaSpellCardUsed user, PathfinderMob mob, boolean takePlayer) {
+        this.user = user;
+        this.mob = mob;
+        this.takePlayer = takePlayer;
     }
 
     @Override
@@ -30,7 +32,7 @@ public class SpellCardGoal_Shot3 extends Goal {
     @Override
     public boolean canUse() {
         LivingEntity tgt = mob.getTarget();
-        return tgt != null && mob.distanceTo(tgt) > 2.0D  && rumia.shot3;
+        return tgt != null && mob.distanceTo(tgt) > 2.0D  && user.isShot3Used();
     }
 
     @Override
@@ -79,7 +81,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                         bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                         bullet.setDeltaMovement(rotatedDir.scale(0.5+0.1*a));
                         bullet.setColor(0x00FFFF);
-                        bullet.takeDamageTouhou(false);
+                        bullet.takeDamageTouhou(!takePlayer);
+                        bullet.takeDamagePlayer(takePlayer);
                         bullet.bulletType("Rumia");
                         bullet.setOwner(mob);
                         bullet.setTemperament("Mu");
@@ -117,7 +120,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
                     bullet.setColor(0x00FFFF);
-                    bullet.takeDamageTouhou(false);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
                     bullet.bulletType("Rumia");
                     bullet.setOwner(mob);
                     bullet.setTemperament("Mu");
@@ -154,7 +158,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
                     bullet.setColor(0xFF0000);
-                    bullet.takeDamageTouhou(false);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
                     bullet.bulletType("Rumia");
                     bullet.setOwner(mob);
                     bullet.setTemperament("Ka");
@@ -191,7 +196,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
                     bullet.setColor(0x00FF00);
-                    bullet.takeDamageTouhou(false);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
                     bullet.bulletType("Rumia");
                     bullet.setOwner(mob);
                     bullet.setTemperament("Moku");
@@ -228,7 +234,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
                     bullet.setColor(0xFFFF00);
-                    bullet.takeDamageTouhou(false);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
                     bullet.bulletType("Rumia");
                     bullet.setOwner(mob);
                     bullet.setTemperament("Kin");
@@ -265,7 +272,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
                     bullet.setColor(0xFF0000);
-                    bullet.takeDamageTouhou(false);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
                     bullet.bulletType("Rumia");
                     bullet.setOwner(mob);
                     bullet.setTemperament("Ka");
@@ -302,7 +310,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                         bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                         bullet.setDeltaMovement(rotatedDir.scale(0.5+0.1*a));
                         bullet.setColor(0x00FF00);
-                        bullet.takeDamageTouhou(false);
+                        bullet.takeDamageTouhou(!takePlayer);
+                        bullet.takeDamagePlayer(takePlayer);
                         bullet.bulletType("Rumia");
                         bullet.setOwner(mob);
                         bullet.setTemperament("Mu");
@@ -340,7 +349,8 @@ public class SpellCardGoal_Shot3 extends Goal {
                         bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                         bullet.setDeltaMovement(rotatedDir.scale(0.5+0.1*a));
                         bullet.setColor(0xFFFF00);
-                        bullet.takeDamageTouhou(false);
+                        bullet.takeDamageTouhou(!takePlayer);
+                        bullet.takeDamagePlayer(takePlayer);
                         bullet.bulletType("Rumia");
                         bullet.setOwner(mob);
                         bullet.setTemperament("Mu");

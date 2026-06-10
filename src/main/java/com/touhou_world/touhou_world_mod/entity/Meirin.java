@@ -2,6 +2,7 @@ package com.touhou_world.touhou_world_mod.entity;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.SpellCardGoal_ResplendentElegance;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.SpellCardGoal_Shot1;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
@@ -96,7 +97,7 @@ public class Meirin extends Monster {
         this.goalSelector.addGoal(0, new ShadowSeekGoal(this, 1.0D));
         // 弾幕を打つ
         //this.goalSelector.addGoal(2, new ShootBulletGoal(this, 2.0D,50.0D, 5, 0xFF0000));
-        this.goalSelector.addGoal(2, new SpellCardGoal_Shot1(this));
+        this.goalSelector.addGoal(2, new SpellCardGoal_ResplendentElegance(this, true));
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, true));

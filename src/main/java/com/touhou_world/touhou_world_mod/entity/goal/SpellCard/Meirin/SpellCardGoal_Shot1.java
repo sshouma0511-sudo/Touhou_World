@@ -8,6 +8,7 @@ import com.touhou_world.touhou_world_mod.entity.bullet.RiceBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -18,15 +19,17 @@ import java.util.Random;
 public class SpellCardGoal_Shot1 extends Goal {
     private final Meirin meirin;
     private final PathfinderMob mob;
+    private final boolean takePlayer;
     private int cooldown = 0;
-    private int count = 0;
+    private int count = 1;
     private int partCount = 1;
 
     private final Random RAND = new Random();
 
-    public SpellCardGoal_Shot1(Meirin meirin) {
+    public SpellCardGoal_Shot1(Meirin meirin, boolean takePlayer) {
         this.meirin = meirin;
         this.mob = meirin;
+        this.takePlayer = takePlayer;
     }
 
     @Override
@@ -67,8 +70,8 @@ public class SpellCardGoal_Shot1 extends Goal {
                     double radius = Math.sqrt(1 - y * y);
                     double theta = goldenAngle * i;
 
-                    double x = Math.cos(theta) * radius + Math.cos(Math.PI / 18 * num);
-                    double z = Math.sin(theta) * radius + Math.sin(Math.PI / 18 * num);
+                    double x = Math.cos(theta + Math.PI / 18 * num) * radius;
+                    double z = Math.sin(theta + Math.PI / 18 * num) * radius;
 
                     Vec3 dir = new Vec3(x, y, z);
 
@@ -84,13 +87,76 @@ public class SpellCardGoal_Shot1 extends Goal {
                     float speed = 0.5F + RAND.nextFloat(0.5F);
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(speed));
-                    bullet.setColor(0x00FFFF);
-                    bullet.takeDamagePlayer(false);
+                    bullet.setColor(0x0000FF);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
                     bullet.setOwner(mob);
                     bullet.setTemperament("Mu");
                     mob.level().addFreshEntity(bullet);
                 }
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
                 cooldown = 1;
+                count++;
+                if (count >= 8) {
+                    partCount = 2;
+                    cooldown = 20;
+                    count = 0;
+                }
+                return;
+            }
+            if (partCount == 2) {
+                int n = 64;
+                double goldenAngle = Math.PI * (3 - Math.sqrt(5));
+                for (int i = 0; i < n; i++) {
+                    double y = 1 - (i / (double) (n - 1)) * 2;
+                    double radius = Math.sqrt(1 - y * y);
+                    double theta = goldenAngle * i;
+
+                    double x = Math.cos(theta) * radius;
+                    double z = Math.sin(theta) * radius;
+
+                    Vec3 dir = new Vec3(x, y, z);
+
+                    Vec3 rotatedDir = dir
+                            .yRot((float) Math.toRadians(-mob.getYRot()))
+                            .xRot((float) Math.toRadians(-mob.getXRot()));
+
+                    AuraBullet bullet = new AuraBullet(
+                            Touhou_World_Entities.AURA_BULLET.get(),
+                            mob.level()
+                    );
+
+                    bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                    bullet.setDeltaMovement(rotatedDir.scale(0.5F));
+                    bullet.setColor(0xFF0000);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
+                    bullet.setOwner(mob);
+                    bullet.setTemperament("Ka");
+                    mob.level().addFreshEntity(bullet);
+                }
+                mob.level().playSound(
+                        null,
+                        mob.blockPosition(),
+                        Touhou_World_Sounds.SHOTBULLET.get(),
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F
+                );
+                cooldown = 1;
+                count++;
+                if (count >= 8) {
+                    partCount = 1;
+                    cooldown = 20;
+                    count = 0;
+                }
                 return;
             }
         }

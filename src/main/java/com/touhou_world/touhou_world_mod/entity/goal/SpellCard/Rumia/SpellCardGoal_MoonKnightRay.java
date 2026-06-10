@@ -1,5 +1,6 @@
 package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia;
 
+import com.touhou_world.touhou_world_mod.entity.IRumiaSpellCardUsed;
 import com.touhou_world.touhou_world_mod.entity.NormalLaser;
 import com.touhou_world.touhou_world_mod.entity.Rumia;
 import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
@@ -12,21 +13,23 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
 
 public class SpellCardGoal_MoonKnightRay extends Goal {
-    private final Rumia rumia;
+    private final IRumiaSpellCardUsed user;
     private final PathfinderMob mob;
+    private final boolean takePlayer;
     private int cooldown = 0;
     private int cooldownL = 0;
 
-    public SpellCardGoal_MoonKnightRay(Rumia rumia) {
-        this.rumia = rumia;
-        this.mob = rumia;
+    public SpellCardGoal_MoonKnightRay(IRumiaSpellCardUsed user, PathfinderMob mob, boolean takePlayer) {
+        this.user = user;
+        this.mob = mob;
+        this.takePlayer = takePlayer;
     }
 
 
     @Override
     public boolean canUse() {
         LivingEntity tgt = mob.getTarget();
-        return tgt != null && mob.distanceTo(tgt) > 2.0D && rumia.moonKnightRayUsed;
+        return tgt != null && mob.distanceTo(tgt) > 2.0D && user.isMoonKnightRayUsed();
     }
 
     @Override
@@ -79,7 +82,8 @@ public class SpellCardGoal_MoonKnightRay extends Goal {
                 bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(1.0));
                 bullet.setColor(0x00FFFF);
-                bullet.takeDamageTouhou(false);
+                bullet.takeDamageTouhou(!takePlayer);
+                bullet.takeDamagePlayer(takePlayer);
                 bullet.bulletType("Rumia");
                 bullet.setOwner(mob);
                 bullet.setTemperament("Getu");
@@ -105,6 +109,8 @@ public class SpellCardGoal_MoonKnightRay extends Goal {
                 leftLaser.setRotation(20.0F, 60);
                 leftLaser.setColor(0x00FFFF);
                 leftLaser.takeDamageTouhou(false);
+                leftLaser.takeDamageTouhou(!takePlayer);
+                leftLaser.takeDamagePlayer(takePlayer);
                 mob.level().addFreshEntity(leftLaser);
 
                 // 右60度
@@ -114,6 +120,8 @@ public class SpellCardGoal_MoonKnightRay extends Goal {
                 leftLaser.setRotation(-20.0F, 60);
                 rightLaser.setColor(0x00FFFF);
                 rightLaser.takeDamageTouhou(false);
+                rightLaser.takeDamageTouhou(!takePlayer);
+                rightLaser.takeDamagePlayer(takePlayer);
                 mob.level().addFreshEntity(rightLaser);
                 cooldownL = 80;
             }
