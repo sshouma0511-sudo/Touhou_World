@@ -19,6 +19,8 @@ public class KnifeBulletRenderer extends EntityRenderer<KnifeBullet> {
 
     private static final ResourceLocation TEXTURE =
             new ResourceLocation("touhou_world", "textures/entity/knife.png");
+    private static final ResourceLocation TEXTURE_B =
+            new ResourceLocation("touhou_world", "textures/entity/knife_blade.png");
 
     public KnifeBulletRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -77,38 +79,38 @@ public class KnifeBulletRenderer extends EntityRenderer<KnifeBullet> {
         vertexconsumer.vertex(matrix, -size, size + size, 0).color(r, g, b, 255)
                 .uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
-
+        VertexConsumer vertexconsumerB = buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_B));
         // ===== 内側（白） =====
-        vertexconsumer.vertex(matrix, -size*com, -size*com + size, offset).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, -size*com, -size*com + size, offset).color(255, 255, 255, 255)
                 .uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, size*com, -size*com + size, offset).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, size*com, -size*com + size, offset).color(255, 255, 255, 255)
                 .uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, size*com, size*com + size, offset).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, size*com, size*com + size, offset).color(255, 255, 255, 255)
                 .uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, -size*com, size*com + size, offset).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, -size*com, size*com + size, offset).color(255, 255, 255, 255)
                 .uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
         // ===== 裏側（白） =====
-        vertexconsumer.vertex(matrix, -size*com, -size*com + size, -offset).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, -size*com, -size*com + size, -offset).color(255, 255, 255, 255)
                 .uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, size*com, -size*com + size, -offset).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, size*com, -size*com + size, -offset).color(255, 255, 255, 255)
                 .uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, size*com, size*com + size, -offset).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, size*com, size*com + size, -offset).color(255, 255, 255, 255)
                 .uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, -size*com, size*com + size, -offset).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, -size*com, size*com + size, -offset).color(255, 255, 255, 255)
                 .uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
@@ -130,19 +132,36 @@ public class KnifeBulletRenderer extends EntityRenderer<KnifeBullet> {
                 .normal(normal, 0, 1, 0).endVertex();
 
         // 内側白
-        vertexconsumer.vertex(matrix, -size*com, size+offset, -size*com).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, -size*com, size+offset, -size*com).color(255, 255, 255, 255)
                 .uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, size*com, size+offset, -size*com).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, size*com, size+offset, -size*com).color(255, 255, 255, 255)
                 .uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, size*com, size+offset, size*com).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, size*com, size+offset, size*com).color(255, 255, 255, 255)
                 .uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
-        vertexconsumer.vertex(matrix, -size*com, size+offset, size*com).color(255, 255, 255, 255)
+        vertexconsumerB.vertex(matrix, -size*com, size+offset, size*com).color(255, 255, 255, 255)
+                .uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
+                .normal(normal, 0, 1, 0).endVertex();
+
+        // ===== 裏側（白） =====
+        vertexconsumerB.vertex(matrix, -size*com, size-offset, -size*com).color(255, 255, 255, 255)
+                .uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
+                .normal(normal, 0, 1, 0).endVertex();
+
+        vertexconsumerB.vertex(matrix, size*com, size-offset, -size*com).color(255, 255, 255, 255)
+                .uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
+                .normal(normal, 0, 1, 0).endVertex();
+
+        vertexconsumerB.vertex(matrix, size*com, size-offset, size*com).color(255, 255, 255, 255)
+                .uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
+                .normal(normal, 0, 1, 0).endVertex();
+
+        vertexconsumerB.vertex(matrix, -size*com, size-offset, size*com).color(255, 255, 255, 255)
                 .uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight)
                 .normal(normal, 0, 1, 0).endVertex();
 
