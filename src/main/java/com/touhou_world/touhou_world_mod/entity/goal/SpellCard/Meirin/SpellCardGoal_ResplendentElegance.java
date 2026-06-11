@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin;
 import com.touhou_world.touhou_world_mod.entity.Meirin;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
+import com.touhou_world.touhou_world_mod.entity.bullet.CrystalBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.RiceBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
@@ -58,8 +59,8 @@ public class SpellCardGoal_ResplendentElegance extends Goal {
         if (target != null) {
             int groups = 48;
             for (int i = 0; i < 6; i++) {
-                double theta1 = (Math.PI * 2 / groups) * (count + i*8);
-                double theta2 = (Math.PI * 2 / groups) * (-count + i*8 -1);
+                double theta1 = (Math.PI * 2 / groups) * (count + i * 3);
+                double theta2 = (Math.PI*2/groups*(-count-1)) + (Math.PI/3*i);
 
                 double x1 = Math.cos(theta1);
                 double z1 = Math.sin(theta1);
@@ -79,12 +80,12 @@ public class SpellCardGoal_ResplendentElegance extends Goal {
                             .yRot((float) Math.toRadians(-mob.getYRot()))
                             .xRot((float) Math.toRadians(-mob.getXRot()));
 
-                    RiceBullet bullet1 = new RiceBullet(
-                            Touhou_World_Entities.RICE_BULLET.get(),
+                    CrystalBullet bullet1 = new CrystalBullet(
+                            Touhou_World_Entities.CRYSTAL_BULLET.get(),
                             mob.level()
                     );
-                    RiceBullet bullet2 = new RiceBullet(
-                            Touhou_World_Entities.RICE_BULLET.get(),
+                    CrystalBullet bullet2 = new CrystalBullet(
+                            Touhou_World_Entities.CRYSTAL_BULLET.get(),
                             mob.level()
                     );
 
@@ -134,8 +135,8 @@ public class SpellCardGoal_ResplendentElegance extends Goal {
                             .yRot((float) Math.toRadians(-mob.getYRot()))
                             .xRot((float) Math.toRadians(-mob.getXRot()));
 
-                    RiceBullet bullet = new RiceBullet(
-                            Touhou_World_Entities.RICE_BULLET.get(),
+                    CrystalBullet bullet = new CrystalBullet(
+                            Touhou_World_Entities.CRYSTAL_BULLET.get(),
                             mob.level()
                     );
 

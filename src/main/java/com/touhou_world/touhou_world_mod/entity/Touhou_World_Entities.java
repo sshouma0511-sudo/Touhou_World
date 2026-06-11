@@ -36,6 +36,8 @@ public class Touhou_World_Entities {
             ENTITIES.register("aura_bullet", () -> EntityType.Builder.<AuraBullet>of(AuraBullet::new, MobCategory.MISC).sized(0.5F, 0.5F).build("aura_bullet"));
     public static final RegistryObject<EntityType<RiceBullet>> RICE_BULLET =
             ENTITIES.register("rice_bullet", () -> EntityType.Builder.<RiceBullet>of(RiceBullet::new, MobCategory.MISC).sized(0.5F, 0.5F).build("rice_bullet"));
+    public static final RegistryObject<EntityType<CrystalBullet>> CRYSTAL_BULLET =
+            ENTITIES.register("crystal_bullet", () -> EntityType.Builder.<CrystalBullet>of(CrystalBullet::new, MobCategory.MISC).sized(0.5F, 0.5F).build("crystal_bullet"));
     public static final RegistryObject<EntityType<KnifeBullet>> KNIFE_BULLET =
             ENTITIES.register("knife_bullet", () -> EntityType.Builder.<KnifeBullet>of(KnifeBullet::new, MobCategory.MISC).sized(1F, 1F).build("knife_bullet"));
     public static final RegistryObject<EntityType<KunaiBullet>> KUNAI_BULLET =
