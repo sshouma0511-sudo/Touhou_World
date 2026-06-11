@@ -4,6 +4,7 @@ package com.touhou_world.touhou_world_mod.entity;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShootBulletGoal;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya.SpellCardGoal_Fifth;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya.SpellCardGoal_Misdirection;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya.SpellCardGoal_Straight;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.SpellCard_PerfectFreeze;
@@ -42,10 +43,10 @@ import java.util.List;
 public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
 
     // ★ 咲夜のスペルカード使用フラグ（2種類のみ）
-    public boolean straightUsed = false;       // SpellCardGoal_Straight
-    public boolean misdirectionUsed = false;   // SpellCardGoal_Misdirection
+    private boolean straightUsed = false;
+    private boolean misdirectionUsed = false;
+    private boolean fifthUsed = false;
 
-    // ★ Getter / Setter（Rumia と同じ形式）
     @Override
     public boolean isStraightUsed() {
         return straightUsed;
@@ -65,6 +66,17 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
     public void setMisdirectionUsed(boolean v) {
         misdirectionUsed = v;
     }
+
+    @Override
+    public boolean isFifthUsed() {
+        return fifthUsed;
+    }
+
+    @Override
+    public void setFifthUsed(boolean v) {
+        fifthUsed = v;
+    }
+
 
     public boolean knife = true;
 
@@ -213,7 +225,6 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
     public void tick() {
         super.tick();
 
-        // ★ 修正：HPバーの名前は「咲夜」のみ（HP数値は表示しない）
         Component bossBarBase = Component.translatable("entity.touhou_world.sakuya");
 
         float hp = this.getHealth();
@@ -224,84 +235,85 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
         // ============================================================
         if (hp / max > 5f / 6f) {
 
-            if (!straightUsed) { // ← 修正：咲夜用フラグ
-                this.goalSelector.addGoal(1, new SpellCardGoal_Straight(this)); // ← 修正
-                straightUsed = true;
-                misdirectionUsed = false;
+            if (!this.isStraightUsed()) {
+
+                // 古いスペルカードを削除
+                this.goalSelector.removeGoal(new SpellCardGoal_Misdirection(this));
+                this.goalSelector.removeGoal(new SpellCardGoal_Fifth(this));
+
+                // Straight を追加
+                this.goalSelector.addGoal(1, new SpellCardGoal_Straight(this));
+
+                this.setStraightUsed(true);
+                this.setMisdirectionUsed(false);
+                this.setFifthUsed(false);
             }
 
             bossEvent.setProgress((hp - max * 5f / 6f) / (max / 6f));
-            bossEvent.setName(Component.literal("").append("5 ").append(bossBarBase)); // ← 修正
+            bossEvent.setName(Component.literal("").append("5 ").append(bossBarBase));
+        }
 
-            // ============================================================
-            // ★ HP 4/6 以上 → Misdirection
-            // ============================================================
-        } else if (hp / max > 4f / 6f) {
+        // ============================================================
+        // ★ HP 4/6 以上 → Misdirection
+        // ============================================================
+        else if (hp / max > 4f / 6f) {
 
-            if (!misdirectionUsed) {
-                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this)); // ← 修正
-                straightUsed = false;
-                misdirectionUsed = true;
+            if (!this.isMisdirectionUsed()) {
+
+                this.goalSelector.removeGoal(new SpellCardGoal_Straight(this));
+                this.goalSelector.removeGoal(new SpellCardGoal_Fifth(this));
+
+                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this));
+
+                this.setStraightUsed(false);
+                this.setMisdirectionUsed(true);
+                this.setFifthUsed(false);
             }
 
             bossEvent.setProgress((hp - max * 4f / 6f) / (max / 6f));
-            bossEvent.setName(Component.literal("").append("4 ").append(bossBarBase)); // ← 修正
+            bossEvent.setName(Component.literal("").append("4 ").append(bossBarBase));
+        }
 
-            // ============================================================
-            // ★ HP 3/6 以上 → Misdirection
-            // ============================================================
-        } else if (hp / max > 3f / 6f) {
+        // ============================================================
+        // ★ HP 3/6 以上 → Fifth（今回の複合スペル）
+        // ============================================================
+        else if (hp / max > 3f / 6f) {
 
-            if (!misdirectionUsed) {
-                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this)); // ← 修正
-                straightUsed = false;
-                misdirectionUsed = true;
+            if (!this.isFifthUsed()) {
+
+                this.goalSelector.removeGoal(new SpellCardGoal_Straight(this));
+                this.goalSelector.removeGoal(new SpellCardGoal_Misdirection(this));
+
+                this.goalSelector.addGoal(1, new SpellCardGoal_Fifth(this));
+
+                this.setStraightUsed(false);
+                this.setMisdirectionUsed(false);
+                this.setFifthUsed(true);
             }
 
             bossEvent.setProgress((hp - max * 3f / 6f) / (max / 6f));
-            bossEvent.setName(Component.literal("").append("3 ").append(bossBarBase)); // ← 修正
+            bossEvent.setName(Component.literal("").append("3 ").append(bossBarBase));
+        }
 
-            // ============================================================
-            // ★ HP 2/6 以上 → Misdirection
-            // ============================================================
-        } else if (hp / max > 2f / 6f) {
+        // ============================================================
+        // ★ HP 2/6 以下 → Misdirection（仮）
+        // ============================================================
+        else {
 
-            if (!misdirectionUsed) {
-                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this)); // ← 修正
-                straightUsed = false;
-                misdirectionUsed = true;
-            }
+            if (!this.isMisdirectionUsed()) {
 
-            bossEvent.setProgress((hp - max * 2f / 6f) / (max / 6f));
-            bossEvent.setName(Component.literal("").append("2 ").append(bossBarBase)); // ← 修正
+                this.goalSelector.removeGoal(new SpellCardGoal_Straight(this));
+                this.goalSelector.removeGoal(new SpellCardGoal_Fifth(this));
 
-            // ============================================================
-            // ★ HP 1/6 以上 → Misdirection
-            // ============================================================
-        } else if (hp / max > 1f / 6f) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this));
 
-            if (!misdirectionUsed) {
-                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this)); // ← 修正
-                straightUsed = false;
-                misdirectionUsed = true;
-            }
-
-            bossEvent.setProgress((hp - max * 1f / 6f) / (max / 6f));
-            bossEvent.setName(Component.literal("").append("1 ").append(bossBarBase)); // ← 修正
-
-            // ============================================================
-            // ★ HP 1/6 以下 → Misdirection（ラスト）
-            // ============================================================
-        } else {
-
-            if (!misdirectionUsed) {
-                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this)); // ← 修正
-                straightUsed = false;
-                misdirectionUsed = true;
+                this.setStraightUsed(false);
+                this.setMisdirectionUsed(true);
+                this.setFifthUsed(false);
             }
 
             bossEvent.setProgress(hp / (max / 6f));
-            bossEvent.setName(Component.literal("").append("0 ").append(bossBarBase)); // ← 修正
+            bossEvent.setName(Component.literal("").append("2 ").append(bossBarBase));
         }
     }
 }
