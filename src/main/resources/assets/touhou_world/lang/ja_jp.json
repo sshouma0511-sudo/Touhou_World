@@ -160,9 +160,17 @@
   "setting.touhou_world.open_spell_card_information": "スペルカード情報を開く",
   "setting.touhou_world.open_touhou_world_setting": "東方ワールド設定を開く",
 
-  "spell_card.touhou_world.night_birds": "ナイトバード",
-  "spell_card.touhou_world.demarcation": "ディマーケーション",
-  "spell_card.touhou_world.moon_knight_ray": "ムーンナイトレイ",
+
+
+  "spell_card.touhou_world.night_birds": "夜符「ナイトバード」",
+  "spell_card.touhou_world.demarcation": "闇符「ディマーケーション」",
+  "spell_card.touhou_world.moon_knight_ray": "月符「ムーンナイトレイ」",
+
+  "spell_card.touhou_world.resplendent_elegance": "華符「芳華絢爛」",
+  "spell_card.touhou_world.chime_of_the_rainbowb_beeze": "虹符「彩虹の風鈴」",
+  "spell_card.touhou_world.prismatic_cyclone": "彩符「極彩颱風」",
+
+
 
   "saying.touhou_world.rumia.1": "私は闇を操るけど、自分自身も闇で見えなくなっちゃうんだよね～",
   "saying.touhou_world.rumia.2": "最近、外来人が少ないからお腹空いちゃった",

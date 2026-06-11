@@ -1,5 +1,6 @@
 package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin;
 
+import com.touhou_world.touhou_world_mod.entity.IMeirinSpellCardUsed;
 import com.touhou_world.touhou_world_mod.entity.Meirin;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
@@ -16,16 +17,16 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Random;
 
 public class SpellCardGoal_ResplendentElegance extends Goal {
-    private final Meirin meirin;
+    private final IMeirinSpellCardUsed user;
     private final PathfinderMob mob;
     private final boolean takePlayer;
     private int cooldown = 20;
     private int count = 1;
     private int partCount = 1;
 
-    public SpellCardGoal_ResplendentElegance(Meirin meirin, boolean takePlayer) {
-        this.meirin = meirin;
-        this.mob = meirin;
+    public SpellCardGoal_ResplendentElegance(IMeirinSpellCardUsed user, PathfinderMob mob, boolean takePlayer) {
+        this.user = user;
+        this.mob = mob;
         this.takePlayer = takePlayer;
     }
 
@@ -39,7 +40,7 @@ public class SpellCardGoal_ResplendentElegance extends Goal {
     @Override
     public boolean canUse() {
         LivingEntity tgt = mob.getTarget();
-        return tgt != null && mob.distanceTo(tgt) > 2.0D  && meirin.shot1;
+        return tgt != null && mob.distanceTo(tgt) > 2.0D  && user.isResplendentEleganceUsed();
     }
 
     @Override

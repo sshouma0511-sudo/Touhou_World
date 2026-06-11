@@ -2,10 +2,11 @@ package com.touhou_world.touhou_world_mod.entity;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.SpellCardGoal_ResplendentElegance;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.*;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.SpellCardGoal_Shot1;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.SpellCardGoal_Shot2;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_Shot3;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -35,8 +36,28 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Meirin extends Monster {
-    public boolean shot1 = true;
+public class Meirin extends Monster implements IMeirinSpellCardUsed{
+    public boolean shot1 = false;
+    public boolean resplendentElegance = false;
+    public boolean shot2 = false;
+    public boolean chimeOfTheRainbowBreeze = false;
+    public boolean shot3 = false;
+    public boolean shot4 = false;
+    public boolean prismaticCyclone = false;
+    @Override public boolean isShot1Used() { return shot1; }
+    @Override public void setShot1Used(boolean v) { shot1 = v; }
+    @Override public boolean isResplendentEleganceUsed() { return resplendentElegance; }
+    @Override public void setResplendentEleganceUsed(boolean v) { resplendentElegance = v; }
+    @Override public boolean isShot2Used() { return shot2; }
+    @Override public void setShot2Used(boolean v) { shot2 = v; }
+    @Override public boolean isChimeOfTheRainbowBreezeUsed() { return chimeOfTheRainbowBreeze; }
+    @Override public void setChimeOfTheRainbowBreezeUsed(boolean v) { chimeOfTheRainbowBreeze = v; }
+    @Override public boolean isShot3Used() { return shot3; }
+    @Override public void setShot3Used(boolean v) { shot3 = v; }
+    @Override public boolean isShot4Used() { return shot4; }
+    @Override public void setShot4Used(boolean v) { shot4 = v; }
+    @Override public boolean isPrismaticCycloneUsed() { return prismaticCyclone; }
+    @Override public void setPrismaticCycloneUsed(boolean v) { prismaticCyclone = v; }
 
     public final ServerBossEvent bossEvent =
             new ServerBossEvent(
@@ -98,7 +119,6 @@ public class Meirin extends Monster {
         this.goalSelector.addGoal(0, new ShadowSeekGoal(this, 1.0D));
         // 弾幕を打つ
         //this.goalSelector.addGoal(2, new ShootBulletGoal(this, 2.0D,50.0D, 5, 0xFF0000));
-        this.goalSelector.addGoal(2, new SpellCardGoal_Shot2(this, true));
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, true));
@@ -111,6 +131,100 @@ public class Meirin extends Monster {
     @Override
     public void tick() {
         super.tick();
+        Component bossBarBase = Component.literal("").append(Component.translatable("entity.touhou_world.meirin")).append(" ").append(String.valueOf((int)this.getHealth())).append("/").append(String.valueOf((int)this.getMaxHealth()));
+
+        if (this.getHealth() / this.getMaxHealth() > 1/7f*6f) {
+            if (!shot1) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this, this, true));
+                shot1 = true;
+                resplendentElegance = false;
+                shot2 = false;
+                chimeOfTheRainbowBreeze = false;
+                shot3 = false;
+                shot4 = false;
+                prismaticCyclone = false;
+            }
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*6) / (this.getMaxHealth()/7));
+            bossEvent.setName(Component.literal("").append("6 ").append(bossBarBase));
+        }else if (this.getHealth() / this.getMaxHealth() > 1/7f*5f) {
+            if (!resplendentElegance) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_ResplendentElegance(this, this, true));
+                shot1 = false;
+                resplendentElegance = true;
+                shot2 = false;
+                chimeOfTheRainbowBreeze = false;
+                shot3 = false;
+                shot4 = false;
+                prismaticCyclone = false;
+            }
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*5) / (this.getMaxHealth()/7));
+            bossEvent.setName(Component.literal("").append("5 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.resplendent_elegance")));
+        }else if (this.getHealth() / this.getMaxHealth() > 1/7f*4f) {
+            if (!shot2) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Shot2(this, this, true));
+                shot1 = false;
+                resplendentElegance = false;
+                shot2 = true;
+                chimeOfTheRainbowBreeze = false;
+                shot3 = false;
+                shot4 = false;
+                prismaticCyclone = false;
+            }
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*4) / (this.getMaxHealth()/7));
+            bossEvent.setName(Component.literal("").append("4 ").append(bossBarBase));
+        }else if (this.getHealth() / this.getMaxHealth() > 1/7f*3f) {
+            if (!chimeOfTheRainbowBreeze) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_ChimeOfTheRainbowBreeze(this, this, true));
+                shot1 = false;
+                resplendentElegance = false;
+                shot2 = false;
+                chimeOfTheRainbowBreeze = true;
+                shot3 = false;
+                shot4 = false;
+                prismaticCyclone = false;
+            }
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*3) / (this.getMaxHealth()/7));
+            bossEvent.setName(Component.literal("").append("3 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.chime_of_the_rainbowb_beeze")));
+        }else if (this.getHealth() / this.getMaxHealth() > 1/7f*2) {
+            if (!shot3) {
+                this.goalSelector.addGoal(1, new com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.SpellCardGoal_Shot3(this, this, true));
+                shot1 = false;
+                resplendentElegance = false;
+                shot2 = false;
+                chimeOfTheRainbowBreeze = false;
+                shot3 = true;
+                shot4 = false;
+                prismaticCyclone = false;
+            }
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*2) / (this.getMaxHealth()/7));
+            bossEvent.setName(Component.literal("").append("2 ").append(bossBarBase));
+        }else if (this.getHealth() / this.getMaxHealth() > 1/7f) {
+            if (!shot4) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Shot4(this, this, true));
+                shot1 = false;
+                resplendentElegance = false;
+                shot2 = false;
+                chimeOfTheRainbowBreeze = false;
+                shot3 = false;
+                shot4 = true;
+                prismaticCyclone = false;
+            }
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*1) / (this.getMaxHealth()/7));
+            bossEvent.setName(Component.literal("").append("1 ").append(bossBarBase));
+        }else {
+            if (!prismaticCyclone) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_PrismaticCyclone(this, this, true));
+                shot1 = false;
+                resplendentElegance = false;
+                shot2 = false;
+                chimeOfTheRainbowBreeze = false;
+                shot3 = false;
+                shot4 = false;
+                prismaticCyclone = true;
+            }
+            bossEvent.setProgress(this.getHealth() / (this.getMaxHealth()/7));
+            bossEvent.setName(Component.literal("").append("0 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.prismatic_cyclone")));
+        }
     }
 
     @Override
@@ -119,7 +233,7 @@ public class Meirin extends Monster {
 
         //bossEvent.setOverlay(BossEvent.BossBarOverlay.NOTCHED_6);
 
-        bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
+        //bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 
 
         if (!this.level().isClientSide) {
@@ -189,7 +303,7 @@ public class Meirin extends Monster {
     public void onAddedToWorld() {
         super.onAddedToWorld();
 
-        int[] temper = {1, 0, 1, 0, 0, -1, 0};
+        int[] temper = {1, 1, 0, 0, 0, 0, -1};
         if (!this.level().isClientSide) {
             this.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
                 for (int i = 0; i < 7; i++) {
