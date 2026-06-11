@@ -3,6 +3,8 @@ package com.touhou_world.touhou_world_mod.entity;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShootBulletGoal;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya.SpellCardGoal_Misdirection;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya.SpellCardGoal_Straight;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.SpellCard_PerfectFreeze;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
@@ -37,7 +39,34 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Sakuya extends Monster {
+public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
+
+    private int doingNothing = 0;
+
+    // ★ 咲夜のスペルカード使用フラグ（2種類のみ）
+    public boolean straightUsed = false;       // SpellCardGoal_Straight
+    public boolean misdirectionUsed = false;   // SpellCardGoal_Misdirection
+
+    // ★ Getter / Setter（Rumia と同じ形式）
+    @Override
+    public boolean isStraightUsed() {
+        return straightUsed;
+    }
+
+    @Override
+    public void setStraightUsed(boolean v) {
+        straightUsed = v;
+    }
+
+    @Override
+    public boolean isMisdirectionUsed() {
+        return misdirectionUsed;
+    }
+
+    @Override
+    public void setMisdirectionUsed(boolean v) {
+        misdirectionUsed = v;
+    }
 
     public boolean knife = true;
 
@@ -68,6 +97,7 @@ public class Sakuya extends Monster {
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
         return false; // 常にデスポーンしない
     }
+
     @Override
     public boolean isPersistenceRequired() {
         return true;
@@ -90,6 +120,7 @@ public class Sakuya extends Monster {
         // 飛行用ナビゲーション
         return new FlyingPathNavigation(this, level);
     }
+
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
@@ -177,6 +208,131 @@ public class Sakuya extends Monster {
                     cap.setTemperament(i, temper[i]);
                 }
             });
+        }
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+
+        // ★ 修正：HPバーの名前は「咲夜」のみ（HP数値は表示しない）
+        Component bossBarBase = Component.translatable("entity.touhou_world.sakuya");
+
+        float hp = this.getHealth();
+        float max = this.getMaxHealth();
+
+        // ============================================================
+        // ★ HP 5/6 以上 → Straight
+        // ============================================================
+        if (hp / max > 5f / 6f) {
+
+            if (!straightUsed) { // ← 修正：咲夜用フラグ
+                this.goalSelector.addGoal(1, new SpellCardGoal_Straight(this)); // ← 修正
+                straightUsed = true;
+                misdirectionUsed = false;
+            }
+
+            bossEvent.setProgress((hp - max * 5f / 6f) / (max / 6f));
+            bossEvent.setName(Component.literal("").append("5 ").append(bossBarBase)); // ← 修正
+
+            // ============================================================
+            // ★ HP 4/6 以上 → Misdirection
+            // ============================================================
+        } else if (hp / max > 4f / 6f) {
+
+            if (!misdirectionUsed) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this)); // ← 修正
+                straightUsed = false;
+                misdirectionUsed = true;
+            }
+
+            bossEvent.setProgress((hp - max * 4f / 6f) / (max / 6f));
+            bossEvent.setName(Component.literal("").append("4 ").append(bossBarBase)); // ← 修正
+
+            // ============================================================
+            // ★ HP 3/6 以上 → Misdirection
+            // ============================================================
+        } else if (hp / max > 3f / 6f) {
+
+            if (!misdirectionUsed) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this)); // ← 修正
+                straightUsed = false;
+                misdirectionUsed = true;
+            }
+
+            bossEvent.setProgress((hp - max * 3f / 6f) / (max / 6f));
+            bossEvent.setName(Component.literal("").append("3 ").append(bossBarBase)); // ← 修正
+
+            // ============================================================
+            // ★ HP 2/6 以上 → Misdirection
+            // ============================================================
+        } else if (hp / max > 2f / 6f) {
+
+            if (!misdirectionUsed) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this)); // ← 修正
+                straightUsed = false;
+                misdirectionUsed = true;
+            }
+
+            bossEvent.setProgress((hp - max * 2f / 6f) / (max / 6f));
+            bossEvent.setName(Component.literal("").append("2 ").append(bossBarBase)); // ← 修正
+
+            // ============================================================
+            // ★ HP 1/6 以上 → Misdirection
+            // ============================================================
+        } else if (hp / max > 1f / 6f) {
+
+            if (!misdirectionUsed) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this)); // ← 修正
+                straightUsed = false;
+                misdirectionUsed = true;
+            }
+
+            bossEvent.setProgress((hp - max * 1f / 6f) / (max / 6f));
+            bossEvent.setName(Component.literal("").append("1 ").append(bossBarBase)); // ← 修正
+
+            // ============================================================
+            // ★ HP 1/6 以下 → Misdirection（ラスト）
+            // ============================================================
+        } else {
+
+            if (!misdirectionUsed) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this)); // ← 修正
+                straightUsed = false;
+                misdirectionUsed = true;
+            }
+
+            bossEvent.setProgress(hp / (max / 6f));
+            bossEvent.setName(Component.literal("").append("0 ").append(bossBarBase)); // ← 修正
+        }
+
+        // ============================================================
+        // ★ HP満タン → カウントダウン → 消滅
+        // ============================================================
+        if (hp == max) {
+
+            if (doingNothing >= 90 * 20) {
+                this.discard();
+                for (ServerPlayer p : new ArrayList<>(bossEvent.getPlayers())) {
+                    bossEvent.removePlayer(p);
+                }
+            }
+
+            if (doingNothing >= 60 * 20) {
+                bossEvent.setName(
+                        Component.literal("")
+                                .append("5 ") // ← 修正：Rumia と同じ
+                                .append(bossBarBase)
+                                .append(" ")
+                                .append(String.valueOf(90 - doingNothing / 20))
+                                .append("s")
+                );
+            }
+
+            doingNothing++;
+
+        } else {
+            doingNothing = 0;
         }
     }
 }
