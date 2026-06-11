@@ -134,73 +134,73 @@ public class Rumia extends Monster implements IRumiaSpellCardUsed{
         if (this.getHealth() / this.getMaxHealth() > 1/6f*5f) {
             if (!shot1) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this, this, true));
-                shot1 = true;
-                nightBirdsUsed = false;
-                shot2 = false;
-                demarcationUsed = false;
-                shot3 = false;
-                moonKnightRayUsed = false;
             }
+            shot1 = true;
+            nightBirdsUsed = false;
+            shot2 = false;
+            demarcationUsed = false;
+            shot3 = false;
+            moonKnightRayUsed = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*5) / (this.getMaxHealth()/6));
             bossEvent.setName(Component.literal("").append("5 ").append(bossBarBase));
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*4f) {
             if (!nightBirdsUsed) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_NightBirds(this, this, true));
-                shot1 = false;
-                nightBirdsUsed = true;
-                shot2 = false;
-                demarcationUsed = false;
-                shot3 = false;
-                moonKnightRayUsed = false;
             }
+            shot1 = false;
+            nightBirdsUsed = true;
+            shot2 = false;
+            demarcationUsed = false;
+            shot3 = false;
+            moonKnightRayUsed = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*4) / (this.getMaxHealth()/6));
             bossEvent.setName(Component.literal("").append("4 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.night_birds")));
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*3f) {
             if (!shot2) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_Shot2(this, this, true));
-                shot1 = false;
-                nightBirdsUsed = false;
-                shot2 = true;
-                demarcationUsed = false;
-                shot3 = false;
-                moonKnightRayUsed = false;
             }
+            shot1 = false;
+            nightBirdsUsed = false;
+            shot2 = true;
+            demarcationUsed = false;
+            shot3 = false;
+            moonKnightRayUsed = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*3) / (this.getMaxHealth()/6));
             bossEvent.setName(Component.literal("").append("3 ").append(bossBarBase));
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*2f) {
             if (!demarcationUsed) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_Demarcation(this, this, true));
-                shot1 = false;
-                nightBirdsUsed = false;
-                shot2 = false;
-                demarcationUsed = true;
-                shot3 = false;
-                moonKnightRayUsed = false;
             }
+            shot1 = false;
+            nightBirdsUsed = false;
+            shot2 = false;
+            demarcationUsed = true;
+            shot3 = false;
+            moonKnightRayUsed = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*2) / (this.getMaxHealth()/6));
             bossEvent.setName(Component.literal("").append("2 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.demarcation")));
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f) {
             if (!shot3) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_Shot3(this, this, true));
-                shot1 = false;
-                nightBirdsUsed = false;
-                shot2 = false;
-                demarcationUsed = false;
-                shot3 = true;
-                moonKnightRayUsed = false;
             }
+            shot1 = false;
+            nightBirdsUsed = false;
+            shot2 = false;
+            demarcationUsed = false;
+            shot3 = true;
+            moonKnightRayUsed = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*1) / (this.getMaxHealth()/6));
             bossEvent.setName(Component.literal("").append("1 ").append(bossBarBase));
         }else {
             if (!moonKnightRayUsed) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_MoonKnightRay(this, this, true));
-                shot1 = false;
-                nightBirdsUsed = false;
-                shot2 = false;
-                demarcationUsed = false;
-                shot3 = false;
-                moonKnightRayUsed = true;
             }
+            shot1 = false;
+            nightBirdsUsed = false;
+            shot2 = false;
+            demarcationUsed = false;
+            shot3 = false;
+            moonKnightRayUsed = true;
             bossEvent.setProgress(this.getHealth() / (this.getMaxHealth()/6));
             bossEvent.setName(Component.literal("").append("0 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.moon_knight_ray")));
         }

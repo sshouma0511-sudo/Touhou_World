@@ -3,10 +3,6 @@ package com.touhou_world.touhou_world_mod.entity;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.*;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.SpellCardGoal_Shot1;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.SpellCardGoal_Shot2;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_Shot3;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -136,92 +132,92 @@ public class Meirin extends Monster implements IMeirinSpellCardUsed{
         if (this.getHealth() / this.getMaxHealth() > 1/7f*6f) {
             if (!shot1) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this, this, true));
-                shot1 = true;
-                resplendentElegance = false;
-                shot2 = false;
-                chimeOfTheRainbowBreeze = false;
-                shot3 = false;
-                shot4 = false;
-                prismaticCyclone = false;
             }
+            shot1 = true;
+            resplendentElegance = false;
+            shot2 = false;
+            chimeOfTheRainbowBreeze = false;
+            shot3 = false;
+            shot4 = false;
+            prismaticCyclone = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*6) / (this.getMaxHealth()/7));
             bossEvent.setName(Component.literal("").append("6 ").append(bossBarBase));
         }else if (this.getHealth() / this.getMaxHealth() > 1/7f*5f) {
             if (!resplendentElegance) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_ResplendentElegance(this, this, true));
-                shot1 = false;
-                resplendentElegance = true;
-                shot2 = false;
-                chimeOfTheRainbowBreeze = false;
-                shot3 = false;
-                shot4 = false;
-                prismaticCyclone = false;
             }
+            shot1 = false;
+            resplendentElegance = true;
+            shot2 = false;
+            chimeOfTheRainbowBreeze = false;
+            shot3 = false;
+            shot4 = false;
+            prismaticCyclone = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*5) / (this.getMaxHealth()/7));
             bossEvent.setName(Component.literal("").append("5 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.resplendent_elegance")));
         }else if (this.getHealth() / this.getMaxHealth() > 1/7f*4f) {
             if (!shot2) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_Shot2(this, this, true));
-                shot1 = false;
-                resplendentElegance = false;
-                shot2 = true;
-                chimeOfTheRainbowBreeze = false;
-                shot3 = false;
-                shot4 = false;
-                prismaticCyclone = false;
             }
+            shot1 = false;
+            resplendentElegance = false;
+            shot2 = true;
+            chimeOfTheRainbowBreeze = false;
+            shot3 = false;
+            shot4 = false;
+            prismaticCyclone = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*4) / (this.getMaxHealth()/7));
             bossEvent.setName(Component.literal("").append("4 ").append(bossBarBase));
         }else if (this.getHealth() / this.getMaxHealth() > 1/7f*3f) {
             if (!chimeOfTheRainbowBreeze) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_ChimeOfTheRainbowBreeze(this, this, true));
-                shot1 = false;
-                resplendentElegance = false;
-                shot2 = false;
-                chimeOfTheRainbowBreeze = true;
-                shot3 = false;
-                shot4 = false;
-                prismaticCyclone = false;
             }
+            shot1 = false;
+            resplendentElegance = false;
+            shot2 = false;
+            chimeOfTheRainbowBreeze = true;
+            shot3 = false;
+            shot4 = false;
+            prismaticCyclone = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*3) / (this.getMaxHealth()/7));
             bossEvent.setName(Component.literal("").append("3 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.chime_of_the_rainbowb_beeze")));
         }else if (this.getHealth() / this.getMaxHealth() > 1/7f*2) {
             if (!shot3) {
                 this.goalSelector.addGoal(1, new com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.SpellCardGoal_Shot3(this, this, true));
-                shot1 = false;
-                resplendentElegance = false;
-                shot2 = false;
-                chimeOfTheRainbowBreeze = false;
-                shot3 = true;
-                shot4 = false;
-                prismaticCyclone = false;
             }
+            shot1 = false;
+            resplendentElegance = false;
+            shot2 = false;
+            chimeOfTheRainbowBreeze = false;
+            shot3 = true;
+            shot4 = false;
+            prismaticCyclone = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*2) / (this.getMaxHealth()/7));
             bossEvent.setName(Component.literal("").append("2 ").append(bossBarBase));
         }else if (this.getHealth() / this.getMaxHealth() > 1/7f) {
             if (!shot4) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_Shot4(this, this, true));
-                shot1 = false;
-                resplendentElegance = false;
-                shot2 = false;
-                chimeOfTheRainbowBreeze = false;
-                shot3 = false;
-                shot4 = true;
-                prismaticCyclone = false;
             }
+            shot1 = false;
+            resplendentElegance = false;
+            shot2 = false;
+            chimeOfTheRainbowBreeze = false;
+            shot3 = false;
+            shot4 = true;
+            prismaticCyclone = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*1) / (this.getMaxHealth()/7));
             bossEvent.setName(Component.literal("").append("1 ").append(bossBarBase));
         }else {
             if (!prismaticCyclone) {
                 this.goalSelector.addGoal(1, new SpellCardGoal_PrismaticCyclone(this, this, true));
-                shot1 = false;
-                resplendentElegance = false;
-                shot2 = false;
-                chimeOfTheRainbowBreeze = false;
-                shot3 = false;
-                shot4 = false;
-                prismaticCyclone = true;
             }
+            shot1 = false;
+            resplendentElegance = false;
+            shot2 = false;
+            chimeOfTheRainbowBreeze = false;
+            shot3 = false;
+            shot4 = false;
+            prismaticCyclone = true;
             bossEvent.setProgress(this.getHealth() / (this.getMaxHealth()/7));
             bossEvent.setName(Component.literal("").append("0 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.prismatic_cyclone")));
         }
