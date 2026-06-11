@@ -67,7 +67,7 @@ public class SpellCardGoal_Straight extends Goal {
 
             double baseYaw = mob.getYRot();
 
-            for (int a = 0; a < 7; a++) {
+            for (int a = 0; a < 2; a++) {
                 for (int yi = 0; yi < yawCount; yi++) {
                     for (int pi = 0; pi < pitchCount; pi++) {
 
@@ -102,8 +102,9 @@ public class SpellCardGoal_Straight extends Goal {
                 }
             }
 
-            cooldown = 30;
+
             count = 2;
+            cooldown = 30;
             return;
         }
 
@@ -112,7 +113,7 @@ public class SpellCardGoal_Straight extends Goal {
         // ============================
         if (count == 2) {
 
-            for (int dirIndex = 0; dirIndex < 10; dirIndex++) {
+            for (int dirIndex = 0; dirIndex < 11; dirIndex++) {
 
                 double baseAngle = dirIndex * 18.0;
                 double[] offsets = {-1.5, -0.75, 0, 0.75, 1.5};
