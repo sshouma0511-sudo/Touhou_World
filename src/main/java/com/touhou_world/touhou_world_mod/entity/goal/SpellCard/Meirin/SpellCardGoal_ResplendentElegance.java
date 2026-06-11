@@ -58,59 +58,53 @@ public class SpellCardGoal_ResplendentElegance extends Goal {
         if (target != null) {
             int groups = 48;
             for (int i = 0; i < 6; i++) {
-                for (int j = 0; j < 7; j++) {
-                    double theta = (Math.PI * 2 / groups) * (count + i*8);
+                double theta1 = (Math.PI * 2 / groups) * (count + i*8);
+                double theta2 = (Math.PI * 2 / groups) * (-count + i*8 -1);
 
-                    double x = Math.cos(theta);
-                    double z = Math.sin(theta);
-                    double y = 2 - j*0.5;
-                    Vec3 dir = new Vec3(x, y, z);
+                double x1 = Math.cos(theta1);
+                double z1 = Math.sin(theta1);
+                double x2 = Math.cos(theta2);
+                double z2 = Math.sin(theta2);
 
-                    Vec3 rotatedDir = dir
+                for (int m = -1; m < 2; m++) {
+                    double y = Math.sin(Math.PI * 2 / groups *count*m);
+
+                    Vec3 dir1 = new Vec3(x1, y, z1);
+                    Vec3 dir2 = new Vec3(x2, y, z2);
+
+                    Vec3 rotatedDir1 = dir1
+                            .yRot((float) Math.toRadians(-mob.getYRot()))
+                            .xRot((float) Math.toRadians(-mob.getXRot()));
+                    Vec3 rotatedDir2 = dir2
                             .yRot((float) Math.toRadians(-mob.getYRot()))
                             .xRot((float) Math.toRadians(-mob.getXRot()));
 
-                    RiceBullet bullet = new RiceBullet(
+                    RiceBullet bullet1 = new RiceBullet(
+                            Touhou_World_Entities.RICE_BULLET.get(),
+                            mob.level()
+                    );
+                    RiceBullet bullet2 = new RiceBullet(
                             Touhou_World_Entities.RICE_BULLET.get(),
                             mob.level()
                     );
 
-                    bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
-                    bullet.setDeltaMovement(rotatedDir.scale(1.0F));
-                    bullet.setColor(0xFFFF00);
-                    bullet.takeDamageTouhou(!takePlayer);
-                    bullet.takeDamagePlayer(takePlayer);
-                    bullet.setOwner(mob);
-                    bullet.setTemperament("Kin");
-                    mob.level().addFreshEntity(bullet);
-                }
-            }
-            for (int i = 0; i < 6; i++) {
-                for (int j = 0; j < 7; j++) {
-                    double theta = (Math.PI * 2 / groups) * (-count - i*8 -1);
+                    bullet1.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                    bullet1.setDeltaMovement(rotatedDir1.scale(1.0F));
+                    bullet1.setColor(0xFFFF00);
+                    bullet1.takeDamageTouhou(!takePlayer);
+                    bullet1.takeDamagePlayer(takePlayer);
+                    bullet1.setOwner(mob);
+                    bullet1.setTemperament("Kin");
+                    mob.level().addFreshEntity(bullet1);
 
-                    double x = Math.cos(theta);
-                    double z = Math.sin(theta);
-                    double y = 2 - j*0.5;
-                    Vec3 dir = new Vec3(x, y, z);
-
-                    Vec3 rotatedDir = dir
-                            .yRot((float) Math.toRadians(-mob.getYRot()))
-                            .xRot((float) Math.toRadians(-mob.getXRot()));
-
-                    RiceBullet bullet = new RiceBullet(
-                            Touhou_World_Entities.RICE_BULLET.get(),
-                            mob.level()
-                    );
-
-                    bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
-                    bullet.setDeltaMovement(rotatedDir.scale(1.0F));
-                    bullet.setColor(0xFFFF00);
-                    bullet.takeDamageTouhou(!takePlayer);
-                    bullet.takeDamagePlayer(takePlayer);
-                    bullet.setOwner(mob);
-                    bullet.setTemperament("Kin");
-                    mob.level().addFreshEntity(bullet);
+                    bullet2.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                    bullet2.setDeltaMovement(rotatedDir2.scale(1.0F));
+                    bullet2.setColor(0xFFFF00);
+                    bullet2.takeDamageTouhou(!takePlayer);
+                    bullet2.takeDamagePlayer(takePlayer);
+                    bullet2.setOwner(mob);
+                    bullet2.setTemperament("Kin");
+                    mob.level().addFreshEntity(bullet2);
                 }
             }
 
