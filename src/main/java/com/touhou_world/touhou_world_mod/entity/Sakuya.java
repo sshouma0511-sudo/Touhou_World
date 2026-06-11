@@ -41,8 +41,6 @@ import java.util.List;
 
 public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
 
-    private int doingNothing = 0;
-
     // ★ 咲夜のスペルカード使用フラグ（2種類のみ）
     public boolean straightUsed = false;       // SpellCardGoal_Straight
     public boolean misdirectionUsed = false;   // SpellCardGoal_Misdirection
@@ -138,7 +136,7 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
     public void aiStep() {
         super.aiStep();
 
-        bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
+        //bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 
         if (!this.level().isClientSide) {
             double range = 48.0;
@@ -304,35 +302,6 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
 
             bossEvent.setProgress(hp / (max / 6f));
             bossEvent.setName(Component.literal("").append("0 ").append(bossBarBase)); // ← 修正
-        }
-
-        // ============================================================
-        // ★ HP満タン → カウントダウン → 消滅
-        // ============================================================
-        if (hp == max) {
-
-            if (doingNothing >= 90 * 20) {
-                this.discard();
-                for (ServerPlayer p : new ArrayList<>(bossEvent.getPlayers())) {
-                    bossEvent.removePlayer(p);
-                }
-            }
-
-            if (doingNothing >= 60 * 20) {
-                bossEvent.setName(
-                        Component.literal("")
-                                .append("5 ") // ← 修正：Rumia と同じ
-                                .append(bossBarBase)
-                                .append(" ")
-                                .append(String.valueOf(90 - doingNothing / 20))
-                                .append("s")
-                );
-            }
-
-            doingNothing++;
-
-        } else {
-            doingNothing = 0;
         }
     }
 }
