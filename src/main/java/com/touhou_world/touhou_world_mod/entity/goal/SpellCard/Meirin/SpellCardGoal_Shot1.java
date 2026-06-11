@@ -43,7 +43,7 @@ public class SpellCardGoal_Shot1 extends Goal {
     @Override
     public boolean canUse() {
         LivingEntity tgt = mob.getTarget();
-        return tgt != null && mob.distanceTo(tgt) > 2.0D  && user.isShot1Used();
+        return tgt != null && mob.distanceTo(tgt) > 2.0D && user.isShot1Used();
     }
 
     @Override
