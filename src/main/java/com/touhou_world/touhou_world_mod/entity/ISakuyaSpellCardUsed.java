@@ -10,7 +10,11 @@ public interface ISakuyaSpellCardUsed {
     boolean isMisdirectionUsed();
     void setMisdirectionUsed(boolean v);
 
-    // Fifth（今回の count1 → count2 の複合スペル）
+    // Fifth（count1 → count2 の複合スペル）
     boolean isFifthUsed();
     void setFifthUsed(boolean v);
+
+    // ClockCorpse（今回の新スペルカード）
+    boolean isClockCorpseUsed();
+    void setClockCorpseUsed(boolean v);
 }

@@ -4,6 +4,7 @@ package com.touhou_world.touhou_world_mod.entity;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShootBulletGoal;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya.SpellCardGoal_ClockCorpse;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya.SpellCardGoal_Fifth;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya.SpellCardGoal_Misdirection;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya.SpellCardGoal_Straight;
@@ -42,10 +43,10 @@ import java.util.List;
 
 public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
 
-    // ★ 咲夜のスペルカード使用フラグ（2種類のみ）
     private boolean straightUsed = false;
     private boolean misdirectionUsed = false;
     private boolean fifthUsed = false;
+    private boolean clockCorpseUsed = false;
 
     @Override
     public boolean isStraightUsed() {
@@ -76,6 +77,21 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
     public void setFifthUsed(boolean v) {
         fifthUsed = v;
     }
+
+    @Override
+    public boolean isClockCorpseUsed() {
+        return clockCorpseUsed;
+    }
+
+    @Override
+    public void setClockCorpseUsed(boolean v) {
+        clockCorpseUsed = v;
+    }
+    // ★ スペルカード Goal のインスタンスを保持する（絶対必要）
+    public SpellCardGoal_Straight straightGoal = new SpellCardGoal_Straight(this);
+    public SpellCardGoal_Misdirection misdirectionGoal = new SpellCardGoal_Misdirection(this);
+    public SpellCardGoal_Fifth fifthGoal = new SpellCardGoal_Fifth(this);
+    public SpellCardGoal_ClockCorpse clockCorpseGoal = new SpellCardGoal_ClockCorpse(this);
 
 
     public boolean knife = true;
@@ -138,7 +154,6 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
         this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         // 弾幕を打つ
-        this.goalSelector.addGoal(1, new SpellCardGoal_Straight(this));
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
@@ -237,16 +252,16 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
 
             if (!this.isStraightUsed()) {
 
-                // 古いスペルカードを削除
-                this.goalSelector.removeGoal(new SpellCardGoal_Misdirection(this));
-                this.goalSelector.removeGoal(new SpellCardGoal_Fifth(this));
+                this.goalSelector.removeGoal(misdirectionGoal);
+                this.goalSelector.removeGoal(fifthGoal);
+                this.goalSelector.removeGoal(clockCorpseGoal);
 
-                // Straight を追加
-                this.goalSelector.addGoal(1, new SpellCardGoal_Straight(this));
+                this.goalSelector.addGoal(1, straightGoal);
 
                 this.setStraightUsed(true);
                 this.setMisdirectionUsed(false);
                 this.setFifthUsed(false);
+                this.setClockCorpseUsed(false);
             }
 
             bossEvent.setProgress((hp - max * 5f / 6f) / (max / 6f));
@@ -260,14 +275,16 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
 
             if (!this.isMisdirectionUsed()) {
 
-                this.goalSelector.removeGoal(new SpellCardGoal_Straight(this));
-                this.goalSelector.removeGoal(new SpellCardGoal_Fifth(this));
+                this.goalSelector.removeGoal(straightGoal);
+                this.goalSelector.removeGoal(fifthGoal);
+                this.goalSelector.removeGoal(clockCorpseGoal);
 
-                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this));
+                this.goalSelector.addGoal(1, misdirectionGoal);
 
                 this.setStraightUsed(false);
                 this.setMisdirectionUsed(true);
                 this.setFifthUsed(false);
+                this.setClockCorpseUsed(false);
             }
 
             bossEvent.setProgress((hp - max * 4f / 6f) / (max / 6f));
@@ -275,20 +292,22 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
         }
 
         // ============================================================
-        // ★ HP 3/6 以上 → Fifth（今回の複合スペル）
+        // ★ HP 3/6 以上 → Fifth
         // ============================================================
         else if (hp / max > 3f / 6f) {
 
             if (!this.isFifthUsed()) {
 
-                this.goalSelector.removeGoal(new SpellCardGoal_Straight(this));
-                this.goalSelector.removeGoal(new SpellCardGoal_Misdirection(this));
+                this.goalSelector.removeGoal(straightGoal);
+                this.goalSelector.removeGoal(misdirectionGoal);
+                this.goalSelector.removeGoal(clockCorpseGoal);
 
-                this.goalSelector.addGoal(1, new SpellCardGoal_Fifth(this));
+                this.goalSelector.addGoal(1, fifthGoal);
 
                 this.setStraightUsed(false);
                 this.setMisdirectionUsed(false);
                 this.setFifthUsed(true);
+                this.setClockCorpseUsed(false);
             }
 
             bossEvent.setProgress((hp - max * 3f / 6f) / (max / 6f));
@@ -296,24 +315,49 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
         }
 
         // ============================================================
-        // ★ HP 2/6 以下 → Misdirection（仮）
+        // ★ HP 2/6 以上 → ClockCorpse
+        // ============================================================
+        else if (hp / max > 2f / 6f) {
+
+            if (!this.isClockCorpseUsed()) {
+
+                this.goalSelector.removeGoal(straightGoal);
+                this.goalSelector.removeGoal(misdirectionGoal);
+                this.goalSelector.removeGoal(fifthGoal);
+
+                this.goalSelector.addGoal(1, clockCorpseGoal);
+
+                this.setStraightUsed(false);
+                this.setMisdirectionUsed(false);
+                this.setFifthUsed(false);
+                this.setClockCorpseUsed(true);
+            }
+
+            bossEvent.setProgress((hp - max * 2f / 6f) / (max / 6f));
+            bossEvent.setName(Component.literal("").append("2 ").append(bossBarBase));
+        }
+
+        // ============================================================
+        // ★ HP 1/6 以下 → Misdirection（仮）
         // ============================================================
         else {
 
             if (!this.isMisdirectionUsed()) {
 
-                this.goalSelector.removeGoal(new SpellCardGoal_Straight(this));
-                this.goalSelector.removeGoal(new SpellCardGoal_Fifth(this));
+                this.goalSelector.removeGoal(straightGoal);
+                this.goalSelector.removeGoal(fifthGoal);
+                this.goalSelector.removeGoal(clockCorpseGoal);
 
-                this.goalSelector.addGoal(1, new SpellCardGoal_Misdirection(this));
+                this.goalSelector.addGoal(1, misdirectionGoal);
 
                 this.setStraightUsed(false);
                 this.setMisdirectionUsed(true);
                 this.setFifthUsed(false);
+                this.setClockCorpseUsed(false);
             }
 
             bossEvent.setProgress(hp / (max / 6f));
-            bossEvent.setName(Component.literal("").append("2 ").append(bossBarBase));
+            bossEvent.setName(Component.literal("").append("1 ").append(bossBarBase));
         }
     }
 }
