@@ -24,7 +24,7 @@ import net.minecraftforge.network.PacketDistributor;
 import java.util.function.Supplier;
 
 public class ShootBulletPacket {
-    public static int mpCost1 = 7;
+    public static int mpCost1 = 5;
     public static int mpCost2 = 10;
     public static int mpCost3 = 13;
     public static int mpCost4 = 8;
