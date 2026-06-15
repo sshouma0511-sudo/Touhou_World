@@ -46,6 +46,9 @@ public class Touhou_World_Entities {
             ENTITIES.register("normal_laser", () -> EntityType.Builder.<NormalLaser>of(NormalLaser::new, MobCategory.MISC).sized(0.25F, 0.25F).build("normal_laser"));
     public static final RegistryObject<EntityType<PeerlessSealBullet>> PEERLESS_SEAL_BULLET =
             ENTITIES.register("peerless_seal_bullet", () -> EntityType.Builder.<PeerlessSealBullet>of(PeerlessSealBullet::new, MobCategory.MISC).sized(4.0F, 4.0F).build("peerless_seal_bullet"));
+    public static final RegistryObject<EntityType<FlameBullet>> FLAME_BULLET =
+            ENTITIES.register("flame_bullet", () -> EntityType.Builder.<FlameBullet>of(FlameBullet::new, MobCategory.MISC).sized(1.0F, 1.0F).build("flame_bullet"));
+
     public static final RegistryObject<EntityType<DarkAura>> DARK_AURA =
             ENTITIES.register("dark_aura", () -> EntityType.Builder.<DarkAura>of(DarkAura::new, MobCategory.MISC).sized(2.0F, 2.0F).build("dark_aura"));
 
