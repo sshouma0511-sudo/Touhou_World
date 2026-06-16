@@ -101,14 +101,20 @@ public class TouhouSpawnRules {
                 new ResourceLocation("touhou_world", "cirno_spawn_lake")
         );
 
+        boolean validIce =
+                world.getBlockState(pos.below()).is(Blocks.ICE) ||
+                        world.getBlockState(pos.below()).is(Blocks.BLUE_ICE) ||
+                        world.getBlockState(pos.below()).is(Blocks.FROSTED_ICE) ||
+                        world.getBlockState(pos.below()).is(Blocks.PACKED_ICE);
+
         Holder<Biome> biome = world.getBiome(pos);
         boolean isLake = biome.is(CIRNO_LAKE);
 
         // ★ 高さ条件
         int y = pos.getY();
-        boolean validHeight = y >= 64;
+        boolean validHeight = y >= 60;
 
-        return isLake && isDay && validHeight;
+        return isLake && isDay && validHeight && validIce;
     }
 
     public static <T extends net.minecraft.world.entity.Entity> boolean vengefulSpiritDaytimeRule(
