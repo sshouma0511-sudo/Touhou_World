@@ -25,7 +25,7 @@ public class Touhou_World_Items {
             ITEMS.register("fairy_dust", () -> new FairyDust(new Item.Properties().stacksTo(64)));
 
     public static final RegistryObject<Item> TICKETOFGACHA =
-            ITEMS.register("ticket_of_gacha", () -> new TicketOfGacha(new Item.Properties().stacksTo(64)));
+            ITEMS.register("ticket_of_gacha", () -> new TicketOfGacha(new Item.Properties().stacksTo(1)));
 
 
     //FOOD

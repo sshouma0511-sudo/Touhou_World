@@ -2,6 +2,7 @@ package com.touhou_world.touhou_world_mod.entity;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Patchouli.*;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -31,7 +32,10 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Patchouli extends Monster {
+public class Patchouli extends Monster implements IPatchouliSpellCardUsed{
+    public boolean shot1 = true;
+    @Override public boolean isShot1Used() { return shot1; }
+    @Override public void setShot1Used(boolean v) { shot1 = v; }
 
     public final ServerBossEvent bossEvent =
             new ServerBossEvent(
@@ -91,7 +95,7 @@ public class Patchouli extends Monster {
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(0, new ShadowSeekGoal(this, 1.0D));
         // 弾幕を打つ
-        //this.goalSelector.addGoal(2, new ShootBulletGoal(this, 2.0D,50.0D, 5, 0xFF0000));
+        this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this, this,true));
 
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
