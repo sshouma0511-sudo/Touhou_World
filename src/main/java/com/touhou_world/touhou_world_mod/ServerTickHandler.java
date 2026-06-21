@@ -117,6 +117,7 @@ public class ServerTickHandler {
             });
         });
         //StatusCheck
+        /*
         if (tickStatusCheck >= 20) {
             event.player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
                 // 経験値 必要経験値増加量　必要経験値 残高ステータス値 最大体力 陽攻 陰攻 最大魔力
@@ -187,6 +188,7 @@ public class ServerTickHandler {
         }else {
             tickStatusCheck ++;
         }
+        */
         //Spell
         event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
             int sg = cap.getSpellGauge();

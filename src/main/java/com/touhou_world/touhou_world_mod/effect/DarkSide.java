@@ -1,6 +1,7 @@
 package com.touhou_world.touhou_world_mod.effect;
 
-import net.minecraft.core.particles.ParticleTypes;
+import com.touhou_world.touhou_world_mod.network.PacketHandler;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -11,42 +12,27 @@ public class DarkSide extends MobEffect {
     public DarkSide() {
         super(MobEffectCategory.HARMFUL, 0x000000);
     }
-/*
-    @Override
-    public boolean isDurationEffectTick(int tickCount, int amplifier) {
-        return true;
-    }
 
     @Override
     public void applyEffectTick(LivingEntity entity, int amplifier) {
-        entity.level().addParticle(
-                ParticleTypes.DRAGON_BREATH, // ← 黒い煙
-                entity.getX(),
-                entity.getY() + 1.0F,
-                entity.getZ(),
-                0, 0.01, 0
-        );
-        if (!entity.level().isClientSide()) {
-            entity.setInvisible(true);
-        }
-    }
-
-    @Override
-    public void addAttributeModifiers(LivingEntity entity, AttributeMap map, int amplifier) {
-        super.addAttributeModifiers(entity, map, amplifier);
-
-        if (!entity.level().isClientSide()) {
-            entity.setInvisible(true);
+        if (entity instanceof ServerPlayer player) {
+            // 周囲のプレイヤー（と自分）に「透明化ON」を同期
+            PacketHandler.sendToTrackingPlayers(player, player.getUUID(), true);
         }
     }
 
     @Override
     public void removeAttributeModifiers(LivingEntity entity, AttributeMap map, int amplifier) {
-        super.removeAttributeModifiers(entity, map, amplifier);
-
-        if (!entity.level().isClientSide()) {
-            entity.setInvisible(false);
+        if (entity instanceof ServerPlayer player) {
+            // 周囲のプレイヤー（と自分）に「透明化OFF」を同期
+            super.removeAttributeModifiers(entity, map, amplifier); // 本来の処理を呼ぶ
+            PacketHandler.sendToTrackingPlayers(player, player.getUUID(), false);
         }
     }
-    */
+
+    // ★これを忘れると applyEffectTick が動きません！
+    @Override
+    public boolean isDurationEffectTick(int duration, int amplifier) {
+        return true;
+    }
 }

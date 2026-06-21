@@ -27,8 +27,10 @@ public class ClientTickHandler {
             });
             Minecraft mc = Minecraft.getInstance();
             if (mc.level == null) return;
+
+            // ★ここを修正：ワールド内の全プレイヤーのUUIDをチェックする
             for (Player player : mc.level.players()) {
-                if (player.hasEffect(Touhou_World_Effects.DARK_SIDE.get())) {
+                if (ClientDarkSideManager.isInvisible(player.getUUID())) {
                     mc.level.addParticle(
                             ParticleTypes.DRAGON_BREATH,
                             player.getX(),

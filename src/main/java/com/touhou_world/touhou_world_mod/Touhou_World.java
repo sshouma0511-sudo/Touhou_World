@@ -7,6 +7,7 @@ import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.entity.VengefulSpirit;
 import com.touhou_world.touhou_world_mod.item.*;
+import com.touhou_world.touhou_world_mod.network.PacketHandler;
 import com.touhou_world.touhou_world_mod.particle.Touhou_World_Particles;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.network.chat.Component;
@@ -50,5 +51,6 @@ public class Touhou_World {
 
     private void setup(final FMLCommonSetupEvent event) {
         NetworkHandler.register();
+        event.enqueueWork(PacketHandler::register);
     }
 }
