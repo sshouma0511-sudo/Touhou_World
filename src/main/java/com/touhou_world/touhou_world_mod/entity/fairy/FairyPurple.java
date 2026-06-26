@@ -34,7 +34,7 @@ public class FairyPurple extends Monster implements IFairy {
                 .add(Attributes.MAX_HEALTH, 40.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.25D)
                 .add(Attributes.ATTACK_DAMAGE, 8.0D)
-                .add(Attributes.FOLLOW_RANGE, 32.0D)
+                .add(Attributes.FOLLOW_RANGE, 64.0D)
                 .add(Attributes.ARMOR, 0.0D)
                 .add(Attributes.FLYING_SPEED, 3.0D);
     }
