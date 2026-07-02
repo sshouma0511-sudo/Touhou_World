@@ -144,6 +144,10 @@
 
   "item.touhou_world.levatein": "レーヴァテイン",
 
+  "item.touhou_world.speed_magatama": "勾玉 (スピード)",
+  "item.touhou_world.heal_magatama": "勾玉 (ヒール)",
+  "item.touhou_world.recovery_magical_magatama": "勾玉 (魔力再生)",
+
 
   "itemGroup.touhou_tab": "東方ワールド",
 

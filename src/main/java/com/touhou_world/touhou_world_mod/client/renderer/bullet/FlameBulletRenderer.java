@@ -52,8 +52,8 @@ public class FlameBulletRenderer extends EntityRenderer<FlameBullet> {
         Matrix3f normal = poseStack.last().normal();
 
         // 板ポリゴンのサイズ
-        float size = 0.5f;
-        float com = 0.9f;
+        float size = 1.0f;
+        float com = 0.5f;
         float offset = 0.01f;
 
         poseStack.translate(0, size, 0);

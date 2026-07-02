@@ -4,6 +4,10 @@ import com.touhou_world.touhou_world_mod.armorItem.CirnoSClothesArmorItem;
 import com.touhou_world.touhou_world_mod.armorItem.RumiaSClothesArmorItem;
 import com.touhou_world.touhou_world_mod.block.Touhou_World_Blocks;
 import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
+import com.touhou_world.touhou_world_mod.item.Levatein.Levatein;
+import com.touhou_world.touhou_world_mod.item.Magatama.HealMagatama;
+import com.touhou_world.touhou_world_mod.item.Magatama.RecoveryMagicalMagatama;
+import com.touhou_world.touhou_world_mod.item.Magatama.SpeedMagatama;
 import com.touhou_world.touhou_world_mod.material.CirnoArmorMaterials;
 import com.touhou_world.touhou_world_mod.material.RumiaArmorMaterials;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
@@ -73,6 +77,13 @@ public class Touhou_World_Items {
     public static final RegistryObject<Item> CIRNO_S_CLOTHES_SHOES =
             ITEMS.register("cirno_s_clothes_shoes", () -> new CirnoSClothesArmorItem(CirnoArmorMaterials.CIRNO_S_CLOTHES, ArmorItem.Type.BOOTS, new Item.Properties()));
 
+    //Magatama
+    public static final RegistryObject<Item> SPEED_MAGATAMA =
+            ITEMS.register("speed_magatama", () -> new SpeedMagatama(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> HERL_MAGATAMA =
+            ITEMS.register("heal_magatama", () -> new HealMagatama(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> RECOVERY_MAGICAL_MAGATAMA =
+            ITEMS.register("recovery_magical_magatama", () -> new RecoveryMagicalMagatama(new Item.Properties().stacksTo(1)));
 
     //Recoed
     public static final RegistryObject<Item> THE_DAMNED_STALKERS_RECORD = ITEMS.register("record_the_embodiment_of_scarlet_devil_the_damned_stalkers",

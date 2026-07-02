@@ -255,14 +255,14 @@ public class HUDOverlay {
                         int temperament = t + eP + eM;
                         if (temperament != 0) {
                             ResourceLocation UI_TEMPERAMENT = new ResourceLocation("touhou_world", "textures/gui/" + temperamentName[i] + ".png");
-                            guiGraphics.blit(UI_TEMPERAMENT, 160*2 + 40*count, (screenHeight - 20)*2, 0, 0, 32, 32, 32, 32);
+                            guiGraphics.blit(UI_TEMPERAMENT, screenWidth*2 - 40 - 40*count, (screenHeight - 20)*2, 0, 0, 32, 32, 32, 32);
 
                             ResourceLocation UI_TEMPERAMENT_EFFECT = null;
                             if (temperament <= -2) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/down_minus.png");
                             if (temperament == -1) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/down.png");
                             if (temperament == 1) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/up.png");
                             if (temperament >= 2) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/up_plus.png");
-                            if (UI_TEMPERAMENT_EFFECT != null) guiGraphics.blit(UI_TEMPERAMENT_EFFECT, 160*2 + 40*count, (screenHeight - 20)*2 - 40, 0, 0, 32, 32, 32, 32);
+                            if (UI_TEMPERAMENT_EFFECT != null) guiGraphics.blit(UI_TEMPERAMENT_EFFECT, screenWidth*2 - 40 - 40*count, (screenHeight - 20)*2 - 40, 0, 0, 32, 32, 32, 32);
                             count ++;
                         }
                     }
@@ -346,7 +346,7 @@ public class HUDOverlay {
                 if (compuctUI) {
                     x = 6; width = 3;
                 }
-                if (!compuctUI || mp != mpMax) {
+                if (!compuctUI || mp < mpMax) {
                     guiGraphics.fill(x, y, x + width, y - height, 0xFF555555);
                     int barHeight = (int) (((double) mp / mpMax) * height);
                     guiGraphics.fill(x, y, x + width, y - barHeight, 0xFF800080);

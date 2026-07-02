@@ -144,6 +144,10 @@
 
   "item.touhou_world.levatein": "Levatein",
 
+  "item.touhou_world.speed_magatama": "Magatama (Speed)",
+  "item.touhou_world.heal_magatama": "Magatama (Heal)",
+  "item.touhou_world.recovery_magical_magatama": "Magatama (Recovery Magical)",
+
 
   "itemGroup.touhou_tab": "Touhou World",
 

@@ -10,12 +10,16 @@ import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.BigBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.NormalBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
+import com.touhou_world.touhou_world_mod.item.Magatama.HealMagatama;
+import com.touhou_world.touhou_world_mod.item.Magatama.RecoveryMagicalMagatama;
+import com.touhou_world.touhou_world_mod.item.Magatama.SpeedMagatama;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
 import com.touhou_world.touhou_world_mod.network.SyncMagicalPowerPacket;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkEvent;
@@ -40,6 +44,12 @@ public class ShootBulletPacket {
         ctx.get().enqueueWork(() -> {
             ServerPlayer player = ctx.get().getSender();
             Level world = player.level();
+
+            boolean darkness = false;
+            for (int i = 0; i < 9; i++) { // ホットバーは0〜8
+                ItemStack stack = player.getInventory().items.get(i);
+                //if (stack.getItem() instanceof SpeedMagatama) { darkness = true; }
+            }
 
             // 弾生成（座標付きコンストラクタ）
             Vec3 look = player.getLookAngle();

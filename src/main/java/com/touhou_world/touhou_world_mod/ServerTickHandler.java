@@ -9,6 +9,9 @@ import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCap
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
+import com.touhou_world.touhou_world_mod.item.Magatama.HealMagatama;
+import com.touhou_world.touhou_world_mod.item.Magatama.RecoveryMagicalMagatama;
+import com.touhou_world.touhou_world_mod.item.Magatama.SpeedMagatama;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.Temperament.SyncTemperamentToClientPacket;
 import com.touhou_world.touhou_world_mod.world.Touhou_World_Dimensions;
@@ -17,6 +20,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -43,6 +47,7 @@ public class ServerTickHandler {
         if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide()) return;
         ServerTickHandler handler = new ServerTickHandler();
         handler.onArmorTick(ItemStack.EMPTY, event.player.level(), event.player);
+        handler.onMagatamaTick(event.player.level(), event.player);
         //Portal
         ServerPlayer playerS = (ServerPlayer) event.player;
         var data = playerS.getPersistentData();
@@ -354,6 +359,7 @@ public class ServerTickHandler {
                 player.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof CirnoSClothesArmorItem;
     }
     public static int exe = 0;
+    public static int exeM = 0;
 
     public static void onArmorTick(ItemStack stack, Level level, Player player) {
         if (level.isClientSide()) return;
@@ -377,6 +383,32 @@ public class ServerTickHandler {
             exe--;
         }
     }
+
+    public static void onMagatamaTick(Level level, Player player) {
+        if (level.isClientSide()) return;
+
+        int speed_magatama = 0;
+        int heal_magatama = 0;
+        int recovery_magical_magatama = 0;
+
+        if (exeM == 0) {
+            for (int i = 0; i < 9; i++) { // ホットバーは0〜8
+                ItemStack stack = player.getInventory().items.get(i);
+
+                if (stack.getItem() instanceof SpeedMagatama) { speed_magatama++; }
+                if (stack.getItem() instanceof HealMagatama) { heal_magatama++; }
+                if (stack.getItem() instanceof RecoveryMagicalMagatama) { recovery_magical_magatama++; }
+            }
+            if (speed_magatama > 0) player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20, speed_magatama-1, true, false));
+            if (heal_magatama > 0) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20, heal_magatama-1, true, false));
+            if (recovery_magical_magatama > 0) player.addEffect(new MobEffectInstance(Touhou_World_Effects.RECOVERYMAGICALPOWER.get(), 1, recovery_magical_magatama-1, true, false));
+            exeM = 10;
+        } else {
+            exeM--;
+        }
+    }
+
+
     private static void createPortalAt(Level level, BlockPos basePos, Direction facing) {
 
         int dx = 0;

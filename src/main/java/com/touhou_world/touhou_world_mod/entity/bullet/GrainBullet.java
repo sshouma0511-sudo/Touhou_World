@@ -1,6 +1,7 @@
 package com.touhou_world.touhou_world_mod.entity.bullet;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
+import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -132,7 +133,10 @@ public class GrainBullet extends ThrowableItemProjectile {
             } else {
                 living.hurt(this.damageSources().indirectMagic(this, null), powerDamage[0]);
             }
-            if ("Rumia".equals(bulletType)) living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 35, 0));
+            if ("Rumia".equals(bulletType)) {
+                living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 35, 0));
+                living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_MONDAY.get(), 35, 0));
+            }
         }
         this.discard();
     }
