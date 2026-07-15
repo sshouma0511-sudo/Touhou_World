@@ -3,6 +3,9 @@ package com.touhou_world.touhou_world_mod.entity;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Patchouli.*;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Patchouli.SpellCardGoal_Shot1;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Patchouli.SpellCardGoal_Shot2;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -33,9 +36,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Patchouli extends Monster implements IPatchouliSpellCardUsed{
-    public boolean shot1 = true;
+    public boolean shot1 = false;
+    public boolean agniShine = false;
+    public boolean shot2 = false;
+    public boolean lazyTrilliton = false;
+    public boolean lavaCromleck = false;
+    public boolean mercuryPoison = false;
     @Override public boolean isShot1Used() { return shot1; }
     @Override public void setShot1Used(boolean v) { shot1 = v; }
+    @Override public boolean isAgniShineUsed() { return agniShine; }
+    @Override public void setAgniShineUsed(boolean v) { agniShine = v; }
+    @Override public boolean isShot2Used() { return shot2; }
+    @Override public void setShot2Used(boolean v) { shot2 = v; }
+    @Override public boolean isLazyTrillitonUsed() { return lazyTrilliton; }
+    @Override public void setLazyTrillitonUsed(boolean v) { lazyTrilliton = v; }
+    @Override public boolean isLavaCromleckUsed() { return lavaCromleck; }
+    @Override public void setLavaCromleckUsed(boolean v) { lavaCromleck = v; }
+    @Override public boolean isMercuryPoisonUsed() { return mercuryPoison; }
+    @Override public void setMercuryPoisonUsed(boolean v) { mercuryPoison = v; }
 
     public final ServerBossEvent bossEvent =
             new ServerBossEvent(
@@ -95,7 +113,7 @@ public class Patchouli extends Monster implements IPatchouliSpellCardUsed{
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(0, new ShadowSeekGoal(this, 1.0D));
         // 弾幕を打つ
-        this.goalSelector.addGoal(1, new SpellCardGoal_Shot2(this, this,true));
+        this.goalSelector.addGoal(1, new SpellCardGoal_LazyTrilliton(this, this,true));
 
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
@@ -109,6 +127,81 @@ public class Patchouli extends Monster implements IPatchouliSpellCardUsed{
     @Override
     public void tick() {
         super.tick();
+        Component bossBarBase = Component.literal("").append(Component.translatable("entity.touhou_world.patchouli")).append(" ").append(String.valueOf((int)this.getHealth())).append("/").append(String.valueOf((int)this.getMaxHealth()));
+
+        if (this.getHealth() / this.getMaxHealth() > 1/6f*5f) {
+            if (!shot1) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this, this, true));
+            }
+            shot1 = true;
+            agniShine = false;
+            shot2 = false;
+            lazyTrilliton = false;
+            lavaCromleck = false;
+            mercuryPoison = false;
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*5) / (this.getMaxHealth()/6));
+            bossEvent.setName(Component.literal("").append("5 ").append(bossBarBase));
+        }else if (this.getHealth() / this.getMaxHealth() > 1/6f*4f) {
+            if (!agniShine) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_AgniShine(this, this, true));
+            }
+            shot1 = false;
+            agniShine = true;
+            shot2 = false;
+            lazyTrilliton = false;
+            lavaCromleck = false;
+            mercuryPoison = false;
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*4) / (this.getMaxHealth()/6));
+            bossEvent.setName(Component.literal("").append("4 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.agni_shine")));
+        }else if (this.getHealth() / this.getMaxHealth() > 1/6f*3f) {
+            if (!shot2) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Shot2(this, this, true));
+            }
+            shot1 = false;
+            agniShine = false;
+            shot2 = true;
+            lazyTrilliton = false;
+            lavaCromleck = false;
+            mercuryPoison = false;
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*3) / (this.getMaxHealth()/6));
+            bossEvent.setName(Component.literal("").append("3 ").append(bossBarBase));
+        }else if (this.getHealth() / this.getMaxHealth() > 1/6f*2f) {
+            if (!lazyTrilliton) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_LazyTrilliton(this, this, true));
+            }
+            shot1 = false;
+            agniShine = false;
+            shot2 = false;
+            lazyTrilliton = true;
+            lavaCromleck = false;
+            mercuryPoison = false;
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*2) / (this.getMaxHealth()/6));
+            bossEvent.setName(Component.literal("").append("2 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.lazy_trilliton")));
+        }else if (this.getHealth() / this.getMaxHealth() > 1/6f) {
+            if (!lavaCromleck) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_LavaCromleck(this, this, true));
+            }
+            shot1 = false;
+            agniShine = false;
+            shot2 = false;
+            lazyTrilliton = false;
+            lavaCromleck = true;
+            mercuryPoison = false;
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*1) / (this.getMaxHealth()/6));
+            bossEvent.setName(Component.literal("").append("1 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.lava_cromleck")));
+        }else {
+            if (!mercuryPoison) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_MercuryPoison(this, this, true));
+            }
+            shot1 = false;
+            agniShine = false;
+            shot2 = false;
+            lazyTrilliton = false;
+            lavaCromleck = false;
+            mercuryPoison = true;
+            bossEvent.setProgress(this.getHealth() / (this.getMaxHealth()/6));
+            bossEvent.setName(Component.literal("").append("0 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.mercury_poison")));
+        }
     }
 
     @Override
@@ -117,7 +210,7 @@ public class Patchouli extends Monster implements IPatchouliSpellCardUsed{
 
         //bossEvent.setOverlay(BossEvent.BossBarOverlay.NOTCHED_6);
 
-        bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
+        //bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 
 
         if (!this.level().isClientSide) {
@@ -187,7 +280,7 @@ public class Patchouli extends Monster implements IPatchouliSpellCardUsed{
     public void onAddedToWorld() {
         super.onAddedToWorld();
 
-        int[] temper = {1, 0, 1, 0, 0, -1, 0};
+        int[] temper = {0, 0, 0, 0, 0, 0, 0};
         if (!this.level().isClientSide) {
             this.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
                 for (int i = 0; i < 7; i++) {

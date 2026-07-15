@@ -10,9 +10,7 @@ import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.BigBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.NormalBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
-import com.touhou_world.touhou_world_mod.item.Magatama.HealMagatama;
-import com.touhou_world.touhou_world_mod.item.Magatama.RecoveryMagicalMagatama;
-import com.touhou_world.touhou_world_mod.item.Magatama.SpeedMagatama;
+import com.touhou_world.touhou_world_mod.item.Maroon.Maroon;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
 import com.touhou_world.touhou_world_mod.network.SyncMagicalPowerPacket;
@@ -25,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.PacketDistributor;
 
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 
 public class ShootBulletPacket {
@@ -48,7 +47,7 @@ public class ShootBulletPacket {
             boolean darkness = false;
             for (int i = 0; i < 9; i++) { // ホットバーは0〜8
                 ItemStack stack = player.getInventory().items.get(i);
-                //if (stack.getItem() instanceof SpeedMagatama) { darkness = true; }
+                if (stack.getItem() instanceof Maroon) { darkness = true; }
             }
 
             // 弾生成（座標付きコンストラクタ）
@@ -62,6 +61,8 @@ public class ShootBulletPacket {
 
             shoot = false;
 
+            boolean finalDarkness = darkness;
+
             player.getCapability(BulletColorCapability.INSTANCE).ifPresent(colorCaps -> {
                 int type = colorCaps.getSelectedBulletType();
 
@@ -69,6 +70,7 @@ public class ShootBulletPacket {
                     String powerType = powerCaps.getBulletPowerType(type - 1);
 
                     player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(statusCaps -> {
+
                         int lightPower = statusCaps.getStatus(5);
                         int darkPower = statusCaps.getStatus(6);
 
@@ -86,6 +88,7 @@ public class ShootBulletPacket {
                                 smallBullet.powerType(powerType);
                                 smallBullet.userStatus(lightPower, darkPower);
                                 smallBullet.setTemperament(tem);
+                                if (finalDarkness) smallBullet.bulletType("Rumia");
                                 world.addFreshEntity(smallBullet);
 
                                 player.level().playSound(null, player.blockPosition(), Touhou_World_Sounds.SHOTBULLET.get(), SoundSource.PLAYERS, 0.5F, 1.0F);
@@ -107,6 +110,7 @@ public class ShootBulletPacket {
                                 normalBullet.powerType(powerType);
                                 normalBullet.userStatus(lightPower, darkPower);
                                 normalBullet.setTemperament(tem);
+                                if (finalDarkness) normalBullet.bulletType("Rumia");
                                 world.addFreshEntity(normalBullet);
 
                                 player.level().playSound(null, player.blockPosition(), Touhou_World_Sounds.SHOTBULLET.get(), SoundSource.PLAYERS, 0.5F, 1.0F);
@@ -128,6 +132,7 @@ public class ShootBulletPacket {
                                 bigBullet.powerType(powerType);
                                 bigBullet.userStatus(lightPower, darkPower);
                                 bigBullet.setTemperament(tem);
+                                if (finalDarkness) bigBullet.bulletType("Rumia");
                                 world.addFreshEntity(bigBullet);
 
                                 player.level().playSound(null, player.blockPosition(), Touhou_World_Sounds.SHOTBULLET.get(), SoundSource.PLAYERS, 0.5F, 1.0F);
@@ -149,6 +154,7 @@ public class ShootBulletPacket {
                                 auraBullet.powerType(powerType);
                                 auraBullet.userStatus(lightPower, darkPower);
                                 auraBullet.setTemperament(tem);
+                                if (finalDarkness) auraBullet.bulletType("Rumia");
                                 world.addFreshEntity(auraBullet);
 
                                 player.level().playSound(null, player.blockPosition(), Touhou_World_Sounds.SHOTBULLET.get(), SoundSource.PLAYERS, 0.5F, 1.0F);

@@ -53,6 +53,17 @@ public class FlameBullet extends ThrowableItemProjectile {
         this.entityData.set(COLOR, rgb);
     }
 
+    private boolean rotating = false;
+    private float rotatingRotation = 0.0F;
+    private float rotatingSpeed = 0.0F;
+    private int rotatingTime = 0;
+    public void rotating(float rotatingRotation, float rotatingSpeed, int rotatingTime) {
+        rotating = true;
+        this.rotatingRotation = rotatingRotation;
+        this.rotatingSpeed = rotatingSpeed;
+        this.rotatingTime = rotatingTime;
+    }
+
     private boolean moveStopMove = false;
     private int moveTime1 = 0;
     private int stopTime = 0;
@@ -215,6 +226,13 @@ public class FlameBullet extends ThrowableItemProjectile {
             if (tickCount > moveTime1 + stopTime + moveTime2) {
                 this.discard();
             }
+        }
+        if (rotating && rotatingTime > 0) {
+            savedDirection = this.getDeltaMovement().normalize();
+            Vec3 dir = savedDirection;
+            dir = dir.yRot((float) Math.toRadians(rotatingRotation));
+            this.setDeltaMovement(dir.scale(rotatingSpeed));
+            rotatingTime --;
         }
         if (tickCount > Touhou_World_Entities.bulletTimeMax()) {
             this.discard();

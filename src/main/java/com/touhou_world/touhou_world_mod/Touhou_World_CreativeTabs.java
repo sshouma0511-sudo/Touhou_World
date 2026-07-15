@@ -43,6 +43,7 @@ public class Touhou_World_CreativeTabs {
                                 output.accept(Touhou_World_Items.CIRNO_TROPHY.get());
                                 output.accept(Touhou_World_Items.REIMU_TROPHY.get());
 
+                                output.accept(Touhou_World_Items.MAROON.get());
                                 output.accept(Touhou_World_Items.LEVATEIN.get());
 
                                 output.accept(Touhou_World_Items.RUMIA_S_CLOTHES_HAT.get());

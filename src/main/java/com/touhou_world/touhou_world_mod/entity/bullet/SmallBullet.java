@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 public class SmallBullet extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Integer> COLOR =
@@ -50,6 +51,17 @@ public class SmallBullet extends ThrowableItemProjectile {
 
     public void setColor(int rgb) {
         this.entityData.set(COLOR, rgb);
+    }
+
+    private boolean rotating = false;
+    private float rotatingRotation = 0.0F;
+    private float rotatingSpeed = 0.0F;
+    private int rotatingTime = 0;
+    public void rotating(float rotatingRotation, float rotatingSpeed, int rotatingTime) {
+        rotating = true;
+        this.rotatingRotation = rotatingRotation;
+        this.rotatingSpeed = rotatingSpeed;
+        this.rotatingTime = rotatingTime;
     }
 
     public static final TagKey<EntityType<?>> TOUHOU_TAG = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("touhou_world", "touhou"));
@@ -164,11 +176,20 @@ public class SmallBullet extends ThrowableItemProjectile {
     public boolean isOnFire() {
         return false; // 常に燃えていない扱い
     }
+
     private int tickCount;
+    private Vec3 savedDirection = null;
     @Override
     public void tick() {
         super.tick();
         tickCount++;
+        if (rotating && rotatingTime > 0) {
+            savedDirection = this.getDeltaMovement().normalize();
+            Vec3 dir = savedDirection;
+            dir = dir.yRot((float) Math.toRadians(rotatingRotation));
+            this.setDeltaMovement(dir.scale(rotatingSpeed));
+            rotatingTime --;
+        }
         if (tickCount > Touhou_World_Entities.bulletTimeMax()) {
             this.discard();
         }

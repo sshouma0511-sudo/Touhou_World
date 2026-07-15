@@ -30,13 +30,13 @@ public class SpellCardGoal_AgniShine extends Goal {
     public boolean canContinueToUse() {
         // ターゲットが生きている間は継続可能
         LivingEntity target = mob.getTarget();
-        return target != null && target.isAlive();
+        return target != null && target.isAlive() && user.isAgniShineUsed();
     }
 
     @Override
     public boolean canUse() {
         LivingEntity tgt = mob.getTarget();
-        return tgt != null && mob.distanceTo(tgt) > 2.0D  && user.isShot1Used();
+        return tgt != null && mob.distanceTo(tgt) > 2.0D && user.isAgniShineUsed();
     }
 
     @Override
@@ -84,13 +84,100 @@ public class SpellCardGoal_AgniShine extends Goal {
                     bullet.setColor(0xFF0000);
                     bullet.takeDamageTouhou(!takePlayer);
                     bullet.takeDamagePlayer(takePlayer);
+                    bullet.rotating(3F, 1F, 30);
                     bullet.setOwner(mob);
                     bullet.setTemperament("Ka");
                     mob.level().addFreshEntity(bullet);
                 }
+                count ++;
+                cooldown++;
+                if (count >= 3) {
+                    partCount = 2;
+                    count = 0;
+                }
+            }
+            if (partCount == 2) {
+                int n = 64;
+                double goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
-                cooldown = 5;
-                return;
+                for (int i = 0; i < n; i++) {
+                    double y = 1 - (i / (double)(n - 1)) * 2;
+                    double radius = Math.sqrt(1 - y * y);
+                    double theta = goldenAngle * i;
+
+                    double x = Math.cos(theta) * radius;
+                    double z = Math.sin(theta) * radius;
+
+                    Vec3 dir = new Vec3(x, y, z);
+
+                    // Rumiaの向きに合わせて回転
+                    Vec3 rotatedDir = dir
+                            .yRot((float)Math.toRadians(-mob.getYRot()+Math.PI/3))
+                            .xRot((float)Math.toRadians(-mob.getXRot()));
+
+                    FlameBullet bullet = new FlameBullet(
+                            Touhou_World_Entities.FLAME_BULLET.get(),
+                            mob.level()
+                    );
+
+                    bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                    bullet.setDeltaMovement(rotatedDir.scale(1.0));
+                    bullet.setColor(0xFF0000);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
+                    bullet.rotating(-3F, 1F, 30);
+                    bullet.setOwner(mob);
+                    bullet.setTemperament("Ka");
+                    mob.level().addFreshEntity(bullet);
+                }
+                count ++;
+                cooldown++;
+                if (count >= 3) {
+                    partCount = 3;
+                    count = 0;
+                }
+            }
+            if (partCount == 3) {
+                int n = 64;
+                double goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+                for (int i = 0; i < n; i++) {
+                    double y = 1 - (i / (double)(n - 1)) * 2;
+                    double radius = Math.sqrt(1 - y * y);
+                    double theta = goldenAngle * i;
+
+                    double x = Math.cos(theta) * radius;
+                    double z = Math.sin(theta) * radius;
+
+                    Vec3 dir = new Vec3(x, y, z);
+
+                    // Rumiaの向きに合わせて回転
+                    Vec3 rotatedDir = dir
+                            .yRot((float)Math.toRadians(-mob.getYRot()+Math.PI/3))
+                            .xRot((float)Math.toRadians(-mob.getXRot()));
+
+                    FlameBullet bullet = new FlameBullet(
+                            Touhou_World_Entities.FLAME_BULLET.get(),
+                            mob.level()
+                    );
+
+                    bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                    bullet.setDeltaMovement(rotatedDir.scale(1.0));
+                    bullet.setColor(0xFF0000);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
+                    bullet.rotating(3F, 1F, 30);
+                    bullet.setOwner(mob);
+                    bullet.setTemperament("Ka");
+                    mob.level().addFreshEntity(bullet);
+                }
+                count ++;
+                cooldown++;
+                if (count >= 3) {
+                    partCount = 1;
+                    count = 0;
+                    cooldown = 10;
+                }
             }
         }
     }

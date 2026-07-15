@@ -4,6 +4,7 @@ import com.touhou_world.touhou_world_mod.client.model.*;
 import com.touhou_world.touhou_world_mod.client.model.armor.CirnoSClothes;
 import com.touhou_world.touhou_world_mod.client.model.armor.RumiaSClothes;
 import com.touhou_world.touhou_world_mod.client.model.item.LevateinModel;
+import com.touhou_world.touhou_world_mod.client.model.item.MaroonModel;
 import com.touhou_world.touhou_world_mod.client.renderer.*;
 import com.touhou_world.touhou_world_mod.client.renderer.bullet.*;
 import com.touhou_world.touhou_world_mod.client.renderer.fairy.*;
@@ -85,6 +86,7 @@ public class ClientModEventSubscriber {
         event.registerLayerDefinition(RemiliaModel.LAYER_LOCATION, RemiliaModel::createBodyLayer);
         event.registerLayerDefinition(FlandreModel.LAYER_LOCATION, FlandreModel::createBodyLayer);
 
+        event.registerLayerDefinition(MaroonModel.LAYER_LOCATION, MaroonModel::createBodyLayer);
         event.registerLayerDefinition(LevateinModel.LAYER_LOCATION, LevateinModel::createBodyLayer);
 
         event.registerLayerDefinition(RumiaSClothes.LAYER_LOCATION, RumiaSClothes::createBodyLayer);
@@ -101,6 +103,8 @@ public class ClientModEventSubscriber {
             Item reimuTrophy = Touhou_World_Items.REIMU_TROPHY.get();
             ItemProperties.register(reimuTrophy, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
 
+            Item Maroon = Touhou_World_Items.MAROON.get();
+            ItemProperties.register(Maroon, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
             Item Levatein = Touhou_World_Items.LEVATEIN.get();
             ItemProperties.register(Levatein, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
         });
