@@ -29,14 +29,37 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = "touhou_world")
 public class ServerTickHandler {
+
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase == TickEvent.Phase.END) {
+
+            LocalDateTime now = LocalDateTime.now();
+            int month = now.getMonthValue();
+
+            SeasonManager.setMonth(month);
+
+            // 全クライアントへ同期（方向指定が必須）
+            NetworkHandler.INSTANCE.send(
+                    PacketDistributor.ALL.noArg(),
+                    new SyncSeasonPacket(month)
+            );
+        }
+
+    }
+
+
 
     private static final Map<UUID, String> soulS = new HashMap<>();
     private static final Map<UUID, Integer> flyingTime = new HashMap<>();

@@ -261,6 +261,13 @@ public class NetworkHandler {
                 SyncCompatibilityCirnoToClientPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT)
         );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncSeasonPacket.class,
+                SyncSeasonPacket::encode,
+                SyncSeasonPacket::decode,
+                SyncSeasonPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
 
 
 
