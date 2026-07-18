@@ -2,9 +2,10 @@ package com.touhou_world.touhou_world_mod.network;
 
 import java.util.function.Supplier;
 
-import com.touhou_world.touhou_world_mod.TacticalAbility;
+import com.touhou_world.touhou_world_mod.TacticalAbility.CirnoAbility;
+import com.touhou_world.touhou_world_mod.TacticalAbility.RumiaAbility;
+import com.touhou_world.touhou_world_mod.TacticalAbility.TacticalAbility;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
-import com.touhou_world.touhou_world_mod.spell_card.SpellCardAttack;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
@@ -32,7 +33,10 @@ public class TacticalAbilityPacket {
             user.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                 String soul = cap.getSoul();
                 if ("Rumia".equals(soul)) {
-                    TacticalAbility.RumiaAbility(user, world, id);
+                    RumiaAbility.TacticalAbility(user, world, id);
+                }
+                if ("Cirno".equals(soul)) {
+                    CirnoAbility.TacticalAbility(user, world, id);
                 }
             });
         });
