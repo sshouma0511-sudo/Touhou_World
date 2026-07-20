@@ -79,7 +79,9 @@ public class ClientModEventSubscriber {
 
         event.registerLayerDefinition(ReimuModel.LAYER_LOCATION, ReimuModel::createBodyLayer);
         event.registerLayerDefinition(RumiaModel.LAYER_LOCATION, RumiaModel::createBodyLayer);
+        event.registerLayerDefinition(RumiaModelSummer.LAYER_LOCATION, RumiaModelSummer::createBodyLayer);
         event.registerLayerDefinition(CirnoModel.LAYER_LOCATION, CirnoModel::createBodyLayer);
+        event.registerLayerDefinition(CirnoModelSummer.LAYER_LOCATION, CirnoModelSummer::createBodyLayer);
         event.registerLayerDefinition(MeirinModel.LAYER_LOCATION, MeirinModel::createBodyLayer);
         event.registerLayerDefinition(PatchouliModel.LAYER_LOCATION, PatchouliModel::createBodyLayer);
         event.registerLayerDefinition(SakuyaModel.LAYER_LOCATION, SakuyaModel::createBodyLayer);

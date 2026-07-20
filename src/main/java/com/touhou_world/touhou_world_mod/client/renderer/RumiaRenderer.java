@@ -1,24 +1,50 @@
 package com.touhou_world.touhou_world_mod.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.touhou_world.touhou_world_mod.SeasonManager;
 import com.touhou_world.touhou_world_mod.client.model.RumiaModel;
+import com.touhou_world.touhou_world_mod.client.model.RumiaModelSummer;
 import com.touhou_world.touhou_world_mod.entity.Rumia;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
 public class RumiaRenderer extends MobRenderer<Rumia, EntityModel<Rumia>> {
-    private static final ResourceLocation TEXTURE =
-            new ResourceLocation("touhou_world", "textures/entity/rumia.png");
+
+    private final EntityModel<Rumia> defaultModel;
+    private final EntityModel<Rumia> summerModel;
 
     public RumiaRenderer(EntityRendererProvider.Context context) {
         super(context, new RumiaModel<>(context.bakeLayer(RumiaModel.LAYER_LOCATION)), 0.5F);
+
+        this.defaultModel = new RumiaModel<>(context.bakeLayer(RumiaModel.LAYER_LOCATION));
+        this.summerModel = new RumiaModelSummer<>(context.bakeLayer(RumiaModelSummer.LAYER_LOCATION));
+    }
+
+    @Override
+    public void render(Rumia entity, float yaw, float partialTicks,
+                       PoseStack poseStack, MultiBufferSource buffer, int light) {
+
+        // ★ 季節でモデル切り替え
+        if (SeasonManager.isSummer()) {
+            this.model = summerModel;
+        } else {
+            this.model = defaultModel;
+        }
+
+        super.render(entity, yaw, partialTicks, poseStack, buffer, light);
     }
 
     @Override
     public ResourceLocation getTextureLocation(Rumia entity) {
-        return TEXTURE;
+
+        if (SeasonManager.isSummer()) {
+            return new ResourceLocation("touhou_world", "textures/entity/rumia_summer.png");
+        }
+
+        return new ResourceLocation("touhou_world", "textures/entity/rumia.png");
     }
 
     @Override
