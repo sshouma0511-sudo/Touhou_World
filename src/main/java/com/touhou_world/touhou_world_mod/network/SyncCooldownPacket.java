@@ -3,12 +3,7 @@ package com.touhou_world.touhou_world_mod.network;
 import java.util.function.Supplier;
 
 import com.touhou_world.touhou_world_mod.HUDOverlay;
-import com.touhou_world.touhou_world_mod.TacticalAbility;
-import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
-import com.touhou_world.touhou_world_mod.spell_card.SpellCardAttack;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.Level;
 import net.minecraftforge.network.NetworkEvent;
 
 public class SyncCooldownPacket {
