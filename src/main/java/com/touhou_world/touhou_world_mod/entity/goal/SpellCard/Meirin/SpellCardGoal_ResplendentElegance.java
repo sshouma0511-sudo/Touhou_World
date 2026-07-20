@@ -34,7 +34,7 @@ public class SpellCardGoal_ResplendentElegance extends Goal {
     public boolean canContinueToUse() {
         // ターゲットが生きている間は継続可能
         LivingEntity target = mob.getTarget();
-        return target != null && target.isAlive();
+        return target != null && target.isAlive() && user.isResplendentEleganceUsed();
     }
 
     @Override

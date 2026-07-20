@@ -26,7 +26,7 @@ public class SpellCardGoal_Demarcation extends Goal {
     public boolean canContinueToUse() {
         // ターゲットが生きている間は継続可能
         LivingEntity target = mob.getTarget();
-        return target != null && target.isAlive();
+        return target != null && target.isAlive()  && user.isDemarcationUsed();
     }
 
     @Override
