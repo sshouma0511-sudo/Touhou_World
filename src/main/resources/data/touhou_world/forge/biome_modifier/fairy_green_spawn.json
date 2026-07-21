@@ -7,6 +7,10 @@
     "type": "touhou_world:fairy_green",
     "weight": 2,
     "minCount": 1,
-    "maxCount": 3
+    "maxCount": 3,
+    "spawn_cost": {
+      "energy_budget": 0.12,
+      "charge": 0.12
+    }
   }
 }
