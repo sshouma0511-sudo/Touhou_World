@@ -17,6 +17,6 @@ public class Touhou_World_EntitySpawn {
         SpawnPlacements.register(Touhou_World_Entities.FAIRY_YELLOW.get(),SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, TouhouSpawnRules::fairyDaytimeRule);
 
         SpawnPlacements.register(Touhou_World_Entities.RUMIA.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, TouhouSpawnRules::rumiaDaytimeRule);
-        SpawnPlacements.register(Touhou_World_Entities.CIRNO.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, TouhouSpawnRules::cirnoDaytimeRule);
+        SpawnPlacements.register(Touhou_World_Entities.CIRNO.get(), SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, TouhouSpawnRules::cirnoDaytimeRule);
     }
 }
