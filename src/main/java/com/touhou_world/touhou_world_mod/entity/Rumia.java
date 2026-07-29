@@ -1,12 +1,9 @@
 package com.touhou_world.touhou_world_mod.entity;
 
-import com.touhou_world.touhou_world_mod.NetworkHandler;
-import com.touhou_world.touhou_world_mod.SendPrivateMessage;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
@@ -42,7 +39,7 @@ public class Rumia extends Monster implements IRumiaSpellCardUsed{
     public boolean shot2 = false;
     public boolean demarcationUsed = false;
     public boolean shot3 = false;
-    public boolean moonKnightRayUsed = false;
+    public boolean moonlightRayUsed = false;
     @Override public boolean isShot1Used() { return shot1; }
     @Override public void setShot1Used(boolean v) { shot1 = v; }
     @Override public boolean isNightBirdsUsed() { return nightBirdsUsed; }
@@ -53,8 +50,8 @@ public class Rumia extends Monster implements IRumiaSpellCardUsed{
     @Override public void setDemarcationUsed(boolean v) { demarcationUsed = v; }
     @Override public boolean isShot3Used() { return shot3; }
     @Override public void setShot3Used(boolean v) { shot3 = v; }
-    @Override public boolean isMoonKnightRayUsed() { return moonKnightRayUsed; }
-    @Override public void setMoonKnightRayUsed(boolean v) { moonKnightRayUsed = v; }
+    @Override public boolean isMoonlightRayUsed() { return moonlightRayUsed; }
+    @Override public void setMoonlightRayUsed(boolean v) { moonlightRayUsed = v; }
 
     public final ServerBossEvent bossEvent =
             new ServerBossEvent(
@@ -140,7 +137,7 @@ public class Rumia extends Monster implements IRumiaSpellCardUsed{
             shot2 = false;
             demarcationUsed = false;
             shot3 = false;
-            moonKnightRayUsed = false;
+            moonlightRayUsed = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*5) / (this.getMaxHealth()/6));
             bossEvent.setName(Component.literal("").append("5 ").append(bossBarBase));
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*4f) {
@@ -152,7 +149,7 @@ public class Rumia extends Monster implements IRumiaSpellCardUsed{
             shot2 = false;
             demarcationUsed = false;
             shot3 = false;
-            moonKnightRayUsed = false;
+            moonlightRayUsed = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*4) / (this.getMaxHealth()/6));
             bossEvent.setName(Component.literal("").append("4 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.night_birds")));
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*3f) {
@@ -164,7 +161,7 @@ public class Rumia extends Monster implements IRumiaSpellCardUsed{
             shot2 = true;
             demarcationUsed = false;
             shot3 = false;
-            moonKnightRayUsed = false;
+            moonlightRayUsed = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*3) / (this.getMaxHealth()/6));
             bossEvent.setName(Component.literal("").append("3 ").append(bossBarBase));
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f*2f) {
@@ -176,7 +173,7 @@ public class Rumia extends Monster implements IRumiaSpellCardUsed{
             shot2 = false;
             demarcationUsed = true;
             shot3 = false;
-            moonKnightRayUsed = false;
+            moonlightRayUsed = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*2) / (this.getMaxHealth()/6));
             bossEvent.setName(Component.literal("").append("2 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.demarcation")));
         }else if (this.getHealth() / this.getMaxHealth() > 1/6f) {
@@ -188,21 +185,21 @@ public class Rumia extends Monster implements IRumiaSpellCardUsed{
             shot2 = false;
             demarcationUsed = false;
             shot3 = true;
-            moonKnightRayUsed = false;
+            moonlightRayUsed = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/6*1) / (this.getMaxHealth()/6));
             bossEvent.setName(Component.literal("").append("1 ").append(bossBarBase));
         }else {
-            if (!moonKnightRayUsed) {
-                this.goalSelector.addGoal(1, new SpellCardGoal_MoonKnightRay(this, this, true));
+            if (!moonlightRayUsed) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_MoonlightRay(this, this, true));
             }
             shot1 = false;
             nightBirdsUsed = false;
             shot2 = false;
             demarcationUsed = false;
             shot3 = false;
-            moonKnightRayUsed = true;
+            moonlightRayUsed = true;
             bossEvent.setProgress(this.getHealth() / (this.getMaxHealth()/6));
-            bossEvent.setName(Component.literal("").append("0 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.moon_knight_ray")));
+            bossEvent.setName(Component.literal("").append("0 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.moonlight_ray")));
         }
 
         if (this.getHealth() == this.getMaxHealth()) {

@@ -70,6 +70,7 @@ public class PlayerEvents {
                 newStore.setSpellGauge(oldStore.getSpellGauge());
                 newStore.setSpellPoint(oldStore.getSpellPoint());
                 newStore.setSoul(oldStore.getSoul());
+                newStore.setSpellSlot(oldStore.getSpellSlot());
             });
         });
 
@@ -196,10 +197,12 @@ public class PlayerEvents {
                 int gauge = cap.getSpellGauge();
                 int spellPoint = cap.getSpellPoint();
                 int point = cap.getPoint();
+                int spellSlot = cap.getSpellSlot();
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSoulPacket(soul));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellGaugePacket(gauge));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellPointPacket(spellPoint));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncPointPacket(point));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellSlotPacket(spellSlot));
             });
             serverPlayer.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
                 boolean notification = cap.getNotification();
@@ -270,10 +273,12 @@ public class PlayerEvents {
                 int gauge = cap.getSpellGauge();
                 int spellPoint = cap.getSpellPoint();
                 int point = cap.getPoint();
+                int spellSlot = cap.getSpellSlot();
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSoulPacket(soul));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellGaugePacket(gauge));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellPointPacket(spellPoint));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncPointPacket(point));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellSlotPacket(spellSlot));
             });
             serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
                 for (int slot = 0; slot < 7; slot++) {
@@ -371,10 +376,12 @@ public class PlayerEvents {
                 int gauge = cap.getSpellGauge();
                 int spellPoint = cap.getSpellPoint();
                 int point = cap.getPoint();
+                int spellSlot = cap.getSpellSlot();
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSoulPacket(soul));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellGaugePacket(gauge));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellPointPacket(spellPoint));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncPointPacket(point));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncSpellSlotPacket(spellSlot));
             });
             serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
                 for (int slot = 0; slot < 7; slot++) {

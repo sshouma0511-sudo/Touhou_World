@@ -2,24 +2,24 @@ package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia;
 
 import com.touhou_world.touhou_world_mod.entity.IRumiaSpellCardUsed;
 import com.touhou_world.touhou_world_mod.entity.NormalLaser;
-import com.touhou_world.touhou_world_mod.entity.Rumia;
 import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
+import com.touhou_world.touhou_world_mod.spell_card.SpellcardData;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
 
-public class SpellCardGoal_MoonKnightRay extends Goal {
+public class SpellCardGoal_MoonlightRay extends Goal {
     private final IRumiaSpellCardUsed user;
     private final PathfinderMob mob;
     private final boolean takePlayer;
     private int cooldown = 0;
     private int cooldownL = 0;
 
-    public SpellCardGoal_MoonKnightRay(IRumiaSpellCardUsed user, PathfinderMob mob, boolean takePlayer) {
+    public SpellCardGoal_MoonlightRay(IRumiaSpellCardUsed user, PathfinderMob mob, boolean takePlayer) {
         this.user = user;
         this.mob = mob;
         this.takePlayer = takePlayer;
@@ -29,15 +29,21 @@ public class SpellCardGoal_MoonKnightRay extends Goal {
     @Override
     public boolean canUse() {
         LivingEntity tgt = mob.getTarget();
-        return tgt != null && mob.distanceTo(tgt) > 2.0D && user.isMoonKnightRayUsed();
+        return tgt != null && mob.distanceTo(tgt) > 2.0D && user.isMoonlightRayUsed();
     }
 
     @Override
     public boolean canContinueToUse() {
         // ターゲットが生きている間は継続可能
         LivingEntity target = mob.getTarget();
-        return target != null && target.isAlive() && user.isMoonKnightRayUsed();
+        return target != null && target.isAlive() && user.isMoonlightRayUsed();
     }
+
+    private static final int color_cyan_bullet = Integer.parseInt(SpellcardData.MOONLIGHT_RAY.bullet("cyan_bullet").color, 16);
+    private static final String temperament_cyan_bullet = SpellcardData.MOONLIGHT_RAY.bullet("cyan_bullet").temperament;
+
+    private static final int color_cyan_laser = Integer.parseInt(SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").color, 16);
+    private static final String temperament_cyan_laser = SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").temperament;
 
     @Override
     public void tick() {
@@ -81,12 +87,12 @@ public class SpellCardGoal_MoonKnightRay extends Goal {
 
                 bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(1.0));
-                bullet.setColor(0x00FFFF);
+                bullet.setColor(color_cyan_bullet);
                 bullet.takeDamageTouhou(!takePlayer);
                 bullet.takeDamagePlayer(takePlayer);
                 bullet.bulletType("Rumia");
                 bullet.setOwner(mob);
-                bullet.setTemperament("Getu");
+                bullet.setTemperament(temperament_cyan_bullet);
                 mob.level().addFreshEntity(bullet);
             }
             mob.level().playSound(
@@ -107,7 +113,7 @@ public class SpellCardGoal_MoonKnightRay extends Goal {
                 leftLaser.setOwner(mob);
                 leftLaser.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), baseYaw - 30.0F, pitch);
                 leftLaser.setRotation(20.0F, 60);
-                leftLaser.setColor(0x00FFFF);
+                leftLaser.setColor(color_cyan_laser);
                 leftLaser.takeDamageTouhou(false);
                 leftLaser.takeDamageTouhou(!takePlayer);
                 leftLaser.takeDamagePlayer(takePlayer);
@@ -118,7 +124,7 @@ public class SpellCardGoal_MoonKnightRay extends Goal {
                 rightLaser.setOwner(mob);
                 rightLaser.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), baseYaw + 30.0F, pitch);
                 leftLaser.setRotation(-20.0F, 60);
-                rightLaser.setColor(0x00FFFF);
+                rightLaser.setColor(color_cyan_laser);
                 rightLaser.takeDamageTouhou(false);
                 rightLaser.takeDamageTouhou(!takePlayer);
                 rightLaser.takeDamagePlayer(takePlayer);

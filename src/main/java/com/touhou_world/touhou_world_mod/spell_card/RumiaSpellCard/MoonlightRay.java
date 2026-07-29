@@ -1,10 +1,11 @@
-package com.touhou_world.touhou_world_mod.spell_card;
+package com.touhou_world.touhou_world_mod.spell_card.RumiaSpellCard;
 
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.entity.NormalLaser;
 import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
+import com.touhou_world.touhou_world_mod.spell_card.SpellcardData;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -19,11 +20,19 @@ import java.util.Map;
 import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = "touhou_world")
-public class RumiaSpellCard {
+public class MoonlightRay {
     private static final Map<UUID, Integer> cooldown = new HashMap<>();
     private static final Map<UUID, Integer> cooldownL = new HashMap<>();
 
-    public static void moonKnightRay(LivingEntity user) {
+    private static final int color_cyan_bullet = Integer.parseInt(SpellcardData.MOONLIGHT_RAY.bullet("cyan_bullet").color, 16);
+    private static final String temperament_cyan_bullet = SpellcardData.MOONLIGHT_RAY.bullet("cyan_bullet").temperament;
+    private static final String power_cyan_bullet = SpellcardData.MOONLIGHT_RAY.bullet("cyan_bullet").power;
+
+    private static final int color_cyan_laser = Integer.parseInt(SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").color, 16);
+    private static final String temperament_cyan_laser = SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").temperament;
+    private static final String power_cyan_laser = SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").power;
+
+    public static void moonlightRay(LivingEntity user) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -63,13 +72,12 @@ public class RumiaSpellCard {
 
                 bullet.moveTo(user.getX(), user.getEyeY(), user.getZ(), user.getYRot(), user.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(1.5));
-                bullet.setColor(0x00FFFF);
-                //bullet.takeDamagePlayer(false);
+                bullet.setColor(color_cyan_bullet);
+                bullet.setTemperament(temperament_cyan_bullet);
+                bullet.powerType(power_cyan_bullet);
                 bullet.bulletType("Rumia");
-                bullet.powerType("陰気");
                 bullet.userStatus(lightPower, darkPower);
                 bullet.setOwner(user);
-                bullet.setTemperament("Getu");
 
                 world.addFreshEntity(bullet);
             }
@@ -106,9 +114,9 @@ public class RumiaSpellCard {
             leftLaser.setOwner(user);
             leftLaser.moveTo(user.getX(), user.getEyeY(), user.getZ(), baseYaw - 30.0F, pitch);
             leftLaser.setRotation(-20.0F, 60);
-            leftLaser.setColor(0x00FFFF);
-            //leftLaser.takeDamagePlayer(false);
-            leftLaser.powerType("陽気");
+            leftLaser.setColor(color_cyan_laser);
+            leftLaser.setTemperament(temperament_cyan_laser);
+            leftLaser.powerType(power_cyan_laser);
             leftLaser.userStatus(lightPower, darkPower);
             world.addFreshEntity(leftLaser);
 
@@ -117,9 +125,9 @@ public class RumiaSpellCard {
             rightLaser.setOwner(user);
             rightLaser.moveTo(user.getX(), user.getEyeY(), user.getZ(), baseYaw + 30.0F, pitch);
             rightLaser.setRotation(20.0F, 60);
-            rightLaser.setColor(0x00FFFF);
-            //rightLaser.takeDamagePlayer(false);
-            rightLaser.powerType("陽気");
+            rightLaser.setColor(color_cyan_laser);
+            rightLaser.setTemperament(temperament_cyan_laser);
+            rightLaser.powerType(power_cyan_laser);
             rightLaser.userStatus(lightPower, darkPower);
             world.addFreshEntity(rightLaser);
         });

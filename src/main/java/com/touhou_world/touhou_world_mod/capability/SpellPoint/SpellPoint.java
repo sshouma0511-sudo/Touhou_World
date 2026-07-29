@@ -7,6 +7,7 @@ public class SpellPoint implements ISpellPoint{
     private int spellPoint = 0;
     private int spellGauge = 0;
     private int point = 0;
+    private int spellSlot = 0;
 
     public CompoundTag saveNBT() {
         CompoundTag tag = new CompoundTag();
@@ -14,6 +15,7 @@ public class SpellPoint implements ISpellPoint{
         tag.putInt("SpellPoint", spellPoint);
         tag.putInt("SpellGauge", spellGauge);
         tag.putInt("Point", point);
+        tag.putInt("SpellSlot", spellSlot);
         return tag;
     }
 
@@ -22,6 +24,7 @@ public class SpellPoint implements ISpellPoint{
         spellPoint = tag.getInt("SpellPoint");
         spellGauge = tag.getInt("SpellGauge");
         point = tag.getInt("Point");
+        spellSlot = tag.getInt("SpellSlot");
     }
 
     public void copyFrom(SpellPoint other) {
@@ -29,6 +32,7 @@ public class SpellPoint implements ISpellPoint{
         this.spellPoint = other.spellPoint;
         this.spellGauge = other.spellGauge;
         this.point = other.point;
+        this.spellSlot = other.spellSlot;
     }
 
     @Override
@@ -69,5 +73,15 @@ public class SpellPoint implements ISpellPoint{
     @Override
     public void setPoint(int value) {
         this.point = value;
+    }
+
+    @Override
+    public int getSpellSlot() {
+        return spellSlot;
+    }
+
+    @Override
+    public void setSpellSlot(int value) {
+        this.spellSlot = value;
     }
 }

@@ -74,6 +74,15 @@ public class ClientPacketHandlers {
         });
     }
 
+    public static void handleSpellSlot(SyncSpellSlotToClientPacket msg) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) return;
+
+        player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+            cap.setSpellSlot(msg.spellSlot);
+        });
+    }
+
     public static void handlePlayerStatus(SyncPlayerStatusToClientPacket msg) {
         Player player = Minecraft.getInstance().player;
         if (player == null) return;

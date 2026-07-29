@@ -1,5 +1,12 @@
 package com.touhou_world.touhou_world_mod;
 
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = "touhou_world")
 public class SeasonManager {
 
     public static int currentMonth = 0;
@@ -18,5 +25,20 @@ public class SeasonManager {
 
     public static boolean isSummer() {
         return currentMonth >= 7 && currentMonth <= 9;
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide()) return;
+        if (event.player instanceof ServerPlayer sp) {
+            if (isSummer()) {
+                sp.getAdvancements().award(
+                        sp.server.getAdvancements().getAdvancement(
+                                new ResourceLocation("touhou_world", "it_is_summer")
+                        ),
+                        "triggered"
+                );
+            }
+        }
     }
 }

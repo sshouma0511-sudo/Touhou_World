@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
+import com.touhou_world.touhou_world_mod.spell_card.SpellcardData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -13,6 +14,8 @@ import net.minecraft.resources.ResourceLocation;
 import java.awt.*;
 
 public class SpellCardScreen extends Screen {
+
+    public static String PageName = "Top";
 
     private static final ResourceLocation BG_TEXTURE =
             new ResourceLocation("touhou_world", "textures/gui/spell_card_menu.png");
@@ -33,6 +36,10 @@ public class SpellCardScreen extends Screen {
             new ResourceLocation("touhou_world", "textures/gui/aura_bullet_mid.png");
     private static final ResourceLocation BG_BULLET_AURA_O =
             new ResourceLocation("touhou_world", "textures/gui/aura_bullet_out.png");
+    private static final ResourceLocation BG_BULLET_RICE_M =
+            new ResourceLocation("touhou_world", "textures/gui/rice_bullet_mid.png");
+    private static final ResourceLocation BG_BULLET_RICE_O =
+            new ResourceLocation("touhou_world", "textures/gui/rice_bullet_out.png");
     private static final ResourceLocation BG_BULLET_PEERLESS_SEAL_M =
             new ResourceLocation("touhou_world", "textures/gui/normal_bullet_mid.png");
     private static final ResourceLocation BG_BULLET_PEERLESS_SEAL_O =
@@ -64,6 +71,67 @@ public class SpellCardScreen extends Screen {
         super(Component.literal("Spell Card"));
     }
 
+    private String powerTras (String string) {
+        String powerTex = "";
+        if ("陰気".equals(string)) powerTex = "dark";
+        if ("陽気".equals(string)) powerTex = "light";
+        return powerTex;
+    }
+    private int powerCol (String string) {
+        int powerColor = 0;
+        if ("陰気".equals(string)) powerColor = 0x000000;
+        if ("陽気".equals(string)) powerColor = 0xFFFFFF;
+        return powerColor;
+    }
+
+    private int x;
+    private int xe;
+    private int y;
+    private int ye;
+    private final int yR = 35;
+    //[Rumia]
+    //NIGHT_BIRDS
+    private final String night_birds_blue_bullet_color = SpellcardData.NIGHT_BIRDS.bullet("blue_bullet").color;
+    private final String night_birds_blue_bullet_temperament = SpellcardData.NIGHT_BIRDS.bullet("blue_bullet").temperament;
+    private final String night_birds_blue_bullet_power = SpellcardData.NIGHT_BIRDS.bullet("blue_bullet").power;
+    private final String night_birds_cyan_bullet_color = SpellcardData.NIGHT_BIRDS.bullet("cyan_bullet").color;
+    private final String night_birds_cyan_bullet_temperament = SpellcardData.NIGHT_BIRDS.bullet("cyan_bullet").temperament;
+    private final String night_birds_cyan_bullet_power = SpellcardData.NIGHT_BIRDS.bullet("cyan_bullet").power;
+    //DEMARCATION
+    private final String rice_cyan_bullet_color = SpellcardData.DEMARCATION.bullet("rice_cyan_bullet").color;
+    private final String rice_cyan_bullet_temperament = SpellcardData.DEMARCATION.bullet("rice_cyan_bullet").temperament;
+    private final String rice_cyan_bullet_power = SpellcardData.DEMARCATION.bullet("rice_cyan_bullet").power;
+    private final String rice_green_bullet_color = SpellcardData.DEMARCATION.bullet("rice_green_bullet").color;
+    private final String rice_green_bullet_temperament = SpellcardData.DEMARCATION.bullet("rice_green_bullet").temperament;
+    private final String rice_green_bullet_power = SpellcardData.DEMARCATION.bullet("rice_green_bullet").power;
+    private final String aura_blue_bullet_color = SpellcardData.DEMARCATION.bullet("aura_blue_bullet").color;
+    private final String aura_blue_bullet_temperament = SpellcardData.DEMARCATION.bullet("aura_blue_bullet").temperament;
+    private final String aura_blue_bullet_power = SpellcardData.DEMARCATION.bullet("aura_blue_bullet").power;
+    //MOONLIGHT_RAY
+    private final String moonlight_ray_cyan_bullet_color = SpellcardData.MOONLIGHT_RAY.bullet("cyan_bullet").color;
+    private final String moonlight_ray_cyan_bullet_temperament = SpellcardData.MOONLIGHT_RAY.bullet("cyan_bullet").temperament;
+    private final String moonlight_ray_cyan_bullet_power = SpellcardData.MOONLIGHT_RAY.bullet("cyan_bullet").power;
+    private final String moonlight_ray_cyan_laser_color = SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").color;
+    private final String moonlight_ray_cyan_laser_temperament = SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").temperament;
+    private final String moonlight_ray_cyan_laser_power = SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").power;
+    //[Cirno]
+    //PERFECT_FREEZE
+    private final String perfect_freeze_blue_bullet_color = SpellcardData.PERFECT_FREEZE.bullet("blue_bullet").color;
+    private final String perfect_freeze_blue_bullet_temperament = SpellcardData.PERFECT_FREEZE.bullet("blue_bullet").temperament;
+    private final String perfect_freeze_blue_bullet_power = SpellcardData.PERFECT_FREEZE.bullet("blue_bullet").power;
+    private final String perfect_freeze_red_bullet_color = SpellcardData.PERFECT_FREEZE.bullet("red_bullet").color;
+    private final String perfect_freeze_red_bullet_temperament = SpellcardData.PERFECT_FREEZE.bullet("red_bullet").temperament;
+    private final String perfect_freeze_red_bullet_power = SpellcardData.PERFECT_FREEZE.bullet("red_bullet").power;
+    private final String perfect_freeze_green_bullet_color = SpellcardData.PERFECT_FREEZE.bullet("green_bullet").color;
+    private final String perfect_freeze_green_bullet_temperament = SpellcardData.PERFECT_FREEZE.bullet("green_bullet").temperament;
+    private final String perfect_freeze_green_bullet_power = SpellcardData.PERFECT_FREEZE.bullet("green_bullet").power;
+    private final String perfect_freeze_yellow_bullet_color = SpellcardData.PERFECT_FREEZE.bullet("yellow_bullet").color;
+    private final String perfect_freeze_yellow_bullet_temperament = SpellcardData.PERFECT_FREEZE.bullet("yellow_bullet").temperament;
+    private final String perfect_freeze_yellow_bullet_power = SpellcardData.PERFECT_FREEZE.bullet("yellow_bullet").power;
+    private final String perfect_freeze_orange_bullet_color = SpellcardData.PERFECT_FREEZE.bullet("orange_bullet").color;
+    private final String perfect_freeze_orange_bullet_temperament = SpellcardData.PERFECT_FREEZE.bullet("orange_bullet").temperament;
+    private final String perfect_freeze_orange_bullet_power = SpellcardData.PERFECT_FREEZE.bullet("orange_bullet").power;
+
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
         var player = Minecraft.getInstance().player;
@@ -72,68 +140,80 @@ public class SpellCardScreen extends Screen {
         this.renderBackground(graphics);
 
         // 画面中央に配置するための座標
-        int x = (this.width - imageWidth) / 2;
-        int xe = (this.width + imageWidth) / 2;
-        int y = (this.height - imageHeight) / 2;
-        int ye = (this.height + imageHeight) / 2;
-
+        x = (this.width - imageWidth) / 2;
+        xe = (this.width + imageWidth) / 2;
+        y = (this.height - imageHeight) / 2;
+        ye = (this.height + imageHeight) / 2;
         RenderSystem.setShaderTexture(0, BG_TEXTURE);
         graphics.blit(BG_TEXTURE, x, y, 0, 0, imageWidth, imageHeight);
         graphics.drawCenteredString(this.font, "Spell Card Information", this.width / 2, y + 10, 0xFFFFFF);
         if (player == null) return;
-        int yR = 35;
         player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
             String soul = cap.getSoul();
             Component text;
             int textWidth;
             if ("Rumia".equals(soul)) {
-                graphics.drawCenteredString(this.font, "Moon　Knight　Ray", this.width / 2, y + 25, 0xFFFFFF);
-                //
-                renderSmallBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#00FFFF");
-                text = Component.translatable("gui.touhou_world.player_status.dark_power");
-                textWidth = this.font.width(text);
-                graphics.drawCenteredString(this.font, text, x + textWidth/2 + 40, y - 4 + 12 + yR, 0x000000);
-                renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, "Getu");
-                //
-                renderNormalLaser(graphics, x - 16 + 20, y - 8 + 32 + yR, "#00FFFF");
-                text = Component.translatable("gui.touhou_world.player_status.light_power");
-                textWidth = this.font.width(text);
-                graphics.drawCenteredString(this.font, text, x + textWidth/2 + 40, y - 4 + 32 + yR, 0xFFFFFF);
-                renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, "Mu");
+                if ("night_birds".equals(PageName)) {
+                    graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.night_birds"), this.width / 2, y + 25, 0xFFFFFF);
+                    //
+                    renderAuraBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + night_birds_blue_bullet_color);
+                    renderPower(graphics, 12, night_birds_blue_bullet_power);
+                    renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, night_birds_blue_bullet_temperament);
+                    //
+                    renderAuraBullet(graphics, x - 8 + 20, y - 8 + 32 + yR, "#" + night_birds_cyan_bullet_color);
+                    renderPower(graphics, 32, night_birds_cyan_bullet_power);
+                    renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, night_birds_cyan_bullet_temperament);
+                }
+                if ("demarcation".equals(PageName)) {
+                    graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.demarcation"), this.width / 2, y + 25, 0xFFFFFF);
+                    //
+                    renderRiceBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + rice_cyan_bullet_color);
+                    renderPower(graphics, 12, rice_cyan_bullet_power);
+                    renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, rice_cyan_bullet_temperament);
+                    //
+                    renderAuraBullet(graphics, x - 8 + 20, y - 8 + 32 + yR, "#" + rice_green_bullet_color);
+                    renderPower(graphics, 32, rice_green_bullet_power);
+                    renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, rice_green_bullet_temperament);
+                    //
+                    renderAuraBullet(graphics, x - 8 + 20, y - 8 + 52 + yR, "#" + aura_blue_bullet_color);
+                    renderPower(graphics, 52, aura_blue_bullet_power);
+                    renderTemperament(graphics, xe - 64, y - 8 + 52 + yR, aura_blue_bullet_temperament);
+                }
+                if ("moonlight_ray".equals(PageName)) {
+                    graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.moonlnight_ray"), this.width / 2, y + 25, 0xFFFFFF);
+                    //
+                    renderSmallBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + moonlight_ray_cyan_bullet_color);
+                    renderPower(graphics, 12, moonlight_ray_cyan_bullet_power);
+                    renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, moonlight_ray_cyan_bullet_temperament);
+                    //
+                    renderNormalLaser(graphics, x - 16 + 20, y - 8 + 32 + yR, "#" + moonlight_ray_cyan_laser_color);
+                    renderPower(graphics, 32, moonlight_ray_cyan_laser_power);
+                    renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, moonlight_ray_cyan_laser_temperament);
+                }
             }
 
             if ("Cirno".equals(soul)) {
                 graphics.drawCenteredString(this.font, "Perfect Freeze", this.width / 2, y + 25, 0xFFFFFF);
                 //
-                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#0016FF");
-                text = Component.translatable("gui.touhou_world.player_status.dark_power");
-                textWidth = this.font.width(text);
-                graphics.drawCenteredString(this.font, text, x + textWidth/2 + 40, y - 4 + 12 + yR, 0x000000);
-                renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, "Sui");
+                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + perfect_freeze_blue_bullet_color);
+                renderPower(graphics, 12, perfect_freeze_blue_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, perfect_freeze_blue_bullet_temperament);
                 //
-                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 32 + yR, "#FF0000");
-                text = Component.translatable("gui.touhou_world.player_status.light_power");
-                textWidth = this.font.width(text);
-                graphics.drawCenteredString(this.font, text, x + textWidth/2 + 40, y - 4 + 32 + yR, 0xFFFFFF);
-                renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, "Ka");
+                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 32 + yR, "#" + perfect_freeze_red_bullet_color);
+                renderPower(graphics, 32, perfect_freeze_red_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, perfect_freeze_red_bullet_temperament);
                 //
-                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 52 + yR, "#02DD00");
-                text = Component.translatable("gui.touhou_world.player_status.dark_power");
-                textWidth = this.font.width(text);
-                graphics.drawCenteredString(this.font, text, x + textWidth/2 + 40, y - 4 + 52 + yR, 0x000000);
-                renderTemperament(graphics, xe - 64, y - 8 + 52 + yR, "Moku");
+                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 52 + yR, "#" + perfect_freeze_green_bullet_color);
+                renderPower(graphics, 52, perfect_freeze_green_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 52 + yR, perfect_freeze_green_bullet_temperament);
                 //
-                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 72 + yR, "#FFFB00");
-                text = Component.translatable("gui.touhou_world.player_status.light_power");
-                textWidth = this.font.width(text);
-                graphics.drawCenteredString(this.font, text, x + textWidth/2 + 40, y - 4 + 72 + yR, 0xFFFFFF);
-                renderTemperament(graphics, xe - 64, y - 8 + 72 + yR, "Niti");
+                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 72 + yR, "#" + perfect_freeze_yellow_bullet_color);
+                renderPower(graphics, 72, perfect_freeze_yellow_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 72 + yR, perfect_freeze_yellow_bullet_temperament);
                 //
-                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 92 + yR, "#FFD000");
-                text = Component.translatable("gui.touhou_world.player_status.light_power");
-                textWidth = this.font.width(text);
-                graphics.drawCenteredString(this.font, text, x + textWidth/2 + 40, y - 4 + 92 + yR, 0xFFFFFF);
-                renderTemperament(graphics, xe - 64, y - 8 + 92 + yR, "Do");
+                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 92 + yR, "#" + perfect_freeze_orange_bullet_color);
+                renderPower(graphics, 92, perfect_freeze_orange_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 92 + yR, perfect_freeze_orange_bullet_temperament);
             }
 
             if ("Reimu".equals(soul)) {
@@ -163,6 +243,14 @@ public class SpellCardScreen extends Screen {
     }
 
 
+    private void renderPower(GuiGraphics graphics, int y, String power) {
+        Component text;
+        int textWidth;
+        int yR = 35;
+        text = Component.translatable("gui.touhou_world.bullet_power_type." + powerTras(power));
+        textWidth = this.font.width(text);
+        graphics.drawCenteredString(this.font, text, this.x + textWidth / 2 + 40, this.y - 4 + y + yR, powerCol(power));
+    }
     private void renderTemperament (GuiGraphics graphics, int x, int y, String temperament) {
         PoseStack poseStack = graphics.pose();
         ResourceLocation TEMPERAMENT = BG_MU;
@@ -226,6 +314,18 @@ public class SpellCardScreen extends Screen {
         RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.setShaderTexture(0, BG_BULLET_AURA_M);
         graphics.blit(BG_BULLET_AURA_M, x, y, 0, 0, 16, 16, 16, 16);
+    }
+    private void renderRiceBullet (GuiGraphics graphics, int x, int y, String color) {
+        int[] rgb = getColor(color);
+        float r = rgb[0] / 255.0F;
+        float g = rgb[1] / 255.0F;
+        float b = rgb[2] / 255.0F;
+        RenderSystem.setShaderColor(r, g, b, 1.0F);
+        RenderSystem.setShaderTexture(0, BG_BULLET_RICE_O);
+        graphics.blit(BG_BULLET_RICE_O, x, y, 0, 0, 16, 16, 16, 16);
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+        RenderSystem.setShaderTexture(0, BG_BULLET_RICE_M);
+        graphics.blit(BG_BULLET_RICE_M, x, y, 0, 0, 16, 16, 16, 16);
     }
     private void renderPeerlessSealBullet (GuiGraphics graphics, int x, int y, String color) {
         int[] rgb = getColor(color);

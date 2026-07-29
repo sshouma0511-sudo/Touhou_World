@@ -135,6 +135,13 @@ public class NetworkHandler {
                 SyncCompatibilityCirnoPacket::decode,
                 SyncCompatibilityCirnoPacket::handle
         );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncSpellSlotPacket.class,
+                SyncSpellSlotPacket::encode,
+                SyncSpellSlotPacket::decode,
+                SyncSpellSlotPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER)
+        );
 
 
         // クライアント向けパケット
@@ -266,6 +273,13 @@ public class NetworkHandler {
                 SyncSeasonPacket::encode,
                 SyncSeasonPacket::decode,
                 SyncSeasonPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncSpellSlotToClientPacket.class,
+                SyncSpellSlotToClientPacket::encode,
+                SyncSpellSlotToClientPacket::decode,
+                SyncSpellSlotToClientPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT)
         );
 

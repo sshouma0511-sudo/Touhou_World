@@ -12,4 +12,7 @@ public interface ISpellPoint {
 
     int getPoint();
     void setPoint(int value);
+
+    int getSpellSlot();
+    void setSpellSlot(int value);
 }

@@ -16,6 +16,6 @@ public interface IRumiaSpellCardUsed {
     boolean isShot3Used();
     void setShot3Used(boolean v);
 
-    boolean isMoonKnightRayUsed();
-    void setMoonKnightRayUsed(boolean v);
+    boolean isMoonlightRayUsed();
+    void setMoonlightRayUsed(boolean v);
 }

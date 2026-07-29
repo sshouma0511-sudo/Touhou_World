@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "touhou_world:mini_bagua_furnace"
+    },
+    "title": {
+      "translate": "advancement.touhou_world.it_is_summer"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.it_is_summer.desc"
+    },
+    "background": "touhou_world:textures/gui/adv_background.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

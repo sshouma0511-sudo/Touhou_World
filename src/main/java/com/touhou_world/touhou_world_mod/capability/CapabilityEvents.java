@@ -87,6 +87,10 @@ public class CapabilityEvents {
                     PacketDistributor.PLAYER.with(() -> player),
                     new SyncSpellPointPacket(cap.getSpellPoint())
             );
+            NetworkHandler.INSTANCE.send(
+                    PacketDistributor.PLAYER.with(() -> player),
+                    new SyncSpellSlotToClientPacket(cap.getSpellGauge())
+            );
         });
 
         // PlayerStatus 同期

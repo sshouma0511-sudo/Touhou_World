@@ -13,6 +13,12 @@ import com.touhou_world.touhou_world_mod.client.gui.TouhouWorldScreen;
 import com.touhou_world.touhou_world_mod.entity.Rumia;
 import com.touhou_world.touhou_world_mod.entity.RumiaFriendly;
 import com.touhou_world.touhou_world_mod.network.*;
+import com.touhou_world.touhou_world_mod.spell_card.CirnoSpellCard;
+import com.touhou_world.touhou_world_mod.spell_card.ReimuSpellCard;
+import com.touhou_world.touhou_world_mod.spell_card.RumiaSpellCard.Demarcation;
+import com.touhou_world.touhou_world_mod.spell_card.RumiaSpellCard.MoonlightRay;
+import com.touhou_world.touhou_world_mod.spell_card.RumiaSpellCard.NightBirds;
+import com.touhou_world.touhou_world_mod.spell_card.SpellcardData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
@@ -132,6 +138,19 @@ public class KeyInputHandler {
                     }
                     NetworkHandler.sendToServer(new SyncSelectedBulletTypePacket(bulletType));
                 }
+                if (canShoot == 2) {
+                    Minecraft.getInstance().player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                        String soul = cap.getSoul();
+                        int slot = cap.getSpellSlot();
+                        if ("Rumia".equals(soul)) {
+                            if (slot < 2) {
+                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
+                            } else {
+                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+                            }
+                        }
+                    });
+                }
                 if (canShoot == 3) {
                     Minecraft.getInstance().player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
                         int type = cap.getType();
@@ -152,7 +171,15 @@ public class KeyInputHandler {
                 Minecraft.getInstance().setScreen(new PlayerStatusScreen());
             }
             if (OPEN_SPELL_CARD_GUI_KEY.consumeClick()) {
+                Player player = Minecraft.getInstance().player;
                 Minecraft.getInstance().setScreen(new SpellCardScreen());
+                player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                    String soul = cap.getSoul();
+                    String spellName = SpellcardData.getSpellCardName(soul, cap.getSpellSlot());
+                    SpellCardScreen.PageName = "Top";
+                    if (!"".equals(spellName)) SpellCardScreen.PageName = spellName;
+                });
+
             }
             if (OPEN_TOUHOU_WORLD_SETTING_KEY.consumeClick()) {
                 Minecraft.getInstance().setScreen(new TouhouWorldScreen());

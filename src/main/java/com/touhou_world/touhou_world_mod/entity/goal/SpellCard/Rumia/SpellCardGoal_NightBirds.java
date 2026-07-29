@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia;
 import com.touhou_world.touhou_world_mod.entity.*;
 import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
+import com.touhou_world.touhou_world_mod.spell_card.SpellcardData;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -35,6 +36,12 @@ public class SpellCardGoal_NightBirds extends Goal {
         LivingEntity target = mob.getTarget();
         return target != null && target.isAlive() && user.isNightBirdsUsed();
     }
+
+    private static final int color_blue_bullet = Integer.parseInt(SpellcardData.NIGHT_BIRDS.bullet("blue_bullet").color, 16);
+    private static final String temperament_blue_bullet = SpellcardData.NIGHT_BIRDS.bullet("blue_bullet").temperament;
+
+    private static final int color_cyan_bullet = Integer.parseInt(SpellcardData.NIGHT_BIRDS.bullet("cyan_bullet").color, 16);
+    private static final String temperament_cyan_bullet = SpellcardData.NIGHT_BIRDS.bullet("cyan_bullet").temperament;
 
     @Override
     public void tick() {
@@ -88,21 +95,21 @@ public class SpellCardGoal_NightBirds extends Goal {
 
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
-                    bullet.setColor(0x4B00FF);
+                    bullet.setColor(color_blue_bullet);
                     bullet.takeDamageTouhou(!takePlayer);
                     bullet.takeDamagePlayer(takePlayer);
                     bullet.bulletType("Rumia");
                     bullet.setOwner(mob);
-                    bullet.setTemperament("Getu");
+                    bullet.setTemperament(temperament_blue_bullet);
                     mob.level().addFreshEntity(bullet);
 
                     bullet2.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet2.setDeltaMovement(rotatedDir2.scale(0.5));
-                    bullet2.setColor(0x4B00FF);
+                    bullet2.setColor(color_blue_bullet);
                     bullet2.takeDamageTouhou(false);
                     bullet2.bulletType("Rumia");
                     bullet2.setOwner(mob);
-                    bullet2.setTemperament("Getu");
+                    bullet2.setTemperament(temperament_blue_bullet);
                     mob.level().addFreshEntity(bullet2);
                 }
             }
@@ -137,21 +144,21 @@ public class SpellCardGoal_NightBirds extends Goal {
 
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
-                    bullet.setColor(0x00FFFF);
+                    bullet.setColor(color_cyan_bullet);
                     bullet.takeDamageTouhou(!takePlayer);
                     bullet.takeDamagePlayer(takePlayer);
                     bullet.bulletType("Rumia");
                     bullet.setOwner(mob);
-                    bullet.setTemperament("Getu");
+                    bullet.setTemperament(temperament_cyan_bullet);
                     mob.level().addFreshEntity(bullet);
 
                     bullet2.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet2.setDeltaMovement(rotatedDir2.scale(0.5));
-                    bullet2.setColor(0x00FFFF);
+                    bullet2.setColor(color_cyan_bullet);
                     bullet2.takeDamageTouhou(false);
                     bullet2.bulletType("Rumia");
                     bullet2.setOwner(mob);
-                    bullet2.setTemperament("Getu");
+                    bullet2.setTemperament(temperament_cyan_bullet);
                     mob.level().addFreshEntity(bullet2);
                 }
             }

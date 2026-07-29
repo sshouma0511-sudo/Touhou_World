@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorCapability;
 import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerTypeCapability;
 import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCapability;
@@ -11,9 +12,11 @@ import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapabil
 import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
+import com.touhou_world.touhou_world_mod.spell_card.SpellcardData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
@@ -304,10 +307,13 @@ public class HUDOverlay {
 
             int badgeX = 10;
             int badgeY;
+            int spellY;
             if (compuctUI) {
                 badgeY = screenHeight - 60;
+                spellY = screenHeight - 92;
             } else {
                 badgeY = 10;
+                spellY = 42;
             }
             player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                 String soul = cap.getSoul();
@@ -323,6 +329,23 @@ public class HUDOverlay {
                 if ("Reimu".equals(soul)) {
                     UI_BADGE = new ResourceLocation("touhou_world", "textures/item/reimu_badge.png");
                     guiGraphics.blit(UI_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
+                }
+                //SpellCardUI
+                ResourceLocation UI_SPELL_DISC = new ResourceLocation("touhou_world", "textures/gui/spell_card/spell_disc.png");
+                guiGraphics.blit(UI_SPELL_DISC, badgeX, spellY, 0, 0, 32, 32, 32, 32);
+                    String spellName = SpellcardData.getSpellCardName(soul, cap.getSpellSlot());
+                    ResourceLocation UI_SPELL_CARD = null;
+                    if ("Rumia".equals(soul) && !"".equals(spellName)) UI_SPELL_CARD = new ResourceLocation("touhou_world", "textures/gui/spell_card/rumia_" + spellName + ".png");
+                    if (UI_SPELL_CARD != null) guiGraphics.blit(UI_SPELL_CARD, badgeX, spellY, 0, 0, 32, 32, 32, 32);
+                if (KeyInputHandler.canShoot() == 2) {
+                    ResourceLocation UI_SPELL_DISC2 = new ResourceLocation("touhou_world", "textures/gui/spell_card/spell_disc.png");
+                    float angle = (Minecraft.getInstance().level.getGameTime() % 360) * 4;
+                    poseStack.pushPose();
+                    poseStack.translate(badgeX + 16, spellY +  16, 0);
+                    poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
+                    poseStack.translate(-16, -16, 0);
+                    guiGraphics.blit(UI_SPELL_DISC2, 0, 0, 0, 0, 32, 32, 32, 32);
+                    poseStack.popPose();
                 }
             });
         }
@@ -480,6 +503,11 @@ public class HUDOverlay {
                     }
                     event.getGuiGraphics().drawString(font, textA, 50, screenHeight - 70, 0xFFFFFFFF, false);
                 });
+                String spellName = SpellcardData.getSpellCardName(soul, cap.getSpellSlot());
+                if (!"".equals(spellName)) {
+                    String spellNameText = Component.translatable("spell_card.touhou_world." + spellName).getString();
+                    event.getGuiGraphics().drawString(font, "SpellCard: " + spellNameText, 50, screenHeight - 85, 0xFFFFFFFF, false);
+                }
             });
         }
     }
