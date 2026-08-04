@@ -51,6 +51,8 @@ public class Touhou_World_Entities {
 
     public static final RegistryObject<EntityType<DarkAura>> DARK_AURA =
             ENTITIES.register("dark_aura", () -> EntityType.Builder.<DarkAura>of(DarkAura::new, MobCategory.MISC).sized(2.0F, 2.0F).build("dark_aura"));
+    public static final RegistryObject<EntityType<Freeze>> FREEZE =
+            ENTITIES.register("freeze", () -> EntityType.Builder.<Freeze>of(Freeze::new, MobCategory.MISC).sized(2.0F, 2.0F).build("freeze"));
 
     //MOB
     public static final RegistryObject<EntityType<FairyBlue>> FAIRY_BLUE =

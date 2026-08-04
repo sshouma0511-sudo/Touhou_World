@@ -392,12 +392,12 @@ public class ServerTickHandler {
                 String soul = cap.getSoul();
                 if ("Rumia".equals(soul)) {
                     if (hasFullSetRumia(player)) {
-                        player.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_UP_MONDAY.get(), 100, 0, true, false));
+                        player.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_UP_MOON.get(), 100, 0, true, false));
                     }
                 }
                 if ("Cirno".equals(soul)) {
                     if (hasFullSetCirno(player)) {
-                        player.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_UP_TUESDAY.get(), 100, 0, true, false));
+                        player.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_UP_FIRE.get(), 100, 0, true, false));
                     }
                 }
             });
@@ -424,7 +424,7 @@ public class ServerTickHandler {
             }
             if (speed_magatama > 0) player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20, speed_magatama-1, true, false));
             if (heal_magatama > 0) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20, heal_magatama-1, true, false));
-            if (recovery_magical_magatama > 0) player.addEffect(new MobEffectInstance(Touhou_World_Effects.RECOVERYMAGICALPOWER.get(), 1, recovery_magical_magatama-1, true, false));
+            if (recovery_magical_magatama > 0 && !player.hasEffect(Touhou_World_Effects.RECOVERYMAGICALPOWER.get())) player.addEffect(new MobEffectInstance(Touhou_World_Effects.RECOVERYMAGICALPOWER.get(), 1, recovery_magical_magatama-1, true, false));
             exeM = 10;
         } else {
             exeM--;

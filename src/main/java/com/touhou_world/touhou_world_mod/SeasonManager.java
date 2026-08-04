@@ -23,8 +23,10 @@ public class SeasonManager {
         return currentMonth == 12 || currentMonth <= 2;
     }
 
+
     public static boolean isSummer() {
-        return currentMonth >= 7 && currentMonth <= 9;
+        //return currentMonth >= 8 && currentMonth <= 9;
+        return false;
     }
 
     @SubscribeEvent

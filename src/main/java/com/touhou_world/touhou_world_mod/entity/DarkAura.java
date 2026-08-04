@@ -65,7 +65,7 @@ public class DarkAura extends ThrowableItemProjectile {
             target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 5*20, 0, true, false));
             target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 5*20, 0, true, false));
             target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 10, 0, true, false));
-            target.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_MONDAY.get(), 5*20, 0, true, true));
+            target.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_MOON.get(), 5*20, 0, true, true));
         }
 
         tickCount++;

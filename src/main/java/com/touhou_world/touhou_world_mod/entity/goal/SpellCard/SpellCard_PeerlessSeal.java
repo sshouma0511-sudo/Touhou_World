@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod.entity.goal.SpellCard;
 import com.touhou_world.touhou_world_mod.entity.PeerlessSealBullet;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
+import com.touhou_world.touhou_world_mod.spell_card.SpellcardData;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -32,6 +33,16 @@ public class SpellCard_PeerlessSeal extends Goal {
 
     private int bulletCount = 0;
     private int count = 0;
+
+    private static final int color_magenta_bullet = Integer.parseInt(SpellcardData.PEERLESS_SEAL.bullet("magenta_bullet").color, 16);
+    private static final String temperament_magenta_bullet = SpellcardData.PEERLESS_SEAL.bullet("magenta_bullet").temperament;
+
+    private static final int color_yellow_bullet = Integer.parseInt(SpellcardData.PEERLESS_SEAL.bullet("yellow_bullet").color, 16);
+    private static final String temperament_yellow_bullet = SpellcardData.PEERLESS_SEAL.bullet("yellow_bullet").temperament;
+
+    private static final int color_cyan_bullet = Integer.parseInt(SpellcardData.PEERLESS_SEAL.bullet("cyan_bullet").color, 16);
+    private static final String temperament_cyan_bullet = SpellcardData.PEERLESS_SEAL.bullet("cyan_bullet").temperament;
+
     @Override
     public void tick() {
         if (cooldown > 0) {
@@ -59,9 +70,9 @@ public class SpellCard_PeerlessSeal extends Goal {
                 PeerlessSealBullet bullet = new PeerlessSealBullet(Touhou_World_Entities.PEERLESS_SEAL_BULLET.get(), mob.level());
                 bullet.moveTo(mob.getX() + look.x * offset, mob.getEyeY() -1.0F, mob.getZ() + look.z * offset, mob.getYRot(), mob.getXRot());
                 bullet.setDeltaMovement(look.scale(3.0));
-                bullet.setColor(0xFF00FF);
+                bullet.setColor(color_magenta_bullet);
                 bullet.setOwner(mob);
-                bullet.setTemperament("Niti");
+                bullet.setTemperament(temperament_magenta_bullet);
                 mob.level().addFreshEntity(bullet);
                 mob.level().playSound(
                         null,
@@ -76,9 +87,9 @@ public class SpellCard_PeerlessSeal extends Goal {
                 PeerlessSealBullet bullet = new PeerlessSealBullet(Touhou_World_Entities.PEERLESS_SEAL_BULLET.get(), mob.level());
                 bullet.moveTo(mob.getX() + look.x * offset, mob.getEyeY() -1.0F, mob.getZ() + look.z * offset, mob.getYRot(), mob.getXRot());
                 bullet.setDeltaMovement(look.scale(3.0));
-                bullet.setColor(0xFFFF00);
+                bullet.setColor(color_yellow_bullet);
                 bullet.setOwner(mob);
-                bullet.setTemperament("Niti");
+                bullet.setTemperament(temperament_yellow_bullet);
                 mob.level().addFreshEntity(bullet);
                 mob.level().playSound(
                         null,
@@ -93,9 +104,9 @@ public class SpellCard_PeerlessSeal extends Goal {
                 PeerlessSealBullet bullet = new PeerlessSealBullet(Touhou_World_Entities.PEERLESS_SEAL_BULLET.get(), mob.level());
                 bullet.moveTo(mob.getX() + look.x * offset, mob.getEyeY() -1.0F, mob.getZ() + look.z * offset, mob.getYRot(), mob.getXRot());
                 bullet.setDeltaMovement(look.scale(3.0));
-                bullet.setColor(0x00FFFF);
+                bullet.setColor(color_cyan_bullet);
                 bullet.setOwner(mob);
-                bullet.setTemperament("Niti");
+                bullet.setTemperament(temperament_cyan_bullet);
                 mob.level().addFreshEntity(bullet);
                 bulletCount = 0;
                 count++;

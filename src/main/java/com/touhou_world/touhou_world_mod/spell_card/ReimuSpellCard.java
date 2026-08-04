@@ -20,6 +20,18 @@ public class ReimuSpellCard {
     private static final Map<UUID, Integer> bulletCount = new HashMap<>();
     private static final Map<UUID, Integer> count = new HashMap<>();
 
+    private static final int color_magenta_bullet = Integer.parseInt(SpellcardData.PEERLESS_SEAL.bullet("magenta_bullet").color, 16);
+    private static final String temperament_magenta_bullet = SpellcardData.PEERLESS_SEAL.bullet("magenta_bullet").temperament;
+    private static final String power_magenta_bullet = SpellcardData.PEERLESS_SEAL.bullet("magenta_bullet").power;
+
+    private static final int color_yellow_bullet = Integer.parseInt(SpellcardData.PEERLESS_SEAL.bullet("yellow_bullet").color, 16);
+    private static final String temperament_yellow_bullet = SpellcardData.PEERLESS_SEAL.bullet("yellow_bullet").temperament;
+    private static final String power_yellow_bullet = SpellcardData.PEERLESS_SEAL.bullet("yellow_bullet").power;
+
+    private static final int color_cyan_bullet = Integer.parseInt(SpellcardData.PEERLESS_SEAL.bullet("cyan_bullet").color, 16);
+    private static final String temperament_cyan_bullet = SpellcardData.PEERLESS_SEAL.bullet("cyan_bullet").temperament;
+    private static final String power_cyan_bullet = SpellcardData.PEERLESS_SEAL.bullet("cyan_bullet").power;
+
     public static void peerlessSeal(LivingEntity user) {
         Level world = user.level();
         if (world.isClientSide) return;
@@ -51,11 +63,11 @@ public class ReimuSpellCard {
                 PeerlessSealBullet bullet = new PeerlessSealBullet(Touhou_World_Entities.PEERLESS_SEAL_BULLET.get(), user.level());
                 bullet.moveTo(user.getX() + look.x * offset, user.getEyeY() -0.5F, user.getZ() + look.z * offset, user.getYRot(), user.getXRot());
                 bullet.setDeltaMovement(look.scale(3.0));
-                bullet.setColor(0xFF00FF);
                 bullet.setOwner(user);
-                bullet.setTemperament("Niti");
+                bullet.setColor(color_magenta_bullet);
+                bullet.setTemperament(temperament_magenta_bullet);
+                bullet.powerType(power_magenta_bullet);
                 bullet.userStatus(lightPower, darkPower);
-                bullet.powerType("陽気");
                 //bullet.takeDamagePlayer(false);
                 user.level().addFreshEntity(bullet);
                 user.level().playSound(
@@ -71,11 +83,11 @@ public class ReimuSpellCard {
                 PeerlessSealBullet bullet = new PeerlessSealBullet(Touhou_World_Entities.PEERLESS_SEAL_BULLET.get(), user.level());
                 bullet.moveTo(user.getX() + look.x * offset, user.getEyeY() -0.5F, user.getZ() + look.z * offset, user.getYRot(), user.getXRot());
                 bullet.setDeltaMovement(look.scale(3.0));
-                bullet.setColor(0xFFFF00);
+                bullet.setColor(color_yellow_bullet);
+                bullet.setTemperament(temperament_yellow_bullet);
+                bullet.powerType(power_yellow_bullet);
                 bullet.setOwner(user);
-                bullet.setTemperament("Niti");
                 bullet.userStatus(lightPower, darkPower);
-                bullet.powerType("陽気");
                 //bullet.takeDamagePlayer(false);
                 user.level().addFreshEntity(bullet);
                 user.level().playSound(
@@ -91,11 +103,11 @@ public class ReimuSpellCard {
                 PeerlessSealBullet bullet = new PeerlessSealBullet(Touhou_World_Entities.PEERLESS_SEAL_BULLET.get(), user.level());
                 bullet.moveTo(user.getX() + look.x * offset, user.getEyeY() -0.5F, user.getZ() + look.z * offset, user.getYRot(), user.getXRot());
                 bullet.setDeltaMovement(look.scale(3.0));
-                bullet.setColor(0x00FFFF);
+                bullet.setColor(color_cyan_bullet);
+                bullet.setTemperament(temperament_cyan_bullet);
+                bullet.powerType(power_cyan_bullet);
                 bullet.setOwner(user);
-                bullet.setTemperament("Niti");
                 bullet.userStatus(lightPower, darkPower);
-                bullet.powerType("陽気");
                 //bullet.takeDamagePlayer(false);
                 user.level().addFreshEntity(bullet);
                 bulletCount.replaceAll((uuid, value) -> 0);

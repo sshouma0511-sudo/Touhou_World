@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod.item;
 import com.touhou_world.touhou_world_mod.NetworkHandler;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.network.SyncSoulPacket;
+import com.touhou_world.touhou_world_mod.network.SyncSpellSlotPacket;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,6 +42,7 @@ public class Soul extends Item {
                         PacketDistributor.PLAYER.with(() -> (ServerPlayer) player),
                         new SyncSoulPacket("Null")
                 );
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
             });
         }
 

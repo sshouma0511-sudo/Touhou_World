@@ -4,6 +4,7 @@ import com.touhou_world.touhou_world_mod.NetworkHandler;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.network.SyncSoulPacket;
+import com.touhou_world.touhou_world_mod.network.SyncSpellSlotPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -34,6 +35,7 @@ public class SoulRumia extends Item {
                         PacketDistributor.PLAYER.with(() -> (ServerPlayer) player),
                         new SyncSoulPacket("Rumia")
                 );
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
                 if (player instanceof ServerPlayer sp) {
                     sp.getAdvancements().award(
                             sp.server.getAdvancements().getAdvancement(

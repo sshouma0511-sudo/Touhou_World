@@ -50,20 +50,20 @@
 
 
   "effect.touhou_world.recovery_magical_power": "魔力再生",
-  "effect.touhou_world.temperament_up_sunday": "気質アップ（日曜日）",
-  "effect.touhou_world.temperament_up_monday": "気質アップ（月曜日）",
-  "effect.touhou_world.temperament_up_tuesday": "気質アップ（火曜日）",
-  "effect.touhou_world.temperament_up_wednesday": "気質アップ（水曜日）",
-  "effect.touhou_world.temperament_up_thursday": "気質アップ（木曜日）",
-  "effect.touhou_world.temperament_up_friday": "気質アップ（金曜日）",
-  "effect.touhou_world.temperament_up_saturday": "気質アップ（土曜日）",
-  "effect.touhou_world.temperament_down_sunday": "気質ダウン（日曜日）",
-  "effect.touhou_world.temperament_down_monday": "気質ダウン（月曜日）",
-  "effect.touhou_world.temperament_down_tuesday": "気質ダウン（火曜日）",
-  "effect.touhou_world.temperament_down_wednesday": "気質ダウン（水曜日）",
-  "effect.touhou_world.temperament_down_thursday": "気質ダウン（木曜日）",
-  "effect.touhou_world.temperament_down_friday": "気質ダウン（金曜日）",
-  "effect.touhou_world.temperament_down_saturday": "気質ダウン（土曜日）",
+  "effect.touhou_world.temperament_up_sun": "気質アップ（日）",
+  "effect.touhou_world.temperament_up_moon": "気質アップ（月）",
+  "effect.touhou_world.temperament_up_fire": "気質アップ（火）",
+  "effect.touhou_world.temperament_up_water": "気質アップ（水）",
+  "effect.touhou_world.temperament_up_tree": "気質アップ（木）",
+  "effect.touhou_world.temperament_up_gold": "気質アップ（金）",
+  "effect.touhou_world.temperament_up_dirt": "気質アップ（土）",
+  "effect.touhou_world.temperament_down_sun": "気質ダウン（日）",
+  "effect.touhou_world.temperament_down_moon": "気質ダウン（月）",
+  "effect.touhou_world.temperament_down_fire": "気質ダウン（火）",
+  "effect.touhou_world.temperament_down_water": "気質ダウン（水）",
+  "effect.touhou_world.temperament_down_tree": "気質ダウン（木）",
+  "effect.touhou_world.temperament_down_gold": "気質ダウン（金）",
+  "effect.touhou_world.temperament_down_dirt": "気質ダウン（土）",
 
 
   "entity.touhou_world.small_bullet": "小玉",
@@ -167,10 +167,33 @@
   "setting.touhou_world.open_touhou_world_setting": "東方ワールド設定を開く",
 
 
+  "text.touhou_world.mode": "モード:",
+  "text.touhou_world.spell_card": "スペルカード:",
+  "text.touhou_world.shoot_bullet": "弾幕",
+  "text.touhou_world.use_spell_card": "スペルカード",
+  "text.touhou_world.use_tactical_ability": "戦術アビリティー",
+  "text.touhou_world.off": "オフ",
+
+  "text.touhou_world.tactical_ability": "戦術アビリティー:",
+
+  "text.touhou_world.darkness_room": "ダークネスルーム",
+  "text.touhou_world.collect_darkness": "コレクトダークネス",
+  "text.touhou_world.dark_aura": "ダークオーラ",
+  "text.touhou_world.dark_side": "ダークサイド",
+
+  "text.touhou_world.cooling": "クーリング",
+  "text.touhou_world.freeze": "フリーズ",
+  "text.touhou_world.ice_field": "アイスフィールド",
+  "text.touhou_world.protect_fire": "プロテクトファイヤー",
+
+
+  "spell_card.touhou_world.peerless_seal": "無双封印",
 
   "spell_card.touhou_world.night_birds": "夜符「ナイトバード」",
   "spell_card.touhou_world.demarcation": "闇符「ディマーケーション」",
   "spell_card.touhou_world.moonlight_ray": "月符「ムーンライトレイ」",
+
+  "spell_card.touhou_world.perfect_freeze": "凍符「パーフェクトフリーズ」",
 
   "spell_card.touhou_world.resplendent_elegance": "華符「芳華絢爛」",
   "spell_card.touhou_world.chime_of_the_rainbowb_beeze": "虹符「彩虹の風鈴」",
@@ -180,7 +203,6 @@
   "spell_card.touhou_world.lazy_trilliton": "土符「レイジィトリリトン」",
   "spell_card.touhou_world.lava_cromleck": "火＆土符「ラーヴァクロムレク」",
   "spell_card.touhou_world.mercury_poison": "金＆水符「マーキュリポイズン」",
-
 
 
   "saying.touhou_world.rumia.1": "私は闇を操るけど、自分自身も闇で見えなくなっちゃうんだよね～",

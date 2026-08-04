@@ -10,6 +10,7 @@ import com.touhou_world.touhou_world_mod.client.renderer.bullet.*;
 import com.touhou_world.touhou_world_mod.client.renderer.fairy.*;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidDeliveryRenderer;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidFarmerRenderer;
+import com.touhou_world.touhou_world_mod.entity.Freeze;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -46,6 +47,7 @@ public class ClientModEventSubscriber {
         event.registerEntityRenderer(Touhou_World_Entities.NORMAL_LASER.get(), NormalLaserRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.PEERLESS_SEAL_BULLET.get(), PeerlessSealBulletRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.DARK_AURA.get(), DarkAuraRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.FREEZE.get(), FreezeRenderer::new);
 
         event.registerEntityRenderer(Touhou_World_Entities.FAIRY_BLUE.get(), FairyBlueRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.FAIRY_GREEN.get(), FairyGreenRenderer::new);

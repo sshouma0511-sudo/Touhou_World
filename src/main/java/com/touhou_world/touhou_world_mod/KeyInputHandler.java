@@ -22,6 +22,7 @@ import com.touhou_world.touhou_world_mod.spell_card.SpellcardData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -31,6 +32,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.Random;
@@ -43,6 +45,11 @@ import static com.touhou_world.touhou_world_mod.client.ClientKeybinds.*;
 public class KeyInputHandler {
     private static int canShoot = 1; // 初期状態は撃てる
     private static int bulletType = 1;
+
+    private static final Component TEXT_SHOOT_BULLET = Component.translatable("text.touhou_world.shoot_bullet");
+    private static final Component TEXT_USE_SPELL_CARD = Component.translatable("text.touhou_world.use_spell_card");
+    private static final Component TEXT_USE_TACTICAL_ABILITY = Component.translatable("text.touhou_world.use_tactical_ability");
+    private static final Component TEXT_OFF = Component.translatable("text.touhou_world.off");
 
     // 毎tickでキー入力を確認
     @Mod.EventBusSubscriber(modid = "touhou_world", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
@@ -123,10 +130,10 @@ public class KeyInputHandler {
                 }else {
                     canShoot = 1;
                 }
-                if (canShoot == 1) Minecraft.getInstance().player.displayClientMessage(Component.literal("Shoot Bullet"), true);
-                if (canShoot == 2) Minecraft.getInstance().player.displayClientMessage(Component.literal("Use Spell Card"), true);
-                if (canShoot == 3) Minecraft.getInstance().player.displayClientMessage(Component.literal("Use Tactical Ability"), true);
-                if (canShoot == 4) Minecraft.getInstance().player.displayClientMessage(Component.literal("OFF"), true);
+                if (canShoot == 1) Minecraft.getInstance().player.displayClientMessage(TEXT_SHOOT_BULLET, true);
+                if (canShoot == 2) Minecraft.getInstance().player.displayClientMessage(TEXT_USE_SPELL_CARD, true);
+                if (canShoot == 3) Minecraft.getInstance().player.displayClientMessage(TEXT_USE_TACTICAL_ABILITY, true);
+                if (canShoot == 4) Minecraft.getInstance().player.displayClientMessage(TEXT_OFF, true);
             }
             // Bキーが押された瞬間
             while (BILLET_TOGGLE_KEY.consumeClick()) {
@@ -144,6 +151,20 @@ public class KeyInputHandler {
                         int slot = cap.getSpellSlot();
                         if ("Rumia".equals(soul)) {
                             if (slot < 2) {
+                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
+                            } else {
+                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+                            }
+                        }
+                        if ("Cirno".equals(soul)) {
+                            if (slot < 0) {
+                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
+                            } else {
+                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+                            }
+                        }
+                        if ("Reimu".equals(soul)) {
+                            if (slot < 0) {
                                 NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
                             } else {
                                 NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));

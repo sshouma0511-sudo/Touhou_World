@@ -135,7 +135,7 @@ public class GrainBullet extends ThrowableItemProjectile {
             }
             if ("Rumia".equals(bulletType)) {
                 living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 35, 0));
-                living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_MONDAY.get(), 35, 0));
+                living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_MOON.get(), 35, 0));
             }
         }
         this.discard();

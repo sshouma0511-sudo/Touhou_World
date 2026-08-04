@@ -93,9 +93,9 @@ public class DarknessBlock extends Block implements EntityBlock {
                 living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0, true, false));
                 living.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                     if ("Rumia".equals(cap.getSoul()) || living.getType() == Touhou_World_Entities.RUMIA.get()) {
-                        living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_UP_SUNDAY.get(), 40, 0, true, true));
+                        living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_UP_SUN.get(), 40, 0, true, true));
                     } else {
-                        living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_MONDAY.get(), 40, 0, true, true));
+                        living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_MOON.get(), 40, 0, true, true));
                         living.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, true, false));
                     }
                 });

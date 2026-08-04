@@ -24,12 +24,81 @@ import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import static com.touhou_world.touhou_world_mod.Touhou_World_Events.useSpell;
 
 @Mod.EventBusSubscriber(modid = "touhou_world", value = Dist.CLIENT)
 public class HUDOverlay {
+    private static final ResourceLocation UI_XP_GAGE = new ResourceLocation("touhou_world", "textures/gui/xp_gage.png");
+    private static final Component TEXT_MODE = Component.translatable("text.touhou_world.mode");
+    private static final Component TEXT_SPELL_CARD = Component.translatable("text.touhou_world.spell_card");
+    private static final Component TEXT_SHOOT_BULLET = Component.translatable("text.touhou_world.shoot_bullet");
+    private static final Component TEXT_USE_SPELL_CARD = Component.translatable("text.touhou_world.use_spell_card");
+    private static final Component TEXT_USE_TACTICAL_ABILITY = Component.translatable("text.touhou_world.use_tactical_ability");
+    private static final Component TEXT_OFF = Component.translatable("text.touhou_world.off");
+    //Bullet UI Texture
+    private static final ResourceLocation UI_SMALL_BULLET_OUT = new ResourceLocation("touhou_world", "textures/gui/small_bullet_out.png"); //Color
+    private static final ResourceLocation UI_SMALL_BULLET_MID = new ResourceLocation("touhou_world", "textures/gui/small_bullet_mid.png"); //White
+    private static final ResourceLocation UI_NORMAL_BULLET_OUT = new ResourceLocation("touhou_world", "textures/gui/normal_bullet_out.png"); //Color
+    private static final ResourceLocation UI_NORMAL_BULLET_MID = new ResourceLocation("touhou_world", "textures/gui/normal_bullet_mid.png"); //White
+    private static final ResourceLocation UI_BIG_BULLET_MID = new ResourceLocation("touhou_world", "textures/gui/big_bullet_mid.png"); //Color
+    private static final ResourceLocation UI_BIG_BULLET_OUT = new ResourceLocation("touhou_world", "textures/gui/big_bullet_out.png"); //White
+    private static final ResourceLocation UI_AURA_BULLET_OUT = new ResourceLocation("touhou_world", "textures/gui/aura_bullet_out.png"); //Color
+    private static final ResourceLocation UI_AURA_BULLET_MID = new ResourceLocation("touhou_world", "textures/gui/aura_bullet_mid.png"); //White
+    private static final ResourceLocation UI_SELECT_BULLET = new ResourceLocation("touhou_world", "textures/gui/bullet_select.png");
+    private static final ResourceLocation UI_SELECT_BULLET_OFF = new ResourceLocation("touhou_world", "textures/gui/bullet_select_off.png");
+    //Temperament UI Texture
+    private static final String[] temperamentName = {"niti", "getu", "ka", "sui", "moku", "kin", "do"};
+    private static final ResourceLocation UI_TEMPERAMENT_EFFECT_DOWN_MINUS = new ResourceLocation("touhou_world", "textures/gui/down_minus.png");
+    private static final ResourceLocation UI_TEMPERAMENT_EFFECT_DOWN = new ResourceLocation("touhou_world", "textures/gui/down.png");
+    private static final ResourceLocation UI_TEMPERAMENT_EFFECT_UP = new ResourceLocation("touhou_world", "textures/gui/up.png");
+    private static final ResourceLocation UI_TEMPERAMENT_EFFECT_UP_PLUS = new ResourceLocation("touhou_world", "textures/gui/up_plus.png");
+    private static final Map<String, ResourceLocation> UI_TEMPERAMENT = Map.of(
+            "niti", new ResourceLocation("touhou_world", "textures/gui/niti.png"),
+            "getu", new ResourceLocation("touhou_world", "textures/gui/getu.png"),
+            "ka", new ResourceLocation("touhou_world", "textures/gui/ka.png"),
+            "sui", new ResourceLocation("touhou_world", "textures/gui/sui.png"),
+            "moku", new ResourceLocation("touhou_world", "textures/gui/moku.png"),
+            "kin", new ResourceLocation("touhou_world", "textures/gui/kin.png"),
+            "do", new ResourceLocation("touhou_world", "textures/gui/do.png")
+    );
+    //Spell Card UI Texture
+    private static final ResourceLocation UI_SPELL_POINT  = new ResourceLocation("touhou_world", "textures/gui/spell_point.png");
+    private static final ResourceLocation UI_SPELL_DISC = new ResourceLocation("touhou_world", "textures/gui/spell_card/spell_disc.png");
+    private static final Map<String, ResourceLocation> UI_SPELL = Map.of(
+            "night_birds", new ResourceLocation("touhou_world", "textures/gui/spell_card/rumia_night_birds.png"),
+            "demarcation", new ResourceLocation("touhou_world", "textures/gui/spell_card/rumia_demarcation.png"),
+            "moonlight_ray", new ResourceLocation("touhou_world", "textures/gui/spell_card/rumia_moonlight_ray.png"),
+            "perfect_freeze", new ResourceLocation("touhou_world", "textures/gui/spell_card/cirno_perfect_freeze.png"),
+            "peerless_seal", new ResourceLocation("touhou_world", "textures/gui/spell_card/reimu_peerless_seal.png")
+    );
+    //Tactical Ability UI Texture
+    private static final Component TEXT_TACTICAL_ABILITY = Component.translatable("text.touhou_world.tactical_ability");
+    private static final ResourceLocation UI_FRAME_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/frame.png");
+    private static final ResourceLocation UI_FRAME_SELECT_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/frame_select.png");
+    private static final ResourceLocation UI_FRAME_SELECT_OFF_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/frame_select_off.png");
+    private static final ResourceLocation UI_RUMIA_DARKNESS_ROOM_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_darkness_room.png");
+    private static final ResourceLocation UI_RUMIA_COLLECT_DARKNESS_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_collect_darkness.png");
+    private static final ResourceLocation UI_RUMIA_DARK_AURA_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_dark_aura.png");
+    private static final ResourceLocation UI_RUMIA_DARK_SIDE_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_dark_side.png");
+    private static final Component TEXT_RUMIA_DARKNESS_ROOM = Component.translatable("text.touhou_world.darkness_room");
+    private static final Component TEXT_RUMIA_COLLECT_DARKNESS = Component.translatable("text.touhou_world.collect_darkness");
+    private static final Component TEXT_RUMIA_DARK_AURA = Component.translatable("text.touhou_world.dark_aura");
+    private static final Component TEXT_RUMIA_DARK_SIDE = Component.translatable("text.touhou_world.dark_side");
+    private static final ResourceLocation UI_CIRNO_COOLING_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/cirno_cooling.png");
+    private static final ResourceLocation UI_CIRNO_FREEZE_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/cirno_freeze.png");
+    private static final ResourceLocation UI_CIRNO_ICE_FIELD_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/cirno_ice_field.png");
+    private static final ResourceLocation UI_CIRNO_PROTECT_FIRE_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/cirno_protect_fire.png");
+    private static final Component TEXT_CIRNO_COOLING = Component.translatable("text.touhou_world.cooling");
+    private static final Component TEXT_CIRNO_FREEZE = Component.translatable("text.touhou_world.freeze");
+    private static final Component TEXT_CIRNO_ICE_FIELD = Component.translatable("text.touhou_world.ice_field");
+    private static final Component TEXT_CIRNO_PROTECT_FIRE = Component.translatable("text.touhou_world.protect_fire");
+    //BADGE UI Texture
+    private static final ResourceLocation UI_REIMU_BADGE = new ResourceLocation("touhou_world", "textures/item/reimu_badge.png");
+    private static final ResourceLocation UI_RUMIA_BADGE = new ResourceLocation("touhou_world", "textures/item/rumia_badge.png");
+    private static final ResourceLocation UI_CIRNO_BADGE = new ResourceLocation("touhou_world", "textures/item/cirno_badge.png");
 
     private static float[] red = new float[4];
     private static float[] green = new float[4];
@@ -87,55 +156,43 @@ public class HUDOverlay {
                 float r1 = red[0];
                 float g1 = green[0];
                 float b1 = blue[0];
-
                 RenderSystem.setShaderColor(r1, g1, b1, 1.0F);
-                ResourceLocation UI_BULLETO = new ResourceLocation("touhou_world", "textures/gui/small_bullet_out.png");
-                guiGraphics.blit(UI_BULLETO, 10, screenHeight - 80, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                guiGraphics.blit(UI_SMALL_BULLET_OUT, 10, screenHeight - 80, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                 RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
-                ResourceLocation UI_BULLETM = new ResourceLocation("touhou_world", "textures/gui/small_bullet_mid.png");
-                guiGraphics.blit(UI_BULLETM, 10, screenHeight - 80, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                guiGraphics.blit(UI_SMALL_BULLET_MID, 10, screenHeight - 80, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                 //Normal
                 float r2 = red[1];
                 float g2 = green[1];
                 float b2 = blue[1];
-
                 RenderSystem.setShaderColor(r2, g2, b2, 1.0F);
-                UI_BULLETO = new ResourceLocation("touhou_world", "textures/gui/normal_bullet_out.png");
-                guiGraphics.blit(UI_BULLETO, 10, screenHeight - 60, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                guiGraphics.blit(UI_NORMAL_BULLET_OUT, 10, screenHeight - 60, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                 RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
-                UI_BULLETM = new ResourceLocation("touhou_world", "textures/gui/normal_bullet_mid.png");
-                guiGraphics.blit(UI_BULLETM, 10, screenHeight - 60, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                guiGraphics.blit(UI_NORMAL_BULLET_MID, 10, screenHeight - 60, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                 //Big
                 float r3 = red[2];
                 float g3 = green[2];
                 float b3 = blue[2];
-
                 RenderSystem.setShaderColor(r3, g3, b3, 1.0F);
-                UI_BULLETM = new ResourceLocation("touhou_world", "textures/gui/big_bullet_mid.png");
-                guiGraphics.blit(UI_BULLETM, 10, screenHeight - 40, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                guiGraphics.blit(UI_BIG_BULLET_MID, 10, screenHeight - 40, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                 RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
-                UI_BULLETO = new ResourceLocation("touhou_world", "textures/gui/big_bullet_out.png");
-                guiGraphics.blit(UI_BULLETO, 10, screenHeight - 40, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                guiGraphics.blit(UI_BIG_BULLET_OUT, 10, screenHeight - 40, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                 //Aura
                 float r4 = red[3];
                 float g4 = green[3];
                 float b4 = blue[3];
-
                 RenderSystem.setShaderColor(r4, g4, b4, 1.0F);
-                UI_BULLETO = new ResourceLocation("touhou_world", "textures/gui/aura_bullet_out.png");
-                guiGraphics.blit(UI_BULLETO, 10, screenHeight - 20, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                guiGraphics.blit(UI_AURA_BULLET_OUT, 10, screenHeight - 20, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                 RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
-                UI_BULLETM = new ResourceLocation("touhou_world", "textures/gui/aura_bullet_mid.png");
-                guiGraphics.blit(UI_BULLETM, 10, screenHeight - 20, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                guiGraphics.blit(UI_AURA_BULLET_MID, 10, screenHeight - 20, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                 //Select
                 player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
                     Integer type = cap.getSelectedBulletType();
                     int safeType = (type == null) ? 1 : type;
                     ResourceLocation UI_BULLET5;
                     if (KeyInputHandler.canShoot() == 1) {
-                        UI_BULLET5 = new ResourceLocation("touhou_world", "textures/gui/bullet_select.png");
+                        UI_BULLET5 = UI_SELECT_BULLET;
                     }else {
-                        UI_BULLET5 = new ResourceLocation("touhou_world", "textures/gui/bullet_select_off.png");
+                        UI_BULLET5 = UI_SELECT_BULLET_OFF;
                     }
                     guiGraphics.blit(UI_BULLET5, 40, screenHeight - 100 + 20*safeType, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                 });
@@ -143,35 +200,26 @@ public class HUDOverlay {
                     int sp = cap.getSpellPoint();
                     for (int i = 1; i <= 8; i++) {
                         if (i <= sp) {
-                            ResourceLocation UI_BULLET5 = new ResourceLocation("touhou_world", "textures/gui/spell_point.png");
-                            guiGraphics.blit(UI_BULLET5, 15, screenHeight - 120 - 20 * i, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                            guiGraphics.blit(UI_SPELL_POINT, 15, screenHeight - 120 - 20 * i, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                         }
                     }
                 });
                 poseStack.pushPose();
                 poseStack.scale(0.5F, 0.5F, 1.0F);
                 player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                    String[] temperamentName = {"niti", "getu", "ka", "sui", "moku", "kin", "do"};
+
                     for (int i = 0; i < 7; i ++) {
-                        ResourceLocation UI_TEMPERAMENT = new ResourceLocation("touhou_world", "textures/gui/" + temperamentName[i] + ".png");
-                        guiGraphics.blit(UI_TEMPERAMENT, screenWidth*2 - 32, 200 + 42*i, 0, 0, 32, 32, 32, 32);
+                        guiGraphics.blit(UI_TEMPERAMENT.get(temperamentName[i]), screenWidth*2 - 32, 200 + 42*i, 0, 0, 32, 32, 32, 32);
                         int t = capT.getTemperament(i);
                         int eP = capT.getEffectTemperamentPlus(i);
                         int eM = capT.getEffectTemperamentMinus(i);
-                        /*
-                        if (i == 1) {
-                            System.out.println("Temperament: " + t);
-                            System.out.println("EffectTemperamentPlus: " + eP);
-                            System.out.println("EffectTemperamentMinus: " + eM);
-                        }
-                         */
                         int temperament = t + eP + eM;
                         if (temperament != 0) {
                             ResourceLocation UI_TEMPERAMENT_EFFECT = null;
-                            if (temperament <= -2) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/down_minus.png");
-                            if (temperament == -1) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/down.png");
-                            if (temperament == 1) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/up.png");
-                            if (temperament >= 2) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/up_plus.png");
+                            if (temperament <= -2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN_MINUS;
+                            if (temperament == -1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN;
+                            if (temperament == 1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP;
+                            if (temperament >= 2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP_PLUS;
                             if (UI_TEMPERAMENT_EFFECT != null) guiGraphics.blit(UI_TEMPERAMENT_EFFECT, screenWidth*2 - 67, 200 + 42*i, 0, 0, 32, 32, 32, 32);
                         }
                     }
@@ -182,25 +230,41 @@ public class HUDOverlay {
                 player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                     String soul = cap.getSoul();
                     ResourceLocation UI_ABILITY = null;
+                    int textColor = 0;
                     for (int i = 0; i < 4; i++) {
-                        if ("Null".equals(soul)) {
-                            UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/frame.png");
-                        }
                         if ("Rumia".equals(soul)) {
-                            if (i == 0) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_darkness_room.png");
-                            if (i == 1) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_collect_darkness.png");
-                            if (i == 2) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_dark_aura.png");
-                            if (i == 3) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_dark_side.png");
-
+                            textColor = 0xFFFFFFFF;
+                            if (i == 0) UI_ABILITY = UI_RUMIA_DARKNESS_ROOM_ABILITY;
+                            if (i == 1) UI_ABILITY = UI_RUMIA_COLLECT_DARKNESS_ABILITY;
+                            if (i == 2) UI_ABILITY = UI_RUMIA_DARK_AURA_ABILITY;
+                            if (i == 3) UI_ABILITY = UI_RUMIA_DARK_SIDE_ABILITY;
                         }
-
+                        if ("Cirno".equals(soul)) {
+                            textColor = 0x00000000;
+                            if (i == 0) UI_ABILITY = UI_CIRNO_COOLING_ABILITY;
+                            if (i == 1) UI_ABILITY = UI_CIRNO_FREEZE_ABILITY;
+                            if (i == 2) UI_ABILITY = UI_CIRNO_ICE_FIELD_ABILITY;
+                            if (i == 3) UI_ABILITY = UI_CIRNO_PROTECT_FIRE_ABILITY;
+                        }
+                        if (UI_ABILITY == null) UI_ABILITY = UI_FRAME_ABILITY;
                         if (UI_ABILITY != null) guiGraphics.blit(UI_ABILITY, (int) (screenWidth / 0.75) - 35, (int) ((screenHeight - 110) / 0.75) + 35 * i, 0, 0, 32, 32, 32, 32);
+                        UI_ABILITY = null;
                         final int number = i;
                         player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(capT -> {
                             int type = capT.getType();
-                            ResourceLocation UI_SELECT = new ResourceLocation("touhou_world", "textures/gui/ability/frame_select.png");
+                            ResourceLocation UI_SELECT;
+                            if (KeyInputHandler.canShoot() == 3) {
+                                UI_SELECT = UI_FRAME_SELECT_ABILITY;
+                            }else {
+                                UI_SELECT = UI_FRAME_SELECT_OFF_ABILITY;
+                            }
                             if (type - 1 == number) guiGraphics.blit(UI_SELECT, (int) (screenWidth / 0.75) - 35, (int) ((screenHeight - 110) / 0.75) + 35 * number, 0, 0, 32, 32, 32, 32);
                         });
+                        Font font = mc.font;
+                        if (cooldown1 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown1 /20)), (int)(screenWidth/ 0.75) - 29, (int) ((screenHeight - 95) / 0.75), textColor, false);
+                        if (cooldown2 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown2 /20)), (int)(screenWidth/ 0.75) - 29, (int) ((screenHeight - 95) / 0.75) + 35, textColor, false);
+                        if (cooldown3 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown3 /20)), (int)(screenWidth/ 0.75) - 29, (int) ((screenHeight - 95) / 0.75) + 70, textColor, false);
+                        if (cooldown4 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown4 /20)), (int)(screenWidth/ 0.75) - 29, (int) ((screenHeight - 95) / 0.75) + 105, textColor, false);
                     }
                 });
                 poseStack.popPose();
@@ -213,20 +277,20 @@ public class HUDOverlay {
                     ResourceLocation UI_BULLET_C = null;
                     bulletType = type;
                     if (type == 1) {
-                        UI_BULLET_D = new ResourceLocation("touhou_world", "textures/gui/small_bullet_mid.png");
-                        UI_BULLET_C = new ResourceLocation("touhou_world", "textures/gui/small_bullet_out.png");
+                        UI_BULLET_D = UI_SMALL_BULLET_MID;
+                        UI_BULLET_C = UI_SMALL_BULLET_OUT;
                     }
                     if (type == 2) {
-                        UI_BULLET_D = new ResourceLocation("touhou_world", "textures/gui/normal_bullet_mid.png");
-                        UI_BULLET_C = new ResourceLocation("touhou_world", "textures/gui/normal_bullet_out.png");
+                        UI_BULLET_D = UI_NORMAL_BULLET_MID;
+                        UI_BULLET_C = UI_NORMAL_BULLET_OUT;
                     }
                     if (type == 3) {
-                        UI_BULLET_D = new ResourceLocation("touhou_world", "textures/gui/big_bullet_out.png");
-                        UI_BULLET_C = new ResourceLocation("touhou_world", "textures/gui/big_bullet_mid.png");
+                        UI_BULLET_D = UI_BIG_BULLET_OUT;
+                        UI_BULLET_C = UI_BIG_BULLET_MID;
                     }
                     if (type == 4) {
-                        UI_BULLET_D = new ResourceLocation("touhou_world", "textures/gui/aura_bullet_mid.png");
-                        UI_BULLET_C = new ResourceLocation("touhou_world", "textures/gui/aura_bullet_out.png");
+                        UI_BULLET_D = UI_AURA_BULLET_MID;
+                        UI_BULLET_C = UI_AURA_BULLET_OUT;
                     }
                     if (UI_BULLET_D == null || UI_BULLET_C == null) return;
                     float r = red[type - 1];
@@ -240,16 +304,12 @@ public class HUDOverlay {
                 player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                     Font font = mc.font;
                     int sp = cap.getSpellPoint();
-
-                    ResourceLocation UI_BULLET5 = new ResourceLocation("touhou_world", "textures/gui/spell_point.png");
-                    guiGraphics.blit(UI_BULLET5, 40, screenHeight - 20, 0, 0, 16, 16, 16, 16);
-
+                    guiGraphics.blit(UI_SPELL_POINT, 40, screenHeight - 20, 0, 0, 16, 16, 16, 16);
                     event.getGuiGraphics().drawString(font, "× " + String.valueOf(sp), 58, screenHeight - 16, 0xFFFFFFFF, false);
                 });
                 poseStack.pushPose();
                 poseStack.scale(0.5F, 0.5F, 1.0F);
                 player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                    String[] temperamentName = {"niti", "getu", "ka", "sui", "moku", "kin", "do"};
                     int count = 0;
                     for (int i = 0; i < 7; i ++) {
                         int t = capT.getTemperament(i);
@@ -257,14 +317,13 @@ public class HUDOverlay {
                         int eM = capT.getEffectTemperamentMinus(i);
                         int temperament = t + eP + eM;
                         if (temperament != 0) {
-                            ResourceLocation UI_TEMPERAMENT = new ResourceLocation("touhou_world", "textures/gui/" + temperamentName[i] + ".png");
-                            guiGraphics.blit(UI_TEMPERAMENT, screenWidth*2 - 40 - 40*count, (screenHeight - 20)*2, 0, 0, 32, 32, 32, 32);
+                            guiGraphics.blit(UI_TEMPERAMENT.get(temperamentName[i]), screenWidth*2 - 40 - 40*count, (screenHeight - 20)*2, 0, 0, 32, 32, 32, 32);
 
                             ResourceLocation UI_TEMPERAMENT_EFFECT = null;
-                            if (temperament <= -2) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/down_minus.png");
-                            if (temperament == -1) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/down.png");
-                            if (temperament == 1) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/up.png");
-                            if (temperament >= 2) UI_TEMPERAMENT_EFFECT = new ResourceLocation("touhou_world", "textures/gui/up_plus.png");
+                            if (temperament <= -2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN_MINUS;
+                            if (temperament == -1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN;
+                            if (temperament == 1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP;
+                            if (temperament >= 2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP_PLUS;
                             if (UI_TEMPERAMENT_EFFECT != null) guiGraphics.blit(UI_TEMPERAMENT_EFFECT, screenWidth*2 - 40 - 40*count, (screenHeight - 20)*2 - 40, 0, 0, 32, 32, 32, 32);
                             count ++;
                         }
@@ -276,30 +335,41 @@ public class HUDOverlay {
                 player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                     String soul = cap.getSoul();
                     ResourceLocation UI_ABILITY = null;
+                    int textColor = 0;
                     for (int i = 0; i < 4; i++) {
-                        if ("Null".equals(soul)) {
-                            UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/frame.png");
-                        }
                         if ("Rumia".equals(soul)) {
-                            if (i == 0) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_darkness_room.png");
-                            if (i == 1) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_collect_darkness.png");
-                            if (i == 2) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_dark_aura.png");
-                            if (i == 3) UI_ABILITY = new ResourceLocation("touhou_world", "textures/gui/ability/rumia_dark_side.png");
-
+                            textColor = 0xFFFFFFFF;
+                            if (i == 0) UI_ABILITY = UI_RUMIA_DARKNESS_ROOM_ABILITY;
+                            if (i == 1) UI_ABILITY = UI_RUMIA_COLLECT_DARKNESS_ABILITY;
+                            if (i == 2) UI_ABILITY = UI_RUMIA_DARK_AURA_ABILITY;
+                            if (i == 3) UI_ABILITY = UI_RUMIA_DARK_SIDE_ABILITY;
                         }
-
+                        if ("Cirno".equals(soul)) {
+                            textColor = 0x00000000;
+                            if (i == 0) UI_ABILITY = UI_CIRNO_COOLING_ABILITY;
+                            if (i == 1) UI_ABILITY = UI_CIRNO_FREEZE_ABILITY;
+                            if (i == 2) UI_ABILITY = UI_CIRNO_ICE_FIELD_ABILITY;
+                            if (i == 3) UI_ABILITY = UI_CIRNO_PROTECT_FIRE_ABILITY;
+                        }
+                        if (UI_ABILITY == null) UI_ABILITY = UI_FRAME_ABILITY;
                         if (UI_ABILITY != null) guiGraphics.blit(UI_ABILITY, (int) (45 / 0.75) + 35 * i, (int) ((screenHeight - 60) / 0.75), 0, 0, 32, 32, 32, 32);
+                        UI_ABILITY = null;
                         final int number = i;
                         player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(capT -> {
                             int type = capT.getType();
-                            ResourceLocation UI_SELECT = new ResourceLocation("touhou_world", "textures/gui/ability/frame_select.png");
+                            ResourceLocation UI_SELECT;
+                            if (KeyInputHandler.canShoot() == 3) {
+                                UI_SELECT = UI_FRAME_SELECT_ABILITY;
+                            }else {
+                                UI_SELECT = UI_FRAME_SELECT_OFF_ABILITY;
+                            }
                             if (type - 1 == number) guiGraphics.blit(UI_SELECT, (int) (45 / 0.75) + 35 * number, (int) ((screenHeight - 60) / 0.75), 0, 0, 32, 32, 32, 32);
                         });
                         Font font = mc.font;
-                        if (cooldown1 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown1 /20)), (int)(45/ 0.75) + 6, (int) ((screenHeight - 45) / 0.75), 0xFFFFFFFF, false);
-                        if (cooldown2 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown2 /20)), (int)(45/ 0.75) + 6 + 35, (int) ((screenHeight - 45) / 0.75), 0xFFFFFFFF, false);
-                        if (cooldown3 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown3 /20)), (int)(45/ 0.75) + 6 + 35*2, (int) ((screenHeight - 45) / 0.75), 0xFFFFFFFF, false);
-                        if (cooldown4 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown4 /20)), (int)(45/ 0.75) + 6 + 35*3, (int) ((screenHeight - 45) / 0.75), 0xFFFFFFFF, false);
+                        if (cooldown1 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown1 /20)), (int)(45/ 0.75) + 6, (int) ((screenHeight - 45) / 0.75), textColor, false);
+                        if (cooldown2 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown2 /20)), (int)(45/ 0.75) + 6 + 35, (int) ((screenHeight - 45) / 0.75), textColor, false);
+                        if (cooldown3 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown3 /20)), (int)(45/ 0.75) + 6 + 35*2, (int) ((screenHeight - 45) / 0.75), textColor, false);
+                        if (cooldown4 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown4 /20)), (int)(45/ 0.75) + 6 + 35*3, (int) ((screenHeight - 45) / 0.75), textColor, false);
                     }
                 });
                 poseStack.popPose();
@@ -317,34 +387,28 @@ public class HUDOverlay {
             }
             player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                 String soul = cap.getSoul();
-                ResourceLocation UI_BADGE;
                 if ("Rumia".equals(soul)) {
-                    UI_BADGE = new ResourceLocation("touhou_world", "textures/item/rumia_badge.png");
-                    guiGraphics.blit(UI_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
+                    guiGraphics.blit(UI_RUMIA_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
                 }
                 if ("Cirno".equals(soul)) {
-                    UI_BADGE = new ResourceLocation("touhou_world", "textures/item/cirno_badge.png");
-                    guiGraphics.blit(UI_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
+                    guiGraphics.blit(UI_CIRNO_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
                 }
                 if ("Reimu".equals(soul)) {
-                    UI_BADGE = new ResourceLocation("touhou_world", "textures/item/reimu_badge.png");
-                    guiGraphics.blit(UI_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
+                    guiGraphics.blit(UI_REIMU_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
                 }
                 //SpellCardUI
-                ResourceLocation UI_SPELL_DISC = new ResourceLocation("touhou_world", "textures/gui/spell_card/spell_disc.png");
                 guiGraphics.blit(UI_SPELL_DISC, badgeX, spellY, 0, 0, 32, 32, 32, 32);
                     String spellName = SpellcardData.getSpellCardName(soul, cap.getSpellSlot());
                     ResourceLocation UI_SPELL_CARD = null;
-                    if ("Rumia".equals(soul) && !"".equals(spellName)) UI_SPELL_CARD = new ResourceLocation("touhou_world", "textures/gui/spell_card/rumia_" + spellName + ".png");
+                    if (!"".equals(spellName)) UI_SPELL_CARD = UI_SPELL.get(spellName);
                     if (UI_SPELL_CARD != null) guiGraphics.blit(UI_SPELL_CARD, badgeX, spellY, 0, 0, 32, 32, 32, 32);
                 if (KeyInputHandler.canShoot() == 2) {
-                    ResourceLocation UI_SPELL_DISC2 = new ResourceLocation("touhou_world", "textures/gui/spell_card/spell_disc.png");
                     float angle = (Minecraft.getInstance().level.getGameTime() % 360) * 4;
                     poseStack.pushPose();
                     poseStack.translate(badgeX + 16, spellY +  16, 0);
                     poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
                     poseStack.translate(-16, -16, 0);
-                    guiGraphics.blit(UI_SPELL_DISC2, 0, 0, 0, 0, 32, 32, 32, 32);
+                    guiGraphics.blit(UI_SPELL_DISC, 0, 0, 0, 0, 32, 32, 32, 32);
                     poseStack.popPose();
                 }
             });
@@ -371,7 +435,7 @@ public class HUDOverlay {
                 }
                 if (!compuctUI || mp < mpMax) {
                     guiGraphics.fill(x, y, x + width, y - height, 0xFF555555);
-                    int barHeight = (int) (((double) mp / mpMax) * height);
+                    int barHeight = (int) (((double) Math.min(mp / mpMax, 1)) * height);
                     guiGraphics.fill(x, y, x + width, y - barHeight, 0xFF800080);
                     int needMP = 0;
                     if (KeyInputHandler.bulletType() == 1) needMP = ShootBulletPacket.mpCost1;
@@ -447,8 +511,7 @@ public class HUDOverlay {
         PoseStack poseStack = guiGraphics.pose();
         int x = screenWidth / 2;
         if (!compuctUI) {
-            ResourceLocation UI_BULLET5 = new ResourceLocation("touhou_world", "textures/gui/xp_gage.png");
-            guiGraphics.blit(UI_BULLET5, screenWidth - 64, 0, 0, 0, 64, 64, 64, 64);
+            guiGraphics.blit(UI_XP_GAGE, screenWidth - 64, 0, 0, 0, 64, 64, 64, 64);
             player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
                 Font font = mc.font;
                 int s0 = cap.getStatus(0);
@@ -484,10 +547,10 @@ public class HUDOverlay {
         if (compuctUI) {
             Font font = mc.font;
             String text = "";
-            if (KeyInputHandler.canShoot() == 1) text = "Mode: Shoot Bullet";
-            if (KeyInputHandler.canShoot() == 2) text = "Mode: Use Spell Card";
-            if (KeyInputHandler.canShoot() == 3) text = "Mode: Use Tactical Ability";
-            if (KeyInputHandler.canShoot() == 4) text = "Mode: OFF";
+            if (KeyInputHandler.canShoot() == 1) text = TEXT_MODE.getString() + " " + TEXT_SHOOT_BULLET.getString();
+            if (KeyInputHandler.canShoot() == 2) text = TEXT_MODE.getString() + " " + TEXT_USE_SPELL_CARD.getString();
+            if (KeyInputHandler.canShoot() == 3) text = TEXT_MODE.getString() + " " + TEXT_USE_TACTICAL_ABILITY.getString();
+            if (KeyInputHandler.canShoot() == 4) text = TEXT_MODE.getString() + " " + TEXT_OFF.getString();
             event.getGuiGraphics().drawString(font, text, 50, screenHeight - 30, 0xFFFFFFFF, false);
 
             player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
@@ -496,17 +559,23 @@ public class HUDOverlay {
                     int type = capT.getType();
                     String textA = "";
                     if ("Rumia".equals(soul)) {
-                        if (type == 1) textA = "Ability: Darkness Room";
-                        if (type == 2) textA = "Ability: Collect Darkness";
-                        if (type == 3) textA = "Ability: Dark Aura";
-                        if (type == 4) textA = "Ability: Dark Side";
+                        if (type == 1) textA = TEXT_TACTICAL_ABILITY.getString() + " " + TEXT_RUMIA_DARKNESS_ROOM.getString();
+                        if (type == 2) textA = TEXT_TACTICAL_ABILITY.getString() + " " + TEXT_RUMIA_COLLECT_DARKNESS.getString();
+                        if (type == 3) textA = TEXT_TACTICAL_ABILITY.getString() + " " + TEXT_RUMIA_DARK_AURA.getString();
+                        if (type == 4) textA = TEXT_TACTICAL_ABILITY.getString() + " " + TEXT_RUMIA_DARK_SIDE.getString();
+                    }
+                    if ("Cirno".equals(soul)) {
+                        if (type == 1) textA = TEXT_TACTICAL_ABILITY.getString() + " " + TEXT_CIRNO_COOLING.getString();
+                        if (type == 2) textA = TEXT_TACTICAL_ABILITY.getString() + " " + TEXT_CIRNO_FREEZE.getString();
+                        if (type == 3) textA = TEXT_TACTICAL_ABILITY.getString() + " " + TEXT_CIRNO_ICE_FIELD.getString();
+                        if (type == 4) textA = TEXT_TACTICAL_ABILITY.getString() + " " + TEXT_CIRNO_PROTECT_FIRE.getString();
                     }
                     event.getGuiGraphics().drawString(font, textA, 50, screenHeight - 70, 0xFFFFFFFF, false);
                 });
                 String spellName = SpellcardData.getSpellCardName(soul, cap.getSpellSlot());
                 if (!"".equals(spellName)) {
-                    String spellNameText = Component.translatable("spell_card.touhou_world." + spellName).getString();
-                    event.getGuiGraphics().drawString(font, "SpellCard: " + spellNameText, 50, screenHeight - 85, 0xFFFFFFFF, false);
+                    Component comp = SpellcardData.getCachedComponent(spellName);
+                    event.getGuiGraphics().drawString(font, TEXT_SPELL_CARD.getString() + " " + comp.getString(), 50, screenHeight - 85, 0xFFFFFFFF, false);
                 }
             });
         }

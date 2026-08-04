@@ -89,6 +89,17 @@ public class SpellCardScreen extends Screen {
     private int y;
     private int ye;
     private final int yR = 35;
+    //[Reimu]
+    //PEERLESS_SEAL
+    private static final String peerless_seal_magenta_bullet_color = SpellcardData.PEERLESS_SEAL.bullet("magenta_bullet").color;
+    private static final String peerless_seal_magenta_bullet_temperament = SpellcardData.PEERLESS_SEAL.bullet("magenta_bullet").temperament;
+    private static final String peerless_seal_magenta_bullet_power = SpellcardData.PEERLESS_SEAL.bullet("magenta_bullet").power;
+    private static final String peerless_seal_yellow_bullet_color = SpellcardData.PEERLESS_SEAL.bullet("yellow_bullet").color;
+    private static final String peerless_seal_yellow_bullet_temperament = SpellcardData.PEERLESS_SEAL.bullet("yellow_bullet").temperament;
+    private static final String peerless_seal_yellow_bullet_power = SpellcardData.PEERLESS_SEAL.bullet("yellow_bullet").power;
+    private static final String peerless_seal_cyan_bullet_color = SpellcardData.PEERLESS_SEAL.bullet("cyan_bullet").color;
+    private static final String peerless_seal_cyan_bullet_temperament = SpellcardData.PEERLESS_SEAL.bullet("cyan_bullet").temperament;
+    private static final String peerless_seal_cyan_bullet_power = SpellcardData.PEERLESS_SEAL.bullet("cyan_bullet").power;
     //[Rumia]
     //NIGHT_BIRDS
     private final String night_birds_blue_bullet_color = SpellcardData.NIGHT_BIRDS.bullet("blue_bullet").color;
@@ -152,48 +163,63 @@ public class SpellCardScreen extends Screen {
             String soul = cap.getSoul();
             Component text;
             int textWidth;
-            if ("Rumia".equals(soul)) {
-                if ("night_birds".equals(PageName)) {
-                    graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.night_birds"), this.width / 2, y + 25, 0xFFFFFF);
-                    //
-                    renderAuraBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + night_birds_blue_bullet_color);
-                    renderPower(graphics, 12, night_birds_blue_bullet_power);
-                    renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, night_birds_blue_bullet_temperament);
-                    //
-                    renderAuraBullet(graphics, x - 8 + 20, y - 8 + 32 + yR, "#" + night_birds_cyan_bullet_color);
-                    renderPower(graphics, 32, night_birds_cyan_bullet_power);
-                    renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, night_birds_cyan_bullet_temperament);
-                }
-                if ("demarcation".equals(PageName)) {
-                    graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.demarcation"), this.width / 2, y + 25, 0xFFFFFF);
-                    //
-                    renderRiceBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + rice_cyan_bullet_color);
-                    renderPower(graphics, 12, rice_cyan_bullet_power);
-                    renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, rice_cyan_bullet_temperament);
-                    //
-                    renderAuraBullet(graphics, x - 8 + 20, y - 8 + 32 + yR, "#" + rice_green_bullet_color);
-                    renderPower(graphics, 32, rice_green_bullet_power);
-                    renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, rice_green_bullet_temperament);
-                    //
-                    renderAuraBullet(graphics, x - 8 + 20, y - 8 + 52 + yR, "#" + aura_blue_bullet_color);
-                    renderPower(graphics, 52, aura_blue_bullet_power);
-                    renderTemperament(graphics, xe - 64, y - 8 + 52 + yR, aura_blue_bullet_temperament);
-                }
-                if ("moonlight_ray".equals(PageName)) {
-                    graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.moonlnight_ray"), this.width / 2, y + 25, 0xFFFFFF);
-                    //
-                    renderSmallBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + moonlight_ray_cyan_bullet_color);
-                    renderPower(graphics, 12, moonlight_ray_cyan_bullet_power);
-                    renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, moonlight_ray_cyan_bullet_temperament);
-                    //
-                    renderNormalLaser(graphics, x - 16 + 20, y - 8 + 32 + yR, "#" + moonlight_ray_cyan_laser_color);
-                    renderPower(graphics, 32, moonlight_ray_cyan_laser_power);
-                    renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, moonlight_ray_cyan_laser_temperament);
-                }
+            //Reimu
+            if ("peerless_seal".equals(PageName)) {
+                graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.peerless_seal"), this.width / 2, y + 25, 0xFFFFFF);
+                //
+                renderPeerlessSealBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + peerless_seal_magenta_bullet_color);
+                renderPower(graphics, 12, peerless_seal_magenta_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, peerless_seal_magenta_bullet_temperament);
+                //
+                renderPeerlessSealBullet(graphics, x - 8 + 20, y - 8 + 32 + yR, "#" + peerless_seal_yellow_bullet_color);
+                renderPower(graphics, 32, peerless_seal_yellow_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, peerless_seal_yellow_bullet_temperament);
+                //
+                renderPeerlessSealBullet(graphics, x - 8 + 20, y - 8 + 52 + yR, "#" + peerless_seal_cyan_bullet_color);
+                renderPower(graphics, 52, peerless_seal_cyan_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 52 + yR, peerless_seal_cyan_bullet_temperament);
             }
-
-            if ("Cirno".equals(soul)) {
-                graphics.drawCenteredString(this.font, "Perfect Freeze", this.width / 2, y + 25, 0xFFFFFF);
+            //Rumia
+            if ("night_birds".equals(PageName)) {
+                graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.night_birds"), this.width / 2, y + 25, 0xFFFFFF);
+                //
+                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + night_birds_blue_bullet_color);
+                renderPower(graphics, 12, night_birds_blue_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, night_birds_blue_bullet_temperament);
+                //
+                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 32 + yR, "#" + night_birds_cyan_bullet_color);
+                renderPower(graphics, 32, night_birds_cyan_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, night_birds_cyan_bullet_temperament);
+            }
+            if ("demarcation".equals(PageName)) {
+                graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.demarcation"), this.width / 2, y + 25, 0xFFFFFF);
+                //
+                renderRiceBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + rice_cyan_bullet_color);
+                renderPower(graphics, 12, rice_cyan_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, rice_cyan_bullet_temperament);
+                //
+                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 32 + yR, "#" + rice_green_bullet_color);
+                renderPower(graphics, 32, rice_green_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, rice_green_bullet_temperament);
+                //
+                renderAuraBullet(graphics, x - 8 + 20, y - 8 + 52 + yR, "#" + aura_blue_bullet_color);
+                renderPower(graphics, 52, aura_blue_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 52 + yR, aura_blue_bullet_temperament);
+            }
+            if ("moonlight_ray".equals(PageName)) {
+                graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.moonlight_ray"), this.width / 2, y + 25, 0xFFFFFF);
+                //
+                renderSmallBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + moonlight_ray_cyan_bullet_color);
+                renderPower(graphics, 12, moonlight_ray_cyan_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, moonlight_ray_cyan_bullet_temperament);
+                //
+                renderNormalLaser(graphics, x - 16 + 20, y - 8 + 32 + yR, "#" + moonlight_ray_cyan_laser_color);
+                renderPower(graphics, 32, moonlight_ray_cyan_laser_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, moonlight_ray_cyan_laser_temperament);
+            }
+            //Cirno
+            if ("perfect_freeze".equals(PageName)) {
+                graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.perfect_freeze"), this.width / 2, y + 25, 0xFFFFFF);
                 //
                 renderAuraBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + perfect_freeze_blue_bullet_color);
                 renderPower(graphics, 12, perfect_freeze_blue_bullet_power);
@@ -214,28 +240,6 @@ public class SpellCardScreen extends Screen {
                 renderAuraBullet(graphics, x - 8 + 20, y - 8 + 92 + yR, "#" + perfect_freeze_orange_bullet_color);
                 renderPower(graphics, 92, perfect_freeze_orange_bullet_power);
                 renderTemperament(graphics, xe - 64, y - 8 + 92 + yR, perfect_freeze_orange_bullet_temperament);
-            }
-
-            if ("Reimu".equals(soul)) {
-                graphics.drawCenteredString(this.font, "Peerless Seal", this.width / 2, y + 25, 0xFFFFFF);
-                //
-                renderPeerlessSealBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#FF00FF");
-                text = Component.translatable("gui.touhou_world.player_status.light_power");
-                textWidth = this.font.width(text);
-                graphics.drawCenteredString(this.font, text, x + textWidth/2 + 40, y - 4 + 12 + yR, 0xFFFFFF);
-                renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, "Niti");
-                //
-                renderPeerlessSealBullet(graphics, x - 8 + 20, y - 8 + 32 + yR, "#FFFF00");
-                text = Component.translatable("gui.touhou_world.player_status.light_power");
-                textWidth = this.font.width(text);
-                graphics.drawCenteredString(this.font, text, x + textWidth/2 + 40, y - 4 + 32 + yR, 0xFFFFFF);
-                renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, "Niti");
-                //
-                renderPeerlessSealBullet(graphics, x - 8 + 20, y - 8 + 52 + yR, "#00FFFF");
-                text = Component.translatable("gui.touhou_world.player_status.light_power");
-                textWidth = this.font.width(text);
-                graphics.drawCenteredString(this.font, text, x + textWidth/2 + 40, y - 4 + 52 + yR, 0xFFFFFF);
-                renderTemperament(graphics, xe - 64, y - 8 + 52 + yR, "Niti");
             }
         });
 

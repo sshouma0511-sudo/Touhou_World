@@ -50,20 +50,20 @@
 
 
   "effect.touhou_world.recovery_magical_power": "Recovery Magical Power",
-  "effect.touhou_world.temperament_up_sunday": "Temperament Up (Sunday)",
-  "effect.touhou_world.temperament_up_monday": "Temperament Up (Monday)",
-  "effect.touhou_world.temperament_up_tuesday": "Temperament Up (Tuesday)",
-  "effect.touhou_world.temperament_up_wednesday": "Temperament Up (Wednesday)",
-  "effect.touhou_world.temperament_up_thursday": "Temperament Up (Thursday)",
-  "effect.touhou_world.temperament_up_friday": "Temperament Up (Friday)",
-  "effect.touhou_world.temperament_up_saturday": "Temperament Up (Saturday)",
-  "effect.touhou_world.temperament_down_sunday": "Temperament Down (Sunday)",
-  "effect.touhou_world.temperament_down_monday": "Temperament Down (Monday)",
-  "effect.touhou_world.temperament_down_tuesday": "Temperament Down (Tuesday)",
-  "effect.touhou_world.temperament_down_wednesday": "Temperament Down (Wednesday)",
-  "effect.touhou_world.temperament_down_thursday": "Temperament Down (Thursday)",
-  "effect.touhou_world.temperament_down_friday": "Temperament Down (Friday)",
-  "effect.touhou_world.temperament_down_saturday": "Temperament Down (Saturday)",
+  "effect.touhou_world.temperament_up_sun": "Temperament Up (Sun)",
+  "effect.touhou_world.temperament_up_moon": "Temperament Up (Moon)",
+  "effect.touhou_world.temperament_up_fire": "Temperament Up (Fire)",
+  "effect.touhou_world.temperament_up_water": "Temperament Up (Water)",
+  "effect.touhou_world.temperament_up_tree": "Temperament Up (Tree)",
+  "effect.touhou_world.temperament_up_gold": "Temperament Up (Gold)",
+  "effect.touhou_world.temperament_up_dirt": "Temperament Up (Dirt)",
+  "effect.touhou_world.temperament_down_sun": "Temperament Down (Sun)",
+  "effect.touhou_world.temperament_down_moon": "Temperament Down (Moon)",
+  "effect.touhou_world.temperament_down_fire": "Temperament Down (Fire)",
+  "effect.touhou_world.temperament_down_water": "Temperament Down (Water)",
+  "effect.touhou_world.temperament_down_tree": "Temperament Down (Tree)",
+  "effect.touhou_world.temperament_down_gold": "Temperament Down (Gold)",
+  "effect.touhou_world.temperament_down_dirt": "Temperament Down (Dirt)",
 
 
   "entity.touhou_world.small_bullet": "Small Ball",
@@ -166,10 +166,33 @@
   "setting.touhou_world.open_touhou_world_setting": "Open Touhou World Setting",
 
 
+  "text.touhou_world.mode": "Mode:",
+  "text.touhou_world.spell_card": "Spell Card:",
+  "text.touhou_world.shoot_bullet": "Shoot Bullet",
+  "text.touhou_world.use_spell_card": "Use Spell Card",
+  "text.touhou_world.use_tactical_ability": "Use Tactical Ability",
+  "text.touhou_world.off": "OFF",
+
+  "text.touhou_world.tactical_ability": "Tactical Ability:",
+
+  "text.touhou_world.darkness_room": "The Darkness Room",
+  "text.touhou_world.collect_darkness": "Collect The Darkness",
+  "text.touhou_world.dark_aura": "The Dark Aura",
+  "text.touhou_world.dark_side": "Into The Dark Side",
+
+  "text.touhou_world.cooling": "Cooling Around",
+  "text.touhou_world.freeze": "Freeze",
+  "text.touhou_world.ice_field": "The Ice Field",
+  "text.touhou_world.protect_fire": "Protect Fire",
+
+
+  "spell_card.touhou_world.peerless_seal": "Peerless Seal",
 
   "spell_card.touhou_world.night_birds": "Night Birds",
   "spell_card.touhou_world.demarcation": "Demarcation",
   "spell_card.touhou_world.moonlight_ray": "Moonlight Ray",
+
+  "spell_card.touhou_world.perfect_freeze": "Perfect Freeze",
 
   "spell_card.touhou_world.resplendent_elegance": "Resplendent Elegance",
   "spell_card.touhou_world.chime_of_the_rainbowb_beeze": "Chime of The Rainbowb Beeze",
@@ -179,7 +202,6 @@
   "spell_card.touhou_world.lazy_trilliton": "Lazy Trilliton",
   "spell_card.touhou_world.lava_cromleck": "Lava Cromleck",
   "spell_card.touhou_world.mercury_poison": "Mercury Poison",
-
 
 
   "saying.touhou_world.rumia.1": "I can control darkness, but… I kinda disappear in it too, y’know~",
