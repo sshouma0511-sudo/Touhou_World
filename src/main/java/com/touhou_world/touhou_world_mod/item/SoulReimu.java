@@ -34,7 +34,7 @@ public class SoulReimu extends Item {
                         PacketDistributor.PLAYER.with(() -> (ServerPlayer) player),
                         new SyncSoulPacket("Reimu")
                 );
-                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+
                 if (player instanceof ServerPlayer sp) {
                     sp.getAdvancements().award(
                             sp.server.getAdvancements().getAdvancement(
@@ -44,6 +44,9 @@ public class SoulReimu extends Item {
                     );
                 }
             });
+        }
+        if (level.isClientSide) {
+            NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
         }
 
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());

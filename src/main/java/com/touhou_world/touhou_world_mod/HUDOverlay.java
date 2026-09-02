@@ -435,7 +435,7 @@ public class HUDOverlay {
                 }
                 if (!compuctUI || mp < mpMax) {
                     guiGraphics.fill(x, y, x + width, y - height, 0xFF555555);
-                    int barHeight = (int) (((double) Math.min(mp / mpMax, 1)) * height);
+                    int barHeight = (int) ((Math.min((double) mp / mpMax, 1)) * height);
                     guiGraphics.fill(x, y, x + width, y - barHeight, 0xFF800080);
                     int needMP = 0;
                     if (KeyInputHandler.bulletType() == 1) needMP = ShootBulletPacket.mpCost1;

@@ -20,7 +20,8 @@ public class SeasonManager {
     }
 
     public static boolean isWinter() {
-        return currentMonth == 12 || currentMonth <= 2;
+        //return currentMonth == 12 || currentMonth <= 2;
+        return false;
     }
 
 

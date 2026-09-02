@@ -2,7 +2,7 @@ package com.touhou_world.touhou_world_mod.entity;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShootBulletGoal;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.SpellCard_PerfectFreeze;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Cirno.SpellCardGoal_PerfectFreeze;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -21,7 +21,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -32,9 +31,11 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Cirno extends Monster {
+public class Cirno extends Monster implements ICirnoSpellCardUsed {
     private int doingNothing = 0;
-    private int spellcardTicks = 0;
+    public boolean shot1 = false;
+    @Override public boolean isShot1Used() { return shot1; }
+    @Override public void setShot1Used(boolean v) { shot1 = v; }
 
     public final ServerBossEvent bossEvent =
             new ServerBossEvent(
@@ -57,13 +58,6 @@ public class Cirno extends Monster {
                 .add(Attributes.FOLLOW_RANGE, 64.0D)
                 .add(Attributes.ARMOR, 0.0D)
                 .add(Attributes.FLYING_SPEED, 8.0D);
-    }
-
-    public boolean isSpellcardActive() {
-        return spellcardTicks > 0;
-    }
-    public void activateSpellcard(int duration) {
-        this.spellcardTicks = duration;
     }
 
     @Override
@@ -100,7 +94,7 @@ public class Cirno extends Monster {
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         // 弾幕を打つ
         this.goalSelector.addGoal(2, new ShootBulletGoal(this, 2.0D,50.0D, 5, 0x4791C9));
-        this.goalSelector.addGoal(1, new SpellCard_PerfectFreeze(this));
+        this.goalSelector.addGoal(1, new SpellCardGoal_PerfectFreeze(this));
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
@@ -145,9 +139,6 @@ public class Cirno extends Monster {
     @Override
     public void tick() {
         super.tick();
-        if (spellcardTicks > 0) {
-            spellcardTicks--;
-        }
         if (this.getHealth() == this.getMaxHealth()) {
             if (doingNothing >= 90*20) {
                 this.discard();

@@ -35,7 +35,7 @@ public class SoulRumia extends Item {
                         PacketDistributor.PLAYER.with(() -> (ServerPlayer) player),
                         new SyncSoulPacket("Rumia")
                 );
-                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+
                 if (player instanceof ServerPlayer sp) {
                     sp.getAdvancements().award(
                             sp.server.getAdvancements().getAdvancement(
@@ -46,6 +46,10 @@ public class SoulRumia extends Item {
                 }
             });
         }
+        if (level.isClientSide) {
+            NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+        }
+
 
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }

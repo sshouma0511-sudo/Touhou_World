@@ -42,8 +42,10 @@ public class Soul extends Item {
                         PacketDistributor.PLAYER.with(() -> (ServerPlayer) player),
                         new SyncSoulPacket("Null")
                 );
-                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
             });
+        }
+        if (level.isClientSide) {
+            NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
         }
 
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());

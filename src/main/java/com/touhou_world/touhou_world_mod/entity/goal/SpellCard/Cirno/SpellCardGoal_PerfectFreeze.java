@@ -1,4 +1,4 @@
-package com.touhou_world.touhou_world_mod.entity.goal.SpellCard;
+package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Cirno;
 
 import com.touhou_world.touhou_world_mod.entity.*;
 import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
@@ -9,21 +9,14 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
 
-public class SpellCard_PerfectFreeze extends Goal {
+public class SpellCardGoal_PerfectFreeze extends Goal {
     private final PathfinderMob mob;
     private int cooldown = 0;
 
-    public SpellCard_PerfectFreeze(PathfinderMob mob) {
+    public SpellCardGoal_PerfectFreeze(PathfinderMob mob) {
         this.mob = mob;
     }
-/*
-    @Override
-    public void start() {
-        if (mob instanceof Cirno cirno) {
-            cirno.activateSpellcard(200); // 200tick = 10秒間スペカ状態
-        }
-    }
-*/
+
     @Override
     public boolean canUse() {
         LivingEntity tgt = mob.getTarget();

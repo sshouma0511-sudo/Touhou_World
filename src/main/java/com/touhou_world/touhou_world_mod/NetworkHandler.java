@@ -1,6 +1,8 @@
 package com.touhou_world.touhou_world_mod;
 
 import com.touhou_world.touhou_world_mod.network.*;
+import com.touhou_world.touhou_world_mod.network.AllPacket.SyncSpellPointAllPacket;
+import com.touhou_world.touhou_world_mod.network.AllPacket.SyncTemperamentAllPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaPacket;
@@ -71,7 +73,6 @@ public class NetworkHandler {
                 .decoder(TacticalAbilityPacket::decode)
                 .consumerMainThread(TacticalAbilityPacket::handle)
                 .add();
-
 
         INSTANCE.registerMessage(id.getAndIncrement(),
                 RequestSetSpellGaugePacket.class,
@@ -158,6 +159,21 @@ public class NetworkHandler {
                 SyncPlayerStatusToClientPacket::encode,
                 SyncPlayerStatusToClientPacket::decode,
                 SyncPlayerStatusToClientPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncTemperamentAllPacket.class,
+                SyncTemperamentAllPacket::encode,
+                SyncTemperamentAllPacket::decode,
+                SyncTemperamentAllPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncSpellPointAllPacket.class,
+                SyncSpellPointAllPacket::encode,
+                SyncSpellPointAllPacket::decode,
+                SyncSpellPointAllPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT)
         );
 

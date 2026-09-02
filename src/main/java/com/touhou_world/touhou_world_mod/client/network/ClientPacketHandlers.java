@@ -9,6 +9,8 @@ import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.Tactical
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
 import com.touhou_world.touhou_world_mod.network.*;
+import com.touhou_world.touhou_world_mod.network.AllPacket.SyncSpellPointAllPacket;
+import com.touhou_world.touhou_world_mod.network.AllPacket.SyncTemperamentAllPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
@@ -53,6 +55,19 @@ public class ClientPacketHandlers {
 
         player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
             cap.setSpellPoint(msg.sp);
+        });
+    }
+
+    public static void handleSpellPointAll(SyncSpellPointAllPacket msg) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) return;
+
+        player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+            cap.setSoul(msg.soul);
+            cap.setSpellGauge(msg.gauge);
+            cap.setSpellPoint(msg.spellPoint);
+            cap.setPoint(msg.point);
+            cap.setSpellSlot(msg.spellSlot);
         });
     }
 
@@ -141,6 +156,19 @@ public class ClientPacketHandlers {
 
         player.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
             cap.setEffectTemperamentMinus(msg.slot, msg.value);
+        });
+    }
+
+    public static void handleTemperamentAll(SyncTemperamentAllPacket msg) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return;
+
+        mc.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
+            for (int i = 0; i < 7; i++) {
+                cap.setTemperament(i, msg.temperament[i]);
+                cap.setEffectTemperamentPlus(i, msg.effectPlus[i]);
+                cap.setEffectTemperamentMinus(i, msg.effectMinus[i]);
+            }
         });
     }
 
