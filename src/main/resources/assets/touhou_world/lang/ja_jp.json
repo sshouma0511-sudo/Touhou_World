@@ -32,6 +32,11 @@
   "advancement.touhou_world.welcome_to_gensokyo": "幻想郷へようこそ",
   "advancement.touhou_world.welcome_to_gensokyo.desc": "ワールドに入る。",
 
+  "advancement.touhou_world.lets_gacha": "何が出るかな？",
+  "advancement.touhou_world.lets_gacha.desc": "フレンドリーな東方のボスにガチャチケットを渡す。",
+  "advancement.touhou_world.sss": "SSS!!",
+  "advancement.touhou_world.sss.desc": "ガチャで最もレアなアイテムを入手する！",
+
 
   "block.touhou_world.banknote_fairy_block": "お札(対妖精用)",
   "block.touhou_world.chunk_loader_block": "チャンクローダーブロック",
@@ -142,6 +147,7 @@
   "item.touhou_world.cirno_s_clothes_bottom": "チルノの服 (下部)",
   "item.touhou_world.cirno_s_clothes_shoes": "チルノの服 (靴)",
 
+  "item.touhou_world.maroon": "マルーン",
   "item.touhou_world.levatein": "レーヴァテイン",
 
   "item.touhou_world.speed_magatama": "勾玉 (スピード)",

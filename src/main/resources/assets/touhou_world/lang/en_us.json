@@ -32,6 +32,11 @@
   "advancement.touhou_world.welcome_to_gensokyo": "Welcome to Gensokyo",
   "advancement.touhou_world.welcome_to_gensokyo.desc": "Join the world.",
 
+  "advancement.touhou_world.lets_gacha": "What will you get?",
+  "advancement.touhou_world.lets_gacha.desc": "Take ticket of Gacha to Friendly Touhou Boss",
+  "advancement.touhou_world.sss": "SSS!!",
+  "advancement.touhou_world.sss.desc": "Get Most Rare Item in The Gacha",
+
 
   "block.touhou_world.banknote_fairy_block": "Banknote (for use against fairies)",
   "block.touhou_world.chunk_loader_block": "Chunk Loader Block",
@@ -142,6 +147,7 @@
   "item.touhou_world.cirno_s_clothes_bottom": "Cirno's Clothes (Bottom)",
   "item.touhou_world.cirno_s_clothes_shoes": "Cirno's Clothes (Shoes)",
 
+  "item.touhou_world.maroon": "Maroon",
   "item.touhou_world.levatein": "Levatein",
 
   "item.touhou_world.speed_magatama": "Magatama (Speed)",

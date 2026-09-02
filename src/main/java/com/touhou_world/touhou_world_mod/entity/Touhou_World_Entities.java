@@ -114,4 +114,14 @@ public class Touhou_World_Entities {
                 || type == REMILIA.get()
                 || type == FLANDRE.get();
     }
+    public static boolean isTouhouBoss(Entity entity) {
+        EntityType<?> type = entity.getType();
+        return type == RUMIA.get()
+                || type == CIRNO.get()
+                || type == MEIRIN.get()
+                || type == PATCHOULI.get()
+                || type == SAKUYA.get()
+                || type == REMILIA.get()
+                || type == FLANDRE.get();
+    }
 }

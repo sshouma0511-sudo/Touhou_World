@@ -39,7 +39,7 @@ public class LevateinRenderer extends BlockEntityWithoutLevelRenderer {
 
         // ★ プレイヤーがこのアイテムを持っているか判定
         boolean isHolding = mc.player != null && mc.player.getMainHandItem() == stack;
-        System.out.println(mc.player.getMainHandItem() + " " + stack + " " + startUseTick + " " + mc.level.getGameTime() + " " + isHolding);
+        //System.out.println(mc.player.getMainHandItem() + " " + stack + " " + startUseTick + " " + mc.level.getGameTime() + " " + isHolding);
 
         if (isHolding && startUseTick == -1) {
             startUseTick = mc.level.getGameTime();

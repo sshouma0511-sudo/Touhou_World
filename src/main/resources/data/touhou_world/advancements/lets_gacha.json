@@ -1,0 +1,22 @@
+{
+  "parent": "touhou_world:welcome_to_gensokyo",
+
+  "display": {
+    "icon": { "item": "touhou_world:ticket_of_gacha" },
+    "title": {
+      "translate": "advancement.touhou_world.lets_gacha"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.lets_gacha.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

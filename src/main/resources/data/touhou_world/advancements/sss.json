@@ -1,0 +1,22 @@
+{
+  "parent": "touhou_world:lets_gacha",
+
+  "display": {
+    "icon": { "item": "touhou_world:levatein" },
+    "title": {
+      "translate": "advancement.touhou_world.sss"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.sss.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

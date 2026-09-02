@@ -1,15 +1,13 @@
 package com.touhou_world.touhou_world_mod;
 
 import com.touhou_world.touhou_world_mod.network.*;
-import com.touhou_world.touhou_world_mod.network.AllPacket.SyncSpellPointAllPacket;
-import com.touhou_world.touhou_world_mod.network.AllPacket.SyncTemperamentAllPacket;
+import com.touhou_world.touhou_world_mod.network.AllPacket.*;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Temperament.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
@@ -174,6 +172,27 @@ public class NetworkHandler {
                 SyncSpellPointAllPacket::encode,
                 SyncSpellPointAllPacket::decode,
                 SyncSpellPointAllPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncPlayerStatusAllPacket.class,
+                SyncPlayerStatusAllPacket::encode,
+                SyncPlayerStatusAllPacket::decode,
+                SyncPlayerStatusAllPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncBulletColorAllPacket.class,
+                SyncBulletColorAllPacket::encode,
+                SyncBulletColorAllPacket::decode,
+                SyncBulletColorAllPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncBulletPowerAllPacket.class,
+                SyncBulletPowerAllPacket::encode,
+                SyncBulletPowerAllPacket::decode,
+                SyncBulletPowerAllPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT)
         );
 
