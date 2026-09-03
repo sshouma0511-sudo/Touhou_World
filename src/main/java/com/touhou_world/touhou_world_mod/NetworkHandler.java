@@ -1,5 +1,6 @@
 package com.touhou_world.touhou_world_mod;
 
+import com.touhou_world.touhou_world_mod.gacha.RequestGachaPacket;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.AllPacket.*;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoPacket;
@@ -70,6 +71,12 @@ public class NetworkHandler {
                 .encoder(TacticalAbilityPacket::encode)
                 .decoder(TacticalAbilityPacket::decode)
                 .consumerMainThread(TacticalAbilityPacket::handle)
+                .add();
+
+        INSTANCE.messageBuilder(RequestGachaPacket.class, id.getAndIncrement(), NetworkDirection.PLAY_TO_SERVER)
+                .encoder(RequestGachaPacket::encode)
+                .decoder(RequestGachaPacket::decode)
+                .consumerMainThread(RequestGachaPacket::handle)
                 .add();
 
         INSTANCE.registerMessage(id.getAndIncrement(),

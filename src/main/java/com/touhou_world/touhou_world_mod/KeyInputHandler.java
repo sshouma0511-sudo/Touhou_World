@@ -13,6 +13,7 @@ import com.touhou_world.touhou_world_mod.client.gui.TouhouWorldScreen;
 import com.touhou_world.touhou_world_mod.entity.Rumia;
 import com.touhou_world.touhou_world_mod.entity.RumiaFriendly;
 import com.touhou_world.touhou_world_mod.gacha.Gacha_TheEmbodimentOfScarletDevil;
+import com.touhou_world.touhou_world_mod.gacha.RequestGachaPacket;
 import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.spell_card.CirnoSpellCard;
@@ -224,25 +225,13 @@ public class KeyInputHandler {
             // クライアント側
             if (level.isClientSide) {
                 if (target instanceof RumiaFriendly rumiaFriendly) {
-                    if (ItemStack.isSameItemSameTags(mainHand, ticket_of_gacha)) return;
+                    if (ItemStack.isSameItemSameTags(mainHand, ticket_of_gacha)) {
+                        NetworkHandler.sendToServer(new RequestGachaPacket());
+                        return;
+                    }
                     int num = RAND.nextInt(5);
                     player.sendSystemMessage(Component.translatable("saying.touhou_world.rumia." + (num + 1)));
                     rightCrick = 20;
-                }
-            }
-
-            // サーバー側
-            if (!level.isClientSide) {
-                if (ItemStack.isSameItemSameTags(mainHand, ticket_of_gacha)) {
-                    if (player instanceof ServerPlayer serverPlayer) {
-                        Gacha_TheEmbodimentOfScarletDevil.ActiveGacha(serverPlayer, "");
-                        serverPlayer.getAdvancements().award(
-                                serverPlayer.server.getAdvancements().getAdvancement(
-                                        new ResourceLocation("touhou_world", "lets_gacha")
-                                ),
-                                "triggered"
-                        );
-                    }
                 }
             }
         }
