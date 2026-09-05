@@ -9,6 +9,7 @@ import com.touhou_world.touhou_world_mod.item.Magatama.HealMagatama;
 import com.touhou_world.touhou_world_mod.item.Magatama.RecoveryMagicalMagatama;
 import com.touhou_world.touhou_world_mod.item.Magatama.SpeedMagatama;
 import com.touhou_world.touhou_world_mod.item.Maroon.Maroon;
+import com.touhou_world.touhou_world_mod.item.SpearTheGungnir.SpearTheGungnir;
 import com.touhou_world.touhou_world_mod.material.CirnoArmorMaterials;
 import com.touhou_world.touhou_world_mod.material.RumiaArmorMaterials;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
@@ -143,6 +144,8 @@ public class Touhou_World_Items {
 
     public static final RegistryObject<Item> MAROON =
             ITEMS.register("maroon", () -> new Maroon(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SPEAR_THE_GUNGNIR =
+            ITEMS.register("spear_the_gungnir", () -> new SpearTheGungnir(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> LEVATEIN =
             ITEMS.register("levatein", () -> new Levatein(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> KNIFE =

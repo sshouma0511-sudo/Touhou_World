@@ -148,6 +148,7 @@
   "item.touhou_world.cirno_s_clothes_shoes": "Cirno's Clothes (Shoes)",
 
   "item.touhou_world.maroon": "Maroon",
+  "item.touhou_world.spear_the_gungnir": "Spear The Gungnir",
   "item.touhou_world.levatein": "Levatein",
 
   "item.touhou_world.speed_magatama": "Magatama (Speed)",
@@ -214,6 +215,11 @@
   "saying.touhou_world.rumia.2": "Not many outsiders come around these days… so I’m super hungryyy~",
   "saying.touhou_world.rumia.3": "If you don’t wanna get sunburned, you can count on me~",
   "saying.touhou_world.rumia.4": "This thing on my head? It’s not a ribbon… it’s actually a charm tag~",
-  "saying.touhou_world.rumia.5": "You keep coming back no matter how much I eat you… so can you be my food buddy~?"
+  "saying.touhou_world.rumia.5": "You keep coming back no matter how much I eat you… so can you be my food buddy~?",
+
+
+  "touhou_world.gensokyo_dimensionbiome.touhou_world.gensokyo_biome": "Field",
+  "touhou_world.gensokyo_dimensionbiome.touhou_world.magic_forest": "Magic Forest",
+  "touhou_world.gensokyo_dimensionbiome.touhou_world.misty_lake": "Misty Lake"
 }
 

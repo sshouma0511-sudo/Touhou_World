@@ -5,6 +5,7 @@ import com.touhou_world.touhou_world_mod.client.model.armor.CirnoSClothes;
 import com.touhou_world.touhou_world_mod.client.model.armor.RumiaSClothes;
 import com.touhou_world.touhou_world_mod.client.model.item.LevateinModel;
 import com.touhou_world.touhou_world_mod.client.model.item.MaroonModel;
+import com.touhou_world.touhou_world_mod.client.model.item.SpearTheGungnirModel;
 import com.touhou_world.touhou_world_mod.client.renderer.*;
 import com.touhou_world.touhou_world_mod.client.renderer.bullet.*;
 import com.touhou_world.touhou_world_mod.client.renderer.fairy.*;
@@ -12,6 +13,7 @@ import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidDeliveryRender
 import com.touhou_world.touhou_world_mod.client.renderer.maid.*;
 import com.touhou_world.touhou_world_mod.entity.Freeze;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
+import com.touhou_world.touhou_world_mod.item.SpearTheGungnir.SpearTheGungnir;
 import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
@@ -95,6 +97,7 @@ public class ClientModEventSubscriber {
         event.registerLayerDefinition(FlandreModel.LAYER_LOCATION, FlandreModel::createBodyLayer);
 
         event.registerLayerDefinition(MaroonModel.LAYER_LOCATION, MaroonModel::createBodyLayer);
+        event.registerLayerDefinition(SpearTheGungnirModel.LAYER_LOCATION, SpearTheGungnirModel::createBodyLayer);
         event.registerLayerDefinition(LevateinModel.LAYER_LOCATION, LevateinModel::createBodyLayer);
 
         event.registerLayerDefinition(RumiaSClothes.LAYER_LOCATION, RumiaSClothes::createBodyLayer);
@@ -113,6 +116,8 @@ public class ClientModEventSubscriber {
 
             Item Maroon = Touhou_World_Items.MAROON.get();
             ItemProperties.register(Maroon, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
+            Item SpearTheGungnir = Touhou_World_Items.SPEAR_THE_GUNGNIR.get();
+            ItemProperties.register(SpearTheGungnir, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
             Item Levatein = Touhou_World_Items.LEVATEIN.get();
             ItemProperties.register(Levatein, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
         });

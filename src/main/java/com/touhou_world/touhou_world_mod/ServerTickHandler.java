@@ -423,7 +423,7 @@ public class ServerTickHandler {
                 if (stack.getItem() instanceof RecoveryMagicalMagatama) { recovery_magical_magatama++; }
             }
             if (speed_magatama > 0) player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20, speed_magatama-1, true, false));
-            if (heal_magatama > 0) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20, heal_magatama-1, true, false));
+            if (heal_magatama > 0) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20, heal_magatama+1, true, false));
             if (recovery_magical_magatama > 0 && !player.hasEffect(Touhou_World_Effects.RECOVERYMAGICALPOWER.get())) player.addEffect(new MobEffectInstance(Touhou_World_Effects.RECOVERYMAGICALPOWER.get(), 1, recovery_magical_magatama-1, true, false));
             exeM = 10;
         } else {

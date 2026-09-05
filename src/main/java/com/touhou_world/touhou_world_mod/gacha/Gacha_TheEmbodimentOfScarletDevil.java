@@ -38,6 +38,7 @@ public class Gacha_TheEmbodimentOfScarletDevil {
     private static final ItemStack magatama_recovery_magical = new ItemStack(Touhou_World_Items.RECOVERY_MAGICAL_MAGATAMA.get());
     //6 98 ~ 100 (3)
     private static final ItemStack maroon = new ItemStack(Touhou_World_Items.MAROON.get());
+    private static final ItemStack spear_the_gungnir = new ItemStack(Touhou_World_Items.SPEAR_THE_GUNGNIR.get());
     private static final ItemStack levatein = new ItemStack(Touhou_World_Items.LEVATEIN.get());
 
     public static void ActiveGacha(ServerPlayer player, String pickUp) {
@@ -86,9 +87,10 @@ public class Gacha_TheEmbodimentOfScarletDevil {
             if (ram == 3) itemStack = magatama_recovery_magical;
         }
         if (num >= 98 && num <= 100) {
-            int ram = RAND.nextInt(2) + 1;
+            int ram = RAND.nextInt(3) + 1;
             if (ram == 1) itemStack = maroon;
-            if (ram == 2) itemStack = levatein;
+            if (ram == 2) itemStack = spear_the_gungnir;
+            if (ram == 3) itemStack = levatein;
             player.getAdvancements().award(
                     player.server.getAdvancements().getAdvancement(
                             new ResourceLocation("touhou_world", "sss")

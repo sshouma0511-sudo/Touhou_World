@@ -148,6 +148,7 @@
   "item.touhou_world.cirno_s_clothes_shoes": "チルノの服 (靴)",
 
   "item.touhou_world.maroon": "マルーン",
+  "item.touhou_world.spear_the_gungnir": "スピア・ザ・グングニル",
   "item.touhou_world.levatein": "レーヴァテイン",
 
   "item.touhou_world.speed_magatama": "勾玉 (スピード)",
@@ -215,5 +216,10 @@
   "saying.touhou_world.rumia.2": "最近、外来人が少ないからお腹空いちゃった",
   "saying.touhou_world.rumia.3": "日焼けしたくないときは私に頼ってね",
   "saying.touhou_world.rumia.4": "私の頭についてるこれは、実はリボンじゃなくて、御札なんだよ～",
-  "saying.touhou_world.rumia.5": "君って食べても食べても復活するよね、私のご飯役になってくれない？"
+  "saying.touhou_world.rumia.5": "君って食べても食べても復活するよね、私のご飯役になってくれない？",
+
+
+  "touhou_world.gensokyo_dimensionbiome.touhou_world.gensokyo_biome": "平野",
+  "touhou_world.gensokyo_dimensionbiome.touhou_world.magic_forest": "魔法の森",
+  "touhou_world.gensokyo_dimensionbiome.touhou_world.misty_lake": "霧の湖"
 }

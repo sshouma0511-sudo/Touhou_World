@@ -92,7 +92,8 @@ public class LevateinRenderer extends BlockEntityWithoutLevelRenderer {
         }
         // ✅ 額縁
         else if (context == ItemDisplayContext.FIXED) {
-            poseStack.scale(0.2F, 0.2F, 0.2F);
+            poseStack.scale(1.0F, 1.0F, 1.0F);
+            poseStack.mulPose(Axis.YP.rotationDegrees(90));
         }
 
         VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(new ResourceLocation("touhou_world", "textures/entity/item/levatein.png")));

@@ -36,7 +36,7 @@ public class MaroonRenderer extends BlockEntityWithoutLevelRenderer {
 
         // ★ プレイヤーがこのアイテムを持っているか判定
         boolean isHolding = mc.player != null && mc.player.getMainHandItem() == stack;
-        System.out.println(mc.player.getMainHandItem() + " " + stack + " " + startUseTick + " " + mc.level.getGameTime() + " " + isHolding);
+        //System.out.println(mc.player.getMainHandItem() + " " + stack + " " + startUseTick + " " + mc.level.getGameTime() + " " + isHolding);
 
         if (isHolding && startUseTick == -1) {
             startUseTick = mc.level.getGameTime();
@@ -103,7 +103,8 @@ public class MaroonRenderer extends BlockEntityWithoutLevelRenderer {
         }
         // ✅ 額縁
         else if (context == ItemDisplayContext.FIXED) {
-            poseStack.scale(0.2F, 0.2F, 0.2F);
+            poseStack.scale(1.0F, 1.0F, 1.0F);
+            poseStack.mulPose(Axis.YP.rotationDegrees(0));
             model.Maroon.xScale = 1.0F;
             model.Maroon.yScale = 1.0F;
             model.Maroon.zScale = 1.0F;
