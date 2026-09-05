@@ -82,7 +82,7 @@ public class MaidBattle extends Monster {
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 2.0D, true));
 
         // ★ 弾幕攻撃（クールタイム半分 → 10 → 5）
-        this.goalSelector.addGoal(1, new ShootBulletGoal(this, 2.0D, 20.0D, 5, 0xFF0000));
+        this.goalSelector.addGoal(1, new ShootBulletGoal(this, 2.0D, 20.0D, 8, 0xFF0000));
         // ↑ 赤色弾を高速連射
 
         // 移動
