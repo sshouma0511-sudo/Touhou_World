@@ -34,8 +34,8 @@ public class MaidBattle extends Monster {
     // ================================
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 60.0D)          // HP強化
-                .add(Attributes.MOVEMENT_SPEED, 0.30D)      // 移動速度UP
+                .add(Attributes.MAX_HEALTH, 240.0D)          // HP強化
+                .add(Attributes.MOVEMENT_SPEED, 0.35D)      // 移動速度UP
                 .add(Attributes.ATTACK_DAMAGE, 15.0D)       // ★ 近接攻撃力15
                 .add(Attributes.FOLLOW_RANGE, 40.0D)        // 索敵範囲
                 .add(Attributes.ARMOR, 4.0D)                // 軽装甲
@@ -79,10 +79,10 @@ public class MaidBattle extends Monster {
         this.goalSelector.addGoal(0, new FloatGoal(this));
 
         // ★ 近接攻撃（FairyBlue と同じ）
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 2.0D, true));
+        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 2.0D, true));
 
         // ★ 弾幕攻撃（クールタイム半分 → 10 → 5）
-        this.goalSelector.addGoal(2, new ShootBulletGoal(this, 2.0D, 20.0D, 5, 0xFF0000));
+        this.goalSelector.addGoal(1, new ShootBulletGoal(this, 2.0D, 20.0D, 5, 0xFF0000));
         // ↑ 赤色弾を高速連射
 
         // 移動

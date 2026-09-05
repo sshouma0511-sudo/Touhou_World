@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 public class MaidBattleRenderer extends MobRenderer<MaidBattle, MaidBattleModel<MaidBattle>> {
 
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation("touhou_world", "textures/entity/maid_battle.png");
+            new ResourceLocation("touhou_world", "textures/entity/maid/maid_battle.png");
 
     public MaidBattleRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new MaidBattleModel<>(ctx.bakeLayer(MaidBattleModel.LAYER_LOCATION)), 0.5f);
