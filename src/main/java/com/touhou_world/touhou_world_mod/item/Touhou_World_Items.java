@@ -145,6 +145,8 @@ public class Touhou_World_Items {
             ITEMS.register("maroon", () -> new Maroon(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> LEVATEIN =
             ITEMS.register("levatein", () -> new Levatein(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> KNIFE =
+            ITEMS.register("knife", () -> new Knife(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> BANKNOTE_FAIRY_BLOCK_ITEM =
             ITEMS.register("banknote_fairy_block", () -> new BlockItem(Touhou_World_Blocks.BANKNOTE_FAIRY_BLOCK.get(), new Item.Properties()));

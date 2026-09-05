@@ -20,18 +20,61 @@ public class SpellCardGoal_ClockCorpse extends Goal {
 
     private final Sakuya sakuya;
     private final PathfinderMob mob;
-    private final List<Projectile> trackingBullets = new ArrayList<>();
 
+    // ★ 球状座標キャッシュ
+    private final List<Vec3> sphereOffsets = new ArrayList<>();
+
+    // ★ ランダム方向キャッシュ
+    private final List<Vec3> randomDirs = new ArrayList<>();
+
+    private final List<Projectile> trackingBullets = new ArrayList<>();
 
     private int cooldown = 0;
     private int count = 1;
-    private int tick = 0;   // ← 必須だったので追加
-    private int fireCount = 0; // count2 の発射回数
-
+    private int tick = 0;
+    private int fireCount = 0;
 
     public SpellCardGoal_ClockCorpse(Sakuya sakuya) {
         this.sakuya = sakuya;
         this.mob = sakuya;
+
+        // ============================================================
+        // ★ 球状座標を事前計算（KnifeBullet 用）
+        // ============================================================
+        int horizontalDiv = 24;
+        int verticalDiv = 12;
+        double radius = 15;
+
+        for (int i = 0; i < horizontalDiv; i++) {
+            double yaw = Math.toRadians((360.0 / horizontalDiv) * i);
+
+            for (int j = 0; j < verticalDiv; j++) {
+                double pitch = Math.toRadians(-90 + (180.0 / verticalDiv) * j);
+
+                double ox = radius * Math.cos(pitch) * Math.cos(yaw);
+                double oy = radius * Math.sin(pitch);
+                double oz = radius * Math.cos(pitch) * Math.sin(yaw);
+
+                sphereOffsets.add(new Vec3(ox, oy, oz));
+            }
+        }
+
+        // ============================================================
+        // ★ ランダム方向を事前計算（RiceBullet 用）
+        // ============================================================
+        for (int i = 0; i < 100; i++) {
+            double yaw = Math.random() * 360;
+            double pitch = (Math.random() * 180) - 90;
+
+            double radYaw = Math.toRadians(yaw);
+            double radPitch = Math.toRadians(pitch);
+
+            double dx = Math.cos(radPitch) * Math.cos(radYaw);
+            double dy = Math.sin(radPitch);
+            double dz = Math.cos(radPitch) * Math.sin(radYaw);
+
+            randomDirs.add(new Vec3(dx, dy, dz));
+        }
     }
 
     @Override
@@ -52,7 +95,6 @@ public class SpellCardGoal_ClockCorpse extends Goal {
         tick++;
 
         LivingEntity target = mob.getTarget();
-
         if (target != null) {
             mob.getLookControl().setLookAt(target, 30, 30);
 
@@ -72,64 +114,46 @@ public class SpellCardGoal_ClockCorpse extends Goal {
         Level level = mob.level();
 
         // ============================================================
-        // count1：ランダム方向に 200 発 RiceBullet
+        // count1：ランダム方向 RiceBullet（事前キャッシュ使用）
         // ============================================================
-
         if (count == 1) {
 
             if (tick % 2 == 0) {
 
                 Vec3 pos = mob.position();
 
-                for (int i = 0; i < 100; i++) {
-
-                    double yaw = Math.random() * 360;
-                    double pitch = (Math.random() * 180) - 90;
-
-                    double radYaw = Math.toRadians(yaw);
-                    double radPitch = Math.toRadians(pitch);
-
-                    double dx = Math.cos(radPitch) * Math.cos(radYaw);
-                    double dy = Math.sin(radPitch);
-                    double dz = Math.cos(radPitch) * Math.sin(radYaw);
-
+                for (Vec3 dir : randomDirs) {
                     RiceBullet bullet = new RiceBullet(
                             Touhou_World_Entities.RICE_BULLET.get(),
                             level
                     );
                     bullet.setPos(pos.x, pos.y + 1.0, pos.z);
-                    bullet.shoot(dx, dy, dz, 0.6f, 0f);
+                    bullet.shoot(dir.x, dir.y, dir.z, 0.6f, 0f);
                     level.addFreshEntity(bullet);
                 }
             }
 
-            if (tick > 40) { // 約 2 秒
+            if (tick > 40) {
                 cooldown = 5;
                 tick = 0;
                 count = 2;
             }
         }
 
-    // ============================================================
-    // count2：敵の周囲 15 ブロックに球状召喚 → 敵へ収束（KnifeBullet）
-    // ============================================================
-
+        // ============================================================
+        // count2：球状 KnifeBullet → 敵へ収束（事前キャッシュ使用）
+        // ============================================================
         if (count == 2) {
 
             Vec3 targetPos = target.position();
 
-            // ★ 3回だけ発射する
             if (fireCount < 3) {
 
-                // 10tick ごとに撃つ
                 if (tick % 10 == 0) {
 
                     fireCount++;
 
-                    int horizontalDiv = 24;
-                    int verticalDiv = 12;
-
-                    // ★ 敵に移動速度低下5（0.1秒）
+                    // ★ 敵に移動速度低下
                     target.addEffect(new MobEffectInstance(
                             MobEffects.MOVEMENT_SLOWDOWN,
                             6,
@@ -137,36 +161,27 @@ public class SpellCardGoal_ClockCorpse extends Goal {
                             false, false, false
                     ));
 
-                    for (int i = 0; i < horizontalDiv; i++) {
-                        double yaw = (360.0 / horizontalDiv) * i;
+                    // ★ キャッシュ済み座標を使うだけ
+                    for (Vec3 offset : sphereOffsets) {
 
-                        for (int j = 0; j < verticalDiv; j++) {
-                            double pitch = -90 + (180.0 / verticalDiv) * j;
+                        double ox = targetPos.x + offset.x;
+                        double oy = targetPos.y + offset.y;
+                        double oz = targetPos.z + offset.z;
 
-                            double radYaw = Math.toRadians(yaw);
-                            double radPitch = Math.toRadians(pitch);
+                        Vec3 dir = targetPos.subtract(ox, oy, oz).normalize();
 
-                            double radius = 15;
+                        KnifeBullet bullet = new KnifeBullet(
+                                Touhou_World_Entities.KNIFE_BULLET.get(),
+                                level
+                        );
 
-                            double ox = targetPos.x + radius * Math.cos(radPitch) * Math.cos(radYaw);
-                            double oy = targetPos.y + radius * Math.sin(radPitch);
-                            double oz = targetPos.z + radius * Math.cos(radPitch) * Math.sin(radYaw);
+                        bullet.setPos(ox, oy, oz);
+                        bullet.setOwner(sakuya);
+                        bullet.shoot(dir.x, dir.y, dir.z, 0.24f, 0f);
+                        bullet.setNoGravity(true);
 
-                            Vec3 dir = targetPos.subtract(ox, oy, oz).normalize();
-
-                            KnifeBullet bullet = new KnifeBullet(
-                                    Touhou_World_Entities.KNIFE_BULLET.get(),
-                                    level
-                            );
-
-                            bullet.setPos(ox, oy, oz);
-                            bullet.setOwner(sakuya); // ★ 自傷無効
-                            bullet.shoot(dir.x, dir.y, dir.z, 0.24f, 0f);
-                            bullet.setNoGravity(true);
-
-                            trackingBullets.add(bullet);
-                            level.addFreshEntity(bullet);
-                        }
+                        trackingBullets.add(bullet);
+                        level.addFreshEntity(bullet);
                     }
                 }
             }
@@ -183,11 +198,10 @@ public class SpellCardGoal_ClockCorpse extends Goal {
                 return false;
             });
 
-            // ★ 3回撃ち終わったら count2 終了
             if (fireCount >= 3 && tick > 60) {
                 cooldown = 30;
                 tick = 0;
-                fireCount = 0; // 次回のためにリセット
+                fireCount = 0;
                 count = 1;
             }
         }

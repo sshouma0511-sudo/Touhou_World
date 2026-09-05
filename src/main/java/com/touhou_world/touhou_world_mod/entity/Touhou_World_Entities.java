@@ -2,6 +2,7 @@ package com.touhou_world.touhou_world_mod.entity;
 
 import com.touhou_world.touhou_world_mod.entity.bullet.*;
 import com.touhou_world.touhou_world_mod.entity.fairy.*;
+import com.touhou_world.touhou_world_mod.entity.maid.MaidBattle;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidDelivery;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidFarmer;
 import net.minecraft.world.entity.Entity;
@@ -70,6 +71,9 @@ public class Touhou_World_Entities {
             ENTITIES.register("maid_farmer", () -> EntityType.Builder.<MaidFarmer>of(MaidFarmer::new, MobCategory.MISC).sized(0.5F, 1.4F).clientTrackingRange(8).build("maid_farmer"));
     public static final RegistryObject<EntityType<MaidDelivery>> MAID_DELIVERY =
             ENTITIES.register("maid_delivery", () -> EntityType.Builder.<MaidDelivery>of(MaidDelivery::new, MobCategory.MISC).sized(0.5F, 1.4F).clientTrackingRange(8).build("maid_delivery"));
+    public static final RegistryObject<EntityType<MaidBattle>> MAID_BATTLE =
+            ENTITIES.register("maid_battle", () -> EntityType.Builder.<MaidBattle>of(MaidBattle::new, MobCategory.MONSTER).sized(0.6F, 1.8F).clientTrackingRange(8).build("maid_battle"));
+
 
     public static final RegistryObject<EntityType<Reimu>> REIMU =
             ENTITIES.register("reimu", () -> EntityType.Builder.<Reimu>of(Reimu::new, MobCategory.MISC).sized(0.8F, 1.8F).clientTrackingRange(32).build("reimu"));

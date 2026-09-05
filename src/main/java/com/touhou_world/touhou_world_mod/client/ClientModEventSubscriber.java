@@ -9,7 +9,7 @@ import com.touhou_world.touhou_world_mod.client.renderer.*;
 import com.touhou_world.touhou_world_mod.client.renderer.bullet.*;
 import com.touhou_world.touhou_world_mod.client.renderer.fairy.*;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidDeliveryRenderer;
-import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidFarmerRenderer;
+import com.touhou_world.touhou_world_mod.client.renderer.maid.*;
 import com.touhou_world.touhou_world_mod.entity.Freeze;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
@@ -57,6 +57,8 @@ public class ClientModEventSubscriber {
 
         event.registerEntityRenderer(Touhou_World_Entities.MAID_FARMER.get(), MaidFarmerRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.MAID_DELIVERY.get(), MaidDeliveryRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.MAID_BATTLE.get(), MaidBattleRenderer::new);
+
 
         event.registerEntityRenderer(Touhou_World_Entities.REIMU.get(), ReimuRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.RUMIA.get(), RumiaRenderer::new);
@@ -78,6 +80,8 @@ public class ClientModEventSubscriber {
 
         event.registerLayerDefinition(MaidFarmerModel.LAYER_LOCATION, MaidFarmerModel::createBodyLayer);
         event.registerLayerDefinition(MaidDeliveryModel.LAYER_LOCATION, MaidDeliveryModel::createBodyLayer);
+        event.registerLayerDefinition(MaidBattleModel.LAYER_LOCATION, MaidBattleModel::createBodyLayer);
+
 
         event.registerLayerDefinition(ReimuModel.LAYER_LOCATION, ReimuModel::createBodyLayer);
         event.registerLayerDefinition(RumiaModel.LAYER_LOCATION, RumiaModel::createBodyLayer);

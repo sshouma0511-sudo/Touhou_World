@@ -2,6 +2,7 @@ package com.touhou_world.touhou_world_mod;
 
 import com.touhou_world.touhou_world_mod.entity.*;
 import com.touhou_world.touhou_world_mod.entity.fairy.*;
+import com.touhou_world.touhou_world_mod.entity.maid.MaidBattle;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidDelivery;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidFarmer;
 import net.minecraftforge.fml.common.Mod;
@@ -22,6 +23,8 @@ public class CommonModEventSubscriber {
 
         event.put(Touhou_World_Entities.MAID_FARMER.get(), MaidFarmer.createAttributes().build());
         event.put(Touhou_World_Entities.MAID_DELIVERY.get(), MaidDelivery.createAttributes().build());
+        event.put(Touhou_World_Entities.MAID_BATTLE.get(), MaidBattle.createAttributes().build());
+
 
         event.put(Touhou_World_Entities.VENGEFULSPIRIT.get(), VengefulSpirit.createAttributes().build());
 
