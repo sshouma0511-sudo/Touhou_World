@@ -42,7 +42,8 @@ public class ShootBulletGoal extends Goal {
     @Override
     public boolean canContinueToUse() {
         LivingEntity tgt = mob.getTarget();
-        return isValidTarget(tgt) && inRange(tgt) && mob.hasLineOfSight(tgt);
+        double dist = mob.distanceTo(tgt);
+        return dist > rangemin && isValidTarget(tgt) && inRange(tgt) && mob.hasLineOfSight(tgt);
     }
 
     @Override
