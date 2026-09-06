@@ -1,6 +1,8 @@
 package com.touhou_world.touhou_world_mod.spell_card;
 
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
+import com.touhou_world.touhou_world_mod.spell_card.CirnoSpellCard.IcicleFall;
+import com.touhou_world.touhou_world_mod.spell_card.CirnoSpellCard.PerfectFreeze;
 import com.touhou_world.touhou_world_mod.spell_card.RumiaSpellCard.Demarcation;
 import com.touhou_world.touhou_world_mod.spell_card.RumiaSpellCard.MoonlightRay;
 import com.touhou_world.touhou_world_mod.spell_card.RumiaSpellCard.NightBirds;
@@ -19,7 +21,8 @@ public class SpellCardAttack {
             if ("night_birds".equals(spellName)) NightBirds.nightBirds(user);
             if ("demarcation".equals(spellName)) Demarcation.demarcation(user);
             if ("moonlight_ray".equals(spellName)) MoonlightRay.moonlightRay(user);
-            if ("Cirno".equals(soul)) CirnoSpellCard.perfectFreeze(user);
+            if ("icicle_fall".equals(spellName)) IcicleFall.icicleFall(user);
+            if ("perfect_freeze".equals(spellName)) PerfectFreeze.perfectFreeze(user);
             if ("Reimu".equals(soul)) ReimuSpellCard.peerlessSeal(user);
         });
     }

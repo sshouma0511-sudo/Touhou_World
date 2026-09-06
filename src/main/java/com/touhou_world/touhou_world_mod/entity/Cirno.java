@@ -3,6 +3,11 @@ package com.touhou_world.touhou_world_mod.entity;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.goal.ShootBulletGoal;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Cirno.SpellCardGoal_PerfectFreeze;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Cirno.*;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_Demarcation;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_MoonlightRay;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_NightBirds;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_Shot3;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -34,8 +39,17 @@ import java.util.List;
 public class Cirno extends Monster implements ICirnoSpellCardUsed {
     private int doingNothing = 0;
     public boolean shot1 = false;
+    public boolean icicleFall = false;
+    public boolean shot2 = false;
+    public boolean perfectFreeze = false;
     @Override public boolean isShot1Used() { return shot1; }
     @Override public void setShot1Used(boolean v) { shot1 = v; }
+    @Override public boolean isIcicleFallUsed() { return icicleFall; }
+    @Override public void setIcicleFallUsed(boolean v) { icicleFall = v; }
+    @Override public boolean isShot2Used() { return shot2; }
+    @Override public void setShot2Used(boolean v) { shot2 = v; }
+    @Override public boolean isPerfectFreezeUsed() { return perfectFreeze; }
+    @Override public void setPerfectFreezeUsed(boolean v) { perfectFreeze = v; }
 
     public final ServerBossEvent bossEvent =
             new ServerBossEvent(
@@ -52,7 +66,7 @@ public class Cirno extends Monster implements ICirnoSpellCardUsed {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 120.0D)
+                .add(Attributes.MAX_HEALTH, 400.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.5D)
                 .add(Attributes.ATTACK_DAMAGE, 18.0D)
                 .add(Attributes.FOLLOW_RANGE, 64.0D)
@@ -92,9 +106,7 @@ public class Cirno extends Monster implements ICirnoSpellCardUsed {
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 2.0D, true));
         this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        // 弾幕を打つ
-        this.goalSelector.addGoal(2, new ShootBulletGoal(this, 2.0D,50.0D, 5, 0x4791C9));
-        this.goalSelector.addGoal(1, new SpellCardGoal_PerfectFreeze(this));
+
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
@@ -103,8 +115,6 @@ public class Cirno extends Monster implements ICirnoSpellCardUsed {
     @Override
     public void aiStep() {
         super.aiStep();
-
-        bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 
         if (!this.level().isClientSide) {
             double range = 48.0;
@@ -139,6 +149,50 @@ public class Cirno extends Monster implements ICirnoSpellCardUsed {
     @Override
     public void tick() {
         super.tick();
+        Component bossBarBase = Component.literal("").append(Component.translatable("entity.touhou_world.cirno")).append(" ").append(String.valueOf((int)this.getHealth())).append("/").append(String.valueOf((int)this.getMaxHealth()));
+
+        if (this.getHealth() / this.getMaxHealth() > 1/4f*3f) {
+            if (!shot1) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this, this, true));
+            }
+            shot1 = true;
+            icicleFall = false;
+            shot2 = false;
+            perfectFreeze = false;
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/4*3) / (this.getMaxHealth()/4));
+            bossEvent.setName(Component.literal("").append("3 ").append(bossBarBase));
+        }else if (this.getHealth() / this.getMaxHealth() > 1/4f*2f) {
+            if (!icicleFall) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_IcicleFall(this, this, true));
+            }
+            shot1 = false;
+            icicleFall = true;
+            shot2 = false;
+            perfectFreeze = false;
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/4*2) / (this.getMaxHealth()/4));
+            bossEvent.setName(Component.literal("").append("2 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.icicle_fall")));
+        }else if (this.getHealth() / this.getMaxHealth() > 1/4f) {
+            if (!shot2) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_Shot2(this, this, true));
+            }
+            shot1 = false;
+            icicleFall = false;
+            shot2 = true;
+            perfectFreeze = false;
+            bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/4) / (this.getMaxHealth()/4));
+            bossEvent.setName(Component.literal("").append("1 ").append(bossBarBase));
+        }else {
+            if (!perfectFreeze) {
+                this.goalSelector.addGoal(1, new SpellCardGoal_PerfectFreeze(this, this, true));
+            }
+            shot1 = false;
+            icicleFall = false;
+            shot2 = false;
+            perfectFreeze = true;
+            bossEvent.setProgress(this.getHealth() / (this.getMaxHealth()/4));
+            bossEvent.setName(Component.literal("").append("0 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.perfect_freeze")));
+        }
+
         if (this.getHealth() == this.getMaxHealth()) {
             if (doingNothing >= 90*20) {
                 this.discard();
@@ -158,9 +212,6 @@ public class Cirno extends Monster implements ICirnoSpellCardUsed {
             doingNothing ++;
         }else {
             doingNothing = 0;
-            bossEvent.setName(
-                    Component.literal("").append(Component.translatable("entity.touhou_world.cirno"))
-            );
         }
     }
 

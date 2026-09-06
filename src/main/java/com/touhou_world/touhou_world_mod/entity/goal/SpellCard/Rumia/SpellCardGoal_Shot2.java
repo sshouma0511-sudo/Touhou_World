@@ -92,7 +92,6 @@ public class SpellCardGoal_Shot2 extends Goal {
                     bullet2.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet2.setDeltaMovement(rotatedDir2.scale(0.1+0.05*i));
                     bullet2.setColor(0x00FF00);
-                    bullet2.takeDamageTouhou(false);
                     bullet2.takeDamageTouhou(!takePlayer);
                     bullet2.takeDamagePlayer(takePlayer);
                     bullet2.bulletType("Rumia");

@@ -71,6 +71,7 @@ public class HUDOverlay {
             "night_birds", new ResourceLocation("touhou_world", "textures/gui/spell_card/rumia_night_birds.png"),
             "demarcation", new ResourceLocation("touhou_world", "textures/gui/spell_card/rumia_demarcation.png"),
             "moonlight_ray", new ResourceLocation("touhou_world", "textures/gui/spell_card/rumia_moonlight_ray.png"),
+            "icicle_fall", new ResourceLocation("touhou_world", "textures/gui/spell_card/cirno_icicle_fall.png"),
             "perfect_freeze", new ResourceLocation("touhou_world", "textures/gui/spell_card/cirno_perfect_freeze.png"),
             "peerless_seal", new ResourceLocation("touhou_world", "textures/gui/spell_card/reimu_peerless_seal.png")
     );
