@@ -10,24 +10,28 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
 
 public class SpellCardGoal_PerfectFreeze extends Goal {
+    private final ICirnoSpellCardUsed user;
     private final PathfinderMob mob;
+    private final boolean takePlayer;
     private int cooldown = 0;
 
-    public SpellCardGoal_PerfectFreeze(PathfinderMob mob) {
+    public SpellCardGoal_PerfectFreeze(ICirnoSpellCardUsed user, PathfinderMob mob, boolean takePlayer) {
+        this.user = user;
         this.mob = mob;
-    }
-
-    @Override
-    public boolean canUse() {
-        LivingEntity tgt = mob.getTarget();
-        return tgt != null && mob.distanceTo(tgt) > 20.0D;
+        this.takePlayer = takePlayer;
     }
 
     @Override
     public boolean canContinueToUse() {
         // ターゲットが生きている間は継続可能
         LivingEntity target = mob.getTarget();
-        return target != null && target.isAlive();
+        return target != null && target.isAlive() && user.isPerfectFreezeUsed();
+    }
+
+    @Override
+    public boolean canUse() {
+        LivingEntity tgt = mob.getTarget();
+        return tgt != null && mob.distanceTo(tgt) > 2.0D && user.isPerfectFreezeUsed();
     }
 
     private int bulletCount = 1;
@@ -78,7 +82,7 @@ public class SpellCardGoal_PerfectFreeze extends Goal {
                     );
 
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
-                    bullet.setDeltaMovement(rotatedDir.scale(2.0));
+                    bullet.setDeltaMovement(rotatedDir.scale(1.0));
                     int color;
                         color = 0x0016FF; //Blue
                     bullet.setTemperament("Sui");
@@ -99,10 +103,11 @@ public class SpellCardGoal_PerfectFreeze extends Goal {
                         bullet.setTemperament("Do");
                     }
                     bullet.setColor(color);
-                    bullet.takeDamageTouhou(false);
+                    bullet.takeDamageTouhou(!takePlayer);
+                    bullet.takeDamagePlayer(takePlayer);
                     bullet.setOwner(mob);
                     float ramRotM2 = (float)(Math.random() * 360.0);
-                    bullet.moveStopMove((35 - bulletCount) * 2, 20, 0xDBDEE0, 100, 1.0F, ramRotM2);
+                    bullet.moveStopMove((35 - bulletCount) * 2, 20, 0xDBDEE0, 100, 0.5F, ramRotM2);
                     mob.level().addFreshEntity(bullet);
                 }
                 mob.level().playSound(

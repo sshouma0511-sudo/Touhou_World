@@ -1,9 +1,10 @@
-package com.touhou_world.touhou_world_mod.spell_card;
+package com.touhou_world.touhou_world_mod.spell_card.CirnoSpellCard;
 
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
+import com.touhou_world.touhou_world_mod.spell_card.SpellcardData;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -18,10 +19,30 @@ import java.util.Map;
 import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = "touhou_world")
-public class CirnoSpellCard {
+public class PerfectFreeze {
     private static final Map<UUID, Integer> cooldown = new HashMap<>();
     private static final Map<UUID, Integer> cooldown2 = new HashMap<>();
     private static final Map<UUID, Integer> bulletCount = new HashMap<>();
+
+    private static final int color_blue_bullet = Integer.parseInt(SpellcardData.PERFECT_FREEZE.bullet("blue_bullet").color, 16);
+    private static final String temperament_blue_bullet = SpellcardData.PERFECT_FREEZE.bullet("blue_bullet").temperament;
+    private static final String power_blue_bullet = SpellcardData.PERFECT_FREEZE.bullet("blue_bullet").power;
+
+    private static final int color_red_bullet = Integer.parseInt(SpellcardData.PERFECT_FREEZE.bullet("red_bullet").color, 16);
+    private static final String temperament_red_bullet = SpellcardData.PERFECT_FREEZE.bullet("red_bullet").temperament;
+    private static final String power_red_bullet = SpellcardData.PERFECT_FREEZE.bullet("red_bullet").power;
+
+    private static final int color_green_bullet = Integer.parseInt(SpellcardData.PERFECT_FREEZE.bullet("green_bullet").color, 16);
+    private static final String temperament_green_bullet = SpellcardData.PERFECT_FREEZE.bullet("green_bullet").temperament;
+    private static final String power_green_bullet = SpellcardData.PERFECT_FREEZE.bullet("green_bullet").power;
+
+    private static final int color_yellow_bullet = Integer.parseInt(SpellcardData.PERFECT_FREEZE.bullet("yellow_bullet").color, 16);
+    private static final String temperament_yellow_bullet = SpellcardData.PERFECT_FREEZE.bullet("yellow_bullet").temperament;
+    private static final String power_yellow_bullet = SpellcardData.PERFECT_FREEZE.bullet("yellow_bullet").power;
+
+    private static final int color_orange_bullet = Integer.parseInt(SpellcardData.PERFECT_FREEZE.bullet("orange_bullet").color, 16);
+    private static final String temperament_orange_bullet = SpellcardData.PERFECT_FREEZE.bullet("orange_bullet").temperament;
+    private static final String power_orange_bullet = SpellcardData.PERFECT_FREEZE.bullet("orange_bullet").power;
 
     public static void perfectFreeze(LivingEntity user) {
         Level world = user.level();
@@ -67,37 +88,37 @@ public class CirnoSpellCard {
                     int lightPower = statusCaps.getStatus(5);
                     int darkPower = statusCaps.getStatus(6);
                     bullet.moveTo(user.getX(), user.getEyeY(), user.getZ(), user.getYRot(), user.getXRot());
-                    bullet.setDeltaMovement(rotatedDir.scale(2.0));
+                    bullet.setDeltaMovement(rotatedDir.scale(1.0));
                     int color;
-                    color = 0x0016FF; //Blue
-                    bullet.powerType("陰気");
-                    bullet.setTemperament("Sui");
+                    color = color_blue_bullet; //Blue
+                    bullet.powerType(power_blue_bullet);
+                    bullet.setTemperament(temperament_blue_bullet);
                     if (bc % 2 == 0) {
-                        color = 0xFF0000; //Red
-                        bullet.powerType("陽気");
-                        bullet.setTemperament("Ka");
+                        color = color_red_bullet; //Red
+                        bullet.powerType(power_red_bullet);
+                        bullet.setTemperament(temperament_red_bullet);
                     }
                     if (bc % 3 == 0) {
-                        color = 0x02DD00; //Green
-                        bullet.powerType("陰気");
-                        bullet.setTemperament("Moku");
+                        color = color_green_bullet; //Green
+                        bullet.powerType(power_green_bullet);
+                        bullet.setTemperament(temperament_green_bullet);
                     }
                     if (bc % 4 == 0) {
-                        color = 0xFFFB00; //Yellow
-                        bullet.powerType("陽気");
-                        bullet.setTemperament("Niti");
+                        color = color_yellow_bullet; //Yellow
+                        bullet.powerType(power_yellow_bullet);
+                        bullet.setTemperament(temperament_yellow_bullet);
                     }
                     if (bc % 5 == 0) {
-                        color = 0xFFD000; //Orange
-                        bullet.powerType("陽気");
-                        bullet.setTemperament("Do");
+                        color = color_orange_bullet; //Orange
+                        bullet.powerType(power_orange_bullet);
+                        bullet.setTemperament(temperament_orange_bullet);
                     }
                     bullet.setColor(color);
                     //bullet.takeDamagePlayer(false);
                     bullet.userStatus(lightPower, darkPower);
                     bullet.setOwner(user);
                     float ramRotM2 = (float) (Math.random() * 360.0);
-                    bullet.moveStopMove((35 - bc) * 2, 20, 0xDBDEE0, 100, 1.0F, ramRotM2);
+                    bullet.moveStopMove((35 - bc) * 2, 20, 0xDBDEE0, 100, 0.5F, ramRotM2);
                     user.level().addFreshEntity(bullet);
                 });
             }

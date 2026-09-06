@@ -40,6 +40,8 @@ public class SpellCardScreen extends Screen {
             new ResourceLocation("touhou_world", "textures/gui/rice_bullet_mid.png");
     private static final ResourceLocation BG_BULLET_RICE_O =
             new ResourceLocation("touhou_world", "textures/gui/rice_bullet_out.png");
+    private static final ResourceLocation BG_BULLET_CRYSTAL =
+            new ResourceLocation("touhou_world", "textures/gui/crystal_bullet.png");
     private static final ResourceLocation BG_BULLET_PEERLESS_SEAL_M =
             new ResourceLocation("touhou_world", "textures/gui/normal_bullet_mid.png");
     private static final ResourceLocation BG_BULLET_PEERLESS_SEAL_O =
@@ -126,6 +128,13 @@ public class SpellCardScreen extends Screen {
     private final String moonlight_ray_cyan_laser_temperament = SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").temperament;
     private final String moonlight_ray_cyan_laser_power = SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").power;
     //[Cirno]
+    //ICICLE_FALL
+    private final String icicle_fall_crystal_bullet_color = SpellcardData.ICICLE_FALL.bullet("crystal_bullet").color;
+    private final String icicle_fall_crystal_bullet_temperament = SpellcardData.ICICLE_FALL.bullet("crystal_bullet").temperament;
+    private final String icicle_fall_crystal_bullet_power = SpellcardData.ICICLE_FALL.bullet("crystal_bullet").power;
+    private final String icicle_fall_small_bullet_color = SpellcardData.ICICLE_FALL.bullet("small_bullet").color;
+    private final String icicle_fall_small_bullet_temperament = SpellcardData.ICICLE_FALL.bullet("small_bullet").temperament;
+    private final String icicle_fall_small_bullet_power = SpellcardData.ICICLE_FALL.bullet("small_bullet").power;
     //PERFECT_FREEZE
     private final String perfect_freeze_blue_bullet_color = SpellcardData.PERFECT_FREEZE.bullet("blue_bullet").color;
     private final String perfect_freeze_blue_bullet_temperament = SpellcardData.PERFECT_FREEZE.bullet("blue_bullet").temperament;
@@ -218,6 +227,17 @@ public class SpellCardScreen extends Screen {
                 renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, moonlight_ray_cyan_laser_temperament);
             }
             //Cirno
+            if ("icicle_fall".equals(PageName)) {
+                graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.icicle_fall"), this.width / 2, y + 25, 0xFFFFFF);
+                //
+                renderCrystalBullet(graphics, x - 8 + 20, y - 8 + 12 + yR, "#" + icicle_fall_crystal_bullet_color);
+                renderPower(graphics, 12, icicle_fall_crystal_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 12 + yR, icicle_fall_crystal_bullet_temperament);
+                //
+                renderSmallBullet(graphics, x - 8 + 20, y - 8 + 32 + yR, "#" + icicle_fall_small_bullet_color);
+                renderPower(graphics, 32, icicle_fall_small_bullet_power);
+                renderTemperament(graphics, xe - 64, y - 8 + 32 + yR, icicle_fall_small_bullet_temperament);
+            }
             if ("perfect_freeze".equals(PageName)) {
                 graphics.drawCenteredString(this.font, Component.translatable("spell_card.touhou_world.perfect_freeze"), this.width / 2, y + 25, 0xFFFFFF);
                 //
@@ -330,6 +350,15 @@ public class SpellCardScreen extends Screen {
         RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.setShaderTexture(0, BG_BULLET_RICE_M);
         graphics.blit(BG_BULLET_RICE_M, x, y, 0, 0, 16, 16, 16, 16);
+    }
+    private void renderCrystalBullet (GuiGraphics graphics, int x, int y, String color) {
+        int[] rgb = getColor(color);
+        float r = rgb[0] / 255.0F;
+        float g = rgb[1] / 255.0F;
+        float b = rgb[2] / 255.0F;
+        RenderSystem.setShaderColor(r, g, b, 1.0F);
+        RenderSystem.setShaderTexture(0, BG_BULLET_CRYSTAL);
+        graphics.blit(BG_BULLET_CRYSTAL, x, y, 0, 0, 16, 16, 16, 16);
     }
     private void renderPeerlessSealBullet (GuiGraphics graphics, int x, int y, String color) {
         int[] rgb = getColor(color);

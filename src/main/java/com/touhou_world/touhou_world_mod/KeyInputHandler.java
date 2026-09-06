@@ -1,49 +1,33 @@
 package com.touhou_world.touhou_world_mod;
 
-import com.mojang.blaze3d.platform.InputConstants;
-import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatus;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
-import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
 import com.touhou_world.touhou_world_mod.client.gui.BulletColorScreen;
 import com.touhou_world.touhou_world_mod.client.gui.PlayerStatusScreen;
 import com.touhou_world.touhou_world_mod.client.gui.SpellCardScreen;
 import com.touhou_world.touhou_world_mod.client.gui.TouhouWorldScreen;
-import com.touhou_world.touhou_world_mod.entity.Rumia;
 import com.touhou_world.touhou_world_mod.entity.RumiaFriendly;
-import com.touhou_world.touhou_world_mod.gacha.Gacha_TheEmbodimentOfScarletDevil;
 import com.touhou_world.touhou_world_mod.gacha.RequestGachaPacket;
 import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
 import com.touhou_world.touhou_world_mod.network.*;
-import com.touhou_world.touhou_world_mod.spell_card.CirnoSpellCard;
-import com.touhou_world.touhou_world_mod.spell_card.ReimuSpellCard;
-import com.touhou_world.touhou_world_mod.spell_card.RumiaSpellCard.Demarcation;
-import com.touhou_world.touhou_world_mod.spell_card.RumiaSpellCard.MoonlightRay;
-import com.touhou_world.touhou_world_mod.spell_card.RumiaSpellCard.NightBirds;
 import com.touhou_world.touhou_world_mod.spell_card.SpellcardData;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import static com.touhou_world.touhou_world_mod.client.ClientEvents.*;
 import static com.touhou_world.touhou_world_mod.client.ClientKeybinds.*;
 
 @Mod.EventBusSubscriber(modid = "touhou_world", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -162,7 +146,7 @@ public class KeyInputHandler {
                             }
                         }
                         if ("Cirno".equals(soul)) {
-                            if (slot < 0) {
+                            if (slot < 1) {
                                 NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
                             } else {
                                 NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));

@@ -106,7 +106,8 @@ public class SpellCardGoal_NightBirds extends Goal {
                     bullet2.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet2.setDeltaMovement(rotatedDir2.scale(0.5));
                     bullet2.setColor(color_blue_bullet);
-                    bullet2.takeDamageTouhou(false);
+                    bullet2.takeDamageTouhou(!takePlayer);
+                    bullet2.takeDamagePlayer(takePlayer);
                     bullet2.bulletType("Rumia");
                     bullet2.setOwner(mob);
                     bullet2.setTemperament(temperament_blue_bullet);
@@ -155,7 +156,8 @@ public class SpellCardGoal_NightBirds extends Goal {
                     bullet2.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet2.setDeltaMovement(rotatedDir2.scale(0.5));
                     bullet2.setColor(color_cyan_bullet);
-                    bullet2.takeDamageTouhou(false);
+                    bullet2.takeDamageTouhou(!takePlayer);
+                    bullet2.takeDamagePlayer(takePlayer);
                     bullet2.bulletType("Rumia");
                     bullet2.setOwner(mob);
                     bullet2.setTemperament(temperament_cyan_bullet);

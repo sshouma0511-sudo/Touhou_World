@@ -1,6 +1,7 @@
 package com.touhou_world.touhou_world_mod.spell_card;
 
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
+import com.touhou_world.touhou_world_mod.entity.bullet.CrystalBullet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
@@ -17,7 +18,8 @@ public class SpellcardData {
             if (slot == 2) name = "moonlight_ray";
         }
         if ("Cirno".equals(soul)) {
-            if (slot == 0) name = "perfect_freeze";
+            if (slot == 0) name = "icicle_fall";
+            if (slot == 1) name = "perfect_freeze";
         }
         if ("Reimu".equals(soul)) {
             if (slot == 0) name = "peerless_seal";
@@ -64,6 +66,13 @@ public class SpellcardData {
                     )
             );
     //Cirno
+    public static final SpellCard ICICLE_FALL =
+            new SpellCard(
+                    Map.of(
+                            "crystal_bullet", new Bullet("0000FF", "Sui", "陽気"),
+                            "small_bullet", new Bullet("FFFF00", "Kin", "陽気")
+                    )
+            );
     public static final SpellCard PERFECT_FREEZE =
             new SpellCard(
                     Map.of(

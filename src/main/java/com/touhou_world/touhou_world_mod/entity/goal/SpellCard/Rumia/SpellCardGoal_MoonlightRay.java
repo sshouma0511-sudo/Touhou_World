@@ -114,7 +114,6 @@ public class SpellCardGoal_MoonlightRay extends Goal {
                 leftLaser.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), baseYaw - 30.0F, pitch);
                 leftLaser.setRotation(20.0F, 60);
                 leftLaser.setColor(color_cyan_laser);
-                leftLaser.takeDamageTouhou(false);
                 leftLaser.takeDamageTouhou(!takePlayer);
                 leftLaser.takeDamagePlayer(takePlayer);
                 mob.level().addFreshEntity(leftLaser);
@@ -125,7 +124,6 @@ public class SpellCardGoal_MoonlightRay extends Goal {
                 rightLaser.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), baseYaw + 30.0F, pitch);
                 leftLaser.setRotation(-20.0F, 60);
                 rightLaser.setColor(color_cyan_laser);
-                rightLaser.takeDamageTouhou(false);
                 rightLaser.takeDamageTouhou(!takePlayer);
                 rightLaser.takeDamagePlayer(takePlayer);
                 mob.level().addFreshEntity(rightLaser);
