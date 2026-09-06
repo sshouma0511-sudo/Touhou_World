@@ -89,6 +89,8 @@ public class SpellCardGoal_Fifth extends Goal {
                             ox, oy, oz
                     );
                     bullet.setDeltaMovement(vx, 0, vz);
+                    bullet.takeDamageTouhou(false);
+
 
                     mob.level().addFreshEntity(bullet);
                 }
@@ -158,6 +160,8 @@ public class SpellCardGoal_Fifth extends Goal {
                                     ox, oy, oz
                             );
                             bullet.setDeltaMovement(vx, vy, vz);
+                            bullet.takeDamageTouhou(false);
+
 
                             mob.level().addFreshEntity(bullet);
                         }

@@ -179,6 +179,7 @@ public class SpellCardGoal_ClockCorpse extends Goal {
                         bullet.setOwner(sakuya);
                         bullet.shoot(dir.x, dir.y, dir.z, 0.24f, 0f);
                         bullet.setNoGravity(true);
+                        bullet.takeDamageTouhou(false);
 
                         trackingBullets.add(bullet);
                         level.addFreshEntity(bullet);

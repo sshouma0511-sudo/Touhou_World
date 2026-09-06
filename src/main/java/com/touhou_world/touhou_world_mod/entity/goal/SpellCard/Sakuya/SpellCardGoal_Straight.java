@@ -96,6 +96,8 @@ public class SpellCardGoal_Straight extends Goal {
                         bullet.bulletType("Sakuya");
                         bullet.setOwner(mob);
                         bullet.setTemperament("Mu");
+                        bullet.takeDamageTouhou(false);
+
 
                         mob.level().addFreshEntity(bullet);
                     }
@@ -139,6 +141,8 @@ public class SpellCardGoal_Straight extends Goal {
                     bullet.bulletType("Sakuya");
                     bullet.setOwner(mob);
                     bullet.setTemperament("Mu");
+                    bullet.takeDamageTouhou(false);
+
 
                     mob.level().addFreshEntity(bullet);
                 }
@@ -185,6 +189,8 @@ public class SpellCardGoal_Straight extends Goal {
             bullet.bulletType("Sakuya");
             bullet.setOwner(mob);
             bullet.setTemperament(temperament);
+            bullet.takeDamageTouhou(false);
+
 
             mob.level().addFreshEntity(bullet);
         }

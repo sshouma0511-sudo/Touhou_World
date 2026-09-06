@@ -93,6 +93,8 @@ public class SpellCardGoal_Misdirection extends Goal {
                         bullet.bulletType("Sakuya");
                         bullet.setOwner(mob);
                         bullet.setTemperament("Mu");
+                        bullet.takeDamageTouhou(false);
+
 
                         mob.level().addFreshEntity(bullet);
                     }
@@ -145,6 +147,8 @@ public class SpellCardGoal_Misdirection extends Goal {
                         bullet.bulletType("Sakuya");
                         bullet.setOwner(mob);
                         bullet.setTemperament("Mu");
+                        bullet.takeDamageTouhou(false);
+
 
                         mob.level().addFreshEntity(bullet);
                     }
