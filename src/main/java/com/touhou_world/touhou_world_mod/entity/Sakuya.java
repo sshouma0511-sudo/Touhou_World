@@ -64,9 +64,9 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 700.0D)
+                .add(Attributes.MAX_HEALTH, 800.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.7D)
-                .add(Attributes.ATTACK_DAMAGE, 20.0D)
+                .add(Attributes.ATTACK_DAMAGE, 30.0D)
                 .add(Attributes.FOLLOW_RANGE, 32.0D)
                 .add(Attributes.ARMOR, 0.0D)
                 .add(Attributes.FLYING_SPEED, 9.0D);
