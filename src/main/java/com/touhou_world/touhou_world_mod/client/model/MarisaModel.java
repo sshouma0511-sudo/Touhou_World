@@ -240,7 +240,21 @@ public class MarisaModel<T extends Entity> extends EntityModel<T> {
 
     @Override
     public void setupAnim(Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        // --- 歩行アニメ（地面にいる時だけ） ---
+        if (entity.onGround()) {
+            // 足
+            this.right_leg.xRot = Mth.cos(limbSwing * 0.6662F) * 0.5F * limbSwingAmount;
+            this.left_leg.xRot  = Mth.cos(limbSwing * 0.6662F + (float)Math.PI) * 0.5F * limbSwingAmount;
 
+            // 腕（足と逆のタイミングで振る）
+            this.right_arm.xRot = Mth.cos(limbSwing * 0.6662F + (float)Math.PI) * 0.5F * limbSwingAmount;
+            this.left_arm.xRot  = Mth.cos(limbSwing * 0.6662F) * 0.5F * limbSwingAmount;
+        }
+
+        // --- 待機アニメ（ゆらゆら） ---
+        float idleSwing = 0.05F * Mth.sin(ageInTicks * 0.1F);
+        this.right_arm.zRot = idleSwing;
+        this.left_arm.zRot  = -idleSwing;
     }
 
     @Override

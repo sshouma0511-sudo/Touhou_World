@@ -29,24 +29,26 @@ public class Touhou_World_CreativeTabs {
                                 output.accept(Touhou_World_Items.SOULFRAGMENT.get());
                                 output.accept(Touhou_World_Items.SOUL.get());
                                 output.accept(Touhou_World_Items.Soul_Clump.get());
+                                output.accept(Touhou_World_Items.SOUL_REIMU.get());
+                                output.accept(Touhou_World_Items.SOUL_MARISA.get());
                                 output.accept(Touhou_World_Items.SOUL_RUMIA.get());
                                 output.accept(Touhou_World_Items.SOUL_CIRNO.get());
-                                output.accept(Touhou_World_Items.SOUL_REIMU.get());
                                 //output.accept(Touhou_World_Items.MINI_BAGUA_FURNACE.get());
                                 output.accept(Touhou_World_Items.BADGE_FRAGMENT.get());
+                                output.accept(Touhou_World_Items.REIMU_BADGE.get());
+                                output.accept(Touhou_World_Items.MARISA_BADGE.get());
                                 output.accept(Touhou_World_Items.RUMIA_BADGE.get());
                                 output.accept(Touhou_World_Items.RUMIA_FRIENDLY_BADGE.get());
                                 output.accept(Touhou_World_Items.CIRNO_BADGE.get());
-                                output.accept(Touhou_World_Items.REIMU_BADGE.get());
                                 output.accept(Touhou_World_Items.DOLL.get());
+                                output.accept(Touhou_World_Items.REIMU_TROPHY.get());
                                 output.accept(Touhou_World_Items.RUMIA_TROPHY.get());
                                 output.accept(Touhou_World_Items.CIRNO_TROPHY.get());
-                                output.accept(Touhou_World_Items.REIMU_TROPHY.get());
-
+                                /*
                                 output.accept(Touhou_World_Items.MAROON.get());
                                 output.accept(Touhou_World_Items.SPEAR_THE_GUNGNIR.get());
                                 output.accept(Touhou_World_Items.LEVATEIN.get());
-
+                                */
                                 output.accept(Touhou_World_Items.RUMIA_S_CLOTHES_HAT.get());
                                 output.accept(Touhou_World_Items.RUMIA_S_CLOTHES_UPPER_PART.get());
                                 output.accept(Touhou_World_Items.RUMIA_S_CLOTHES_BOTTOM.get());
@@ -58,11 +60,11 @@ public class Touhou_World_CreativeTabs {
                                 output.accept(Touhou_World_Items.CIRNO_S_CLOTHES_SHOES.get());
 
                                 output.accept(Touhou_World_Items.THE_DAMNED_STALKERS_RECORD.get());
-
+                                /*
                                 output.accept(Touhou_World_Items.SPEED_MAGATAMA.get());
                                 output.accept(Touhou_World_Items.HERL_MAGATAMA.get());
                                 output.accept(Touhou_World_Items.RECOVERY_MAGICAL_MAGATAMA.get());
-
+                                */
                                 output.accept(Touhou_World_Items.BANKNOTE_FAIRY_BLOCK_ITEM.get());
                                 output.accept(Touhou_World_Items.CHUNK_LOADER_BLOCK_ITEM.get());
 

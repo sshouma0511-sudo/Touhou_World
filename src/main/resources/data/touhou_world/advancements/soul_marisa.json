@@ -1,0 +1,22 @@
+{
+  "parent": "touhou_world:killed_marisa",
+
+  "display": {
+    "icon": { "item": "touhou_world:soul_marisa" },
+    "title": {
+      "translate": "advancement.touhou_world.soul_marisa"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.soul_marisa.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

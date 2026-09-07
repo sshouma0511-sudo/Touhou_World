@@ -1,0 +1,11 @@
+{
+  "structures": [
+    { "structure": "touhou_world:kirisame_magic_shop", "weight": 1 }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 15,
+    "separation": 10,
+    "salt": 123456789
+  }
+}

@@ -98,6 +98,7 @@ public class HUDOverlay {
     private static final Component TEXT_CIRNO_PROTECT_FIRE = Component.translatable("text.touhou_world.protect_fire");
     //BADGE UI Texture
     private static final ResourceLocation UI_REIMU_BADGE = new ResourceLocation("touhou_world", "textures/item/reimu_badge.png");
+    private static final ResourceLocation UI_MARISA_BADGE = new ResourceLocation("touhou_world", "textures/item/marisa_badge.png");
     private static final ResourceLocation UI_RUMIA_BADGE = new ResourceLocation("touhou_world", "textures/item/rumia_badge.png");
     private static final ResourceLocation UI_CIRNO_BADGE = new ResourceLocation("touhou_world", "textures/item/cirno_badge.png");
 
@@ -388,14 +389,17 @@ public class HUDOverlay {
             }
             player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                 String soul = cap.getSoul();
+                if ("Reimu".equals(soul)) {
+                    guiGraphics.blit(UI_REIMU_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
+                }
+                if ("Marisa".equals(soul)) {
+                    guiGraphics.blit(UI_MARISA_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
+                }
                 if ("Rumia".equals(soul)) {
                     guiGraphics.blit(UI_RUMIA_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
                 }
                 if ("Cirno".equals(soul)) {
                     guiGraphics.blit(UI_CIRNO_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
-                }
-                if ("Reimu".equals(soul)) {
-                    guiGraphics.blit(UI_REIMU_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
                 }
                 //SpellCardUI
                 guiGraphics.blit(UI_SPELL_DISC, badgeX, spellY, 0, 0, 32, 32, 32, 32);

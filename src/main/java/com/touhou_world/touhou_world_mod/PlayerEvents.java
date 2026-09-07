@@ -397,7 +397,16 @@ public class PlayerEvents {
 
         // Capability をチェック
         player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
-
+            if ("Reimu".equals(cap.getSoul()) && "Reimu".equals(entityName)) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_reimu_by_reimu")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
             if ("Rumia".equals(cap.getSoul()) && "Rumia".equals(entityName)) {
                 if (player instanceof ServerPlayer sp) {
                     sp.getAdvancements().award(
@@ -413,16 +422,6 @@ public class PlayerEvents {
                     sp.getAdvancements().award(
                             sp.server.getAdvancements().getAdvancement(
                                     new ResourceLocation("touhou_world", "killed_cirno_by_cirno")
-                            ),
-                            "triggered"
-                    );
-                }
-            }
-            if ("Reimu".equals(cap.getSoul()) && "Reimu".equals(entityName)) {
-                if (player instanceof ServerPlayer sp) {
-                    sp.getAdvancements().award(
-                            sp.server.getAdvancements().getAdvancement(
-                                    new ResourceLocation("touhou_world", "killed_reimu_by_reimu")
                             ),
                             "triggered"
                     );
@@ -447,6 +446,9 @@ public class PlayerEvents {
 
         for (Reimu reimu : level.getEntitiesOfClass(Reimu.class, borderBox)) {
             reimu.bossEvent.removePlayer(oldPlayer);
+        }
+        for (Marisa marisa : level.getEntitiesOfClass(Marisa.class, borderBox)) {
+            marisa.bossEvent.removePlayer(oldPlayer);
         }
         for (Rumia rumia : level.getEntitiesOfClass(Rumia.class, borderBox)) {
             rumia.bossEvent.removePlayer(oldPlayer);

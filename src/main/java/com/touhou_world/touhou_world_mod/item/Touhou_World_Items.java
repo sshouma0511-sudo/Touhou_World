@@ -111,26 +111,30 @@ public class Touhou_World_Items {
             ITEMS.register("soul", () -> new Soul(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> Soul_Clump =
             ITEMS.register("soul_clump", () -> new SoulClump(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> SOUL_REIMU =
+            ITEMS.register("soul_reimu", () -> new SoulReimu(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SOUL_MARISA =
+            ITEMS.register("soul_marisa", () -> new SoulMarisa(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> SOUL_RUMIA =
             ITEMS.register("soul_rumia", () -> new SoulRumia(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> SOUL_CIRNO =
             ITEMS.register("soul_cirno", () -> new SoulCirno(new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> SOUL_REIMU =
-            ITEMS.register("soul_reimu", () -> new SoulReimu(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> MINI_BAGUA_FURNACE =
             ITEMS.register("mini_bagua_furnace", () -> new MiniBaguaFurnaceItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> BADGE_FRAGMENT =
             ITEMS.register("badge_fragment", () -> new BadgeFragment(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> REIMU_BADGE =
+            ITEMS.register("reimu_badge", () -> new ReimuBadge(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> MARISA_BADGE =
+            ITEMS.register("marisa_badge", () -> new MarisaBadge(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> RUMIA_BADGE =
             ITEMS.register("rumia_badge", () -> new RumiaBadge(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> RUMIA_FRIENDLY_BADGE =
             ITEMS.register("rumia_friendly_badge", () -> new RumiaFriendlyBadge(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> CIRNO_BADGE =
             ITEMS.register("cirno_badge", () -> new CirnoBadge(new Item.Properties().stacksTo(64)));
-    public static final RegistryObject<Item> REIMU_BADGE =
-            ITEMS.register("reimu_badge", () -> new ReimuBadge(new Item.Properties().stacksTo(64)));
 
     public static final RegistryObject<Item> DOLL =
             ITEMS.register("doll", () -> new Doll(new Item.Properties().stacksTo(64)));
@@ -233,9 +237,10 @@ public class Touhou_World_Items {
     public static ItemStack SoulExe(String soul) {
         return switch (soul) {
             case "Null" -> new ItemStack(Touhou_World_Items.SOUL.get());
+            case "Reimu" -> new ItemStack(Touhou_World_Items.SOUL_REIMU.get());
+            case "Marisa" -> new ItemStack(Touhou_World_Items.SOUL_MARISA.get());
             case "Rumia" -> new ItemStack(Touhou_World_Items.SOUL_RUMIA.get());
             case "Cirno" -> new ItemStack(Touhou_World_Items.SOUL_CIRNO.get());
-            case "Reimu" -> new ItemStack(Touhou_World_Items.SOUL_REIMU.get());
             default -> ItemStack.EMPTY; // 不正値対策
         };
     }

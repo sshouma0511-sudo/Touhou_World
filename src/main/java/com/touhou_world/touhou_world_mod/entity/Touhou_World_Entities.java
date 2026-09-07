@@ -123,7 +123,9 @@ public class Touhou_World_Entities {
     }
     public static boolean isTouhouBoss(Entity entity) {
         EntityType<?> type = entity.getType();
-        return type == RUMIA.get()
+        return type == REIMU.get()
+                || type == MARISA.get()
+                || type == RUMIA.get()
                 || type == CIRNO.get()
                 || type == MEIRIN.get()
                 || type == PATCHOULI.get()

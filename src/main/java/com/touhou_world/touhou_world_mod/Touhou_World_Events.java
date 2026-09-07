@@ -122,7 +122,7 @@ public class Touhou_World_Events {
             int statusScore = cap.getStatus(3);
             if (xpCurrent >= xpBorder) {
                 NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(2, xpBorder + xpIncrease));
-                NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(1, Math.min(1000, xpIncrease + 50)));
+                NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(1, xpIncrease + 50));
                 NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(3, statusScore + 1));
             }
         });

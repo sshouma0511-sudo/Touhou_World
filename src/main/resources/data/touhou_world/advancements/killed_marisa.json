@@ -1,0 +1,25 @@
+{
+  "parent": "touhou_world:welcome_to_gensokyo",
+
+  "display": {
+    "icon": {
+      "item": "touhou_world:marisa_badge"
+    },
+    "title": {
+      "translate": "advancement.touhou_world.killed_marisa"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.killed_marisa.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill_marisa": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:marisa" } }
+    }
+  }
+}

@@ -166,7 +166,7 @@ public class Marisa extends PathfinderMob {
     public void onAddedToWorld() {
         super.onAddedToWorld();
 
-        int[] temper = {0, 1, 0, -1, 0, 1, 0};
+        int[] temper = {1, 0, 0, 0, 1, 0, -1};
         if (!this.level().isClientSide) {
             this.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
                 for (int i = 0; i < 7; i++) {

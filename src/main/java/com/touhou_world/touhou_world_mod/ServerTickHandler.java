@@ -276,6 +276,36 @@ public class ServerTickHandler {
                     }
                 });
             }
+            if ("Reimu".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Reimu");
+                temperament = new int[] {0, 1, 0, -1, 0, 1, 0};
+                int[] finalTemperament = temperament;
+                event.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
+                    for (int i = 0; i < 7; i ++) {
+                        int index = i;
+                        int value = finalTemperament[i];
+
+                        capT.setTemperament(index, value);
+                        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                                new SyncTemperamentToClientPacket(index, value));
+                    }
+                });
+            }
+            if ("Marisa".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Marisa");
+                temperament = new int[] {1, 0, 0, 0, 1, 0, -1};
+                int[] finalTemperament = temperament;
+                event.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
+                    for (int i = 0; i < 7; i ++) {
+                        int index = i;
+                        int value = finalTemperament[i];
+
+                        capT.setTemperament(index, value);
+                        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                                new SyncTemperamentToClientPacket(index, value));
+                    }
+                });
+            }
             if ("Rumia".equals(soul)) {
                 soulS.replaceAll((uuid, value) -> "Rumia");
                 temperament = new int[] {-1, 1, 0, 0, 0, -1, 1};
@@ -295,21 +325,6 @@ public class ServerTickHandler {
             if ("Cirno".equals(soul)) {
                 soulS.replaceAll((uuid, value) -> "Cirno");
                 temperament = new int[] {1, -1, 0, 0, 0, -1, 1};
-                int[] finalTemperament = temperament;
-                event.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                    for (int i = 0; i < 7; i ++) {
-                        int index = i;
-                        int value = finalTemperament[i];
-
-                        capT.setTemperament(index, value);
-                        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
-                                new SyncTemperamentToClientPacket(index, value));
-                    }
-                });
-            }
-            if ("Reimu".equals(soul)) {
-                soulS.replaceAll((uuid, value) -> "Reimu");
-                temperament = new int[] {0, 1, 0, -1, 0, 1, 0};
                 int[] finalTemperament = temperament;
                 event.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
                     for (int i = 0; i < 7; i ++) {
