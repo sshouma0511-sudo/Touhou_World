@@ -32,7 +32,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Rumia extends Monster implements IRumiaSpellCardUsed{
+public class Rumia extends Monster implements IRumiaSpellCardUsed {
     private int doingNothing = 0;
     public boolean shot1 = false;
     public boolean nightBirdsUsed = false;
