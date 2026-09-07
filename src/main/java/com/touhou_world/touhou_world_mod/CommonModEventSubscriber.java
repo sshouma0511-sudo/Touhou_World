@@ -1,13 +1,13 @@
 package com.touhou_world.touhou_world_mod;
 
 import com.touhou_world.touhou_world_mod.entity.*;
+import com.touhou_world.touhou_world_mod.entity.boss.*;
 import com.touhou_world.touhou_world_mod.entity.fairy.*;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidBattle;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidDelivery;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidFarmer;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.client.event.EntityRenderersEvent; // ←使わない（参考）
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 
 @Mod.EventBusSubscriber(modid = "touhou_world", bus = Mod.EventBusSubscriber.Bus.MOD)
@@ -29,6 +29,7 @@ public class CommonModEventSubscriber {
         event.put(Touhou_World_Entities.VENGEFULSPIRIT.get(), VengefulSpirit.createAttributes().build());
 
         event.put(Touhou_World_Entities.REIMU.get(), Reimu.createAttributes().build());
+        event.put(Touhou_World_Entities.MARISA.get(), Marisa.createAttributes().build());
         event.put(Touhou_World_Entities.RUMIA.get(), Rumia.createAttributes().build());
         event.put(Touhou_World_Entities.RUMIA_FRIENDLY.get(), Rumia.createAttributes().build());
         event.put(Touhou_World_Entities.CIRNO.get(), Cirno.createAttributes().build());

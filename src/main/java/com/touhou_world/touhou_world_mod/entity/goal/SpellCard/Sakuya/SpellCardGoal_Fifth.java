@@ -1,6 +1,7 @@
 package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya;
 
 import com.touhou_world.touhou_world_mod.entity.*;
+import com.touhou_world.touhou_world_mod.entity.boss.Sakuya;
 import com.touhou_world.touhou_world_mod.entity.bullet.RiceBullet;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;

@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.touhou_world.touhou_world_mod.SeasonManager;
 import com.touhou_world.touhou_world_mod.client.model.CirnoModel;
 import com.touhou_world.touhou_world_mod.client.model.CirnoModelSummer;
-import com.touhou_world.touhou_world_mod.entity.Cirno;
+import com.touhou_world.touhou_world_mod.entity.boss.Cirno;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

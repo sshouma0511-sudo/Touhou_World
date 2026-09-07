@@ -1,6 +1,6 @@
 package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya;
 
-import com.touhou_world.touhou_world_mod.entity.Sakuya;
+import com.touhou_world.touhou_world_mod.entity.boss.Sakuya;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.entity.bullet.KnifeBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.RiceBullet;

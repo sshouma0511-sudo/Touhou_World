@@ -1,11 +1,13 @@
-package com.touhou_world.touhou_world_mod.entity;
+package com.touhou_world.touhou_world_mod.entity.boss;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
+import com.touhou_world.touhou_world_mod.entity.IPatchouliSpellCardUsed;
+import com.touhou_world.touhou_world_mod.entity.PPointEntity;
+import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Patchouli.*;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Patchouli.SpellCardGoal_Shot1;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Patchouli.SpellCardGoal_Shot2;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -35,7 +37,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Patchouli extends Monster implements IPatchouliSpellCardUsed{
+public class Patchouli extends Monster implements IPatchouliSpellCardUsed {
     public boolean shot1 = false;
     public boolean agniShine = false;
     public boolean shot2 = false;

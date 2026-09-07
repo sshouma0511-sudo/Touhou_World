@@ -35,7 +35,7 @@ public class NormalLaser extends Entity {
     private static final EntityDataAccessor<Float> SIZE =
             SynchedEntityData.defineId(NormalLaser.class, EntityDataSerializers.FLOAT);
 
-    private int lifeTicks = 60;
+    private int lifeTicks = 0;
 
     public NormalLaser(EntityType<? extends NormalLaser> type, Level level) {
         super(type, level);
@@ -103,6 +103,11 @@ public class NormalLaser extends Entity {
     }
 
 
+    private int liveTime = 60;
+    public void setLiveTime(int liveTime) {
+        this.liveTime = liveTime;
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -146,8 +151,8 @@ public class NormalLaser extends Entity {
 
         if (focusTime <= 0) {
             setSize(1.0F);
-            lifeTicks--;
-            if (lifeTicks <= 0) {
+            lifeTicks++;
+            if (lifeTicks >= liveTime) {
                 this.discard();
                 return;
             }

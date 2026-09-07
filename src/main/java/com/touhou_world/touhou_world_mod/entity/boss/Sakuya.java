@@ -1,6 +1,7 @@
-package com.touhou_world.touhou_world_mod.entity;
+package com.touhou_world.touhou_world_mod.entity.boss;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
+import com.touhou_world.touhou_world_mod.entity.ISakuyaSpellCardUsed;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Sakuya.*;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;

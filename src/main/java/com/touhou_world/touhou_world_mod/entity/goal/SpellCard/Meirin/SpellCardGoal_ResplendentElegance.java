@@ -1,20 +1,14 @@
 package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin;
 
 import com.touhou_world.touhou_world_mod.entity.IMeirinSpellCardUsed;
-import com.touhou_world.touhou_world_mod.entity.Meirin;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
-import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.CrystalBullet;
-import com.touhou_world.touhou_world_mod.entity.bullet.RiceBullet;
-import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
-
-import java.util.Random;
 
 public class SpellCardGoal_ResplendentElegance extends Goal {
     private final IMeirinSpellCardUsed user;

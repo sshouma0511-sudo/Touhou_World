@@ -1,9 +1,7 @@
 package com.touhou_world.touhou_world_mod.spawn;
 
-import com.touhou_world.touhou_world_mod.entity.Rumia;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import net.minecraft.world.entity.SpawnPlacements;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public class Touhou_World_EntitySpawn {

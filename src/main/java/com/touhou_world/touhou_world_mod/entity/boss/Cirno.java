@@ -1,13 +1,11 @@
-package com.touhou_world.touhou_world_mod.entity;
+package com.touhou_world.touhou_world_mod.entity.boss;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
-import com.touhou_world.touhou_world_mod.entity.goal.ShootBulletGoal;
+import com.touhou_world.touhou_world_mod.entity.ICirnoSpellCardUsed;
+import com.touhou_world.touhou_world_mod.entity.PPointEntity;
+import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Cirno.SpellCardGoal_PerfectFreeze;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Cirno.*;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_Demarcation;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_MoonlightRay;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_NightBirds;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.SpellCardGoal_Shot3;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;

@@ -1,12 +1,8 @@
 package com.touhou_world.touhou_world_mod.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.touhou_world.touhou_world_mod.client.model.CirnoModel;
-import com.touhou_world.touhou_world_mod.client.model.RumiaModel;
 import com.touhou_world.touhou_world_mod.client.model.SakuyaModel;
-import com.touhou_world.touhou_world_mod.entity.Cirno;
-import com.touhou_world.touhou_world_mod.entity.Rumia;
-import com.touhou_world.touhou_world_mod.entity.Sakuya;
+import com.touhou_world.touhou_world_mod.entity.boss.Sakuya;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;

@@ -1,18 +1,11 @@
 package com.touhou_world.touhou_world_mod.block;
 
-import com.touhou_world.touhou_world_mod.NetworkHandler;
-import com.touhou_world.touhou_world_mod.blockentity.ChunkLoaderBlockEntity;
 import com.touhou_world.touhou_world_mod.blockentity.DarknessBlockEntity;
 import com.touhou_world.touhou_world_mod.blockentity.Touhou_World_BlockEntities;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
-import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
-import com.touhou_world.touhou_world_mod.entity.Rumia;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
-import com.touhou_world.touhou_world_mod.network.Temperament.SyncEffectTemperamentPlusToClientPacket;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -29,9 +22,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.network.PacketDistributor;
-
-import javax.annotation.Nullable;
 
 public class DarknessBlock extends Block implements EntityBlock {
 

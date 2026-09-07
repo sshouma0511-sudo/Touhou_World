@@ -1,6 +1,9 @@
 package com.touhou_world.touhou_world_mod.entity;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
+import com.touhou_world.touhou_world_mod.entity.boss.Cirno;
+import com.touhou_world.touhou_world_mod.entity.boss.Reimu;
+import com.touhou_world.touhou_world_mod.entity.boss.Rumia;
 import com.touhou_world.touhou_world_mod.entity.fairy.FairyBlue;
 import com.touhou_world.touhou_world_mod.entity.fairy.FairyGreen;
 import com.touhou_world.touhou_world_mod.entity.fairy.FairyPurple;

@@ -11,9 +11,7 @@ import com.touhou_world.touhou_world_mod.client.renderer.bullet.*;
 import com.touhou_world.touhou_world_mod.client.renderer.fairy.*;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidDeliveryRenderer;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.*;
-import com.touhou_world.touhou_world_mod.entity.Freeze;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
-import com.touhou_world.touhou_world_mod.item.SpearTheGungnir.SpearTheGungnir;
 import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
@@ -63,6 +61,7 @@ public class ClientModEventSubscriber {
 
 
         event.registerEntityRenderer(Touhou_World_Entities.REIMU.get(), ReimuRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.MARISA.get(), MarisaRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.RUMIA.get(), RumiaRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.RUMIA_FRIENDLY.get(), RumiaFriendlyRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.CIRNO.get(), CirnoRenderer::new);
@@ -86,6 +85,7 @@ public class ClientModEventSubscriber {
 
 
         event.registerLayerDefinition(ReimuModel.LAYER_LOCATION, ReimuModel::createBodyLayer);
+        event.registerLayerDefinition(MarisaModel.LAYER_LOCATION, MarisaModel::createBodyLayer);
         event.registerLayerDefinition(RumiaModel.LAYER_LOCATION, RumiaModel::createBodyLayer);
         event.registerLayerDefinition(RumiaModelSummer.LAYER_LOCATION, RumiaModelSummer::createBodyLayer);
         event.registerLayerDefinition(CirnoModel.LAYER_LOCATION, CirnoModel::createBodyLayer);

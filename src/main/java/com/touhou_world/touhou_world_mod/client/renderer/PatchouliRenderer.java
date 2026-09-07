@@ -1,12 +1,8 @@
 package com.touhou_world.touhou_world_mod.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.touhou_world.touhou_world_mod.client.model.MeirinModel;
 import com.touhou_world.touhou_world_mod.client.model.PatchouliModel;
-import com.touhou_world.touhou_world_mod.client.model.RumiaModel;
-import com.touhou_world.touhou_world_mod.entity.Meirin;
-import com.touhou_world.touhou_world_mod.entity.Patchouli;
-import com.touhou_world.touhou_world_mod.entity.Rumia;
+import com.touhou_world.touhou_world_mod.entity.boss.Patchouli;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;

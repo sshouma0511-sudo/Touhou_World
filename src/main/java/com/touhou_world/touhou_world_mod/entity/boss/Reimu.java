@@ -1,65 +1,76 @@
-package com.touhou_world.touhou_world_mod.entity;
+package com.touhou_world.touhou_world_mod.entity.boss;
 
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
-import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
-import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Remilia.SpellCardGoal_Shot1;
-import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
+import com.touhou_world.touhou_world_mod.entity.PPointEntity;
+import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
+import com.touhou_world.touhou_world_mod.entity.fairy.*;
+import com.touhou_world.touhou_world_mod.entity.goal.AlwaysLookAtTargetGoal;
+import com.touhou_world.touhou_world_mod.entity.goal.ShootBulletGoal;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.SpellCard_PeerlessSeal;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.ServerLevelAccessor;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Remilia extends Monster implements IRemiliaSpellCardUsed {
-    public boolean shot1 = true;
-    @Override public boolean isShot1Used() { return shot1; }
-    @Override public void setShot1Used(boolean v) { shot1 = v; }
+public class Reimu extends PathfinderMob {
+    private final PathNavigation groundNavigation;
+    private final PathNavigation flyingNavigation;
+
+    private int spellcardTicks = 0;
 
     public final ServerBossEvent bossEvent =
             new ServerBossEvent(
-                    Component.translatable("entity.touhou_world.remilia"),
-                    BossEvent.BossBarColor.PURPLE,
+                    Component.translatable("entity.touhou_world.reimu"),
+                    BossEvent.BossBarColor.RED,
                     BossEvent.BossBarOverlay.PROGRESS
             );
 
-    public Remilia(EntityType<? extends Monster> type, Level world) {
+    public Reimu(EntityType<? extends PathfinderMob> type, Level world) {
         super(type, world);
-        this.moveControl = new FlyingMoveControl(this, 10, false);
+
+        this.moveControl = new FlyingMoveControl(this, 100, false);
+
+        this.groundNavigation = new GroundPathNavigation(this, world);
+        this.flyingNavigation = new FlyingPathNavigation(this, world);
+
         this.bossEvent.setVisible(true);
     }
 
+
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1000.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.5D)
+                .add(Attributes.MAX_HEALTH, 500.0D)
+                .add(Attributes.MOVEMENT_SPEED, 0.3D)
                 .add(Attributes.ATTACK_DAMAGE, 18.0D)
-                .add(Attributes.FOLLOW_RANGE, 64.0D)
+                .add(Attributes.FOLLOW_RANGE, 32.0D)
                 .add(Attributes.ARMOR, 0.0D)
                 .add(Attributes.FLYING_SPEED, 8.0D);
     }
 
+    public boolean isSpellcardActive() {
+        return spellcardTicks > 0;
+    }
+    public void activateSpellcard(int duration) {
+        this.spellcardTicks = duration;
+    }
 
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
@@ -68,12 +79,6 @@ public class Remilia extends Monster implements IRemiliaSpellCardUsed {
     @Override
     public boolean isPersistenceRequired() {
         return true;
-    }
-
-    @Override
-    public boolean checkSpawnRules(LevelAccessor level, MobSpawnType spawnType) {
-        if (!(level instanceof ServerLevelAccessor serverLevel)) return false;
-        return TouhouSpawnRules.rumiaDaytimeRule(this.getType(), serverLevel, spawnType, this.blockPosition(), serverLevel.getRandom());
     }
 
     @Override
@@ -90,35 +95,45 @@ public class Remilia extends Monster implements IRemiliaSpellCardUsed {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new MoveTowardsRestrictionGoal(this, 1.0D));
+        this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 2.0D, true));
         this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1.0D));
-        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(0, new ShadowSeekGoal(this, 1.0D));
+        this.goalSelector.addGoal(1, new AlwaysLookAtTargetGoal(this));
         // 弾幕を打つ
-        this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this, this,true));
+        this.goalSelector.addGoal(1, new SpellCard_PeerlessSeal(this));
 
-        // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, true));
-        NearestAttackableTargetGoal<Player> goal =
-                new NearestAttackableTargetGoal<>(this, Player.class, true);
-        goal.setUnseenMemoryTicks(600); // 10秒間見失っても追う
-        this.targetSelector.addGoal(2, goal);
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, FairyBlue.class, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, FairyGreen.class, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, FairyPurple.class, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, FairyRed.class, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, FairyYellow.class, true));
     }
 
     @Override
     public void tick() {
         super.tick();
+
+        if (this.onGround()) {
+            // 地上 → 歩行ナビ
+            this.navigation = this.groundNavigation;
+        } else {
+            // 空中 → 飛行ナビ
+            this.navigation = this.flyingNavigation;
+        }
+
+        if (spellcardTicks > 0) {
+            spellcardTicks--;
+        }
     }
+
 
     @Override
     public void aiStep() {
         super.aiStep();
 
-        //bossEvent.setOverlay(BossEvent.BossBarOverlay.NOTCHED_6);
-
         bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
-
 
         if (!this.level().isClientSide) {
             double range = 48.0;
@@ -126,14 +141,8 @@ public class Remilia extends Monster implements IRemiliaSpellCardUsed {
             // ★ 1. プレイヤーを距離順にソート（順番を安定させる）
             List<ServerPlayer> nearby = new ArrayList<>();
             for (Player p : this.level().players()) {
-                if (p instanceof ServerPlayer sp) {
-
-                    // ★ 死んでいるプレイヤーはボスバーに追加しない（重要）
-                    if (sp.isDeadOrDying()) continue;
-
-                    if (sp.distanceTo(this) <= range) {
-                        nearby.add(sp);
-                    }
+                if (p instanceof ServerPlayer sp && sp.distanceTo(this) <= range) {
+                    nearby.add(sp);
                 }
             }
             nearby.sort((a, b) -> Double.compare(a.distanceTo(this), b.distanceTo(this)));
@@ -158,7 +167,7 @@ public class Remilia extends Monster implements IRemiliaSpellCardUsed {
 
         if (!this.level().isClientSide) {
 
-            int count = 90; // ← 好きな数だけ出せる
+            int count = 50; // ← 好きな数だけ出せる
 
             for (int i = 0; i < count; i++) {
 
@@ -187,7 +196,7 @@ public class Remilia extends Monster implements IRemiliaSpellCardUsed {
     public void onAddedToWorld() {
         super.onAddedToWorld();
 
-        int[] temper = {1, 0, 1, 0, 0, -1, 0};
+        int[] temper = {0, 1, 0, -1, 0, 1, 0};
         if (!this.level().isClientSide) {
             this.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
                 for (int i = 0; i < 7; i++) {
