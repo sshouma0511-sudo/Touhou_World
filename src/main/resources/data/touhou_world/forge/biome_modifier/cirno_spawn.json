@@ -9,8 +9,8 @@
     "minCount": 1,
     "maxCount": 1,
     "spawn_cost": {
-      "energy_budget": 0.12,
-      "charge": 0.12
+      "energy_budget": 10,
+      "charge": 10
     }
   }
 }

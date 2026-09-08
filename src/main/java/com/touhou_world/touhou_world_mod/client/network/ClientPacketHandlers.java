@@ -8,6 +8,7 @@ import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapabil
 import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
+import com.touhou_world.touhou_world_mod.client.ClientEvents;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.AllPacket.*;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
@@ -29,6 +30,7 @@ public class ClientPacketHandlers {
                 cap.setStatus(i, msg.status[i]);
             }
         });
+        ClientEvents.checkStatus(player);
     }
 
     public static void handleBulletColor(SyncBulletColorToClientPacket msg) {

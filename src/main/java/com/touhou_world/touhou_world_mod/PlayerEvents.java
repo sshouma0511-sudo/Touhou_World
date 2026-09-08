@@ -383,6 +383,86 @@ public class PlayerEvents {
     }
 
     @SubscribeEvent
+    public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
+
+        //BulletColor
+        serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
+            String[] color = new String[4];
+            for (int slot = 0; slot < 4; slot++) {
+                color[slot] = cap.getColor(slot);
+            }
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncBulletColorAllPacket(color, cap.getSelectedBulletType()));
+        });
+
+        //PlayerStatus
+        serverPlayer.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+            int[] status = new int[8];
+            for (int slot = 0; slot < 8; slot++) {
+                status[slot] = cap.getStatus(slot);
+            }
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncPlayerStatusAllPacket(status));
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
+        });
+
+        //BulletPowerType
+        serverPlayer.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
+            String[] power = new String[4];
+            for (int slot = 0; slot < 4; slot++) {
+                power[slot] = cap.getBulletPowerType(slot);
+            }
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncBulletPowerAllPacket(power));
+        });
+
+        //Temperament
+        serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
+            int[] t = new int[7];
+            int[] eP = new int[7];
+            int[] eM = new int[7];
+            for (int i = 0; i < 7; i++) {
+                t[i] = cap.getTemperament(i);
+                eP[i] = cap.getEffectTemperamentPlus(i);
+                eM[i] = cap.getEffectTemperamentMinus(i);
+            }
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncTemperamentAllPacket(t, eP, eM));
+        });
+
+        //SpellPoint
+        serverPlayer.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+            String soul = cap.getSoul();
+            int gauge = cap.getSpellGauge();
+            int spellPoint = cap.getSpellPoint();
+            int point = cap.getPoint();
+            int spellSlot = cap.getSpellSlot();
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncSpellPointAllPacket(soul, gauge, spellPoint, point, spellSlot));
+        });
+
+        //TouhouWorldSetting
+        serverPlayer.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
+            boolean notification = cap.getNotification();
+            boolean compactUI = cap.getCompactUI();
+            boolean offhandItem = cap.getOffhandItem();
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncTouhouWorldSettingToClientPacket(notification, compactUI, offhandItem));
+        });
+
+        //TacticalAbilityType
+        serverPlayer.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
+            int type = cap.getType();
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncTacticalAbilityTypeToClientPacket(type));
+        });
+    }
+
+    @SubscribeEvent
     public static void onKill(LivingDeathEvent event) {
         // 倒したのがプレイヤーか？
         if (!(event.getSource().getEntity() instanceof Player player)) return;
