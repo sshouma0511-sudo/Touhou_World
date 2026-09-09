@@ -79,13 +79,14 @@ public class ClientEvents {
             System.out.println("correctXpNeedAdd: " + correctXpNeedAdd);
             System.out.println("correctXpNeed: " + correctXpNeed);
 
+            correctStatusPoint = Math.min(100 , correctStatusPoint);
             int allStatusPoint = 0;
             allStatusPoint += statusPoint;
             allStatusPoint += (maxHP-20)/4;
             allStatusPoint += lightPower;
             allStatusPoint += darkPower;
             allStatusPoint += (maxMana-100)/50;
-            boolean statusBool = allStatusPoint == correctStatusPoint;
+            boolean statusBool = allStatusPoint == correctStatusPoint && allStatusPoint <= 100;
             boolean xpNeedAddBool = xpNeedAdd == correctXpNeedAdd;
             boolean xpNeedBool = xpNeed == correctXpNeed;
             if (statusBool && xpNeedAddBool && xpNeedBool && statusPoint <= 100) {
@@ -103,35 +104,42 @@ public class ClientEvents {
                 //XpNeed
                 NetworkHandler.sendToServer(new SendPrivateMessage("NecessaryXp: " + xpNeed + " => " + correctXpNeed));
                 NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(2, correctXpNeed));
-                int exStatus = allStatusPoint - correctStatusPoint + Math.max(0, allStatusPoint-100);
-                for (int i = 0; exStatus > 0; exStatus--) {
-                    if (statusPoint > 0) {
-                        statusPoint--;
-                    } else if ((maxHP-20)/4 >= lightPower && (maxHP-20)/4 >= darkPower && (maxHP-20)/4 >= (maxMana-100)/50) {
-                        maxHP -= 4;
-                    } else if (lightPower >= (maxHP-20)/4 && lightPower >= darkPower && lightPower >= (maxMana-100)/50) {
-                        lightPower--;
-                    } else if (darkPower >= (maxHP-20)/4 && darkPower >= lightPower && darkPower >= (maxMana-100)/50) {
-                        darkPower--;
-                    } else {
-                        maxMana -= 50;
+
+                if (allStatusPoint - correctStatusPoint > 0) {
+                    int exStatus = allStatusPoint - correctStatusPoint + Math.max(0, allStatusPoint - 100);
+                    for (int i = 0; exStatus > 0; exStatus--) {
+                        if (statusPoint > 0) {
+                            statusPoint--;
+                        } else if ((maxHP - 20) / 4 >= lightPower && (maxHP - 20) / 4 >= darkPower && (maxHP - 20) / 4 >= (maxMana - 100) / 50) {
+                            maxHP -= 4;
+                        } else if (lightPower >= (maxHP - 20) / 4 && lightPower >= darkPower && lightPower >= (maxMana - 100) / 50) {
+                            lightPower--;
+                        } else if (darkPower >= (maxHP - 20) / 4 && darkPower >= lightPower && darkPower >= (maxMana - 100) / 50) {
+                            darkPower--;
+                        } else {
+                            maxMana -= 50;
+                        }
                     }
+                    //StatusPoint
+                    NetworkHandler.sendToServer(new SendPrivateMessage("StatusPoint: " + statusPointOld + " => " + statusPoint));
+                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(3, statusPoint));
+                    //MaxHP
+                    NetworkHandler.sendToServer(new SendPrivateMessage("MaxHP: " + maxHPOld + " => " + maxHP));
+                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(4, maxHP));
+                    //LightPower
+                    NetworkHandler.sendToServer(new SendPrivateMessage("LightPower: " + lightPowerOld + " => " + lightPower));
+                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(5, lightPower));
+                    //DarkPower
+                    NetworkHandler.sendToServer(new SendPrivateMessage("DarkPower: " + darkPowerOld + " => " + darkPower));
+                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(6, darkPower));
+                    //MaxMana
+                    NetworkHandler.sendToServer(new SendPrivateMessage("MaxMana: " + maxManaOld + " => " + maxMana));
+                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(7, maxMana));
+                }else {
+                    int exStatus = correctStatusPoint - allStatusPoint;
+                    NetworkHandler.sendToServer(new SendPrivateMessage("StatusPoint: " + statusPointOld + " => " + statusPoint + exStatus));
+                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(3, statusPoint + exStatus));
                 }
-                //StatusPoint
-                NetworkHandler.sendToServer(new SendPrivateMessage("StatusPoint: " + statusPointOld + " => " + statusPoint));
-                NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(3, statusPoint));
-                //MaxHP
-                NetworkHandler.sendToServer(new SendPrivateMessage("MaxHP: " + maxHPOld + " => " + maxHP));
-                NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(4, maxHP));
-                //LightPower
-                NetworkHandler.sendToServer(new SendPrivateMessage("LightPower: " + lightPowerOld + " => " + lightPower));
-                NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(5, lightPower));
-                //DarkPower
-                NetworkHandler.sendToServer(new SendPrivateMessage("DarkPower: " + darkPowerOld + " => " + darkPower));
-                NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(6, darkPower));
-                //MaxMana
-                NetworkHandler.sendToServer(new SendPrivateMessage("MaxMana: " + maxManaOld + " => " + maxMana));
-                NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(7, maxMana));
             }
         });
         statusB = true;

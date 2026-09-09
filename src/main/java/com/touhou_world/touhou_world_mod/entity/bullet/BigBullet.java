@@ -26,13 +26,13 @@ public class BigBullet extends Bullet {
     // 登録用コンストラクタ（必須）
     public BigBullet(EntityType<? extends BigBullet> type, Level world) {
         super(type, world);
-        this.damage = 18.0F;
+        this.damage = 19.0F;
     }
 
     // 座標付きコンストラクタ（便利用）
     public BigBullet(EntityType<? extends BigBullet> type, Level world, double x, double y, double z) {
         super(type, world);
         this.setPos(x, y, z);
-        this.damage = 18.0F;
+        this.damage = 19.0F;
     }
 }
