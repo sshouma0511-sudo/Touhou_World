@@ -77,7 +77,7 @@ public class Demarcation {
 
                 bullet.moveTo(user.getX(), user.getEyeY(), user.getZ(), user.getYRot(), user.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(0.5));
-                bullet.moveStopMove(20, 1, 100, 0.5F, i % 2 == 0 ? 80 : -80);
+                bullet.moveStopMoveNew(20, 1, 100, 0.5F, i % 2 == 0 ? 80 : -80);
                 bullet.setColor(color_rice_cyan_bullet);
                 bullet.setTemperament(temperament_rice_cyan_bullet);
                 bullet.powerType(power_rice_cyan_bullet);
@@ -115,7 +115,7 @@ public class Demarcation {
 
                 bullet.moveTo(user.getX(), user.getEyeY(), user.getZ(), user.getYRot(), user.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(0.5));
-                bullet.moveStopMove(20, 1, 100, 0.5F, n % 2 == 0 ? 80 : -80);
+                bullet.moveStopMoveNew(20, 1, 100, 0.5F, n % 2 == 0 ? 80 : -80);
                 bullet.setColor(color_rice_green_bullet);
                 bullet.setTemperament(temperament_rice_green_bullet);
                 bullet.powerType(power_rice_green_bullet);
@@ -153,7 +153,7 @@ public class Demarcation {
 
                 bullet.moveTo(user.getX(), user.getEyeY(), user.getZ(), user.getYRot(), user.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(0.5));
-                bullet.moveStopMove(20, 1, 100, 0.5F, n % 2 == 0 ? 80 : -80);
+                bullet.moveStopMoveNew(20, 1, 100, 0.5F, n % 2 == 0 ? 80 : -80);
                 bullet.setColor(color_rice_green_bullet);
                 bullet.setTemperament(temperament_rice_green_bullet);
                 bullet.powerType(power_rice_green_bullet);

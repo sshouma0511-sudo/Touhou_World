@@ -525,7 +525,7 @@ public class HUDOverlay {
                 guiGraphics.fill(screenWidth - 64, 0, screenWidth, 64, 0x40000000);
                 guiGraphics.fill(screenWidth - 64, 0, screenWidth, 64 - (64 * s0 / s2), 0x40000000);
                 // 表示したいテキスト
-                String text = s0 + "/" + s2;
+                String text = s0 < 252550 ? s0 + "/" + s2 : "Max";
                 int textWidth = font.width(text);
                 // 色 (ARGB) 0xAARRGGBB
                 int color = 0xFFFFFFFF; // 白
@@ -541,7 +541,7 @@ public class HUDOverlay {
                 guiGraphics.fill(80, screenHeight - 4, 150, screenHeight - 20, 0x40000000);
                 guiGraphics.fill(80, screenHeight - 4, 150 - (70*s0/s2), screenHeight - 20, 0x40000000);
                 // 表示したいテキスト
-                String text = s0 + "/" + s2;
+                String text = s0 < 252550 ? s0 + "/" + s2 : "Max";
                 int textWidth = font.width(text);
                 // 色 (ARGB) 0xAARRGGBB
                 int color = 0xFFFFFFFF; // 白

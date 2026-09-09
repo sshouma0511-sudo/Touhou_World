@@ -22,155 +22,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
-public class BigBullet extends ThrowableItemProjectile {
-    private static final EntityDataAccessor<Integer> COLOR =
-            SynchedEntityData.defineId(BigBullet.class, EntityDataSerializers.INT);
-
+public class BigBullet extends Bullet {
     // 登録用コンストラクタ（必須）
     public BigBullet(EntityType<? extends BigBullet> type, Level world) {
         super(type, world);
+        this.damage = 18.0F;
     }
 
     // 座標付きコンストラクタ（便利用）
     public BigBullet(EntityType<? extends BigBullet> type, Level world, double x, double y, double z) {
         super(type, world);
         this.setPos(x, y, z);
-    }
-
-    @Override
-    protected Item getDefaultItem() {
-        return Items.AIR; // アイテム描画を無効化
-    }
-
-    @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(COLOR, 0xFFFFFF);
-    }
-
-    public void setColor(int rgb) {
-        this.entityData.set(COLOR, rgb);
-    }
-
-    public static final TagKey<EntityType<?>> TOUHOU_TAG = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("touhou_world", "touhou"));
-    private boolean takeDamageTouhou = true;
-    public void takeDamageTouhou(boolean take) {
-        this.takeDamageTouhou = take;
-    }
-    private boolean takeDamagePlayer = true;
-    public void takeDamagePlayer(boolean take) {
-        this.takeDamagePlayer = take;
-    }
-    private String powerType = null;
-    public void powerType(String powerType) {
-        this.powerType = powerType;
-    }
-    private int lightPower = 0;
-    private int darkPower = 0;
-    public void userStatus(int lightPower, int darkPower) {
-        this.lightPower = lightPower;
-        this.darkPower = darkPower;
-    }
-    private String temperament = "Mu";
-    public void setTemperament(String temperament) {
-        this.temperament = temperament;
-    }
-
-    private String bulletType = "Undifind";
-    public void bulletType(String bulletType) {
-        this.bulletType = bulletType;
-    }
-
-    public int getColor() {
-        return this.entityData.get(COLOR);
-    }
-
-    @Override
-    protected void onHitEntity(EntityHitResult result) {
-        super.onHitEntity(result);
-
-        Entity target = result.getEntity();
-        Entity owner = this.getOwner();
-
-        if (target == owner) {
-            return; // 自分自身には当たらない
-        }
-        if (!takeDamageTouhou && Touhou_World_Entities.isTouhouEntity(target)) return;
-        if (!takeDamagePlayer && target instanceof Player) return;
-
-        if (target instanceof LivingEntity living) {
-            float damage = 19.0F;
-            if (powerType != null) {
-                if ("陽気".equals(powerType)) damage += lightPower;
-                if ("陰気".equals(powerType)) damage += darkPower;
-            }
-            final float[] powerDamage = {damage};
-            if (!"Mu".equals(temperament)) {
-                living.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                    int slot = 0;
-                    if ("Getu".equals(temperament)) slot = 1;
-                    if ("Ka".equals(temperament)) slot = 2;
-                    if ("Sui".equals(temperament)) slot = 3;
-                    if ("Moku".equals(temperament)) slot = 4;
-                    if ("Kin".equals(temperament)) slot = 5;
-                    if ("Do".equals(temperament)) slot = 6;
-                    if (!"None".equals(temperament)) {
-                        int t = capT.getTemperament(slot);
-                        int eP = capT.getEffectTemperamentPlus(slot);
-                        int eM = capT.getEffectTemperamentMinus(slot);
-                        int damegeT = t + eP + eM;
-                        if (damegeT <= -2) powerDamage[0] *= 2;
-                        if (damegeT == -1) powerDamage[0] *= 1.5F;
-                        if (damegeT == 1) powerDamage[0] *= 0.5F;
-                        if (damegeT >= 2) powerDamage[0] = 0;
-                    }
-                });
-            }
-            if (owner instanceof Player player) {
-                living.hurt(this.damageSources().playerAttack(player), powerDamage[0]);
-            } else if (owner instanceof LivingEntity mob) {
-                living.hurt(this.damageSources().mobAttack(mob), powerDamage[0]);
-            } else {
-                living.hurt(this.damageSources().indirectMagic(this, null), powerDamage[0]);
-            }
-            if ("Rumia".equals(bulletType)) {
-                living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 35, 0));
-                living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_MOON.get(), 35, 0));
-            }
-        }
-        this.discard();
-    }
-    @Override
-    protected void onHit(HitResult result) {
-        super.onHit(result);
-        if (!this.level().isClientSide) {
-            this.discard();
-        }
-    }
-
-    @Override
-    public boolean isNoGravity() {
-        return true; // 常に重力なし
-    }
-    @Override
-    public boolean isInWater() {
-        return false; // 常に「水中ではない」と扱う
-    }
-    @Override
-    public boolean isPushedByFluid() {
-        return false; // 水流などで押されない
-    }
-    @Override
-    public boolean isOnFire() {
-        return false; // 常に燃えていない扱い
-    }
-    private int tickCount;
-    @Override
-    public void tick() {
-        super.tick();
-        tickCount++;
-        if (tickCount > Touhou_World_Entities.bulletTimeMax()) {
-            this.discard();
-        }
+        this.damage = 18.0F;
     }
 }

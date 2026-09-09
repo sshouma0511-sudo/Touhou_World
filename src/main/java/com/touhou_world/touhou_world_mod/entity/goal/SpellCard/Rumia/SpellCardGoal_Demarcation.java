@@ -90,7 +90,7 @@ public class SpellCardGoal_Demarcation extends Goal {
 
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
-                    bullet.moveStopMove(20, 1, 100, 0.5F, i % 2 == 0 ? 80 : -80);
+                    bullet.moveStopMoveNew(20, 1, 100, 0.5F, i % 2 == 0 ? 80 : -80);
                     bullet.setColor(color_rice_cyan_bullet);
                     bullet.takeDamageTouhou(!takePlayer);
                     bullet.takeDamagePlayer(takePlayer);
@@ -129,7 +129,7 @@ public class SpellCardGoal_Demarcation extends Goal {
 
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
-                    bullet.moveStopMove(20, 1, 100, 0.5F, n % 2 == 0 ? 80 : -80);
+                    bullet.moveStopMoveNew(20, 1, 100, 0.5F, n % 2 == 0 ? 80 : -80);
                     bullet.setColor(color_rice_green_bullet);
                     bullet.takeDamageTouhou(!takePlayer);
                     bullet.takeDamagePlayer(takePlayer);
@@ -168,7 +168,7 @@ public class SpellCardGoal_Demarcation extends Goal {
 
                     bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                     bullet.setDeltaMovement(rotatedDir.scale(0.5));
-                    bullet.moveStopMove(20, 1, 100, 0.5F, n % 2 == 0 ? 80 : -80);
+                    bullet.moveStopMoveNew(20, 1, 100, 0.5F, n % 2 == 0 ? 80 : -80);
                     bullet.setColor(color_rice_green_bullet);
                     bullet.takeDamageTouhou(!takePlayer);
                     bullet.takeDamagePlayer(takePlayer);

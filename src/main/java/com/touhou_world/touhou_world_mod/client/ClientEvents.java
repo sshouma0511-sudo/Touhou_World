@@ -25,6 +25,8 @@ public class ClientEvents {
 
     private static boolean notification = false;
 
+    private static boolean statusB = false;
+
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
@@ -54,6 +56,7 @@ public class ClientEvents {
     }
 
     public static void checkStatus(Player player) {
+        if (statusB) return;
         player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
             int xp = cap.getStatus(0);
             int xpNeedAdd = cap.getStatus(1);
@@ -85,7 +88,7 @@ public class ClientEvents {
             boolean statusBool = allStatusPoint == correctStatusPoint;
             boolean xpNeedAddBool = xpNeedAdd == correctXpNeedAdd;
             boolean xpNeedBool = xpNeed == correctXpNeed;
-            if (statusBool && xpNeedAddBool && xpNeedBool) {
+            if (statusBool && xpNeedAddBool && xpNeedBool && statusPoint <= 100) {
                 NetworkHandler.sendToServer(new SendPrivateMessage("Your status is Correct!"));
             } else {
                 int statusPointOld = statusPoint;
@@ -100,7 +103,7 @@ public class ClientEvents {
                 //XpNeed
                 NetworkHandler.sendToServer(new SendPrivateMessage("NecessaryXp: " + xpNeed + " => " + correctXpNeed));
                 NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(2, correctXpNeed));
-                int exStatus = allStatusPoint - correctStatusPoint;
+                int exStatus = allStatusPoint - correctStatusPoint + Math.max(0, allStatusPoint-100);
                 for (int i = 0; exStatus > 0; exStatus--) {
                     if (statusPoint > 0) {
                         statusPoint--;
@@ -131,6 +134,7 @@ public class ClientEvents {
                 NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(7, maxMana));
             }
         });
+        statusB = true;
     }
 
     @SubscribeEvent
