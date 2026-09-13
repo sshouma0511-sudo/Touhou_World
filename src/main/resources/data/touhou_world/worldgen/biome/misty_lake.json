@@ -16,8 +16,16 @@
     }
 
   },
-  "spawn_costs": {},
   "spawners": {
+    "monster": [
+      { "type": "touhou_world:cirno", "weight": 1, "minCount": 1, "maxCount": 1 }
+    ]
+  },
+  "spawn_costs": {
+    "touhou_world:cirno": {
+      "energy_budget": 0.12,
+      "charge": 0.12
+    }
   },
   "carvers": {
     "air": [],

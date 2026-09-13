@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": {
+    "type": "forge:any"
+  },
+  "spawners": [
+    { "type": "touhou_world:fairy_blue",   "category": "monster", "weight": 2, "minCount": 1, "maxCount": 3 },
+    { "type": "touhou_world:fairy_green",  "category": "monster", "weight": 2, "minCount": 1, "maxCount": 3 },
+    { "type": "touhou_world:fairy_purple", "category": "monster", "weight": 2, "minCount": 1, "maxCount": 3 },
+    { "type": "touhou_world:fairy_red",    "category": "monster", "weight": 2, "minCount": 1, "maxCount": 3 },
+    { "type": "touhou_world:fairy_yellow", "category": "monster", "weight": 2, "minCount": 1, "maxCount": 3 }
+  ]
+}
