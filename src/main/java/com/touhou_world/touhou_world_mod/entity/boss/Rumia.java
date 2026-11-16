@@ -1,13 +1,17 @@
 package com.touhou_world.touhou_world_mod.entity.boss;
 
+import com.touhou_world.touhou_world_mod.SeasonManager;
+import com.touhou_world.touhou_world_mod.Touhou_World;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.entity.IRumiaSpellCardUsed;
 import com.touhou_world.touhou_world_mod.entity.PPointEntity;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Rumia.*;
+import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
@@ -23,14 +27,20 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
 import java.util.List;

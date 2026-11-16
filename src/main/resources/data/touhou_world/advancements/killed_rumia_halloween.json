@@ -1,0 +1,24 @@
+{
+  "parent": "touhou_world:it_is_halloween",
+
+  "display": {
+    "icon": {
+      "item": "touhou_world:rumia_badge_halloween"
+    },
+    "title": {
+      "translate": "advancement.touhou_world.killed_rumia_halloween"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.killed_rumia_halloween.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

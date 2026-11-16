@@ -56,7 +56,16 @@ public class Touhou_World_Blocks {
                     () -> new ChunkLoaderBlock(
                             BlockBehaviour.Properties.of()
                                     .strength(0.1F)
-                                    .lightLevel(state -> 10)
+                                    .lightLevel(state -> 16)
+                    )
+            );
+
+    public static final RegistryObject<Block> VOID_SPACE_BLOCK =
+            BLOCKS.register("void_space_block",
+                    () -> new VoidSpaceBlock(
+                            BlockBehaviour.Properties.of()
+                                    .strength(100.0F)
+                                    .lightLevel(state -> 15)
                     )
             );
 

@@ -1,11 +1,8 @@
 package com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Patchouli;
 
 import com.touhou_world.touhou_world_mod.entity.IPatchouliSpellCardUsed;
-import com.touhou_world.touhou_world_mod.entity.IRumiaSpellCardUsed;
-import com.touhou_world.touhou_world_mod.entity.NormalLaser;
+import com.touhou_world.touhou_world_mod.entity.bullet.NormalLaser;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
-import com.touhou_world.touhou_world_mod.entity.bullet.AuraBullet;
-import com.touhou_world.touhou_world_mod.entity.bullet.RiceBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.sounds.SoundSource;

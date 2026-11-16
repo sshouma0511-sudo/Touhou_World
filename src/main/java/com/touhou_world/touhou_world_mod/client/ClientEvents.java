@@ -90,7 +90,7 @@ public class ClientEvents {
             boolean xpNeedAddBool = xpNeedAdd == correctXpNeedAdd;
             boolean xpNeedBool = xpNeed == correctXpNeed;
             if (statusBool && xpNeedAddBool && xpNeedBool && statusPoint <= 100) {
-                NetworkHandler.sendToServer(new SendPrivateMessage("Your status is Correct!"));
+                //NetworkHandler.sendToServer(new SendPrivateMessage("Your status is Correct!"));
             } else {
                 int statusPointOld = statusPoint;
                 int maxHPOld = maxHP;

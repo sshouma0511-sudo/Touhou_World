@@ -1,0 +1,45 @@
+{
+  "temperature": 0.0,
+  "downfall": 0.4,
+  "has_precipitation": true,
+
+  "effects": {
+    "sky_color": 11163135,
+    "fog_color": 12615935,
+    "water_color": 4159204,
+    "water_fog_color": 329011,
+
+    "particle": {
+      "options": {
+        "type": "touhou_world:void_space_particle"
+      },
+      "probability": 0.02
+    }
+  },
+
+  "spawners": {
+
+  },
+  "spawn_costs": {
+
+  },
+  "carvers": {
+    "air": [],
+    "liquid": []
+  },
+
+  "features": [
+    [], // RAW_GENERATION
+    [], // LAKES
+    [], // LOCAL_MODIFICATIONS
+    [], // UNDERGROUND_STRUCTURES
+    [], // SURFACE_STRUCTURES
+    [], // STALAGMITES
+    [], // UNDERGROUND_ORES
+    [], // UNDERGROUND_DECORATION
+    [], // FLUID_SPRINGS
+    [], // VEGETAL_DECORATION
+    []  // TOP_LAYER_MODIFICATION
+  ]
+}
+

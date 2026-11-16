@@ -1,20 +1,31 @@
 package com.touhou_world.touhou_world_mod.entity;
 
+import com.touhou_world.touhou_world_mod.SeasonManager;
+import com.touhou_world.touhou_world_mod.Touhou_World;
 import com.touhou_world.touhou_world_mod.entity.boss.*;
 import com.touhou_world.touhou_world_mod.entity.bullet.*;
 import com.touhou_world.touhou_world_mod.entity.fairy.*;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidBattle;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidDelivery;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidFarmer;
+import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
-
+@Mod.EventBusSubscriber(modid = Touhou_World.MOD_ID)
 public class Touhou_World_Entities {
     private static int bulletTimeMax = 100;
 
@@ -44,12 +55,15 @@ public class Touhou_World_Entities {
             ENTITIES.register("knife_bullet", () -> EntityType.Builder.<KnifeBullet>of(KnifeBullet::new, MobCategory.MISC).sized(1F, 1F).build("knife_bullet"));
     public static final RegistryObject<EntityType<KunaiBullet>> KUNAI_BULLET =
             ENTITIES.register("kunai_bullet", () -> EntityType.Builder.<KunaiBullet>of(KunaiBullet::new, MobCategory.MISC).sized(1F, 1F).build("kunai_bullet"));
-    public static final RegistryObject<EntityType<NormalLaser>> NORMAL_LASER =
-            ENTITIES.register("normal_laser", () -> EntityType.Builder.<NormalLaser>of(NormalLaser::new, MobCategory.MISC).sized(0.25F, 0.25F).build("normal_laser"));
     public static final RegistryObject<EntityType<PeerlessSealBullet>> PEERLESS_SEAL_BULLET =
             ENTITIES.register("peerless_seal_bullet", () -> EntityType.Builder.<PeerlessSealBullet>of(PeerlessSealBullet::new, MobCategory.MISC).sized(4.0F, 4.0F).build("peerless_seal_bullet"));
     public static final RegistryObject<EntityType<FlameBullet>> FLAME_BULLET =
             ENTITIES.register("flame_bullet", () -> EntityType.Builder.<FlameBullet>of(FlameBullet::new, MobCategory.MISC).sized(1.0F, 1.0F).build("flame_bullet"));
+
+    public static final RegistryObject<EntityType<NormalLaser>> NORMAL_LASER =
+            ENTITIES.register("normal_laser", () -> EntityType.Builder.<NormalLaser>of(NormalLaser::new, MobCategory.MISC).sized(0.25F, 0.25F).build("normal_laser"));
+    public static final RegistryObject<EntityType<SpecialLaser>> SPECIAL_LASER =
+            ENTITIES.register("special_laser", () -> EntityType.Builder.<SpecialLaser>of(SpecialLaser::new, MobCategory.MISC).sized(0.25F, 0.25F).build("special_laser"));
 
     public static final RegistryObject<EntityType<DarkAura>> DARK_AURA =
             ENTITIES.register("dark_aura", () -> EntityType.Builder.<DarkAura>of(DarkAura::new, MobCategory.MISC).sized(2.0F, 2.0F).build("dark_aura"));
@@ -132,5 +146,79 @@ public class Touhou_World_Entities {
                 || type == SAKUYA.get()
                 || type == REMILIA.get()
                 || type == FLANDRE.get();
+    }
+
+    @SubscribeEvent
+    public static void onDrops(LivingDropsEvent event) {
+
+        if (!(event.getSource().getEntity() instanceof Player player))
+            return;
+
+        if (SeasonManager.isHalloween()) {
+            if (event.getEntity().getType() == Touhou_World_Entities.RUMIA.get()) {
+                event.getDrops().clear();
+
+                event.getDrops().add(
+                        new ItemEntity(
+                                event.getEntity().level(),
+                                event.getEntity().getX(),
+                                event.getEntity().getY(),
+                                event.getEntity().getZ(),
+                                new ItemStack(Touhou_World_Items.RUMIA_BADGE_HALLOWEEN.get())
+                        )
+                );
+                for (int i = 0; i < 3; i++) {
+                    event.getDrops().add(
+                            new ItemEntity(
+                                    event.getEntity().level(),
+                                    event.getEntity().getX(),
+                                    event.getEntity().getY(),
+                                    event.getEntity().getZ(),
+                                    new ItemStack(Touhou_World_Items.CANDY.get())
+                            )
+                    );
+                }
+                if (event.getSource().getEntity() instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_rumia_halloween")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
+            if (event.getEntity().getType() == Touhou_World_Entities.CIRNO.get()) {
+                event.getDrops().clear();
+
+                event.getDrops().add(
+                        new ItemEntity(
+                                event.getEntity().level(),
+                                event.getEntity().getX(),
+                                event.getEntity().getY(),
+                                event.getEntity().getZ(),
+                                new ItemStack(Touhou_World_Items.CIRNO_BADGE_HALLOWEEN.get())
+                        )
+                );
+                for (int i = 0; i < 3; i++) {
+                    event.getDrops().add(
+                            new ItemEntity(
+                                    event.getEntity().level(),
+                                    event.getEntity().getX(),
+                                    event.getEntity().getY(),
+                                    event.getEntity().getZ(),
+                                    new ItemStack(Touhou_World_Items.CANDY.get())
+                            )
+                    );
+                }
+                if (event.getSource().getEntity() instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_cirno_halloween")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
+        }
     }
 }

@@ -6,9 +6,12 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class FarmWorkGoal extends Goal {
@@ -68,6 +71,15 @@ public class FarmWorkGoal extends Goal {
                     return pos;
                 }
             }
+            // スイートベリー
+            if (state.getBlock() instanceof SweetBerryBushBlock) {
+                int age = state.getValue(SweetBerryBushBlock.AGE);
+
+                // AGE 2以上で実が収穫可能
+                if (age >= 2) {
+                    return pos;
+                }
+            }
 
             // ② 種を植える → ★ 種が無いならスキップ
             if (hasSeed &&
@@ -89,6 +101,18 @@ public class FarmWorkGoal extends Goal {
             level.destroyBlock(pos, true);
 
             return;
+        }
+        if (state.getBlock() instanceof SweetBerryBushBlock berryBush) {
+            int age = state.getValue(SweetBerryBushBlock.AGE);
+
+            if (age >= 2) {
+                Block.popResource(level, pos,
+                        new ItemStack(Items.SWEET_BERRIES, age == 3 ? 3 : 2));
+
+                level.setBlock(pos,
+                        state.setValue(SweetBerryBushBlock.AGE, 1),
+                        2);
+            }
         }
 
         // 種を植える

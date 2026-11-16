@@ -1,6 +1,9 @@
 package com.touhou_world.touhou_world_mod.client;
 
 import com.touhou_world.touhou_world_mod.client.model.*;
+import com.touhou_world.touhou_world_mod.client.model.Rumia.RumiaModel;
+import com.touhou_world.touhou_world_mod.client.model.Rumia.RumiaModelHalloween;
+import com.touhou_world.touhou_world_mod.client.model.Rumia.RumiaModelSummer;
 import com.touhou_world.touhou_world_mod.client.model.armor.CirnoSClothes;
 import com.touhou_world.touhou_world_mod.client.model.armor.RumiaSClothes;
 import com.touhou_world.touhou_world_mod.client.model.item.LevateinModel;
@@ -45,6 +48,7 @@ public class ClientModEventSubscriber {
 
 
         event.registerEntityRenderer(Touhou_World_Entities.NORMAL_LASER.get(), NormalLaserRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.SPECIAL_LASER.get(), SpecialLaserRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.PEERLESS_SEAL_BULLET.get(), PeerlessSealBulletRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.DARK_AURA.get(), DarkAuraRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.FREEZE.get(), FreezeRenderer::new);
@@ -88,8 +92,10 @@ public class ClientModEventSubscriber {
         event.registerLayerDefinition(MarisaModel.LAYER_LOCATION, MarisaModel::createBodyLayer);
         event.registerLayerDefinition(RumiaModel.LAYER_LOCATION, RumiaModel::createBodyLayer);
         event.registerLayerDefinition(RumiaModelSummer.LAYER_LOCATION, RumiaModelSummer::createBodyLayer);
+        event.registerLayerDefinition(RumiaModelHalloween.LAYER_LOCATION, RumiaModelHalloween::createBodyLayer);
         event.registerLayerDefinition(CirnoModel.LAYER_LOCATION, CirnoModel::createBodyLayer);
         event.registerLayerDefinition(CirnoModelSummer.LAYER_LOCATION, CirnoModelSummer::createBodyLayer);
+        event.registerLayerDefinition(CirnoModelHalloween.LAYER_LOCATION, CirnoModelHalloween::createBodyLayer);
         event.registerLayerDefinition(MeirinModel.LAYER_LOCATION, MeirinModel::createBodyLayer);
         event.registerLayerDefinition(PatchouliModel.LAYER_LOCATION, PatchouliModel::createBodyLayer);
         event.registerLayerDefinition(SakuyaModel.LAYER_LOCATION, SakuyaModel::createBodyLayer);

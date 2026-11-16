@@ -15,7 +15,10 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.RandomSource;
 
+import java.util.Random;
+
 public class TouhouSpawnRules {
+    private static final Random RAND = new Random();
     public static <T extends net.minecraft.world.entity.Entity> boolean fairyDaytimeRule(
             EntityType<T> type,
             ServerLevelAccessor level,
@@ -45,6 +48,10 @@ public class TouhouSpawnRules {
         // ★ 高さ条件
         int y = pos.getY();
         boolean validHeight = y >= 64;
+
+        if (RAND.nextInt(100) > 20) {
+            return false; // 1%
+        }
 
         return isDay && validBlock && validHeight && !isNotBiome;
     }

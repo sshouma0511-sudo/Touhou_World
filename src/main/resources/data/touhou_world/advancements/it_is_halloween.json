@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "touhou_world:mini_bagua_furnace_halloween"
+    },
+    "title": {
+      "translate": "advancement.touhou_world.it_is_halloween"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.it_is_halloween.desc"
+    },
+    "background": "touhou_world:textures/gui/adv_background_halloween.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

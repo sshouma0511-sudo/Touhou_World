@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.touhou_world.touhou_world_mod.SeasonManager;
 import com.touhou_world.touhou_world_mod.client.model.CirnoModel;
+import com.touhou_world.touhou_world_mod.client.model.CirnoModelHalloween;
 import com.touhou_world.touhou_world_mod.client.model.CirnoModelSummer;
 import com.touhou_world.touhou_world_mod.entity.boss.Cirno;
 import net.minecraft.client.model.EntityModel;
@@ -15,12 +16,14 @@ public class CirnoRenderer extends MobRenderer<Cirno, EntityModel<Cirno>> {
 
     private final EntityModel<Cirno> defaultModel;
     private final EntityModel<Cirno> summerModel;
+    private final EntityModel<Cirno> halloweenModel;
 
     public CirnoRenderer(EntityRendererProvider.Context context) {
         super(context, new CirnoModel<>(context.bakeLayer(CirnoModel.LAYER_LOCATION)), 0.5F);
 
         this.defaultModel = new CirnoModel<>(context.bakeLayer(CirnoModel.LAYER_LOCATION));
         this.summerModel = new CirnoModelSummer<>(context.bakeLayer(CirnoModelSummer.LAYER_LOCATION));
+        this.halloweenModel = new CirnoModelHalloween<>(context.bakeLayer(CirnoModelHalloween.LAYER_LOCATION));
     }
 
     @Override
@@ -30,6 +33,8 @@ public class CirnoRenderer extends MobRenderer<Cirno, EntityModel<Cirno>> {
         // ★ 季節でモデル切り替え
         if (SeasonManager.isSummer()) {
             this.model = summerModel;
+        } else if (SeasonManager.isHalloween()) {
+            this.model = halloweenModel;
         } else {
             this.model = defaultModel;
         }
@@ -42,6 +47,9 @@ public class CirnoRenderer extends MobRenderer<Cirno, EntityModel<Cirno>> {
 
         if (SeasonManager.isSummer()) {
             return new ResourceLocation("touhou_world", "textures/entity/cirno_summer.png");
+        }
+        if (SeasonManager.isHalloween()) {
+            return new ResourceLocation("touhou_world", "textures/entity/cirno_halloween.png");
         }
 
         return new ResourceLocation("touhou_world", "textures/entity/cirno.png");

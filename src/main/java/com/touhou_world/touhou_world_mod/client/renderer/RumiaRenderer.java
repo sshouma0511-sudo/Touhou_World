@@ -2,8 +2,9 @@ package com.touhou_world.touhou_world_mod.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.touhou_world.touhou_world_mod.SeasonManager;
-import com.touhou_world.touhou_world_mod.client.model.RumiaModel;
-import com.touhou_world.touhou_world_mod.client.model.RumiaModelSummer;
+import com.touhou_world.touhou_world_mod.client.model.Rumia.RumiaModel;
+import com.touhou_world.touhou_world_mod.client.model.Rumia.RumiaModelHalloween;
+import com.touhou_world.touhou_world_mod.client.model.Rumia.RumiaModelSummer;
 import com.touhou_world.touhou_world_mod.entity.boss.Rumia;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -15,12 +16,14 @@ public class RumiaRenderer extends MobRenderer<Rumia, EntityModel<Rumia>> {
 
     private final EntityModel<Rumia> defaultModel;
     private final EntityModel<Rumia> summerModel;
+    private final EntityModel<Rumia> halloweenModel;
 
     public RumiaRenderer(EntityRendererProvider.Context context) {
         super(context, new RumiaModel<>(context.bakeLayer(RumiaModel.LAYER_LOCATION)), 0.5F);
 
         this.defaultModel = new RumiaModel<>(context.bakeLayer(RumiaModel.LAYER_LOCATION));
         this.summerModel = new RumiaModelSummer<>(context.bakeLayer(RumiaModelSummer.LAYER_LOCATION));
+        this.halloweenModel = new RumiaModelHalloween<>(context.bakeLayer(RumiaModelHalloween.LAYER_LOCATION));
     }
 
     @Override
@@ -30,6 +33,8 @@ public class RumiaRenderer extends MobRenderer<Rumia, EntityModel<Rumia>> {
         // ★ 季節でモデル切り替え
         if (SeasonManager.isSummer()) {
             this.model = summerModel;
+        } else if (SeasonManager.isHalloween()) {
+            this.model = halloweenModel;
         } else {
             this.model = defaultModel;
         }
@@ -42,6 +47,9 @@ public class RumiaRenderer extends MobRenderer<Rumia, EntityModel<Rumia>> {
 
         if (SeasonManager.isSummer()) {
             return new ResourceLocation("touhou_world", "textures/entity/rumia_summer.png");
+        }
+        if (SeasonManager.isHalloween()) {
+            return new ResourceLocation("touhou_world", "textures/entity/rumia_halloween.png");
         }
 
         return new ResourceLocation("touhou_world", "textures/entity/rumia.png");

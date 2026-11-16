@@ -11,5 +11,6 @@ public class ClientParticleRegistry {
     public static void registerParticles(RegisterParticleProvidersEvent event) {
         System.out.println("[Client] Registering laser particle");
         event.registerSpriteSet(Touhou_World_Particles.LASER_PARTICLE.get(), LaserParticle.Provider::new);
+        event.registerSpriteSet(Touhou_World_Particles.VOID_SPACE_PARTICLE.get(), VoidSpaceParticle.Provider::new);
     }
 }

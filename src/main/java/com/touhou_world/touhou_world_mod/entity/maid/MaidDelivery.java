@@ -28,7 +28,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
@@ -103,6 +105,25 @@ public class MaidDelivery extends PathfinderMob {
     protected PathNavigation createNavigation(Level level) {
         // 飛行用ナビゲーション
         return new FlyingPathNavigation(this, level);
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+
+        if (source == this.damageSources().sweetBerryBush()) {
+            return false;
+        }
+
+        return super.hurt(source, amount);
+    }
+    @Override
+    public void makeStuckInBlock(BlockState state, Vec3 multiplier) {
+
+        if (state.getBlock() instanceof SweetBerryBushBlock) {
+            return; // 減速無効
+        }
+
+        super.makeStuckInBlock(state, multiplier);
     }
 
     @Override

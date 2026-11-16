@@ -38,8 +38,10 @@ public class Touhou_World_CreativeTabs {
                                 output.accept(Touhou_World_Items.REIMU_BADGE.get());
                                 output.accept(Touhou_World_Items.MARISA_BADGE.get());
                                 output.accept(Touhou_World_Items.RUMIA_BADGE.get());
+                                output.accept(Touhou_World_Items.RUMIA_BADGE_HALLOWEEN.get());
                                 output.accept(Touhou_World_Items.RUMIA_FRIENDLY_BADGE.get());
                                 output.accept(Touhou_World_Items.CIRNO_BADGE.get());
+                                output.accept(Touhou_World_Items.CIRNO_BADGE_HALLOWEEN.get());
                                 output.accept(Touhou_World_Items.DOLL.get());
                                 output.accept(Touhou_World_Items.REIMU_TROPHY.get());
                                 output.accept(Touhou_World_Items.RUMIA_TROPHY.get());

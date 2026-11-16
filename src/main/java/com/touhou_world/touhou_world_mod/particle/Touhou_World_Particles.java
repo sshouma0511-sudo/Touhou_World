@@ -13,6 +13,8 @@ public class Touhou_World_Particles {
 
     public static final RegistryObject<SimpleParticleType> LASER_PARTICLE =
             PARTICLES.register("laser_particle", () -> new SimpleParticleType(true));
+    public static final RegistryObject<SimpleParticleType> VOID_SPACE_PARTICLE =
+            PARTICLES.register("void_space_particle", () -> new SimpleParticleType(true));
 
     public static void register(IEventBus bus) {
         PARTICLES.register(bus);

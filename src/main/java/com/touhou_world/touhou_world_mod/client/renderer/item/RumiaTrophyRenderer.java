@@ -3,7 +3,7 @@ package com.touhou_world.touhou_world_mod.client.renderer.item;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.touhou_world.touhou_world_mod.client.model.RumiaModel;
+import com.touhou_world.touhou_world_mod.client.model.Rumia.RumiaModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;

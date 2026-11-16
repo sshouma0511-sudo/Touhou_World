@@ -27,6 +27,11 @@ public class Touhou_World_Items {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, "touhou_world");
 
+    public static final RegistryObject<Item> MINI_BAGUA_FURNACE_SUMMER =
+            ITEMS.register("mini_bagua_furnace_summer", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> MINI_BAGUA_FURNACE_HALLOWEEN =
+            ITEMS.register("mini_bagua_furnace_halloween", () -> new Item(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> FAIRYDUST =
             ITEMS.register("fairy_dust", () -> new FairyDust(new Item.Properties().stacksTo(64)));
 
@@ -57,6 +62,13 @@ public class Touhou_World_Items {
                                     .nutrition(12)        // 満腹度（肉1つ=2）
                                     .saturationMod(0.8F) // 隠し満腹度
                                     .effect(() -> new MobEffectInstance(Touhou_World_Effects.RECOVERYMAGICALPOWER.get(), 100, 0), 1.0F)
+                                    .build())));
+    public static final RegistryObject<Item> CANDY =
+            ITEMS.register("candy",
+                    () -> new Item(new Item.Properties()
+                            .food(new FoodProperties.Builder()
+                                    .nutrition(20)        // 満腹度（肉1つ=2）
+                                    .saturationMod(0.5F) // 隠し満腹度
                                     .build())));
 
 
@@ -122,7 +134,7 @@ public class Touhou_World_Items {
 
     public static final RegistryObject<Item> MINI_BAGUA_FURNACE =
             ITEMS.register("mini_bagua_furnace", () -> new MiniBaguaFurnaceItem(new Item.Properties().stacksTo(1)));
-
+    //Badge
     public static final RegistryObject<Item> BADGE_FRAGMENT =
             ITEMS.register("badge_fragment", () -> new BadgeFragment(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> REIMU_BADGE =
@@ -131,11 +143,15 @@ public class Touhou_World_Items {
             ITEMS.register("marisa_badge", () -> new MarisaBadge(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> RUMIA_BADGE =
             ITEMS.register("rumia_badge", () -> new RumiaBadge(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> RUMIA_BADGE_HALLOWEEN =
+            ITEMS.register("rumia_badge_halloween", () -> new RumiaBadgeHalloween(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> RUMIA_FRIENDLY_BADGE =
             ITEMS.register("rumia_friendly_badge", () -> new RumiaFriendlyBadge(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> CIRNO_BADGE =
             ITEMS.register("cirno_badge", () -> new CirnoBadge(new Item.Properties().stacksTo(64)));
-
+    public static final RegistryObject<Item> CIRNO_BADGE_HALLOWEEN =
+            ITEMS.register("cirno_badge_halloween", () -> new CirnoBadgeHalloween(new Item.Properties().stacksTo(64)));
+    //Trophy
     public static final RegistryObject<Item> DOLL =
             ITEMS.register("doll", () -> new Doll(new Item.Properties().stacksTo(64)));
 

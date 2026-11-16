@@ -1,21 +1,34 @@
 {
+  "advancement.touhou_world.it_is_summer": "It's Summer!",
+  "advancement.touhou_world.it_is_summer.desc": "Join the world in August.",
+  "advancement.touhou_world.it_is_halloween": "It's Halloween!",
+  "advancement.touhou_world.it_is_halloween.desc": "Join the world in October.",
+
   "advancement.touhou_world.killed_reimu": "Abnormality?",
   "advancement.touhou_world.killed_reimu.desc": "Defeat a Reimu for the first time.",
   "advancement.touhou_world.killed_marisa": "Human? Wizard?",
   "advancement.touhou_world.killed_marisa.desc": "Defeat a Marisa for the first time.",
   "advancement.touhou_world.killed_fairy": "Beware of fairies",
   "advancement.touhou_world.killed_fairy.desc": "Defeat a fairy for the first time.",
-  "advancement.touhou_world.killed_cirno": "⑨",
-  "advancement.touhou_world.killed_cirno.desc": "Defeat a Cirno for the first time.",
   "advancement.touhou_world.killed_yokai": "Yokai Extermination",
   "advancement.touhou_world.killed_yokai.desc": "Defeat a yokai for the first time.",
+  //rumia
   "advancement.touhou_world.killed_rumia": "Sooonanoka!",
   "advancement.touhou_world.killed_rumia.desc": "Defeat a Rumia for the first time.",
+  "advancement.touhou_world.killed_rumia_halloween": "Appeared a ghost~.",
+  "advancement.touhou_world.killed_rumia_halloween.desc": "Defeat a Rumia during Halloween for the first time.",
+  //cirno
+  "advancement.touhou_world.killed_cirno": "⑨",
+  "advancement.touhou_world.killed_cirno.desc": "Defeat a Cirno for the first time.",
+  "advancement.touhou_world.killed_cirno_halloween": "Freezing you!",
+  "advancement.touhou_world.killed_cirno_halloween.desc": "Defeat a Cirno during Halloween for the first time.",
 
   "advancement.touhou_world.killed_reimu_by_reimu": "Fakes, stay out of the way.",
   "advancement.touhou_world.killed_reimu_by_reimu.desc": "I possessed Reimu's soul and defeated Reimu.",
+  //rumia
   "advancement.touhou_world.killed_rumia_by_rumia": "We wanted to become close.",
   "advancement.touhou_world.killed_rumia_by_rumia.desc": "I possessed Rumia's soul and defeated Rumia.",
+  //cirno
   "advancement.touhou_world.killed_cirno_by_cirno": "I am the real 'strongest'!",
   "advancement.touhou_world.killed_cirno_by_cirno.desc": "I possessed Cirno's soul and defeated Cirno.",
 
@@ -124,13 +137,16 @@
   "item.touhou_world.yatsuhashi": "Yatsuhashi",
   "item.touhou_world.yatsuhashi_fairy": "Yatsuhashi (fairy)",
   "item.touhou_world.yakitori_fairy": "Yakitori (fairy)",
+  "item.touhou_world.candy": "Candy",
   "item.touhou_world.doll": "Doll",
   "item.touhou_world.badge_fragment": "Badge Fragment",
   "item.touhou_world.reimu_badge": "Reimu Badge",
   "item.touhou_world.marisa_badge": "Marisa Badge",
   "item.touhou_world.rumia_badge": "Rumia Badge",
+  "item.touhou_world.rumia_badge_halloween": "Rumia Badge of Halloween",
   "item.touhou_world.rumia_friendly_badge": "Friendly Rumia Spawn Badge",
   "item.touhou_world.cirno_badge": "Cirno Badge",
+  "item.touhou_world.cirno_badge_halloween": "Cirno Badge of Halloween",
   "item.touhou_world.rumia_trophy": "Rumia Trophy",
   "item.touhou_world.cirno_trophy": "Cirno Trophy",
   "item.touhou_world.reimu_trophy": "Reimu Trophy",

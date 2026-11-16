@@ -20,13 +20,18 @@ public class SeasonManager {
     }
 
     public static boolean isWinter() {
-        //return currentMonth == 12 || currentMonth <= 2;
+        //return currentMonth == 12;
         return false;
     }
 
 
     public static boolean isSummer() {
-        //return currentMonth >= 8 && currentMonth <= 9;
+        //return currentMonth == 8;
+        return false;
+    }
+
+    public static boolean isHalloween() {
+        //return currentMonth == 10;
         return false;
     }
 
@@ -38,6 +43,14 @@ public class SeasonManager {
                 sp.getAdvancements().award(
                         sp.server.getAdvancements().getAdvancement(
                                 new ResourceLocation("touhou_world", "it_is_summer")
+                        ),
+                        "triggered"
+                );
+            }
+            if (isHalloween()) {
+                sp.getAdvancements().award(
+                        sp.server.getAdvancements().getAdvancement(
+                                new ResourceLocation("touhou_world", "it_is_halloween")
                         ),
                         "triggered"
                 );

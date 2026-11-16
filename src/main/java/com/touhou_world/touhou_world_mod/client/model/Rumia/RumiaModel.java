@@ -1,4 +1,4 @@
-package com.touhou_world.touhou_world_mod.client.model;
+package com.touhou_world.touhou_world_mod.client.model.Rumia;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

@@ -6,6 +6,7 @@ import com.touhou_world.touhou_world_mod.entity.PPointEntity;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.entity.goal.ShadowSeekGoal;
 import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Remilia.SpellCardGoal_Shot1;
+import com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Remilia.SpellCardGoal_StarOfDavid;
 import com.touhou_world.touhou_world_mod.spawn.TouhouSpawnRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -98,7 +99,7 @@ public class Remilia extends Monster implements IRemiliaSpellCardUsed {
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(0, new ShadowSeekGoal(this, 1.0D));
         // 弾幕を打つ
-        this.goalSelector.addGoal(1, new SpellCardGoal_Shot1(this, this,true));
+        this.goalSelector.addGoal(1, new SpellCardGoal_StarOfDavid(this, this,true));
 
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
