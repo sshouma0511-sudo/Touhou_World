@@ -97,6 +97,7 @@ public class SpellCardGoal_MercuryPoison extends Goal {
                 );
                 cooldown = 5;
                 partCount = 2;
+                return;
             }
             if (partCount == 2) {
                 int n = 64;
