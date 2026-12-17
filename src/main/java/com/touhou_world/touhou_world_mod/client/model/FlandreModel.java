@@ -689,6 +689,9 @@ public class FlandreModel<T extends Entity> extends EntityModel<T> {
         this.Levatein.xScale = 0.75F;
         this.Levatein.yScale = 0.75F;
         this.Levatein.zScale = 0.75F;
+
+        this.head.yRot = netHeadYaw * ((float)Math.PI / 180F);
+        this.head.xRot = headPitch * ((float)Math.PI / 180F);
     }
 
     @Override

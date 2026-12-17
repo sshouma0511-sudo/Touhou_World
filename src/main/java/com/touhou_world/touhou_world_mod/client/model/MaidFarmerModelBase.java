@@ -1,8 +1,5 @@
-// Made with Blockbench 5.1.1
-// Exported for Minecraft version 1.17 or later with Mojang mappings
-// Paste this class into your mod and generate all required imports
-
 /*
+
 public class MaidFarmerModel<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("modid", "maidfarmermodel"), "main");
@@ -111,23 +108,23 @@ public class MaidFarmerModel<T extends Entity> extends EntityModel<T> {
 		.texOffs(40, 18).addBox(-6.0F, 1.0F, 0.0F, 2.0F, 1.0F, 0.0F, new CubeDeformation(0.0F))
 		.texOffs(66, 73).addBox(-10.0F, -4.0F, 0.0F, 3.0F, 5.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.0F, -20.0F, 2.0F, 0.0F, 0.48F, 0.1745F));
 
-		PartDefinition head = Fairy.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 19).addBox(-4.0F, -32.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
-		.texOffs(40, 6).addBox(-6.5F, -30.5F, -7.0F, 13.0F, 0.0F, 3.0F, new CubeDeformation(0.0F))
-		.texOffs(40, 6).addBox(-6.5F, -30.5F, 4.0F, 13.0F, 0.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+		PartDefinition head = Fairy.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 19).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
+		.texOffs(40, 6).addBox(-6.5F, -6.5F, -7.0F, 13.0F, 0.0F, 3.0F, new CubeDeformation(0.0F))
+		.texOffs(40, 6).addBox(-6.5F, -6.5F, 4.0F, 13.0F, 0.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -24.0F, 0.0F));
 
-		PartDefinition cube_r15 = head.addOrReplaceChild("cube_r15", CubeListBuilder.create().texOffs(54, 37).addBox(-5.5F, 0.0F, -2.0F, 10.0F, 0.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-0.5F, -32.5F, 5.0F, -1.5708F, 0.0F, 3.1416F));
+		PartDefinition cube_r15 = head.addOrReplaceChild("cube_r15", CubeListBuilder.create().texOffs(54, 37).addBox(-5.5F, 0.0F, -2.0F, 10.0F, 0.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-0.5F, -8.5F, 5.0F, -1.5708F, 0.0F, 3.1416F));
 
-		PartDefinition cube_r16 = head.addOrReplaceChild("cube_r16", CubeListBuilder.create().texOffs(40, 12).addBox(-4.5F, 0.0F, -2.0F, 10.0F, 0.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.5F, -32.5F, -5.0F, -1.5708F, 0.0F, 3.1416F));
+		PartDefinition cube_r16 = head.addOrReplaceChild("cube_r16", CubeListBuilder.create().texOffs(40, 12).addBox(-4.5F, 0.0F, -2.0F, 10.0F, 0.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.5F, -8.5F, -5.0F, -1.5708F, 0.0F, 3.1416F));
 
-		PartDefinition cube_r17 = head.addOrReplaceChild("cube_r17", CubeListBuilder.create().texOffs(54, 37).addBox(-5.5F, 0.0F, -1.0F, 10.0F, 0.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(5.0F, -31.5F, 0.5F, 0.0F, -1.5708F, 1.5708F));
+		PartDefinition cube_r17 = head.addOrReplaceChild("cube_r17", CubeListBuilder.create().texOffs(54, 37).addBox(-5.5F, 0.0F, -1.0F, 10.0F, 0.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(5.0F, -7.5F, 0.5F, 0.0F, -1.5708F, 1.5708F));
 
-		PartDefinition cube_r18 = head.addOrReplaceChild("cube_r18", CubeListBuilder.create().texOffs(40, 12).addBox(-4.5F, 0.0F, -1.0F, 10.0F, 0.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-5.0F, -31.5F, -0.5F, 0.0F, -1.5708F, 1.5708F));
+		PartDefinition cube_r18 = head.addOrReplaceChild("cube_r18", CubeListBuilder.create().texOffs(40, 12).addBox(-4.5F, 0.0F, -1.0F, 10.0F, 0.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-5.0F, -7.5F, -0.5F, 0.0F, -1.5708F, 1.5708F));
 
-		PartDefinition cube_r19 = head.addOrReplaceChild("cube_r19", CubeListBuilder.create().texOffs(40, 9).addBox(-8.5F, 0.0F, -1.0F, 13.0F, 0.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-5.0F, -30.5F, 2.0F, 0.0F, -1.5708F, 0.0F));
+		PartDefinition cube_r19 = head.addOrReplaceChild("cube_r19", CubeListBuilder.create().texOffs(40, 9).addBox(-8.5F, 0.0F, -1.0F, 13.0F, 0.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-5.0F, -6.5F, 2.0F, 0.0F, -1.5708F, 0.0F));
 
-		PartDefinition cube_r20 = head.addOrReplaceChild("cube_r20", CubeListBuilder.create().texOffs(0, 0).addBox(-7.5F, 0.0F, -1.0F, 10.0F, 0.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(4.0F, -34.5F, 2.5F, 0.0F, -1.5708F, 0.0F));
+		PartDefinition cube_r20 = head.addOrReplaceChild("cube_r20", CubeListBuilder.create().texOffs(0, 0).addBox(-7.5F, 0.0F, -1.0F, 10.0F, 0.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(4.0F, -10.5F, 2.5F, 0.0F, -1.5708F, 0.0F));
 
-		PartDefinition cube_r21 = head.addOrReplaceChild("cube_r21", CubeListBuilder.create().texOffs(40, 9).addBox(-8.5F, 0.0F, -2.0F, 13.0F, 0.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(5.0F, -30.5F, 2.0F, 0.0F, -1.5708F, 0.0F));
+		PartDefinition cube_r21 = head.addOrReplaceChild("cube_r21", CubeListBuilder.create().texOffs(40, 9).addBox(-8.5F, 0.0F, -2.0F, 13.0F, 0.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(5.0F, -6.5F, 2.0F, 0.0F, -1.5708F, 0.0F));
 
 		PartDefinition hear = head.addOrReplaceChild("hear", CubeListBuilder.create().texOffs(32, 19).addBox(-4.5F, -8.5F, -4.5F, 9.0F, 0.0F, 9.0F, new CubeDeformation(0.0F))
 		.texOffs(40, 16).addBox(-4.5F, -8.5F, -4.5F, 9.0F, 2.0F, 0.0F, new CubeDeformation(0.0F))
@@ -145,7 +142,7 @@ public class MaidFarmerModel<T extends Entity> extends EntityModel<T> {
 		.texOffs(62, 74).addBox(-4.5F, -1.5F, 2.5F, 0.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
 		.texOffs(46, 72).addBox(-4.5F, -1.5F, -2.5F, 0.0F, 1.0F, 5.0F, new CubeDeformation(0.0F))
 		.texOffs(68, 12).addBox(-4.5F, -8.5F, 4.5F, 9.0F, 10.0F, 0.0F, new CubeDeformation(0.0F))
-		.texOffs(24, 35).addBox(-2.5F, 1.5F, 4.5F, 3.0F, 1.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -24.0F, 0.0F));
+		.texOffs(24, 35).addBox(-2.5F, 1.5F, 4.5F, 3.0F, 1.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}

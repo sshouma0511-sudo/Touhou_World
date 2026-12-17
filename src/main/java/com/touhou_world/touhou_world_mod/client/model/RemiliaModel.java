@@ -338,6 +338,9 @@ public class RemiliaModel<T extends Entity> extends EntityModel<T> {
 
         this.left_wing_lether.zScale = 0.5F;
         this.right_wing_lether.zScale = 0.5F;
+
+        this.head.yRot = netHeadYaw * ((float)Math.PI / 180F);
+        this.head.xRot = headPitch * ((float)Math.PI / 180F);
     }
 
     @Override

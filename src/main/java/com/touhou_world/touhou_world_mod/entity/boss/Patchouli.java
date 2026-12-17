@@ -114,12 +114,9 @@ public class Patchouli extends Monster implements IPatchouliSpellCardUsed {
         this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(0, new ShadowSeekGoal(this, 1.0D));
-        // 弾幕を打つ
-        this.goalSelector.addGoal(1, new SpellCardGoal_LazyTrilliton(this, this,true));
 
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, true));
         NearestAttackableTargetGoal<Player> goal =
                 new NearestAttackableTargetGoal<>(this, Player.class, true);
         goal.setUnseenMemoryTicks(600); // 10秒間見失っても追う

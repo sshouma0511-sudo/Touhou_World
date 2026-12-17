@@ -34,13 +34,13 @@ public class SpellCardGoal_Shot2 extends Goal {
     public boolean canContinueToUse() {
         // ターゲットが生きている間は継続可能
         LivingEntity target = mob.getTarget();
-        return target != null && target.isAlive() && user.isShot1Used();
+        return target != null && target.isAlive() && user.isShot2Used();
     }
 
     @Override
     public boolean canUse() {
         LivingEntity tgt = mob.getTarget();
-        return tgt != null && mob.distanceTo(tgt) > 2.0D && user.isShot1Used();
+        return tgt != null && mob.distanceTo(tgt) > 2.0D && user.isShot2Used();
     }
 
     @Override

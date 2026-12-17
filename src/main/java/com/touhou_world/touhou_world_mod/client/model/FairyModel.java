@@ -151,6 +151,9 @@ public class FairyModel<T extends Entity> extends EntityModel<T> {
 			this.left_wing.zRot  = 0F;
 			this.right_wing.zRot = 0F;
 		}
+
+		this.head.yRot = netHeadYaw * ((float)Math.PI / 180F);
+		this.head.xRot = headPitch * ((float)Math.PI / 180F);
 	}
 
 	@Override

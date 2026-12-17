@@ -121,7 +121,7 @@ public class MaidDeliveryModel<T extends Entity> extends EntityModel<T> {
                 .texOffs(54, 18).addBox(-6.0F, 1.0F, 0.0F, 2.0F, 1.0F, 0.0F, new CubeDeformation(0.0F))
                 .texOffs(54, 37).addBox(-10.0F, -4.0F, 0.0F, 3.0F, 5.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.0F, -20.0F, 2.0F, 0.0F, 0.48F, 0.1745F));
 
-        PartDefinition head = Fairy.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 19).addBox(-4.0F, -32.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+        PartDefinition head = Fairy.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 19).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -24.0F, 0.0F));
 
         PartDefinition hear = head.addOrReplaceChild("hear", CubeListBuilder.create().texOffs(32, 19).addBox(-4.5F, -8.5F, -4.5F, 9.0F, 0.0F, 9.0F, new CubeDeformation(0.0F))
                 .texOffs(64, 32).addBox(-4.5F, -8.5F, -4.5F, 9.0F, 2.0F, 0.0F, new CubeDeformation(0.0F))
@@ -141,7 +141,7 @@ public class MaidDeliveryModel<T extends Entity> extends EntityModel<T> {
                 .texOffs(68, 6).addBox(-4.5F, -8.5F, 4.5F, 9.0F, 10.0F, 0.0F, new CubeDeformation(0.0F))
                 .texOffs(40, 18).addBox(-2.5F, 1.5F, 4.5F, 3.0F, 1.0F, 0.0F, new CubeDeformation(0.0F))
                 .texOffs(64, 28).addBox(-5.0F, -7.5F, -8.0F, 10.0F, 1.0F, 3.0F, new CubeDeformation(0.0F))
-                .texOffs(64, 79).addBox(-0.5F, -9.0F, -6.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -24.0F, 0.0F));
+                .texOffs(64, 79).addBox(-0.5F, -9.0F, -6.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
         PartDefinition cube_r15 = hear.addOrReplaceChild("cube_r15", CubeListBuilder.create().texOffs(40, 6).addBox(-4.5F, 0.0F, -2.0F, 10.0F, 0.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.5F, -8.5F, -5.0F, -1.5708F, 0.0F, 3.1416F));
 
@@ -200,6 +200,9 @@ public class MaidDeliveryModel<T extends Entity> extends EntityModel<T> {
             this.left_wing.zRot  = 0F;
             this.right_wing.zRot = 0F;
         }
+
+        this.head.yRot = netHeadYaw * ((float)Math.PI / 180F);
+        this.head.xRot = headPitch * ((float)Math.PI / 180F);
     }
 
     @Override

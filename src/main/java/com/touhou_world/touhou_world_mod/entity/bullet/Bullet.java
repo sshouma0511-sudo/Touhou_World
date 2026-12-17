@@ -273,4 +273,9 @@ public class Bullet extends ThrowableItemProjectile {
             }
         }
     }
+
+    @Override
+    public boolean shouldRenderAtSqrDistance(double distance) {
+        return distance < 512.0 * 512.0;
+    }
 }

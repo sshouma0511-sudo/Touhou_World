@@ -176,6 +176,9 @@ public class RumiaModel<T extends Entity> extends EntityModel<T> {
 		float idleSwing = 0.05F * Mth.sin(ageInTicks * 0.1F);
 		this.right_arm.zRot = idleSwing;
 		this.left_arm.zRot  = -idleSwing;
+
+		this.head.yRot = netHeadYaw * ((float)Math.PI / 180F);
+		this.head.xRot = headPitch * ((float)Math.PI / 180F);
 	}
 
 	@Override

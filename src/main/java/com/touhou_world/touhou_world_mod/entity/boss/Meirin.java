@@ -120,7 +120,6 @@ public class Meirin extends Monster implements IMeirinSpellCardUsed {
         //this.goalSelector.addGoal(2, new ShootBulletGoal(this, 2.0D,50.0D, 5, 0xFF0000));
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, true));
         NearestAttackableTargetGoal<Player> goal =
                 new NearestAttackableTargetGoal<>(this, Player.class, true);
         goal.setUnseenMemoryTicks(600); // 10秒間見失っても追う

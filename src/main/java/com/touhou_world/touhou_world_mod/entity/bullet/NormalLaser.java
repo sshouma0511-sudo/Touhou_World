@@ -276,4 +276,8 @@ public class NormalLaser extends Entity {
         return false; // 常に燃えていない扱い
     }
 
+    @Override
+    public boolean shouldRenderAtSqrDistance(double distance) {
+        return distance < 512.0 * 512.0;
+    }
 }

@@ -8,6 +8,7 @@ import com.touhou_world.touhou_world_mod.entity.bullet.NormalLaser;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -68,4 +69,14 @@ public class NormalLaserRenderer extends EntityRenderer<NormalLaser> {
         poseStack.popPose();
     }
 
+    @Override
+    public boolean shouldRender(
+            NormalLaser entity,
+            Frustum frustum,
+            double camX,
+            double camY,
+            double camZ
+    ) {
+        return true;
+    }
 }
