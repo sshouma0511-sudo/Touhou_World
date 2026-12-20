@@ -1,5 +1,7 @@
 package com.touhou_world.touhou_world_mod.client;
 
+import com.touhou_world.touhou_world_mod.client.gui.RecordPlayerScreen;
+import com.touhou_world.touhou_world_mod.client.menu.Touhou_World_Menus;
 import com.touhou_world.touhou_world_mod.client.model.*;
 import com.touhou_world.touhou_world_mod.client.model.Rumia.RumiaModel;
 import com.touhou_world.touhou_world_mod.client.model.Rumia.RumiaModelHalloween;
@@ -16,6 +18,7 @@ import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidDeliveryRender
 import com.touhou_world.touhou_world_mod.client.renderer.maid.*;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -126,6 +129,14 @@ public class ClientModEventSubscriber {
             ItemProperties.register(SpearTheGungnir, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
             Item Levatein = Touhou_World_Items.LEVATEIN.get();
             ItemProperties.register(Levatein, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
+        });
+    }
+
+    @SubscribeEvent
+    public static void clientSetup(FMLClientSetupEvent event) {
+
+        event.enqueueWork(() -> {
+            MenuScreens.register(Touhou_World_Menus.RECORD_PLAYER.get(), RecordPlayerScreen::new);
         });
     }
 }

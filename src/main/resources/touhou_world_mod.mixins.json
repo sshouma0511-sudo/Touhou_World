@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.touhou_world.touhou_world_mod.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "touhou_world_mod.refmap.json",
+  "mixins": [],
+  "client": [
+    "client.SoundBufferLibraryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

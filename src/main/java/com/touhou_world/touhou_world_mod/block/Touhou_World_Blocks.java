@@ -362,4 +362,14 @@ public class Touhou_World_Blocks {
                     )
             );
 
+
+    public static final RegistryObject<Block> RECORD_PLAYER =
+            BLOCKS.register("record_player",
+                    () -> new RecordPlayer(
+                            BlockBehaviour.Properties.of()
+                                    .strength(1.0F)
+                                    .lightLevel(state -> 0)
+                                    .requiresCorrectToolForDrops()
+                    )
+            );
 }

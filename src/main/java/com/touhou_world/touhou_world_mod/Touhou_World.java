@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod;
 import com.touhou_world.touhou_world_mod.block.Touhou_World_Blocks;
 import com.touhou_world.touhou_world_mod.blockentity.Touhou_World_BlockEntities;
 import com.touhou_world.touhou_world_mod.client.ClientEvents;
+import com.touhou_world.touhou_world_mod.client.menu.Touhou_World_Menus;
 import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.entity.VengefulSpirit;
@@ -42,6 +43,8 @@ public class Touhou_World {
         Touhou_World_Sounds.SOUNDS.register(modEventBus);
         Touhou_World_CreativeTabs.TABS.register(modEventBus);
         Touhou_World_Blocks.BLOCKS.register(modEventBus);
+
+        Touhou_World_Menus.MENUS.register(modEventBus);
 
         Touhou_World_BlockEntities.BLOCK_ENTITIES.register(modEventBus);
         Touhou_World_Effects.EFFECTS.register(modEventBus);
