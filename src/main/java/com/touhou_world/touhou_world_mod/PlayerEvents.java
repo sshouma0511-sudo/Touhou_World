@@ -1,13 +1,10 @@
 package com.touhou_world.touhou_world_mod;
 
-import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorCapability;
-import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerTypeCapability;
 import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCapability;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
-import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
 import com.touhou_world.touhou_world_mod.entity.*;
 import com.touhou_world.touhou_world_mod.entity.boss.*;
 import com.touhou_world.touhou_world_mod.network.*;
@@ -71,16 +68,6 @@ public class PlayerEvents {
             });
         });
 
-        // BulletColor コピー
-        event.getOriginal().getCapability(BulletColorCapability.INSTANCE).ifPresent(oldCap -> {
-            event.getEntity().getCapability(BulletColorCapability.INSTANCE).ifPresent(newCap -> {
-                for (int i = 0; i < 4; i++) {
-                    newCap.setColor(i, oldCap.getColor(i));
-                }
-                newCap.setSelectedBulletType(oldCap.getSelectedBulletType());
-            });
-        });
-
         // PlayerStatus コピー
         event.getOriginal().getCapability(PlayerStatusCapability.INSTANCE).ifPresent(oldCap -> {
             event.getEntity().getCapability(PlayerStatusCapability.INSTANCE).ifPresent(newCap -> {
@@ -92,22 +79,6 @@ public class PlayerEvents {
             });
         });
 
-        // BulletPowerType コピー
-        event.getOriginal().getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(oldCap -> {
-            event.getEntity().getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(newCap -> {
-                for (int i = 0; i < 4; i++) {
-                    newCap.setBulletPowerType(i, oldCap.getBulletPowerType(i));
-                }
-            });
-        });
-
-        // SelectedBulletType コピー
-        event.getOriginal().getCapability(BulletColorCapability.INSTANCE).ifPresent(oldStore -> {
-            event.getEntity().getCapability(BulletColorCapability.INSTANCE).ifPresent(newStore -> {
-                newStore.setSelectedBulletType(oldStore.getSelectedBulletType());
-            });
-        });
-
         // Temperament コピー
         event.getOriginal().getCapability(TemperamentCapability.INSTANCE).ifPresent(oldCap -> {
             event.getEntity().getCapability(TemperamentCapability.INSTANCE).ifPresent(newCap -> {
@@ -116,15 +87,6 @@ public class PlayerEvents {
                     newCap.setEffectTemperamentPlus(i, oldCap.getEffectTemperamentPlus(i));
                     newCap.setEffectTemperamentMinus(i, oldCap.getEffectTemperamentMinus(i));
                 }
-            });
-        });
-
-        // TouhouWorldSetting コピー
-        event.getOriginal().getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(oldStore -> {
-            event.getEntity().getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(newStore -> {
-                newStore.setNotification(oldStore.getNotification());
-                newStore.setCompactUI(oldStore.getCompactUI());
-                newStore.setOffhandItem(oldStore.getOffhandItem());
             });
         });
 
@@ -140,15 +102,6 @@ public class PlayerEvents {
 
         // ✅ 死亡後にクライアントへ同期（これが重要）
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-            //BulletColor
-            serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-                String[] color = new String[4];
-                for (int slot = 0; slot < 4; slot++) {
-                    color[slot] = cap.getColor(slot);
-                }
-                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                        new SyncBulletColorAllPacket(color, cap.getSelectedBulletType()));
-            });
             //PlayerStatus
             serverPlayer.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
                 int[] status = new int[8];
@@ -161,15 +114,6 @@ public class PlayerEvents {
                         new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
-            });
-            //BulletPowerType
-            serverPlayer.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
-                String[] power = new String[4];
-                for (int slot = 0; slot < 4; slot++) {
-                    power[slot] = cap.getBulletPowerType(slot);
-                }
-                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                        new SyncBulletPowerAllPacket(power));
             });
             //Temperament
             serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
@@ -193,14 +137,6 @@ public class PlayerEvents {
                 int spellSlot = cap.getSpellSlot();
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncSpellPointAllPacket(soul, gauge, spellPoint, point, spellSlot));
-            });
-            //TouhouWorldSetting
-            serverPlayer.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-                boolean notification = cap.getNotification();
-                boolean compactUI = cap.getCompactUI();
-                boolean offhandItem = cap.getOffhandItem();
-                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                        new SyncTouhouWorldSettingToClientPacket(notification, compactUI, offhandItem));
             });
             //TacticalAbilityType
             serverPlayer.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
@@ -217,15 +153,6 @@ public class PlayerEvents {
         removeBossBar(event.getEntity(), event.getEntity().level());
 
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-            //BulletColor
-            serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-                String[] color = new String[4];
-                for (int slot = 0; slot < 4; slot++) {
-                    color[slot] = cap.getColor(slot);
-                }
-                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                        new SyncBulletColorAllPacket(color, cap.getSelectedBulletType()));
-            });
             //PlayerStatus
             serverPlayer.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
                 int[] status = new int[8];
@@ -238,15 +165,6 @@ public class PlayerEvents {
                         new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
-            });
-            //BulletPowerType
-            serverPlayer.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
-                String[] power = new String[4];
-                for (int slot = 0; slot < 4; slot++) {
-                    power[slot] = cap.getBulletPowerType(slot);
-                }
-                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                        new SyncBulletPowerAllPacket(power));
             });
             //Temperament
             serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
@@ -270,14 +188,6 @@ public class PlayerEvents {
                 int spellSlot = cap.getSpellSlot();
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncSpellPointAllPacket(soul, gauge, spellPoint, point, spellSlot));
-            });
-            //TouhouWorldSetting
-            serverPlayer.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-                boolean notification = cap.getNotification();
-                boolean compactUI = cap.getCompactUI();
-                boolean offhandItem = cap.getOffhandItem();
-                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                        new SyncTouhouWorldSettingToClientPacket(notification, compactUI, offhandItem));
             });
             //TacticalAbilityType
             serverPlayer.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
@@ -311,15 +221,6 @@ public class PlayerEvents {
         removeBossBar(player, player.level());
 
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-            //BulletColor
-            serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-                String[] color = new String[4];
-                for (int slot = 0; slot < 4; slot++) {
-                    color[slot] = cap.getColor(slot);
-                }
-                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                        new SyncBulletColorAllPacket(color, cap.getSelectedBulletType()));
-            });
             //PlayerStatus
             serverPlayer.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
                 int[] status = new int[8];
@@ -332,15 +233,6 @@ public class PlayerEvents {
                         new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
-            });
-            //BulletPowerType
-            serverPlayer.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
-                String[] power = new String[4];
-                for (int slot = 0; slot < 4; slot++) {
-                    power[slot] = cap.getBulletPowerType(slot);
-                }
-                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                        new SyncBulletPowerAllPacket(power));
             });
             //Temperament
             serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
@@ -365,14 +257,6 @@ public class PlayerEvents {
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncSpellPointAllPacket(soul, gauge, spellPoint, point, spellSlot));
             });
-            //TouhouWorldSetting
-            serverPlayer.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-                boolean notification = cap.getNotification();
-                boolean compactUI = cap.getCompactUI();
-                boolean offhandItem = cap.getOffhandItem();
-                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                        new SyncTouhouWorldSettingToClientPacket(notification, compactUI, offhandItem));
-            });
             //TacticalAbilityType
             serverPlayer.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
                 int type = cap.getType();
@@ -386,16 +270,6 @@ public class PlayerEvents {
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
 
-        //BulletColor
-        serverPlayer.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-            String[] color = new String[4];
-            for (int slot = 0; slot < 4; slot++) {
-                color[slot] = cap.getColor(slot);
-            }
-            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                    new SyncBulletColorAllPacket(color, cap.getSelectedBulletType()));
-        });
-
         //PlayerStatus
         serverPlayer.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
             int[] status = new int[8];
@@ -408,16 +282,6 @@ public class PlayerEvents {
                     new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
             NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                     new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
-        });
-
-        //BulletPowerType
-        serverPlayer.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
-            String[] power = new String[4];
-            for (int slot = 0; slot < 4; slot++) {
-                power[slot] = cap.getBulletPowerType(slot);
-            }
-            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                    new SyncBulletPowerAllPacket(power));
         });
 
         //Temperament
@@ -443,15 +307,6 @@ public class PlayerEvents {
             int spellSlot = cap.getSpellSlot();
             NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                     new SyncSpellPointAllPacket(soul, gauge, spellPoint, point, spellSlot));
-        });
-
-        //TouhouWorldSetting
-        serverPlayer.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-            boolean notification = cap.getNotification();
-            boolean compactUI = cap.getCompactUI();
-            boolean offhandItem = cap.getOffhandItem();
-            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                    new SyncTouhouWorldSettingToClientPacket(notification, compactUI, offhandItem));
         });
 
         //TacticalAbilityType

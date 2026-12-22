@@ -29,11 +29,6 @@ public class NetworkHandler {
         AtomicInteger id = new AtomicInteger();
 
         // サーバー向けパケット
-        INSTANCE.registerMessage(id.getAndIncrement(),
-                SyncBulletColorPacket.class,
-                SyncBulletColorPacket::encode,
-                SyncBulletColorPacket::decode,
-                SyncBulletColorPacket::handle);
 
         INSTANCE.registerMessage(id.getAndIncrement(),
                 SyncPlayerStatusPacket.class,
@@ -41,16 +36,13 @@ public class NetworkHandler {
                 SyncPlayerStatusPacket::decode,
                 SyncPlayerStatusPacket::handle);
 
-        INSTANCE.registerMessage(id.getAndIncrement(),
-                SyncBulletPowerTypePacket.class,
-                SyncBulletPowerTypePacket::encode,
-                SyncBulletPowerTypePacket::decode,
-                SyncBulletPowerTypePacket::handle);
-
-        INSTANCE.registerMessage(id.getAndIncrement(), ShootBulletPacket.class,
-                (msg, buf) -> {},
-                buf -> new ShootBulletPacket(),
-                ShootBulletPacket::handle);
+        INSTANCE.registerMessage(
+                id.getAndIncrement(),
+                ShootBulletPacket.class,
+                ShootBulletPacket::encode,
+                ShootBulletPacket::decode,
+                ShootBulletPacket::handle
+        );
 
         INSTANCE.registerMessage(
                 id.getAndIncrement(),
@@ -110,18 +102,7 @@ public class NetworkHandler {
                 SyncEffectTemperamentMinusPacket::decode,
                 SyncEffectTemperamentMinusPacket::handle
         );
-        INSTANCE.registerMessage(id.getAndIncrement(),
-                SyncTouhouWorldSettingPacket.class,
-                SyncTouhouWorldSettingPacket::encode,
-                SyncTouhouWorldSettingPacket::decode,
-                SyncTouhouWorldSettingPacket::handle
-        );
-        INSTANCE.registerMessage(id.getAndIncrement(),
-                SyncSelectedBulletTypePacket.class,
-                SyncSelectedBulletTypePacket::encode,
-                SyncSelectedBulletTypePacket::decode,
-                SyncSelectedBulletTypePacket::handle
-        );
+
         INSTANCE.registerMessage(id.getAndIncrement(),
                 SyncTacticalAbilityTypePacket.class,
                 SyncTacticalAbilityTypePacket::encode,
@@ -151,13 +132,6 @@ public class NetworkHandler {
 
 
         // クライアント向けパケット
-        INSTANCE.registerMessage(id.getAndIncrement(),
-                SyncBulletColorToClientPacket.class,
-                SyncBulletColorToClientPacket::encode,
-                SyncBulletColorToClientPacket::decode,
-                SyncBulletColorToClientPacket::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
-        );
 
         INSTANCE.registerMessage(id.getAndIncrement(),
                 SyncPlayerStatusToClientPacket.class,
@@ -186,28 +160,6 @@ public class NetworkHandler {
                 SyncPlayerStatusAllPacket::encode,
                 SyncPlayerStatusAllPacket::decode,
                 SyncPlayerStatusAllPacket::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
-        );
-        INSTANCE.registerMessage(id.getAndIncrement(),
-                SyncBulletColorAllPacket.class,
-                SyncBulletColorAllPacket::encode,
-                SyncBulletColorAllPacket::decode,
-                SyncBulletColorAllPacket::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
-        );
-        INSTANCE.registerMessage(id.getAndIncrement(),
-                SyncBulletPowerAllPacket.class,
-                SyncBulletPowerAllPacket::encode,
-                SyncBulletPowerAllPacket::decode,
-                SyncBulletPowerAllPacket::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
-        );
-
-        INSTANCE.registerMessage(id.getAndIncrement(),
-                SyncBulletPowerTypeToClientPacket.class,
-                SyncBulletPowerTypeToClientPacket::encode,
-                SyncBulletPowerTypeToClientPacket::decode,
-                SyncBulletPowerTypeToClientPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT)
         );
 
@@ -269,20 +221,7 @@ public class NetworkHandler {
                 SyncEffectTemperamentMinusToClientPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT)
         );
-        INSTANCE.registerMessage(id.getAndIncrement(),
-                SyncTouhouWorldSettingToClientPacket.class,
-                SyncTouhouWorldSettingToClientPacket::encode,
-                SyncTouhouWorldSettingToClientPacket::decode,
-                SyncTouhouWorldSettingToClientPacket::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
-        );
-        INSTANCE.registerMessage(id.getAndIncrement(),
-                SyncSelectedBulletTypeToClientPacket.class,
-                SyncSelectedBulletTypeToClientPacket::encode,
-                SyncSelectedBulletTypeToClientPacket::decode,
-                SyncSelectedBulletTypeToClientPacket::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
-        );
+
         INSTANCE.registerMessage(id.getAndIncrement(),
                 SyncTacticalAbilityTypeToClientPacket.class,
                 SyncTacticalAbilityTypeToClientPacket::encode,
@@ -326,13 +265,6 @@ public class NetworkHandler {
         );
 
 
-
-        INSTANCE.registerMessage(id.getAndIncrement(),
-                ChangeBulletTypePacket.class,
-                ChangeBulletTypePacket::encode,
-                ChangeBulletTypePacket::decode,
-                ChangeBulletTypePacket::handle
-        );
         INSTANCE.registerMessage(id.getAndIncrement(),
                 ChunkBorderPacket.class,
                 ChunkBorderPacket::encode,

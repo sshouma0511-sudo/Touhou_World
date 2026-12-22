@@ -1,10 +1,6 @@
 package com.touhou_world.touhou_world_mod.capability;
 
 import com.touhou_world.touhou_world_mod.NetworkHandler;
-import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorCapability;
-import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorProvider;
-import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerTypeCapability;
-import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerTypeProvider;
 import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCapability;
 import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerProvider;
 import com.touhou_world.touhou_world_mod.capability.PlayerInvisible.PlayerInvisibleProvider;
@@ -16,8 +12,6 @@ import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.Tactical
 import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeProvider;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentProvider;
-import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
-import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingProvider;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
@@ -42,10 +36,7 @@ public class CapabilityEvents {
     public static void onAttachCapabilities(AttachCapabilitiesEvent<Entity> event) {
         if (event.getObject() instanceof Player) {
             event.addCapability(new ResourceLocation("touhou_world", "magical_power"), new MagicalPowerProvider());
-            event.addCapability(new ResourceLocation("touhou_world", "bullet_color"), new BulletColorProvider());
             event.addCapability(new ResourceLocation("touhou_world", "player_status"), new PlayerStatusProvider());
-            event.addCapability(new ResourceLocation("touhou_world", "bullet_power_type"), new BulletPowerTypeProvider());
-            event.addCapability(new ResourceLocation("touhou_world", "touhou_world_setting"), new TouhouWorldSettingProvider());
             event.addCapability(new ResourceLocation("touhou_world", "tactical_ability_type"), new TacticalAbilityTypeProvider());
             event.addCapability(new ResourceLocation("touhou_world", "player_invisible"), new PlayerInvisibleProvider());
         }
@@ -58,20 +49,6 @@ public class CapabilityEvents {
     @SubscribeEvent
     public static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
         ServerPlayer player = (ServerPlayer) event.getEntity();
-
-        // BulletColor 同期
-        player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-            for (int slot = 0; slot < 4; slot++) {
-                NetworkHandler.INSTANCE.send(
-                        PacketDistributor.PLAYER.with(() -> player),
-                        new SyncBulletColorToClientPacket(slot, cap.getColor(slot))
-                );
-            }
-            NetworkHandler.INSTANCE.send(
-                    PacketDistributor.PLAYER.with(() -> player),
-                    new SyncSelectedBulletTypeToClientPacket(cap.getSelectedBulletType())
-            );
-        });
 
         // MagicalPower 同期
         player.getCapability(MagicalPowerCapability.INSTANCE).ifPresent(cap -> {
@@ -107,16 +84,6 @@ public class CapabilityEvents {
                     new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
         });
 
-        // BulletPowerType 同期
-        player.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
-            for (int slot = 0; slot < 4; slot++) {
-                NetworkHandler.INSTANCE.send(
-                        PacketDistributor.PLAYER.with(() -> player),
-                        new SyncBulletPowerTypeToClientPacket(slot, cap.getBulletPowerType(slot))
-                );
-            }
-        });
-
         // Temperament 同期
         player.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
             for (int slot = 0; slot < 7; slot++) {
@@ -135,14 +102,7 @@ public class CapabilityEvents {
             }
         });
 
-        // TouhouWorldSetting 同期
-        player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-            NetworkHandler.INSTANCE.send(
-                    PacketDistributor.PLAYER.with(() -> player),
-                    new SyncTouhouWorldSettingToClientPacket(cap.getNotification(), cap.getCompactUI(), cap.getOffhandItem()));
-        });
-
-        // TouhouWorldSetting 同期
+        // TacticalAbility 同期
         player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
             NetworkHandler.INSTANCE.send(
                     PacketDistributor.PLAYER.with(() -> player),

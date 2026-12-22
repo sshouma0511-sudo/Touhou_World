@@ -1,5 +1,6 @@
 package com.touhou_world.touhou_world_mod;
 
+import com.touhou_world.touhou_world_mod.client.config.Touhou_World_Config_Common;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.TickEvent;
@@ -19,20 +20,23 @@ public class SeasonManager {
         return currentMonth;
     }
 
-    public static boolean isWinter() {
-        //return currentMonth == 12;
-        return false;
+    public static boolean getSeasonEnabled() {
+        return Touhou_World_Config_Common.SEASON_ENENT.get();
     }
 
+    public static boolean isWinter() {
+        if (!getSeasonEnabled()) return false;
+        return currentMonth == 12;
+    }
 
     public static boolean isSummer() {
-        //return currentMonth == 8;
-        return false;
+        if (!getSeasonEnabled()) return false;
+        return currentMonth == 8;
     }
 
     public static boolean isHalloween() {
-        //return currentMonth == 10;
-        return false;
+        if (!getSeasonEnabled()) return false;
+        return currentMonth == 10;
     }
 
     @SubscribeEvent

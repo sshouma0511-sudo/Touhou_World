@@ -2,7 +2,6 @@ package com.touhou_world.touhou_world_mod;
 
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
-import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
 import com.touhou_world.touhou_world_mod.client.gui.BulletColorScreen;
 import com.touhou_world.touhou_world_mod.client.gui.PlayerStatusScreen;
 import com.touhou_world.touhou_world_mod.client.gui.SpellCardScreen;
@@ -60,16 +59,20 @@ public class KeyInputHandler {
                     return;
                 }
 
-                AtomicBoolean bool = new AtomicBoolean(false);
-                player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-                    bool.set(cap.getOffhandItem());
-                });
-
-                if (!bool.get() && !player.getOffhandItem().isEmpty()) return;
+                if (!Touhou_World.getOffhandItem() && !player.getOffhandItem().isEmpty()) return;
 
                 if (Touhou_World_Events.shotBullet == 0 && KeyInputHandler.canShoot() == 1) {
                     // クライアントで右クリックを検知 → サーバーに通知
-                    NetworkHandler.sendToServer(new ShootBulletPacket());
+                    int select = Touhou_World.getSelectBulletType();
+                    int color1 = Integer.parseInt(Touhou_World.getBulletColor1().substring(1), 16);
+                    int color2 = Integer.parseInt(Touhou_World.getBulletColor2().substring(1), 16);
+                    int color3 = Integer.parseInt(Touhou_World.getBulletColor3().substring(1), 16);
+                    int color4 = Integer.parseInt(Touhou_World.getBulletColor4().substring(1), 16);
+                    String power1 = Touhou_World.getBulletPower1();
+                    String power2 = Touhou_World.getBulletPower2();
+                    String power3 = Touhou_World.getBulletPower3();
+                    String power4 = Touhou_World.getBulletPower4();
+                    NetworkHandler.sendToServer(new ShootBulletPacket(select, color1, color2, color3, color4, power1, power2, power3, power4));
                     Touhou_World_Events.shotBullet = 15;
                 }
 
@@ -127,12 +130,12 @@ public class KeyInputHandler {
             // Bキーが押された瞬間
             while (BILLET_TOGGLE_KEY.consumeClick()) {
                 if (canShoot == 1) {
-                    if (bulletType < 4) {
-                        bulletType += 1;
+                    int sle = Touhou_World.getSelectBulletType();
+                    if (sle < 4) {
+                        Touhou_World.setSelectBulletType(sle + 1);
                     } else {
-                        bulletType = 1;
+                        Touhou_World.setSelectBulletType(1);
                     }
-                    NetworkHandler.sendToServer(new SyncSelectedBulletTypePacket(bulletType));
                 }
                 if (canShoot == 2) {
                     Minecraft.getInstance().player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {

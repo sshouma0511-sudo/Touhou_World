@@ -61,6 +61,19 @@ public class RecordPlayerMenu extends AbstractContainerMenu {
         }
     }
 
+    public double getDuration() {
+
+        int duration = this.data.get(0);
+
+        return (double)(duration / 20);
+    }
+    public String getTitle() {
+
+        String title = blockEntity.getTitle();
+
+        return title;
+    }
+
     @Override
     public boolean stillValid(Player player) {
         return true;

@@ -4,14 +4,11 @@ import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorCapability;
-import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerTypeCapability;
 import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCapability;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
-import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
 import com.touhou_world.touhou_world_mod.spell_card.SpellcardData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -107,19 +104,38 @@ public class HUDOverlay {
     private static float[] blue = new float[4];
 
     public static void setBulletRGB() {
-        Minecraft mc = Minecraft.getInstance();
-        var player = mc.player;
-        player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-            for (int i = 0; i < 4; i ++) {
-                String hex = cap.getColor(i); // ← slot0 の色を UI に反映
-                int r = Integer.parseInt(hex.substring(1, 3), 16);
-                int g = Integer.parseInt(hex.substring(3, 5), 16);
-                int b = Integer.parseInt(hex.substring(5, 7), 16);
-                red[i] = r / 255.0f;
-                green[i] = g / 255.0f;
-                blue[i] = b / 255.0f;
-            }
-        });
+        //1
+        String hex = Touhou_World.getBulletColor1();
+        int r = Integer.parseInt(hex.substring(1, 3), 16);
+        int g = Integer.parseInt(hex.substring(3, 5), 16);
+        int b = Integer.parseInt(hex.substring(5, 7), 16);
+        red[0] = r / 255.0f;
+        green[0] = g / 255.0f;
+        blue[0] = b / 255.0f;
+        //2
+        hex = Touhou_World.getBulletColor2();
+        r = Integer.parseInt(hex.substring(1, 3), 16);
+        g = Integer.parseInt(hex.substring(3, 5), 16);
+        b = Integer.parseInt(hex.substring(5, 7), 16);
+        red[1] = r / 255.0f;
+        green[1] = g / 255.0f;
+        blue[1] = b / 255.0f;
+        //3
+        hex = Touhou_World.getBulletColor3();
+        r = Integer.parseInt(hex.substring(1, 3), 16);
+        g = Integer.parseInt(hex.substring(3, 5), 16);
+        b = Integer.parseInt(hex.substring(5, 7), 16);
+        red[2] = r / 255.0f;
+        green[2] = g / 255.0f;
+        blue[2] = b / 255.0f;
+        //4
+        hex = Touhou_World.getBulletColor4();
+        r = Integer.parseInt(hex.substring(1, 3), 16);
+        g = Integer.parseInt(hex.substring(3, 5), 16);
+        b = Integer.parseInt(hex.substring(5, 7), 16);
+        red[3] = r / 255.0f;
+        green[3] = g / 255.0f;
+        blue[3] = b / 255.0f;
     }
 
     public static int cooldown1 = 0;
@@ -129,7 +145,6 @@ public class HUDOverlay {
 
 
     private static boolean compuctUI = false;
-    private static int bulletType = 1;
     private static int beforeP = 0;
     public static int beforePTime = 0;
 
@@ -148,10 +163,7 @@ public class HUDOverlay {
 
         var player = mc.player;
         if (player != null) {
-            player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-                boolean boolC = cap.getCompactUI();
-                compuctUI = boolC;
-            });
+            compuctUI = Touhou_World.getCompactUI();
             //Dynamic UI
             if (!compuctUI) {
                 //Small
@@ -187,17 +199,15 @@ public class HUDOverlay {
                 RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
                 guiGraphics.blit(UI_AURA_BULLET_MID, 10, screenHeight - 20, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                 //Select
-                player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-                    Integer type = cap.getSelectedBulletType();
-                    int safeType = (type == null) ? 1 : type;
-                    ResourceLocation UI_BULLET5;
-                    if (KeyInputHandler.canShoot() == 1) {
-                        UI_BULLET5 = UI_SELECT_BULLET;
-                    }else {
-                        UI_BULLET5 = UI_SELECT_BULLET_OFF;
-                    }
-                    guiGraphics.blit(UI_BULLET5, 40, screenHeight - 100 + 20*safeType, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
-                });
+                Integer typeI = Touhou_World.getSelectBulletType();
+                int safeType = (typeI == null) ? 1 : typeI;
+                ResourceLocation UI_BULLET5;
+                if (KeyInputHandler.canShoot() == 1) {
+                    UI_BULLET5 = UI_SELECT_BULLET;
+                }else {
+                    UI_BULLET5 = UI_SELECT_BULLET_OFF;
+                }
+                guiGraphics.blit(UI_BULLET5, 40, screenHeight - 100 + 20*safeType, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
                 player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                     int sp = cap.getSpellPoint();
                     for (int i = 1; i <= 8; i++) {
@@ -273,36 +283,33 @@ public class HUDOverlay {
             }
             //Compuct UI
             else {
-                player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-                    int type = cap.getSelectedBulletType();
-                    ResourceLocation UI_BULLET_D = null;
-                    ResourceLocation UI_BULLET_C = null;
-                    bulletType = type;
-                    if (type == 1) {
-                        UI_BULLET_D = UI_SMALL_BULLET_MID;
-                        UI_BULLET_C = UI_SMALL_BULLET_OUT;
-                    }
-                    if (type == 2) {
-                        UI_BULLET_D = UI_NORMAL_BULLET_MID;
-                        UI_BULLET_C = UI_NORMAL_BULLET_OUT;
-                    }
-                    if (type == 3) {
-                        UI_BULLET_D = UI_BIG_BULLET_OUT;
-                        UI_BULLET_C = UI_BIG_BULLET_MID;
-                    }
-                    if (type == 4) {
-                        UI_BULLET_D = UI_AURA_BULLET_MID;
-                        UI_BULLET_C = UI_AURA_BULLET_OUT;
-                    }
-                    if (UI_BULLET_D == null || UI_BULLET_C == null) return;
-                    float r = red[type - 1];
-                    float g = green[type - 1];
-                    float b = blue[type - 1];
-                    RenderSystem.setShaderColor(r, g, b, 1.0F);
-                    guiGraphics.blit(UI_BULLET_C, 10, screenHeight - 20, 0, 0, 16, 16, 16, 16);
-                    RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
-                    guiGraphics.blit(UI_BULLET_D, 10, screenHeight - 20, 0, 0, 16, 16, 16, 16);
-                });
+                int typeC = Touhou_World.getSelectBulletType();
+                ResourceLocation UI_BULLET_D = null;
+                ResourceLocation UI_BULLET_C = null;
+                if (typeC == 1) {
+                    UI_BULLET_D = UI_SMALL_BULLET_MID;
+                    UI_BULLET_C = UI_SMALL_BULLET_OUT;
+                }
+                if (typeC == 2) {
+                    UI_BULLET_D = UI_NORMAL_BULLET_MID;
+                    UI_BULLET_C = UI_NORMAL_BULLET_OUT;
+                }
+                if (typeC == 3) {
+                    UI_BULLET_D = UI_BIG_BULLET_OUT;
+                    UI_BULLET_C = UI_BIG_BULLET_MID;
+                }
+                if (typeC == 4) {
+                    UI_BULLET_D = UI_AURA_BULLET_MID;
+                    UI_BULLET_C = UI_AURA_BULLET_OUT;
+                }
+                if (UI_BULLET_D == null || UI_BULLET_C == null) return;
+                float r = red[typeC - 1];
+                float g = green[typeC - 1];
+                float b = blue[typeC - 1];
+                RenderSystem.setShaderColor(r, g, b, 1.0F);
+                guiGraphics.blit(UI_BULLET_C, 10, screenHeight - 20, 0, 0, 16, 16, 16, 16);
+                RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
+                guiGraphics.blit(UI_BULLET_D, 10, screenHeight - 20, 0, 0, 16, 16, 16, 16);
                 player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                     Font font = mc.font;
                     int sp = cap.getSpellPoint();
@@ -443,38 +450,46 @@ public class HUDOverlay {
                     int barHeight = (int) ((Math.min((double) mp / mpMax, 1)) * height);
                     guiGraphics.fill(x, y, x + width, y - barHeight, 0xFF800080);
                     int needMP = 0;
-                    if (KeyInputHandler.bulletType() == 1) needMP = ShootBulletPacket.mpCost1;
-                    if (KeyInputHandler.bulletType() == 2) needMP = ShootBulletPacket.mpCost2;
-                    if (KeyInputHandler.bulletType() == 3) needMP = ShootBulletPacket.mpCost3;
-                    if (KeyInputHandler.bulletType() == 4) needMP = ShootBulletPacket.mpCost4;
+                    if (Touhou_World.getSelectBulletType() == 1) needMP = ShootBulletPacket.mpCost1;
+                    if (Touhou_World.getSelectBulletType() == 2) needMP = ShootBulletPacket.mpCost2;
+                    if (Touhou_World.getSelectBulletType() == 3) needMP = ShootBulletPacket.mpCost3;
+                    if (Touhou_World.getSelectBulletType() == 4) needMP = ShootBulletPacket.mpCost4;
                     int barMpHeight = (int) (((double) needMP / mpMax) * height);
                     guiGraphics.fill(x, y, x + width, y - barMpHeight, 0x40FF0000);
                 }
             });
         });
-        player.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
+        if (!compuctUI) {
             Window window = mc.getWindow();
             int screenHeight = window.getGuiScaledHeight();
             var guiGraphics = event.getGuiGraphics();
-            if (!compuctUI) {
-                for (int i = 0; i < 4; i++) {
-                    String type = cap.getBulletPowerType(i);
-                    if ("陽気".equals(type)) {
-                        guiGraphics.fill(30, screenHeight - 64 + 20 * i, 35, screenHeight - 80 + 20 * i, 0xFFFFFFFF);
-                    } else {
-                        guiGraphics.fill(30, screenHeight - 64 + 20 * i, 35, screenHeight - 80 + 20 * i, 0xFF000000);
-                    }
-                }
-            }else {
-                String type = cap.getBulletPowerType(bulletType - 1);
+            for (int i = 0; i < 4; i++) {
+                String type = "";
+                if (i == 0) type = Touhou_World.getBulletPower1();
+                if (i == 1) type = Touhou_World.getBulletPower2();
+                if (i == 2) type = Touhou_World.getBulletPower3();
+                if (i == 3) type = Touhou_World.getBulletPower4();
                 if ("陽気".equals(type)) {
-                    guiGraphics.fill(30, screenHeight - 4, 35, screenHeight - 20, 0xFFFFFFFF);
+                    guiGraphics.fill(30, screenHeight - 64 + 20 * i, 35, screenHeight - 80 + 20 * i, 0xFFFFFFFF);
                 } else {
-                    guiGraphics.fill(30, screenHeight - 4, 35, screenHeight - 20, 0xFF000000);
+                    guiGraphics.fill(30, screenHeight - 64 + 20 * i, 35, screenHeight - 80 + 20 * i, 0xFF000000);
                 }
             }
-        });
-        //Spell
+        }else {
+            Window window = mc.getWindow();
+            int screenHeight = window.getGuiScaledHeight();
+            var guiGraphics = event.getGuiGraphics();
+            String type = "";
+            if (Touhou_World.getSelectBulletType() - 1 == 0) type = Touhou_World.getBulletPower1();
+            if (Touhou_World.getSelectBulletType() - 1 == 1) type = Touhou_World.getBulletPower2();
+            if (Touhou_World.getSelectBulletType() - 1 == 2) type = Touhou_World.getBulletPower3();
+            if (Touhou_World.getSelectBulletType() - 1 == 3) type = Touhou_World.getBulletPower4();
+            if ("陽気".equals(type)) {
+                guiGraphics.fill(30, screenHeight - 4, 35, screenHeight - 20, 0xFFFFFFFF);
+            } else {
+                guiGraphics.fill(30, screenHeight - 4, 35, screenHeight - 20, 0xFF000000);
+            }
+        }
         player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
             int sg = cap.getSpellGauge();
 

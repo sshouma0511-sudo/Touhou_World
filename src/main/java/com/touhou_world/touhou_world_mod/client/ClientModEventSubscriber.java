@@ -16,6 +16,7 @@ import com.touhou_world.touhou_world_mod.client.renderer.bullet.*;
 import com.touhou_world.touhou_world_mod.client.renderer.fairy.*;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidDeliveryRenderer;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.*;
+import com.touhou_world.touhou_world_mod.client.sound.RecordAudioEvents;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -137,6 +138,7 @@ public class ClientModEventSubscriber {
 
         event.enqueueWork(() -> {
             MenuScreens.register(Touhou_World_Menus.RECORD_PLAYER.get(), RecordPlayerScreen::new);
+            RecordAudioEvents.register();
         });
     }
 }

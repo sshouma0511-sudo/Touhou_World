@@ -2,7 +2,6 @@ package com.touhou_world.touhou_world_mod;
 
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
-import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
 import com.touhou_world.touhou_world_mod.network.RequestSetSpellGaugePacket;
 import com.touhou_world.touhou_world_mod.network.RequestSetSpellPointPacket;
 import com.touhou_world.touhou_world_mod.network.SyncPlayerStatusPacket;
@@ -10,14 +9,12 @@ import com.touhou_world.touhou_world_mod.network.TacticalAbilityPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.concurrent.atomic.AtomicBoolean;
 
 import static com.touhou_world.touhou_world_mod.client.ClientKeybinds.SHOOT_BULLET_KEY;
 
@@ -39,16 +36,20 @@ public class Touhou_World_Events {
             return;
         }
 
-        AtomicBoolean bool = new AtomicBoolean(false);
-        player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-            bool.set(cap.getOffhandItem());
-        });
-
-        if (!bool.get() && !player.getOffhandItem().isEmpty()) return;
+        if (!Touhou_World.getOffhandItem() && !player.getOffhandItem().isEmpty()) return;
 
         if (world.isClientSide && shotBullet == 0 && KeyInputHandler.canShoot() == 1) {
             // クライアントで右クリックを検知 → サーバーに通知
-            NetworkHandler.sendToServer(new ShootBulletPacket());
+            int select = Touhou_World.getSelectBulletType();
+            int color1 = Integer.parseInt(Touhou_World.getBulletColor1().substring(1), 16);
+            int color2 = Integer.parseInt(Touhou_World.getBulletColor2().substring(1), 16);
+            int color3 = Integer.parseInt(Touhou_World.getBulletColor3().substring(1), 16);
+            int color4 = Integer.parseInt(Touhou_World.getBulletColor4().substring(1), 16);
+            String power1 = Touhou_World.getBulletPower1();
+            String power2 = Touhou_World.getBulletPower2();
+            String power3 = Touhou_World.getBulletPower3();
+            String power4 = Touhou_World.getBulletPower4();
+            NetworkHandler.sendToServer(new ShootBulletPacket(select, color1, color2, color3, color4, power1, power2, power3, power4));
             shotBullet = 15;
         }
 

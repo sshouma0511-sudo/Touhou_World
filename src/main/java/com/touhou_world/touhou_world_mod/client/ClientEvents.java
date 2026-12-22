@@ -1,12 +1,7 @@
 package com.touhou_world.touhou_world_mod.client;
 
-import com.touhou_world.touhou_world_mod.HUDOverlay;
-import com.touhou_world.touhou_world_mod.NetworkHandler;
-import com.touhou_world.touhou_world_mod.SendPrivateMessage;
-import com.touhou_world.touhou_world_mod.ShootBulletPacket;
-import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorCapability;
+import com.touhou_world.touhou_world_mod.*;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
-import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
 import com.touhou_world.touhou_world_mod.network.SyncPlayerStatusPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -34,25 +29,16 @@ public class ClientEvents {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
 
-        mc.player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-            boolean bool = cap.getNotification();
+        if (!notification && Touhou_World.getNotification()) {
+            Component text = Component.translatable("messeage.touhou_world.notification");
+            NetworkHandler.sendToServer(new SendPrivateMessage(text.getString()));
+            notification = true;
+        }
 
-            if (!notification && bool) {
-                Component text = Component.translatable("messeage.touhou_world.notification");
-                NetworkHandler.sendToServer(new SendPrivateMessage(text.getString()));
-                notification = true;
-            }
-        });
-
-        mc.player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-            String c0 = cap.getColor(0);
-
-            // ★ 同期されていない場合は null や "" が返ることがある
-            if (!initialized && c0 != null && !c0.isEmpty()) {
-                HUDOverlay.setBulletRGB();
-                initialized = true;
-            }
-        });
+        if (!initialized) {
+            HUDOverlay.setBulletRGB();
+            initialized = true;
+        }
     }
 
     public static void checkStatus(Player player) {

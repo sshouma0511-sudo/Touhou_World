@@ -1,13 +1,10 @@
 package com.touhou_world.touhou_world_mod.client.network;
 
-import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorCapability;
-import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerTypeCapability;
 import com.touhou_world.touhou_world_mod.capability.MagicalPower.MagicalPowerCapability;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
-import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
 import com.touhou_world.touhou_world_mod.client.ClientEvents;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.AllPacket.*;
@@ -31,36 +28,6 @@ public class ClientPacketHandlers {
             }
         });
         ClientEvents.checkStatus(player);
-    }
-
-    public static void handleBulletColor(SyncBulletColorToClientPacket msg) {
-        Player player = Minecraft.getInstance().player;
-        if (player == null) return;
-
-        player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-            cap.setColor(msg.slot, msg.color);
-        });
-    }
-
-    public static void handleSelectedBulletType(SyncSelectedBulletTypeToClientPacket msg) {
-        Player player = Minecraft.getInstance().player;
-        if (player == null) return;
-
-        player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-            cap.setSelectedBulletType(msg.selectedType);
-        });
-    }
-
-    public static void handleBulletColorAll(SyncBulletColorAllPacket msg) {
-        Player player = Minecraft.getInstance().player;
-        if (player == null) return;
-
-        player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-            for (int i = 0; i < 4; i++) {
-                cap.setColor(i, msg.color[i]);
-            }
-            cap.setSelectedBulletType(msg.selectedType);
-        });
     }
 
     public static void handleMagicalPower(SyncMagicalPowerPacket msg) {
@@ -146,26 +113,6 @@ public class ClientPacketHandlers {
         });
     }
 
-    public static void handleBulletPowerType(SyncBulletPowerTypeToClientPacket msg) {
-        Player player = Minecraft.getInstance().player;
-        if (player == null) return;
-
-        player.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
-            cap.setBulletPowerType(msg.slot, msg.type);
-        });
-    }
-
-    public static void handleBulletPowerAll(SyncBulletPowerAllPacket msg) {
-        Player player = Minecraft.getInstance().player;
-        if (player == null) return;
-
-        player.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
-            for (int i = 0; i < 4; i++) {
-                cap.setBulletPowerType(i, msg.power[i]);
-            }
-        });
-    }
-
     public static void handleTemperament(SyncTemperamentToClientPacket msg) {
         Player player = Minecraft.getInstance().player;
         if (player == null) return;
@@ -203,17 +150,6 @@ public class ClientPacketHandlers {
                 cap.setEffectTemperamentPlus(i, msg.effectPlus[i]);
                 cap.setEffectTemperamentMinus(i, msg.effectMinus[i]);
             }
-        });
-    }
-
-    public static void handleTouhouWorldSetting(SyncTouhouWorldSettingToClientPacket msg) {
-        Player player = Minecraft.getInstance().player;
-        if (player == null) return;
-
-        player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-            cap.setNotification(msg.notification);
-            cap.setCompactUI(msg.compactUI);
-            cap.setOffhandItem(msg.offhandItem);
         });
     }
 

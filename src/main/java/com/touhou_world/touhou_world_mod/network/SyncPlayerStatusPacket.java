@@ -3,8 +3,6 @@ package com.touhou_world.touhou_world_mod.network;
 import java.util.function.Supplier; // ✅ これが正しい
 
 import com.touhou_world.touhou_world_mod.NetworkHandler;
-import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorCapability;
-import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatus;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;

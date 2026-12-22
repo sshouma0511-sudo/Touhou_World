@@ -15,6 +15,7 @@ import javax.sound.sampled.AudioFormat;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
+import java.util.Objects;
 
 public class RecordOggUtil {
 
@@ -112,10 +113,10 @@ public class RecordOggUtil {
                 return;
             }
 
-            double duration = getOggDuration(ogg);
+            //double duration = getOggDuration(ogg);
 
             System.out.println("曲名: " + title);
-            System.out.println("再生時間: " + duration + "秒");
+            //System.out.println("再生時間: " + duration + "秒");
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -133,10 +134,28 @@ public class RecordOggUtil {
         return record.getDisplayName().getString();
     }
 
-    public static double getOggDuration(InputStream input)
-            throws IOException {
+    public static double getOggDuration(ItemStack stack) {
+        if (!(stack.getItem() instanceof RecordItem)) {
+            return 0.0;
+        }
+        double duration = 0.0;
+        try {
+            InputStream ogg = getRecordOgg(stack);
 
-        try (OggAudioStream stream = new OggAudioStream(input)) {
+            if (ogg == null) {
+                return 0.0;
+            }
+
+            duration = mathOggDuration(ogg);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return duration;
+    }
+    public static double mathOggDuration(InputStream input)
+            throws IOException {
+        try (OggAudioStream stream = new OggAudioStream(Objects.requireNonNull(input))) {
 
             AudioFormat format = stream.getFormat();
 

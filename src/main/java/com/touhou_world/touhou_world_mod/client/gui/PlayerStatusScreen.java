@@ -4,19 +4,13 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.touhou_world.touhou_world_mod.NetworkHandler;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
-import com.touhou_world.touhou_world_mod.network.SyncBulletColorPacket;
 import com.touhou_world.touhou_world_mod.network.SyncPlayerStatusPacket;
-import com.touhou_world.touhou_world_mod.network.SyncPlayerStatusToClientPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-
-import java.awt.*;
 
 public class PlayerStatusScreen extends Screen {
 

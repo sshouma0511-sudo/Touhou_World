@@ -3,12 +3,8 @@ package com.touhou_world.touhou_world_mod.client.gui;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.touhou_world.touhou_world_mod.HUDOverlay;
-import com.touhou_world.touhou_world_mod.NetworkHandler;
-import com.touhou_world.touhou_world_mod.capability.BulletColor.BulletColorCapability;
-import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerTypeCapability;
+import com.touhou_world.touhou_world_mod.Touhou_World;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
-import com.touhou_world.touhou_world_mod.network.SyncBulletColorPacket;
-import com.touhou_world.touhou_world_mod.network.SyncBulletPowerTypePacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
@@ -22,7 +18,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public class BulletColorScreen extends Screen {
 
     private static final ResourceLocation BG_TEXTURE =
-            new ResourceLocation("touhou_world", "textures/gui/color_menu.png");
+             new ResourceLocation("touhou_world", "textures/gui/color_menu.png");
 
     private static final ResourceLocation SMALL_OUT =
             new ResourceLocation("touhou_world", "textures/gui/small_bullet_out.png");
@@ -116,9 +112,11 @@ public class BulletColorScreen extends Screen {
             if (player == null) return;
             final int slotF = slot;
 
-            String type = player.getCapability(BulletPowerTypeCapability.INSTANCE)
-                    .map(cap -> cap.getBulletPowerType(slotF))
-                    .orElse("陽気");
+            String type = "";
+            if (slotF == 0) Touhou_World.getBulletPower1();
+            if (slotF == 1) Touhou_World.getBulletPower2();
+            if (slotF == 2) Touhou_World.getBulletPower3();
+            if (slotF == 3) Touhou_World.getBulletPower4();
             Component text;
             if ("陽気".equals(type)) {
                 text = Component.translatable("gui.touhou_world.bullet_power_type.light");
@@ -145,35 +143,60 @@ public class BulletColorScreen extends Screen {
         var player = Minecraft.getInstance().player;
         if (player == null) return;
         System.out.println("[DEBUG] Get player");
-        player.getCapability(BulletPowerTypeCapability.INSTANCE).ifPresent(cap -> {
-            String type = cap.getBulletPowerType(slot);
-            if ("陽気".equals(type)) {
-                NetworkHandler.INSTANCE.sendToServer(new SyncBulletPowerTypePacket(slot, "陰気"));
-                Component text = Component.translatable("gui.touhou_world.bullet_power_type.dark");
-                powerButtons[slot].setMessage(text);
-            }else {
-                NetworkHandler.INSTANCE.sendToServer(new SyncBulletPowerTypePacket(slot, "陽気"));
-                Component text = Component.translatable("gui.touhou_world.bullet_power_type.light");
-                powerButtons[slot].setMessage(text);
-            }
-        });
+        String type = "";
+        if (slot == 0) type = Touhou_World.getBulletPower1();
+        if (slot == 1) type = Touhou_World.getBulletPower2();
+        if (slot == 2) type = Touhou_World.getBulletPower3();
+        if (slot == 3) type = Touhou_World.getBulletPower4();
+        if ("陽気".equals(type)) {
+            if (slot == 0) Touhou_World.setBulletPower1("陰気");
+            if (slot == 1) Touhou_World.setBulletPower2("陰気");
+            if (slot == 2) Touhou_World.setBulletPower3("陰気");
+            if (slot == 3) Touhou_World.setBulletPower4("陰気");
+            Component text = Component.translatable("gui.touhou_world.bullet_power_type.dark");
+            powerButtons[slot].setMessage(text);
+        }else {
+            if (slot == 0) Touhou_World.setBulletPower1("陽気");
+            if (slot == 1) Touhou_World.setBulletPower2("陽気");
+            if (slot == 2) Touhou_World.setBulletPower3("陽気");
+            if (slot == 3) Touhou_World.setBulletPower4("陽気");
+            Component text = Component.translatable("gui.touhou_world.bullet_power_type.light");
+            powerButtons[slot].setMessage(text);
+        }
     }
 
     private void loadAllColorsFromCapability() {
-        var player = Minecraft.getInstance().player;
-        if (player != null) {
-            player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
-                for (int slot = 0; slot < 4; slot++) {
-                    String hex = cap.getColor(slot); // "#RRGGBB"
-                    int r = Integer.parseInt(hex.substring(1, 3), 16);
-                    int g = Integer.parseInt(hex.substring(3, 5), 16);
-                    int b = Integer.parseInt(hex.substring(5, 7), 16);
-                    colors[slot][0] = r;
-                    colors[slot][1] = g;
-                    colors[slot][2] = b;
-                }
-            });
-        }
+        String hex = Touhou_World.getBulletColor1();
+        int r = Integer.parseInt(hex.substring(1, 3), 16);
+        int g = Integer.parseInt(hex.substring(3, 5), 16);
+        int b = Integer.parseInt(hex.substring(5, 7), 16);
+        colors[0][0] = r;
+        colors[0][1] = g;
+        colors[0][2] = b;
+        //2
+        hex = Touhou_World.getBulletColor2();
+        r = Integer.parseInt(hex.substring(1, 3), 16);
+        g = Integer.parseInt(hex.substring(3, 5), 16);
+        b = Integer.parseInt(hex.substring(5, 7), 16);
+        colors[1][0] = r;
+        colors[1][1] = g;
+        colors[1][2] = b;
+        //3
+        hex = Touhou_World.getBulletColor3();
+        r = Integer.parseInt(hex.substring(1, 3), 16);
+        g = Integer.parseInt(hex.substring(3, 5), 16);
+        b = Integer.parseInt(hex.substring(5, 7), 16);
+        colors[2][0] = r;
+        colors[2][1] = g;
+        colors[2][2] = b;
+        //4
+        hex = Touhou_World.getBulletColor4();
+        r = Integer.parseInt(hex.substring(1, 3), 16);
+        g = Integer.parseInt(hex.substring(3, 5), 16);
+        b = Integer.parseInt(hex.substring(5, 7), 16);
+        colors[3][0] = r;
+        colors[3][1] = g;
+        colors[3][2] = b;
     }
 
     @Override
@@ -299,22 +322,16 @@ public class BulletColorScreen extends Screen {
             int v = (int) (this.value * 255);
             colors[slot][channel] = v;
 
-            var player = Minecraft.getInstance().player;
-            if (player != null) {
-                player.getCapability(BulletColorCapability.INSTANCE).ifPresent(cap -> {
+            int r = colors[slot][0];
+            int g = colors[slot][1];
+            int b = colors[slot][2];
 
-                    int r = colors[slot][0];
-                    int g = colors[slot][1];
-                    int b = colors[slot][2];
+            String newHex = String.format("#%02X%02X%02X", r, g, b);
 
-                    String newHex = String.format("#%02X%02X%02X", r, g, b);
-
-                    //cap.setColor(slot, newHex);
-                    NetworkHandler.INSTANCE.sendToServer(
-                            new SyncBulletColorPacket(slot, newHex)
-                    );
-                });
-            }
+            if (slot == 0) Touhou_World.setBulletColor1(newHex);
+            if (slot == 1) Touhou_World.setBulletColor2(newHex);
+            if (slot == 2) Touhou_World.setBulletColor3(newHex);
+            if (slot == 3) Touhou_World.setBulletColor4(newHex);
             HUDOverlay.setBulletRGB();
         }
     }

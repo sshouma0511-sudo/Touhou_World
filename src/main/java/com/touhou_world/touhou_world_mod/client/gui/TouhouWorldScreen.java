@@ -1,18 +1,13 @@
 package com.touhou_world.touhou_world_mod.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.touhou_world.touhou_world_mod.NetworkHandler;
-import com.touhou_world.touhou_world_mod.capability.BulletPowerType.BulletPowerTypeCapability;
-import com.touhou_world.touhou_world_mod.capability.TouhouWorldSetting.TouhouWorldSettingCapability;
-import com.touhou_world.touhou_world_mod.network.SyncBulletPowerTypePacket;
-import com.touhou_world.touhou_world_mod.network.SyncTouhouWorldSettingPacket;
+import com.touhou_world.touhou_world_mod.Touhou_World;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
 
 public class TouhouWorldScreen extends Screen {
     private static final ResourceLocation BG_TEXTURE =
@@ -71,74 +66,62 @@ public class TouhouWorldScreen extends Screen {
         int y = (this.height - imageHeight) / 2;
         int ye = (this.height + imageHeight) / 2;
 
-        player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-            boolean notification = cap.getNotification();
-            String text = notification ? "True" : "False";
-            buttonNotification =  new Button.Builder(
-                    Component.literal(text),
-                    btn -> setNotification(player)
-            ).bounds(xe - 60, y + 25, 50, 20).build();
-            boolean compactUI = cap.getCompactUI();
-            text = compactUI ? "True" : "False";
-            buttonCompactUI =  new Button.Builder(
-                    Component.literal(text),
-                    btn -> setCompactUI(player)
-            ).bounds(xe - 60, y + 50, 50, 20).build();
-            boolean offhandItem = cap.getOffhandItem();
-            text = offhandItem ? "True" : "False";
-            buttonOffhandItem =  new Button.Builder(
-                    Component.literal(text),
-                    btn -> setOffhandItem(player)
-            ).bounds(xe - 60, y + 75, 50, 20).build();
-        });
+        boolean notification = Touhou_World.getNotification();
+        String text = notification ? "True" : "False";
+        buttonNotification =  new Button.Builder(
+                Component.literal(text),
+                btn -> setNotification()
+        ).bounds(xe - 60, y + 25, 50, 20).build();
+
+        boolean compactUI =  Touhou_World.getCompactUI();
+        text = compactUI ? "True" : "False";
+        buttonCompactUI =  new Button.Builder(
+                Component.literal(text),
+                btn -> setCompactUI()
+        ).bounds(xe - 60, y + 50, 50, 20).build();
+
+        boolean offhandItem = Touhou_World.getOffhandItem();
+        text = offhandItem ? "True" : "False";
+        buttonOffhandItem =  new Button.Builder(
+                Component.literal(text),
+                btn -> setOffhandItem()
+        ).bounds(xe - 60, y + 75, 50, 20).build();
 
         this.addRenderableWidget(buttonNotification);
         this.addRenderableWidget(buttonCompactUI);
         this.addRenderableWidget(buttonOffhandItem);
     }
 
-    private void setNotification(Player player) {
-        player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-            boolean boolN = cap.getNotification();
-            boolean boolU = cap.getCompactUI();
-            boolean boolO = cap.getOffhandItem();
-            if (boolN) {
-                NetworkHandler.INSTANCE.sendToServer(new SyncTouhouWorldSettingPacket(false, boolU, boolO));
-                buttonNotification.setMessage(Component.literal("False"));
-            } else {
-                NetworkHandler.INSTANCE.sendToServer(new SyncTouhouWorldSettingPacket(true, boolU, boolO));
-                buttonNotification.setMessage(Component.literal("True"));
-            }
-        });
+    private void setNotification() {
+        boolean bool = Touhou_World.getNotification();
+        if (bool) {
+            Touhou_World.setNotification(false);
+            buttonNotification.setMessage(Component.literal("False"));
+        } else {
+            Touhou_World.setNotification(true);
+            buttonNotification.setMessage(Component.literal("True"));
+        }
     }
 
-    private void setCompactUI(Player player) {
-        player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-            boolean boolN = cap.getNotification();
-            boolean boolU = cap.getCompactUI();
-            boolean boolO = cap.getOffhandItem();
-            if (boolU) {
-                NetworkHandler.INSTANCE.sendToServer(new SyncTouhouWorldSettingPacket(boolN, false, boolO));
-                buttonCompactUI.setMessage(Component.literal("False"));
-            } else {
-                NetworkHandler.INSTANCE.sendToServer(new SyncTouhouWorldSettingPacket(boolN, true, boolO));
-                buttonCompactUI.setMessage(Component.literal("True"));
-            }
-        });
+    private void setCompactUI() {
+        boolean bool = Touhou_World.getCompactUI();
+        if (bool) {
+            Touhou_World.setCompactUI(false);
+            buttonCompactUI.setMessage(Component.literal("False"));
+        } else {
+            Touhou_World.setCompactUI(true);
+            buttonCompactUI.setMessage(Component.literal("True"));
+        }
     }
 
-    private void setOffhandItem(Player player) {
-        player.getCapability(TouhouWorldSettingCapability.INSTANCE).ifPresent(cap -> {
-            boolean boolN = cap.getNotification();
-            boolean boolU = cap.getCompactUI();
-            boolean boolO = cap.getOffhandItem();
-            if (boolO) {
-                NetworkHandler.INSTANCE.sendToServer(new SyncTouhouWorldSettingPacket(boolN, boolU, false));
-                buttonOffhandItem.setMessage(Component.literal("False"));
-            } else {
-                NetworkHandler.INSTANCE.sendToServer(new SyncTouhouWorldSettingPacket(boolN, boolU, true));
-                buttonOffhandItem.setMessage(Component.literal("True"));
-            }
-        });
+    private void setOffhandItem() {
+        boolean bool = Touhou_World.getOffhandItem();
+        if (bool) {
+            Touhou_World.setOffhandItem(false);
+            buttonOffhandItem.setMessage(Component.literal("False"));
+        } else {
+            Touhou_World.setOffhandItem(true);
+            buttonOffhandItem.setMessage(Component.literal("True"));
+        }
     }
 }
