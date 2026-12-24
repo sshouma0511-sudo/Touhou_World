@@ -74,6 +74,18 @@ public class RecordPlayerMenu extends AbstractContainerMenu {
         return title;
     }
 
+    public void pressPlay() {
+        if (blockEntity != null) {
+            blockEntity.setPlaying(true);
+        }
+    }
+
+    public void pressStop() {
+        if (blockEntity != null) {
+            blockEntity.stopPlayback();
+        }
+    }
+
     @Override
     public boolean stillValid(Player player) {
         return true;

@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod.client.gui;
 import com.touhou_world.touhou_world_mod.client.menu.RecordPlayerMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -29,6 +30,31 @@ public class RecordPlayerScreen extends AbstractContainerScreen<RecordPlayerMenu
                 "Time",
                 0
         ));
+
+        int x = leftPos;
+        int y = topPos;
+
+        addRenderableWidget(
+                Button.builder(
+                                Component.literal("再生"),
+                                button -> {
+                                    menu.pressPlay();
+                                }
+                        )
+                        .bounds(x + 10, y + 20, 50, 20)
+                        .build()
+        );
+
+        addRenderableWidget(
+                Button.builder(
+                                Component.literal("停止"),
+                                button -> {
+                                    menu.pressStop();
+                                }
+                        )
+                        .bounds(x + imageWidth - 10, y + 20, 50, 20)
+                        .build()
+        );
     }
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {

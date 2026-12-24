@@ -1,0 +1,24 @@
+{
+  "parent": "touhou_world:it_is_winter",
+
+  "display": {
+    "icon": {
+      "item": "touhou_world:rumia_badge_winter"
+    },
+    "title": {
+      "translate": "advancement.touhou_world.killed_rumia_winter"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.killed_rumia_winter.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

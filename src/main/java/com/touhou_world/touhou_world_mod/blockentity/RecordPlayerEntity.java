@@ -2,6 +2,7 @@ package com.touhou_world.touhou_world_mod.blockentity;
 
 import com.touhou_world.touhou_world_mod.client.menu.RecordPlayerMenu;
 import com.touhou_world.touhou_world_mod.client.sound.RecordAudioPlayer;
+import com.touhou_world.touhou_world_mod.client.sound.RecordPlayerClientHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,75 +47,84 @@ public class RecordPlayerEntity extends BlockEntity implements MenuProvider {
     private RecordAudioPlayer audioPlayer;
 
 
+    private boolean playing = false;
+    private double playbackSeconds = 0.0;
+
     private String title = "";
     private String titleD = "";
     private int duration = 0;
     private double durationD = 0;
 
     public static void tick(Level level, BlockPos pos, BlockState state, RecordPlayerEntity entity) {
-        Minecraft mc = Minecraft.getInstance();
-
-        if (mc.isPaused()) {
-
-            if (entity.audioPlayer != null &&
-                    !entity.audioPlayer.isPaused()) {
-
-                entity.audioPlayer.pause();
-            }
-
-            return;
-        }
-        // 音声処理はクライアントのみ
+        // サーバー側では音声処理を実行しない
         if (!level.isClientSide()) {
             return;
         }
-
         entity.title = entity.titleD;
-        entity.duration =  (int)(entity.durationD * 20);
-        // リスナー位置を更新
-        if (entity.audioPlayer != null && mc.player != null) {
-            entity.audioPlayer.updateListener(
-                    mc.player.getEyePosition(),
-                    mc.player.getLookAngle()
+        entity.duration = (int) (entity.durationD * 20);
+
+        RecordPlayerClientHandler.tick(level, pos, state, entity);
+    }
+
+    public ItemStack getPreviousRecord() {
+        return previousRecord;
+    }
+
+    public void setPreviousRecord(ItemStack stack) {
+        previousRecord = stack;
+    }
+
+    public RecordAudioPlayer getAudioPlayer() {
+        return audioPlayer;
+    }
+
+    public void setAudioPlayer(RecordAudioPlayer player) {
+        audioPlayer = player;
+    }
+
+    public void setRecordInfo(String title, double durationSeconds) {
+        this.titleD = title;
+
+        this.durationD = durationSeconds;
+    }
+
+    public boolean isPlaying() {
+        return playing;
+    }
+
+    public double getPlaybackSeconds() {
+        return playbackSeconds;
+    }
+
+    public void setPlaying(boolean playing) {
+        this.playing = playing;
+        setChanged();
+
+        if (level != null && !level.isClientSide()) {
+            level.sendBlockUpdated(
+                    worldPosition,
+                    getBlockState(),
+                    getBlockState(),
+                    3
             );
         }
-
-        ItemStack recordStack =
-                entity.getInventory().getStackInSlot(0);
-
-        // レコードが変わっていなければ終了
-        if (ItemStack.isSameItemSameTags(recordStack, entity.previousRecord)) {
-            return;
-        }
-
-        entity.titleD = RecordOggUtil.getRecordTitle(recordStack);
-        System.out.println("タイトル: " + entity.titleD);
-        entity.durationD = RecordOggUtil.getOggDuration(recordStack);
-        System.out.println("時間: " + entity.durationD);
-
-        entity.previousRecord = recordStack.copy();
-
-        // 前の曲を停止
-        if (entity.audioPlayer != null) {
-            entity.audioPlayer.stop();
-        }
-
-        if (recordStack.isEmpty()) {
-            return;
-        }
-
-        // 初回だけ作成
-        if (entity.audioPlayer == null || entity.audioPlayer.isDisposed()) {
-            entity.audioPlayer = new RecordAudioPlayer();
-        }
-
-        // 45秒から再生
-        entity.audioPlayer.play(
-                recordStack,
-                Vec3.atCenterOf(pos),
-                45.0
-        );
     }
+
+    public void stopPlayback() {
+        this.playing = false;
+        this.playbackSeconds = 0.0;
+        setChanged();
+
+        if (level != null && !level.isClientSide()) {
+            level.sendBlockUpdated(
+                    worldPosition,
+                    getBlockState(),
+                    getBlockState(),
+                    3
+            );
+        }
+    }
+
 
 
     @Override
@@ -187,6 +197,8 @@ public class RecordPlayerEntity extends BlockEntity implements MenuProvider {
         tag.put("inventory", inventory.serializeNBT());
         tag.putString("title", title);
         tag.putDouble("duration", duration);
+        tag.putBoolean("playing", playing);
+        tag.putDouble("playbackSeconds", playbackSeconds);
     }
     @Override
     public void load(CompoundTag tag) {
@@ -195,6 +207,8 @@ public class RecordPlayerEntity extends BlockEntity implements MenuProvider {
         inventory.deserializeNBT(tag.getCompound("inventory"));
         title = tag.getString("title");
         duration = tag.getInt("duration");
+        playing = tag.getBoolean("playing");
+        playbackSeconds = tag.getDouble("playbackSeconds");
     }
 
     @Override

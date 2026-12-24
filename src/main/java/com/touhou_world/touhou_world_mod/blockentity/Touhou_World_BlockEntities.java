@@ -37,12 +37,12 @@ public class Touhou_World_BlockEntities {
                     ).build(null)
             );
 
-
     public static final RegistryObject<BlockEntityType<RecordPlayerEntity>> RECORD_PLAYER_ENTITY =
             BLOCK_ENTITIES.register("record_player",
                     () -> BlockEntityType.Builder.of(
                             RecordPlayerEntity::new,
                             Touhou_World_Blocks.RECORD_PLAYER.get()
+
                     ).build(null)
             );
 }

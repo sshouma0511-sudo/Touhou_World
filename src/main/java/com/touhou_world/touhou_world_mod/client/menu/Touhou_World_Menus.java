@@ -15,4 +15,6 @@ public class Touhou_World_Menus {
                     () -> IForgeMenuType.create(
                             RecordPlayerMenu::new
                     ));
+
+
 }

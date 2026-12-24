@@ -154,71 +154,130 @@ public class Touhou_World_Entities {
         if (!(event.getSource().getEntity() instanceof Player player))
             return;
 
+        if (event.getEntity().getType() == Touhou_World_Entities.RUMIA.get()) {
+            rumiaDorp(event);
+        }
+        if (event.getEntity().getType() == Touhou_World_Entities.CIRNO.get()) {
+            cirnoDorp(event);
+        }
+    }
+
+    public static void rumiaDorp(LivingDropsEvent event) {
         if (SeasonManager.isHalloween()) {
-            if (event.getEntity().getType() == Touhou_World_Entities.RUMIA.get()) {
-                event.getDrops().clear();
+            event.getDrops().clear();
 
+            event.getDrops().add(
+                    new ItemEntity(
+                            event.getEntity().level(),
+                            event.getEntity().getX(),
+                            event.getEntity().getY(),
+                            event.getEntity().getZ(),
+                            new ItemStack(Touhou_World_Items.RUMIA_BADGE_HALLOWEEN.get())
+                    )
+            );
+            for (int i = 0; i < 3; i++) {
                 event.getDrops().add(
                         new ItemEntity(
                                 event.getEntity().level(),
                                 event.getEntity().getX(),
                                 event.getEntity().getY(),
                                 event.getEntity().getZ(),
-                                new ItemStack(Touhou_World_Items.RUMIA_BADGE_HALLOWEEN.get())
+                                new ItemStack(Touhou_World_Items.CANDY.get())
                         )
                 );
-                for (int i = 0; i < 3; i++) {
-                    event.getDrops().add(
-                            new ItemEntity(
-                                    event.getEntity().level(),
-                                    event.getEntity().getX(),
-                                    event.getEntity().getY(),
-                                    event.getEntity().getZ(),
-                                    new ItemStack(Touhou_World_Items.CANDY.get())
-                            )
-                    );
-                }
-                if (event.getSource().getEntity() instanceof ServerPlayer sp) {
-                    sp.getAdvancements().award(
-                            sp.server.getAdvancements().getAdvancement(
-                                    new ResourceLocation("touhou_world", "killed_rumia_halloween")
-                            ),
-                            "triggered"
-                    );
-                }
             }
-            if (event.getEntity().getType() == Touhou_World_Entities.CIRNO.get()) {
-                event.getDrops().clear();
-
-                event.getDrops().add(
-                        new ItemEntity(
-                                event.getEntity().level(),
-                                event.getEntity().getX(),
-                                event.getEntity().getY(),
-                                event.getEntity().getZ(),
-                                new ItemStack(Touhou_World_Items.CIRNO_BADGE_HALLOWEEN.get())
-                        )
+            if (event.getSource().getEntity() instanceof ServerPlayer sp) {
+                sp.getAdvancements().award(
+                        sp.server.getAdvancements().getAdvancement(
+                                new ResourceLocation("touhou_world", "killed_rumia_halloween")
+                        ),
+                        "triggered"
                 );
-                for (int i = 0; i < 3; i++) {
-                    event.getDrops().add(
-                            new ItemEntity(
-                                    event.getEntity().level(),
-                                    event.getEntity().getX(),
-                                    event.getEntity().getY(),
-                                    event.getEntity().getZ(),
-                                    new ItemStack(Touhou_World_Items.CANDY.get())
-                            )
-                    );
-                }
-                if (event.getSource().getEntity() instanceof ServerPlayer sp) {
-                    sp.getAdvancements().award(
-                            sp.server.getAdvancements().getAdvancement(
-                                    new ResourceLocation("touhou_world", "killed_cirno_halloween")
-                            ),
-                            "triggered"
-                    );
-                }
+            }
+        }
+
+        if (SeasonManager.isWinter()) {
+            event.getDrops().clear();
+
+            event.getDrops().add(
+                    new ItemEntity(
+                            event.getEntity().level(),
+                            event.getEntity().getX(),
+                            event.getEntity().getY(),
+                            event.getEntity().getZ(),
+                            new ItemStack(Touhou_World_Items.RUMIA_BADGE_WINTER.get())
+                    )
+            );
+            if (event.getSource().getEntity() instanceof ServerPlayer sp) {
+                sp.getAdvancements().award(
+                        sp.server.getAdvancements().getAdvancement(
+                                new ResourceLocation("touhou_world", "killed_rumia_winter")
+                        ),
+                        "triggered"
+                );
             }
         }
     }
+
+
+
+    public static void cirnoDorp(LivingDropsEvent event) {
+        if (SeasonManager.isHalloween()) {
+            event.getDrops().clear();
+
+            event.getDrops().add(
+                    new ItemEntity(
+                            event.getEntity().level(),
+                            event.getEntity().getX(),
+                            event.getEntity().getY(),
+                            event.getEntity().getZ(),
+                            new ItemStack(Touhou_World_Items.CIRNO_BADGE_HALLOWEEN.get())
+                    )
+            );
+            for (int i = 0; i < 3; i++) {
+                event.getDrops().add(
+                        new ItemEntity(
+                                event.getEntity().level(),
+                                event.getEntity().getX(),
+                                event.getEntity().getY(),
+                                event.getEntity().getZ(),
+                                new ItemStack(Touhou_World_Items.CANDY.get())
+                        )
+                );
+            }
+            if (event.getSource().getEntity() instanceof ServerPlayer sp) {
+                sp.getAdvancements().award(
+                        sp.server.getAdvancements().getAdvancement(
+                                new ResourceLocation("touhou_world", "killed_cirno_halloween")
+                        ),
+                        "triggered"
+                );
+            }
+        }
+
+        if (SeasonManager.isWinter()) {
+            event.getDrops().clear();
+
+            event.getDrops().add(
+                    new ItemEntity(
+                            event.getEntity().level(),
+                            event.getEntity().getX(),
+                            event.getEntity().getY(),
+                            event.getEntity().getZ(),
+                            new ItemStack(Touhou_World_Items.CIRNO_BADGE_WINTER.get())
+                    )
+            );
+            if (event.getSource().getEntity() instanceof ServerPlayer sp) {
+                sp.getAdvancements().award(
+                        sp.server.getAdvancements().getAdvancement(
+                                new ResourceLocation("touhou_world", "killed_cirno_winter")
+                        ),
+                        "triggered"
+                );
+            }
+        }
+    }
+
+
+
 }

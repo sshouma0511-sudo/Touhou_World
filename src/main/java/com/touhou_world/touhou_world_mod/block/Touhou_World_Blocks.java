@@ -362,7 +362,6 @@ public class Touhou_World_Blocks {
                     )
             );
 
-
     public static final RegistryObject<Block> RECORD_PLAYER =
             BLOCKS.register("record_player",
                     () -> new RecordPlayer(
@@ -372,4 +371,5 @@ public class Touhou_World_Blocks {
                                     .requiresCorrectToolForDrops()
                     )
             );
+
 }

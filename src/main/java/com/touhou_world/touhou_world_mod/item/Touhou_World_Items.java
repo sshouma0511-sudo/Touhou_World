@@ -31,6 +31,8 @@ public class Touhou_World_Items {
             ITEMS.register("mini_bagua_furnace_summer", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> MINI_BAGUA_FURNACE_HALLOWEEN =
             ITEMS.register("mini_bagua_furnace_halloween", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> MINI_BAGUA_FURNACE_WINTER =
+            ITEMS.register("mini_bagua_furnace_winter", () -> new Item(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> FAIRYDUST =
             ITEMS.register("fairy_dust", () -> new FairyDust(new Item.Properties().stacksTo(64)));
@@ -145,12 +147,16 @@ public class Touhou_World_Items {
             ITEMS.register("rumia_badge", () -> new RumiaBadge(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> RUMIA_BADGE_HALLOWEEN =
             ITEMS.register("rumia_badge_halloween", () -> new RumiaBadgeHalloween(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> RUMIA_BADGE_WINTER =
+            ITEMS.register("rumia_badge_winter", () -> new RumiaBadgeWinter(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> RUMIA_FRIENDLY_BADGE =
             ITEMS.register("rumia_friendly_badge", () -> new RumiaFriendlyBadge(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> CIRNO_BADGE =
             ITEMS.register("cirno_badge", () -> new CirnoBadge(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> CIRNO_BADGE_HALLOWEEN =
             ITEMS.register("cirno_badge_halloween", () -> new CirnoBadgeHalloween(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> CIRNO_BADGE_WINTER =
+            ITEMS.register("cirno_badge_winter", () -> new CirnoBadgeWinter(new Item.Properties().stacksTo(64)));
     //Trophy
     public static final RegistryObject<Item> DOLL =
             ITEMS.register("doll", () -> new Doll(new Item.Properties().stacksTo(64)));

@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "touhou_world:mini_bagua_furnace_winter"
+    },
+    "title": {
+      "translate": "advancement.touhou_world.it_is_winter"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.it_is_winter.desc"
+    },
+    "background": "touhou_world:textures/gui/adv_background_winter.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

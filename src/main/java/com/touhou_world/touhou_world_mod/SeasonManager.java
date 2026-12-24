@@ -59,6 +59,14 @@ public class SeasonManager {
                         "triggered"
                 );
             }
+            if (isWinter()) {
+                sp.getAdvancements().award(
+                        sp.server.getAdvancements().getAdvancement(
+                                new ResourceLocation("touhou_world", "it_is_winter")
+                        ),
+                        "triggered"
+                );
+            }
         }
     }
 }

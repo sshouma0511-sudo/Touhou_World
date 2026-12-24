@@ -2,9 +2,10 @@ package com.touhou_world.touhou_world_mod.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.touhou_world.touhou_world_mod.SeasonManager;
-import com.touhou_world.touhou_world_mod.client.model.CirnoModel;
-import com.touhou_world.touhou_world_mod.client.model.CirnoModelHalloween;
-import com.touhou_world.touhou_world_mod.client.model.CirnoModelSummer;
+import com.touhou_world.touhou_world_mod.client.model.Cirno.CirnoModel;
+import com.touhou_world.touhou_world_mod.client.model.Cirno.CirnoModelHalloween;
+import com.touhou_world.touhou_world_mod.client.model.Cirno.CirnoModelSummer;
+import com.touhou_world.touhou_world_mod.client.model.Cirno.CirnoModelWinter;
 import com.touhou_world.touhou_world_mod.entity.boss.Cirno;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -17,6 +18,7 @@ public class CirnoRenderer extends MobRenderer<Cirno, EntityModel<Cirno>> {
     private final EntityModel<Cirno> defaultModel;
     private final EntityModel<Cirno> summerModel;
     private final EntityModel<Cirno> halloweenModel;
+    private final EntityModel<Cirno> winterModel;
 
     public CirnoRenderer(EntityRendererProvider.Context context) {
         super(context, new CirnoModel<>(context.bakeLayer(CirnoModel.LAYER_LOCATION)), 0.5F);
@@ -24,6 +26,7 @@ public class CirnoRenderer extends MobRenderer<Cirno, EntityModel<Cirno>> {
         this.defaultModel = new CirnoModel<>(context.bakeLayer(CirnoModel.LAYER_LOCATION));
         this.summerModel = new CirnoModelSummer<>(context.bakeLayer(CirnoModelSummer.LAYER_LOCATION));
         this.halloweenModel = new CirnoModelHalloween<>(context.bakeLayer(CirnoModelHalloween.LAYER_LOCATION));
+        this.winterModel = new CirnoModelWinter<>(context.bakeLayer(CirnoModelWinter.LAYER_LOCATION));
     }
 
     @Override
@@ -35,6 +38,8 @@ public class CirnoRenderer extends MobRenderer<Cirno, EntityModel<Cirno>> {
             this.model = summerModel;
         } else if (SeasonManager.isHalloween()) {
             this.model = halloweenModel;
+        } else if (SeasonManager.isWinter()) {
+            this.model = winterModel;
         } else {
             this.model = defaultModel;
         }
@@ -50,6 +55,9 @@ public class CirnoRenderer extends MobRenderer<Cirno, EntityModel<Cirno>> {
         }
         if (SeasonManager.isHalloween()) {
             return new ResourceLocation("touhou_world", "textures/entity/cirno_halloween.png");
+        }
+        if (SeasonManager.isWinter()) {
+            return new ResourceLocation("touhou_world", "textures/entity/cirno_winter.png");
         }
 
         return new ResourceLocation("touhou_world", "textures/entity/cirno.png");
