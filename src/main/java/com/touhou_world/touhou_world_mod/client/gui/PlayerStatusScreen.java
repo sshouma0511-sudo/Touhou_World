@@ -1,7 +1,10 @@
 package com.touhou_world.touhou_world_mod.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import com.touhou_world.touhou_world_mod.NetworkHandler;
+import com.touhou_world.touhou_world_mod.Touhou_World;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.network.SyncPlayerStatusPacket;
@@ -14,11 +17,43 @@ import net.minecraft.client.gui.components.Button;
 
 public class PlayerStatusScreen extends Screen {
 
-    private static final ResourceLocation BG_TEXTURE =
-            new ResourceLocation("touhou_world", "textures/gui/status_menu.png");
+    private static final ResourceLocation BG_TEXTURE = new ResourceLocation("touhou_world", "textures/gui/status_menu/status_menu.png");
+    private static final ResourceLocation HEALTH_TEXTURE = new ResourceLocation("touhou_world", "textures/gui/status_menu/health.png");
+    private static final ResourceLocation MAGIC_TEXTURE = new ResourceLocation("touhou_world", "textures/gui/status_menu/magic.png");
+    private static final ResourceLocation LIGHT_TEXTURE = new ResourceLocation("touhou_world", "textures/gui/status_menu/light.png");
+    private static final ResourceLocation DARK_TEXTURE = new ResourceLocation("touhou_world", "textures/gui/status_menu/dark.png");
 
-    private final int imageWidth = 256;  // 画像の幅
-    private final int imageHeight = 256; // 画像の高さ
+    private final int IMAGE_WIDTH = 256;  // 画像の幅
+    private final int IMAGE_HEIGHT = 256; // 画像の高さ
+
+    private int X = 0;
+    private int XE = 0;
+    private int Y = 0;
+    private int YE = 0;
+    private int Text_HRIGHT = 0;
+
+    private Component text;
+
+    private int HEALTH_X = 0;
+    private int HEALTH_Y = 0;
+    private int HEALTH_VALUE = 0;
+    private final int HEALTH_COLOR = 0xFF0000;
+    private final Component HEALTH_TEXT = Component.translatable("gui.touhou_world.player_status.hp");
+    private int MAGIC_X = 0;
+    private int MAGIC_Y = 0;
+    private int MAGIC_VALUE = 0;
+    private final int MAGIC_COLOR = 0xFF00FF;
+    private final Component MAGIC_TEXT = Component.translatable("gui.touhou_world.player_status.maximum_magic_power");
+    private int LIGHT_X = 0;
+    private int LIGHT_Y = 0;
+    private int LIGHT_VALUE = 0;
+    private final int LIGHT_COLOR = 0xFFFF00;
+    private final Component LIGHT_TEXT = Component.translatable("gui.touhou_world.player_status.light_power");
+    private int DARK_X = 0;
+    private int DARK_Y = 0;
+    private int DARK_VALUE = 0;
+    private final int DARK_COLOR = 0x0000FF;
+    private final Component DARK_TEXT = Component.translatable("gui.touhou_world.player_status.dark_power");
 
     public PlayerStatusScreen() {
         super(Component.literal("Player Status"));
@@ -26,79 +61,91 @@ public class PlayerStatusScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+        Text_HRIGHT = this.font.lineHeight / 2;
         var player = Minecraft.getInstance().player;
+        float angle = (Minecraft.getInstance().level.getGameTime() % 360) * 4;
+        PoseStack pose = graphics.pose();
         // 背景を暗くする（任意）
         this.renderBackground(graphics);
 
-        // 画面中央に配置するための座標
-        int x = (this.width - imageWidth) / 2;
-        int xe = (this.width + imageWidth) / 2;
-        int y = (this.height - imageHeight) / 2;
-        int ye = (this.height + imageHeight) / 2;
-
         // テクスチャ描画
         RenderSystem.setShaderTexture(0, BG_TEXTURE);
-        graphics.blit(BG_TEXTURE, x, y, 0, 0, imageWidth, imageHeight);
+        graphics.blit(BG_TEXTURE, X, Y, 0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
 
         super.render(graphics, mouseX, mouseY, partialTicks);
         //PlayerStatus Slot 0:経験値 1:必要経験値増加量　2:必要経験値 3:残高ステータス値 4:最大体力 5:陽攻 6:陰攻 7:最大魔力
-        graphics.drawCenteredString(this.font, "Player Status Settings", this.width / 2, y + 5, 0xFFFFFF);
+        graphics.drawCenteredString(this.font, Component.translatable("title.touhou_world.player_status_setting"), this.width / 2, Y + 10, 0x2C2C2C);
         if (player == null) return;
         player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
             int statusPoint = cap.getStatus(3);
-            Component text = Component.translatable("gui.touhou_world.player_status.balance_status_value");
-            Component display = Component.empty().append(text).append(": ").append(String.valueOf(statusPoint));
-            graphics.drawCenteredString(this.font, display, this.width / 2, y + 30, 0x00FF00);
+            Component display = Component.empty().append(String.valueOf(statusPoint));
+            graphics.drawCenteredString(this.font, display, this.width / 2, this.height / 2 - Text_HRIGHT, 0x00FF00);
             int statusNameX = 5;
             int statusValueX = 100;
             //体力
-            int colorHP = 0xFF0000;
-            text = Component.translatable("gui.touhou_world.player_status.hp");
-            int textWidth = this.font.width(text);
-            graphics.drawCenteredString(this.font, text, x + statusNameX + textWidth/2, y + 55, colorHP);
-            statusPoint = cap.getStatus(4);
-            text = Component.empty().append(String.valueOf(statusPoint));
-            textWidth = this.font.width(text);
-            graphics.drawCenteredString(this.font, text, xe - statusValueX - textWidth/2, y + 55, colorHP);
-            //陽攻
-            int colorLightPower= 0xFFFF00;
-            text = Component.translatable("gui.touhou_world.player_status.light_power");
-            textWidth = this.font.width(text);
-            graphics.drawCenteredString(this.font, text, x + statusNameX + textWidth/2, y + 80, colorLightPower);
-            statusPoint = cap.getStatus(5);
-            text = Component.empty().append(String.valueOf(statusPoint));
-            textWidth = this.font.width(text);
-            graphics.drawCenteredString(this.font, text, xe - statusValueX - textWidth/2, y + 80, colorLightPower);
-            //陰攻
-            int colorDarkPower= 0x0000FF;
-            text = Component.translatable("gui.touhou_world.player_status.dark_power");
-            textWidth = this.font.width(text);
-            graphics.drawCenteredString(this.font, text, x + statusNameX + textWidth/2, y + 105, colorDarkPower);
-            statusPoint = cap.getStatus(6);
-            text = Component.empty().append(String.valueOf(statusPoint));
-            textWidth = this.font.width(text);
-            graphics.drawCenteredString(this.font, text, xe - statusValueX - textWidth/2, y + 105, colorDarkPower);
+            pose.pushPose();
+                pose.translate(HEALTH_X, HEALTH_Y, 0);
+                pose.mulPose(Axis.ZP.rotationDegrees(angle));
+                RenderSystem.setShaderTexture(0, HEALTH_TEXTURE);
+                graphics.blit(HEALTH_TEXTURE, -16, -16, 0, 0, 32, 32, 32, 32);
+            pose.popPose();
+            HEALTH_VALUE = cap.getStatus(4);
+            graphics.drawCenteredString(this.font, HEALTH_TEXT, HEALTH_X, HEALTH_Y - 24 - this.font.lineHeight/2, HEALTH_COLOR);
+            text = Component.empty().append(String.valueOf(HEALTH_VALUE));
+            graphics.drawCenteredString(this.font, text, HEALTH_X, HEALTH_Y + 24 - this.font.lineHeight/2, HEALTH_COLOR);
+            text = Component.empty().append(String.valueOf((HEALTH_VALUE-20)/4));
+            graphics.drawCenteredString(this.font, text, HEALTH_X, HEALTH_Y - this.font.lineHeight/2, 0xFFFFFF);
             //最大魔力
-            int colorMaximumMagicPower= 0xFF00FF;
-            text = Component.translatable("gui.touhou_world.player_status.maximum_magic_power");
-            textWidth = this.font.width(text);
-            graphics.drawCenteredString(this.font, text, x + statusNameX + textWidth/2, y + 130, colorMaximumMagicPower);
-            statusPoint = cap.getStatus(7);
-            text = Component.empty().append(String.valueOf(statusPoint));
-            textWidth = this.font.width(text);
-            graphics.drawCenteredString(this.font, text, xe - statusValueX - textWidth/2, y + 130, colorMaximumMagicPower);
+            pose.pushPose();
+                pose.translate(MAGIC_X, MAGIC_Y, 0);
+                pose.mulPose(Axis.ZP.rotationDegrees(-angle));
+                RenderSystem.setShaderTexture(0, MAGIC_TEXTURE);
+                graphics.blit(MAGIC_TEXTURE, -16, -16, 0, 0, 32, 32, 32, 32);
+            pose.popPose();
+            MAGIC_VALUE = cap.getStatus(7);
+            graphics.drawCenteredString(this.font, MAGIC_TEXT, MAGIC_X, MAGIC_Y - 24 - this.font.lineHeight/2, MAGIC_COLOR);
+            text = Component.empty().append(String.valueOf(MAGIC_VALUE));
+            graphics.drawCenteredString(this.font, text, MAGIC_X, MAGIC_Y + 24 - this.font.lineHeight/2, MAGIC_COLOR);
+            text = Component.empty().append(String.valueOf((MAGIC_VALUE-100)/50));
+            graphics.drawCenteredString(this.font, text, MAGIC_X, MAGIC_Y - this.font.lineHeight/2, 0xFFFFFF);
+            //陽攻
+            pose.pushPose();
+                pose.translate(LIGHT_X, LIGHT_Y, 0);
+                pose.mulPose(Axis.ZP.rotationDegrees(-angle));
+                RenderSystem.setShaderTexture(0, LIGHT_TEXTURE);
+                graphics.blit(LIGHT_TEXTURE, -16, -16, 0, 0, 32, 32, 32, 32);
+            pose.popPose();
+            LIGHT_VALUE = cap.getStatus(5);
+            graphics.drawCenteredString(this.font, LIGHT_TEXT, LIGHT_X, LIGHT_Y - 24 - this.font.lineHeight/2, LIGHT_COLOR);
+            text = Component.empty().append("+").append(String.format("%.2f",Touhou_World.getDamageRate(LIGHT_VALUE)));
+            graphics.drawCenteredString(this.font, text, LIGHT_X, LIGHT_Y + 24 - this.font.lineHeight/2, LIGHT_COLOR);
+            text = Component.empty().append(String.valueOf(LIGHT_VALUE));
+            graphics.drawCenteredString(this.font, text, LIGHT_X, LIGHT_Y - this.font.lineHeight/2, 0xFFFFFF);
+            //陰攻
+            pose.pushPose();
+                pose.translate(DARK_X, DARK_Y, 0);
+                pose.mulPose(Axis.ZP.rotationDegrees(angle));
+                RenderSystem.setShaderTexture(0, DARK_TEXTURE);
+                graphics.blit(DARK_TEXTURE, -16, -16, 0, 0, 32, 32, 32, 32);
+            pose.popPose();
+            DARK_VALUE = cap.getStatus(6);
+            graphics.drawCenteredString(this.font, DARK_TEXT, DARK_X, DARK_Y - 24 - this.font.lineHeight/2, DARK_COLOR);
+            text = Component.empty().append("+").append(String.format("%.2f",Touhou_World.getDamageRate(DARK_VALUE)));
+            graphics.drawCenteredString(this.font, text, DARK_X, DARK_Y + 24 - this.font.lineHeight/2, DARK_COLOR);
+            text = Component.empty().append(String.valueOf(DARK_VALUE));
+            graphics.drawCenteredString(this.font, text, DARK_X, DARK_Y - this.font.lineHeight/2, 0xFFFFFF);
 
             player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capS -> {
                 String soul = capS.getSoul();
                 if ("Rumia".equals(soul)) {
                     float comValue = cap.getCompatibilityRumia();
                     Component textC = Component.translatable("gui.touhou_world.player_status.compatibility_rumia").append(": ").append(Integer.toString((int) Math.floor(comValue))).append("%");
-                    graphics.drawCenteredString(this.font, textC, this.width / 2, ye - 10, 0x00FF00);
+                    graphics.drawCenteredString(this.font, textC, this.width / 2, YE - 20, 0x00FF00);
                 }
                 if ("Cirno".equals(soul)) {
                     float comValue = cap.getCompatibilityCirno();
                     Component textC = Component.translatable("gui.touhou_world.player_status.compatibility_cirno").append(": ").append(Integer.toString((int) Math.floor(comValue))).append("%");
-                    graphics.drawCenteredString(this.font, textC, this.width / 2, ye - 10, 0x00FF00);
+                    graphics.drawCenteredString(this.font, textC, this.width / 2, YE - 20, 0x00FF00);
                 }
             });
         });
@@ -107,57 +154,63 @@ public class PlayerStatusScreen extends Screen {
     @Override
     protected void init() {
         super.init();
-
-        int x = (this.width - imageWidth) / 2;
-        int xe = (this.width + imageWidth) / 2;
-        int y = (this.height - imageHeight) / 2;
-
-        int xP = 80;
-        int xM = 25;
+        X = (this.width - IMAGE_WIDTH) / 2;
+        XE = (this.width + IMAGE_WIDTH) / 2;
+        Y = (this.height - IMAGE_HEIGHT) / 2;
+        YE = (this.height + IMAGE_HEIGHT) / 2;
+        int xm = 50;
 
         //体力
+        HEALTH_X = X + 64;
+        HEALTH_Y = Y + 64;
         this.addRenderableWidget(
                 Button.builder(Component.literal("+"), button -> {
                     onButtonPressedHP();
-                }).bounds(xe - xP, y + 50, 20, 20).build()
+                }).bounds(HEALTH_X - xm, HEALTH_Y - 10, 20, 20).build()
         );
         this.addRenderableWidget(
                 Button.builder(Component.literal("-"), button -> {
                     onButtonPressedHPMinus();
-                }).bounds(xe - xM, y + 50, 20, 20).build()
-        );
-        //陽攻
-        this.addRenderableWidget(
-                Button.builder(Component.literal("+"), button -> {
-                    onButtonPressedLightPower();
-                }).bounds(xe - xP, y + 75, 20, 20).build()
-        );
-        this.addRenderableWidget(
-                Button.builder(Component.literal("-"), button -> {
-                    onButtonPressedLightPowerMinus();
-                }).bounds(xe - xM, y + 75, 20, 20).build()
-        );
-        //陰攻
-        this.addRenderableWidget(
-                Button.builder(Component.literal("+"), button -> {
-                    onButtonPressedDarkPower();
-                }).bounds(xe - xP, y + 100, 20, 20).build()
-        );
-        this.addRenderableWidget(
-                Button.builder(Component.literal("-"), button -> {
-                    onButtonPressedDarkPowerMinus();
-                }).bounds(xe - xM, y + 100, 20, 20).build()
+                }).bounds(HEALTH_X + xm - 20, HEALTH_Y - 10, 20, 20).build()
         );
         //最大魔力
+        MAGIC_X = X + 192;
+        MAGIC_Y = Y + 64;
         this.addRenderableWidget(
                 Button.builder(Component.literal("+"), button -> {
                     onButtonPressedMaximumMagicPower();
-                }).bounds(xe - xP, y + 125, 20, 20).build()
+                }).bounds(MAGIC_X - xm, MAGIC_Y - 10, 20, 20).build()
         );
         this.addRenderableWidget(
                 Button.builder(Component.literal("-"), button -> {
                     onButtonPressedMaximumMagicPowerMinus();
-                }).bounds(xe - xM, y + 125, 20, 20).build()
+                }).bounds(MAGIC_X + xm - 20, MAGIC_Y - 10, 20, 20).build()
+        );
+        //陽攻
+        LIGHT_X = X + 64;
+        LIGHT_Y = Y + 192;
+        this.addRenderableWidget(
+                Button.builder(Component.literal("+"), button -> {
+                    onButtonPressedLightPower();
+                }).bounds(LIGHT_X - xm, LIGHT_Y - 10, 20, 20).build()
+        );
+        this.addRenderableWidget(
+                Button.builder(Component.literal("-"), button -> {
+                    onButtonPressedLightPowerMinus();
+                }).bounds(LIGHT_X + xm - 20, LIGHT_Y - 10, 20, 20).build()
+        );
+        //陰攻
+        DARK_X = X + 192;
+        DARK_Y = Y + 192;
+        this.addRenderableWidget(
+                Button.builder(Component.literal("+"), button -> {
+                    onButtonPressedDarkPower();
+                }).bounds(DARK_X - xm, DARK_Y - 10, 20, 20).build()
+        );
+        this.addRenderableWidget(
+                Button.builder(Component.literal("-"), button -> {
+                    onButtonPressedDarkPowerMinus();
+                }).bounds(DARK_X + xm - 20, DARK_Y - 10, 20, 20).build()
         );
     }
 

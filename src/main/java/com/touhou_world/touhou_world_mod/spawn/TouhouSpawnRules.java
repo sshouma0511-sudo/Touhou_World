@@ -49,8 +49,9 @@ public class TouhouSpawnRules {
         int y = pos.getY();
         boolean validHeight = y >= 64;
 
+        // 10%
         if (RAND.nextInt(100) > 20) {
-            return false; // 1%
+            return false;
         }
 
         return isDay && validBlock && validHeight && !isNotBiome;

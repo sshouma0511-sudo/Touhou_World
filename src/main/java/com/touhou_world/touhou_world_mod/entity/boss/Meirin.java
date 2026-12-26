@@ -182,7 +182,7 @@ public class Meirin extends Monster implements IMeirinSpellCardUsed {
             shot4 = false;
             prismaticCyclone = false;
             bossEvent.setProgress((this.getHealth() - this.getMaxHealth()/7*3) / (this.getMaxHealth()/7));
-            bossEvent.setName(Component.literal("").append("3 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.chime_of_the_rainbowb_beeze")));
+            bossEvent.setName(Component.literal("").append("3 ").append(bossBarBase).append(" ").append(Component.translatable("spell_card.touhou_world.chime_of_the_rainbow_breeze")));
         }else if (this.getHealth() / this.getMaxHealth() > 1/7f*2) {
             if (!shot3) {
                 this.goalSelector.addGoal(1, new com.touhou_world.touhou_world_mod.entity.goal.SpellCard.Meirin.SpellCardGoal_Shot3(this, this, true));

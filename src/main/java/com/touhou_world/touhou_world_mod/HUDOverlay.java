@@ -98,10 +98,15 @@ public class HUDOverlay {
     private static final ResourceLocation UI_MARISA_BADGE = new ResourceLocation("touhou_world", "textures/item/marisa_badge.png");
     private static final ResourceLocation UI_RUMIA_BADGE = new ResourceLocation("touhou_world", "textures/item/rumia_badge.png");
     private static final ResourceLocation UI_CIRNO_BADGE = new ResourceLocation("touhou_world", "textures/item/cirno_badge.png");
+    private static final ResourceLocation UI_MEIRIN_BADGE = new ResourceLocation("touhou_world", "textures/item/meirin_badge.png");
+    private static final ResourceLocation UI_PATCHOULI_BADGE = new ResourceLocation("touhou_world", "textures/item/patchouli_badge.png");
 
     private static float[] red = new float[4];
     private static float[] green = new float[4];
     private static float[] blue = new float[4];
+
+    private static int screenWidth = 0;
+    private static int screenHeight = 0;
 
     public static void setBulletRGB() {
         //1
@@ -154,236 +159,20 @@ public class HUDOverlay {
         GuiGraphics guiGraphics = event.getGuiGraphics();
         Minecraft mc = Minecraft.getInstance();
         Window window = mc.getWindow();
-        int screenWidth = window.getGuiScaledWidth();
-        int screenHeight = window.getGuiScaledHeight();
+        screenWidth = window.getGuiScaledWidth();
+        screenHeight = window.getGuiScaledHeight();
 
         PoseStack poseStack = guiGraphics.pose();
-        int bulletIconSize = 16;
 
+        compuctUI = Touhou_World.getCompactUI();
+
+        renderBullet(guiGraphics);
+        renderSpellCard(guiGraphics, event, mc);
+        renderTemperament(guiGraphics, mc);
+        renderTacticalAbility(guiGraphics, event, mc);
 
         var player = mc.player;
         if (player != null) {
-            compuctUI = Touhou_World.getCompactUI();
-            //Dynamic UI
-            if (!compuctUI) {
-                //Small
-                float r1 = red[0];
-                float g1 = green[0];
-                float b1 = blue[0];
-                RenderSystem.setShaderColor(r1, g1, b1, 1.0F);
-                guiGraphics.blit(UI_SMALL_BULLET_OUT, 10, screenHeight - 80, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
-                RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
-                guiGraphics.blit(UI_SMALL_BULLET_MID, 10, screenHeight - 80, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
-                //Normal
-                float r2 = red[1];
-                float g2 = green[1];
-                float b2 = blue[1];
-                RenderSystem.setShaderColor(r2, g2, b2, 1.0F);
-                guiGraphics.blit(UI_NORMAL_BULLET_OUT, 10, screenHeight - 60, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
-                RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
-                guiGraphics.blit(UI_NORMAL_BULLET_MID, 10, screenHeight - 60, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
-                //Big
-                float r3 = red[2];
-                float g3 = green[2];
-                float b3 = blue[2];
-                RenderSystem.setShaderColor(r3, g3, b3, 1.0F);
-                guiGraphics.blit(UI_BIG_BULLET_MID, 10, screenHeight - 40, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
-                RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
-                guiGraphics.blit(UI_BIG_BULLET_OUT, 10, screenHeight - 40, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
-                //Aura
-                float r4 = red[3];
-                float g4 = green[3];
-                float b4 = blue[3];
-                RenderSystem.setShaderColor(r4, g4, b4, 1.0F);
-                guiGraphics.blit(UI_AURA_BULLET_OUT, 10, screenHeight - 20, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
-                RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
-                guiGraphics.blit(UI_AURA_BULLET_MID, 10, screenHeight - 20, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
-                //Select
-                Integer typeI = Touhou_World.getSelectBulletType();
-                int safeType = (typeI == null) ? 1 : typeI;
-                ResourceLocation UI_BULLET5;
-                if (KeyInputHandler.canShoot() == 1) {
-                    UI_BULLET5 = UI_SELECT_BULLET;
-                }else {
-                    UI_BULLET5 = UI_SELECT_BULLET_OFF;
-                }
-                guiGraphics.blit(UI_BULLET5, 40, screenHeight - 100 + 20*safeType, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
-                player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
-                    int sp = cap.getSpellPoint();
-                    for (int i = 1; i <= 8; i++) {
-                        if (i <= sp) {
-                            guiGraphics.blit(UI_SPELL_POINT, 15, screenHeight - 120 - 20 * i, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
-                        }
-                    }
-                });
-                poseStack.pushPose();
-                poseStack.scale(0.5F, 0.5F, 1.0F);
-                player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-
-                    for (int i = 0; i < 7; i ++) {
-                        guiGraphics.blit(UI_TEMPERAMENT.get(temperamentName[i]), screenWidth*2 - 32, 200 + 42*i, 0, 0, 32, 32, 32, 32);
-                        int t = capT.getTemperament(i);
-                        int eP = capT.getEffectTemperamentPlus(i);
-                        int eM = capT.getEffectTemperamentMinus(i);
-                        int temperament = t + eP + eM;
-                        if (temperament != 0) {
-                            ResourceLocation UI_TEMPERAMENT_EFFECT = null;
-                            if (temperament <= -2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN_MINUS;
-                            if (temperament == -1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN;
-                            if (temperament == 1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP;
-                            if (temperament >= 2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP_PLUS;
-                            if (UI_TEMPERAMENT_EFFECT != null) guiGraphics.blit(UI_TEMPERAMENT_EFFECT, screenWidth*2 - 67, 200 + 42*i, 0, 0, 32, 32, 32, 32);
-                        }
-                    }
-                });
-                poseStack.popPose();
-                poseStack.pushPose();
-                poseStack.scale(0.75F, 0.75F, 1.0F);
-                player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
-                    String soul = cap.getSoul();
-                    ResourceLocation UI_ABILITY = null;
-                    int textColor = 0;
-                    for (int i = 0; i < 4; i++) {
-                        if ("Rumia".equals(soul)) {
-                            textColor = 0xFFFFFFFF;
-                            if (i == 0) UI_ABILITY = UI_RUMIA_DARKNESS_ROOM_ABILITY;
-                            if (i == 1) UI_ABILITY = UI_RUMIA_COLLECT_DARKNESS_ABILITY;
-                            if (i == 2) UI_ABILITY = UI_RUMIA_DARK_AURA_ABILITY;
-                            if (i == 3) UI_ABILITY = UI_RUMIA_DARK_SIDE_ABILITY;
-                        }
-                        if ("Cirno".equals(soul)) {
-                            textColor = 0x00000000;
-                            if (i == 0) UI_ABILITY = UI_CIRNO_COOLING_ABILITY;
-                            if (i == 1) UI_ABILITY = UI_CIRNO_FREEZE_ABILITY;
-                            if (i == 2) UI_ABILITY = UI_CIRNO_ICE_FIELD_ABILITY;
-                            if (i == 3) UI_ABILITY = UI_CIRNO_PROTECT_FIRE_ABILITY;
-                        }
-                        if (UI_ABILITY == null) UI_ABILITY = UI_FRAME_ABILITY;
-                        if (UI_ABILITY != null) guiGraphics.blit(UI_ABILITY, (int) (screenWidth / 0.75) - 35, (int) ((screenHeight - 110) / 0.75) + 35 * i, 0, 0, 32, 32, 32, 32);
-                        UI_ABILITY = null;
-                        final int number = i;
-                        player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(capT -> {
-                            int type = capT.getType();
-                            ResourceLocation UI_SELECT;
-                            if (KeyInputHandler.canShoot() == 3) {
-                                UI_SELECT = UI_FRAME_SELECT_ABILITY;
-                            }else {
-                                UI_SELECT = UI_FRAME_SELECT_OFF_ABILITY;
-                            }
-                            if (type - 1 == number) guiGraphics.blit(UI_SELECT, (int) (screenWidth / 0.75) - 35, (int) ((screenHeight - 110) / 0.75) + 35 * number, 0, 0, 32, 32, 32, 32);
-                        });
-                        Font font = mc.font;
-                        if (cooldown1 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown1 /20)), (int)(screenWidth/ 0.75) - 29, (int) ((screenHeight - 95) / 0.75), textColor, false);
-                        if (cooldown2 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown2 /20)), (int)(screenWidth/ 0.75) - 29, (int) ((screenHeight - 95) / 0.75) + 35, textColor, false);
-                        if (cooldown3 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown3 /20)), (int)(screenWidth/ 0.75) - 29, (int) ((screenHeight - 95) / 0.75) + 70, textColor, false);
-                        if (cooldown4 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown4 /20)), (int)(screenWidth/ 0.75) - 29, (int) ((screenHeight - 95) / 0.75) + 105, textColor, false);
-                    }
-                });
-                poseStack.popPose();
-            }
-            //Compuct UI
-            else {
-                int typeC = Touhou_World.getSelectBulletType();
-                ResourceLocation UI_BULLET_D = null;
-                ResourceLocation UI_BULLET_C = null;
-                if (typeC == 1) {
-                    UI_BULLET_D = UI_SMALL_BULLET_MID;
-                    UI_BULLET_C = UI_SMALL_BULLET_OUT;
-                }
-                if (typeC == 2) {
-                    UI_BULLET_D = UI_NORMAL_BULLET_MID;
-                    UI_BULLET_C = UI_NORMAL_BULLET_OUT;
-                }
-                if (typeC == 3) {
-                    UI_BULLET_D = UI_BIG_BULLET_OUT;
-                    UI_BULLET_C = UI_BIG_BULLET_MID;
-                }
-                if (typeC == 4) {
-                    UI_BULLET_D = UI_AURA_BULLET_MID;
-                    UI_BULLET_C = UI_AURA_BULLET_OUT;
-                }
-                if (UI_BULLET_D == null || UI_BULLET_C == null) return;
-                float r = red[typeC - 1];
-                float g = green[typeC - 1];
-                float b = blue[typeC - 1];
-                RenderSystem.setShaderColor(r, g, b, 1.0F);
-                guiGraphics.blit(UI_BULLET_C, 10, screenHeight - 20, 0, 0, 16, 16, 16, 16);
-                RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
-                guiGraphics.blit(UI_BULLET_D, 10, screenHeight - 20, 0, 0, 16, 16, 16, 16);
-                player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
-                    Font font = mc.font;
-                    int sp = cap.getSpellPoint();
-                    guiGraphics.blit(UI_SPELL_POINT, 40, screenHeight - 20, 0, 0, 16, 16, 16, 16);
-                    event.getGuiGraphics().drawString(font, "× " + String.valueOf(sp), 58, screenHeight - 16, 0xFFFFFFFF, false);
-                });
-                poseStack.pushPose();
-                poseStack.scale(0.5F, 0.5F, 1.0F);
-                player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                    int count = 0;
-                    for (int i = 0; i < 7; i ++) {
-                        int t = capT.getTemperament(i);
-                        int eP = capT.getEffectTemperamentPlus(i);
-                        int eM = capT.getEffectTemperamentMinus(i);
-                        int temperament = t + eP + eM;
-                        if (temperament != 0) {
-                            guiGraphics.blit(UI_TEMPERAMENT.get(temperamentName[i]), screenWidth*2 - 40 - 40*count, (screenHeight - 20)*2, 0, 0, 32, 32, 32, 32);
-
-                            ResourceLocation UI_TEMPERAMENT_EFFECT = null;
-                            if (temperament <= -2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN_MINUS;
-                            if (temperament == -1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN;
-                            if (temperament == 1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP;
-                            if (temperament >= 2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP_PLUS;
-                            if (UI_TEMPERAMENT_EFFECT != null) guiGraphics.blit(UI_TEMPERAMENT_EFFECT, screenWidth*2 - 40 - 40*count, (screenHeight - 20)*2 - 40, 0, 0, 32, 32, 32, 32);
-                            count ++;
-                        }
-                    }
-                });
-                poseStack.popPose();
-                poseStack.pushPose();
-                poseStack.scale(0.75F, 0.75F, 1.0F);
-                player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
-                    String soul = cap.getSoul();
-                    ResourceLocation UI_ABILITY = null;
-                    int textColor = 0;
-                    for (int i = 0; i < 4; i++) {
-                        if ("Rumia".equals(soul)) {
-                            textColor = 0xFFFFFFFF;
-                            if (i == 0) UI_ABILITY = UI_RUMIA_DARKNESS_ROOM_ABILITY;
-                            if (i == 1) UI_ABILITY = UI_RUMIA_COLLECT_DARKNESS_ABILITY;
-                            if (i == 2) UI_ABILITY = UI_RUMIA_DARK_AURA_ABILITY;
-                            if (i == 3) UI_ABILITY = UI_RUMIA_DARK_SIDE_ABILITY;
-                        }
-                        if ("Cirno".equals(soul)) {
-                            textColor = 0x00000000;
-                            if (i == 0) UI_ABILITY = UI_CIRNO_COOLING_ABILITY;
-                            if (i == 1) UI_ABILITY = UI_CIRNO_FREEZE_ABILITY;
-                            if (i == 2) UI_ABILITY = UI_CIRNO_ICE_FIELD_ABILITY;
-                            if (i == 3) UI_ABILITY = UI_CIRNO_PROTECT_FIRE_ABILITY;
-                        }
-                        if (UI_ABILITY == null) UI_ABILITY = UI_FRAME_ABILITY;
-                        if (UI_ABILITY != null) guiGraphics.blit(UI_ABILITY, (int) (45 / 0.75) + 35 * i, (int) ((screenHeight - 60) / 0.75), 0, 0, 32, 32, 32, 32);
-                        UI_ABILITY = null;
-                        final int number = i;
-                        player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(capT -> {
-                            int type = capT.getType();
-                            ResourceLocation UI_SELECT;
-                            if (KeyInputHandler.canShoot() == 3) {
-                                UI_SELECT = UI_FRAME_SELECT_ABILITY;
-                            }else {
-                                UI_SELECT = UI_FRAME_SELECT_OFF_ABILITY;
-                            }
-                            if (type - 1 == number) guiGraphics.blit(UI_SELECT, (int) (45 / 0.75) + 35 * number, (int) ((screenHeight - 60) / 0.75), 0, 0, 32, 32, 32, 32);
-                        });
-                        Font font = mc.font;
-                        if (cooldown1 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown1 /20)), (int)(45/ 0.75) + 6, (int) ((screenHeight - 45) / 0.75), textColor, false);
-                        if (cooldown2 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown2 /20)), (int)(45/ 0.75) + 6 + 35, (int) ((screenHeight - 45) / 0.75), textColor, false);
-                        if (cooldown3 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown3 /20)), (int)(45/ 0.75) + 6 + 35*2, (int) ((screenHeight - 45) / 0.75), textColor, false);
-                        if (cooldown4 > 0) event.getGuiGraphics().drawString(font, Integer.toString((int)Math.ceil((double) cooldown4 /20)), (int)(45/ 0.75) + 6 + 35*3, (int) ((screenHeight - 45) / 0.75), textColor, false);
-                    }
-                });
-                poseStack.popPose();
-            }
-
             int badgeX = 10;
             int badgeY;
             int spellY;
@@ -407,6 +196,12 @@ public class HUDOverlay {
                 }
                 if ("Cirno".equals(soul)) {
                     guiGraphics.blit(UI_CIRNO_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
+                }
+                if ("Meirin".equals(soul)) {
+                    guiGraphics.blit(UI_MEIRIN_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
+                }
+                if ("Patchouli".equals(soul)) {
+                    guiGraphics.blit(UI_PATCHOULI_BADGE, badgeX, badgeY, 0, 0, 32, 32, 32, 32);
                 }
                 //SpellCardUI
                 guiGraphics.blit(UI_SPELL_DISC, badgeX, spellY, 0, 0, 32, 32, 32, 32);
@@ -602,26 +397,249 @@ public class HUDOverlay {
     }
 
 
-    /*
-    @Mod.EventBusSubscriber(modid = "touhou_world", value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
-    public static class ClientOverlay {
-        @SubscribeEvent
-        public static void onRenderOverlay(RenderGuiOverlayEvent.Pre event) {
-            if (event.getOverlay() == VanillaGuiOverlay.BOSS_EVENT_PROGRESS.type()) {
-
-                // 描画位置を下にずらす
-                PoseStack pose = event.getGuiGraphics().pose();
-                pose.pushPose();
-                pose.translate(0, 64, 0); // ← ここでY座標を40px下げる
+    private static void renderBullet(GuiGraphics guiGraphics) {
+        int bulletIconSize = 16;
+        Integer type = Touhou_World.getSelectBulletType();
+        if (!compuctUI) {
+            //Small
+            float r1 = red[0];
+            float g1 = green[0];
+            float b1 = blue[0];
+            RenderSystem.setShaderColor(r1, g1, b1, 1.0F);
+            guiGraphics.blit(UI_SMALL_BULLET_OUT, 10, screenHeight - 80, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+            RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
+            guiGraphics.blit(UI_SMALL_BULLET_MID, 10, screenHeight - 80, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+            //Normal
+            float r2 = red[1];
+            float g2 = green[1];
+            float b2 = blue[1];
+            RenderSystem.setShaderColor(r2, g2, b2, 1.0F);
+            guiGraphics.blit(UI_NORMAL_BULLET_OUT, 10, screenHeight - 60, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+            RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
+            guiGraphics.blit(UI_NORMAL_BULLET_MID, 10, screenHeight - 60, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+            //Big
+            float r3 = red[2];
+            float g3 = green[2];
+            float b3 = blue[2];
+            RenderSystem.setShaderColor(r3, g3, b3, 1.0F);
+            guiGraphics.blit(UI_BIG_BULLET_MID, 10, screenHeight - 40, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+            RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
+            guiGraphics.blit(UI_BIG_BULLET_OUT, 10, screenHeight - 40, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+            //Aura
+            float r4 = red[3];
+            float g4 = green[3];
+            float b4 = blue[3];
+            RenderSystem.setShaderColor(r4, g4, b4, 1.0F);
+            guiGraphics.blit(UI_AURA_BULLET_OUT, 10, screenHeight - 20, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+            RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
+            guiGraphics.blit(UI_AURA_BULLET_MID, 10, screenHeight - 20, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+            //Select
+            int safeType = (type == null) ? 1 : type;
+            ResourceLocation UI_BULLET5;
+            if (KeyInputHandler.canShoot() == 1) {
+                UI_BULLET5 = UI_SELECT_BULLET;
+            }else {
+                UI_BULLET5 = UI_SELECT_BULLET_OFF;
             }
-        }
-        @SubscribeEvent
-        public static void onRenderOverlay(RenderGuiOverlayEvent.Post event) {
-            if (event.getOverlay() == VanillaGuiOverlay.BOSS_EVENT_PROGRESS.type()) {
-                PoseStack pose = event.getGuiGraphics().pose();
-                pose.popPose();
+            guiGraphics.blit(UI_BULLET5, 40, screenHeight - 100 + 20*safeType, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+        }else {
+            ResourceLocation UI_BULLET_D = null;
+            ResourceLocation UI_BULLET_C = null;
+            if (type == 1) {
+                UI_BULLET_D = UI_SMALL_BULLET_MID;
+                UI_BULLET_C = UI_SMALL_BULLET_OUT;
             }
+            if (type == 2) {
+                UI_BULLET_D = UI_NORMAL_BULLET_MID;
+                UI_BULLET_C = UI_NORMAL_BULLET_OUT;
+            }
+            if (type == 3) {
+                UI_BULLET_D = UI_BIG_BULLET_OUT;
+                UI_BULLET_C = UI_BIG_BULLET_MID;
+            }
+            if (type == 4) {
+                UI_BULLET_D = UI_AURA_BULLET_MID;
+                UI_BULLET_C = UI_AURA_BULLET_OUT;
+            }
+            if (UI_BULLET_D == null || UI_BULLET_C == null) return;
+            float r = red[type - 1];
+            float g = green[type - 1];
+            float b = blue[type - 1];
+            RenderSystem.setShaderColor(r, g, b, 1.0F);
+            guiGraphics.blit(UI_BULLET_C, 10, screenHeight - 20, 0, 0, 16, 16, 16, 16);
+            RenderSystem.setShaderColor(1F, 1F, 1F, 1.0F);
+            guiGraphics.blit(UI_BULLET_D, 10, screenHeight - 20, 0, 0, 16, 16, 16, 16);
         }
     }
-    */
+
+    private static void renderSpellCard(GuiGraphics guiGraphics, RenderGuiOverlayEvent.Post event, Minecraft mc) {
+        if (mc == null) return;
+        var player = mc.player;
+        if (player == null) return;
+        int bulletIconSize = 16;
+        player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+            int sp = cap.getSpellPoint();
+            if (!compuctUI) {
+                for (int i = 1; i <= 8; i++) {
+                    if (i <= sp) {
+                        guiGraphics.blit(UI_SPELL_POINT, 15, screenHeight - 120 - 20 * i, 0, 0, bulletIconSize, bulletIconSize, 16, 16);
+                    }
+                }
+            }else {
+                Font font = mc.font;
+                guiGraphics.blit(UI_SPELL_POINT, 40, screenHeight - 20, 0, 0, 16, 16, 16, 16);
+                event.getGuiGraphics().drawString(font, "× " + sp, 58, screenHeight - 16, 0xFFFFFFFF, false);
+            }
+        });
+    }
+
+    private static void renderTemperament(GuiGraphics guiGraphics, Minecraft mc) {
+        if (mc == null) return;
+        var player = mc.player;
+        if (player == null) return;
+        PoseStack poseStack = guiGraphics.pose();
+
+        poseStack.pushPose();
+        poseStack.scale(0.5F, 0.5F, 1.0F);
+        player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
+            if (!compuctUI) {
+                for (int i = 0; i < 7; i++) {
+                    guiGraphics.blit(UI_TEMPERAMENT.get(temperamentName[i]), screenWidth * 2 - 32, 200 + 42 * i, 0, 0, 32, 32, 32, 32);
+                    int t = capT.getTemperament(i);
+                    int eP = capT.getEffectTemperamentPlus(i);
+                    int eM = capT.getEffectTemperamentMinus(i);
+                    int temperament = t + eP + eM;
+                    if (temperament != 0) {
+                        ResourceLocation UI_TEMPERAMENT_EFFECT = null;
+                        if (temperament <= -2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN_MINUS;
+                        if (temperament == -1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN;
+                        if (temperament == 1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP;
+                        if (temperament >= 2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP_PLUS;
+                        if (UI_TEMPERAMENT_EFFECT != null)
+                            guiGraphics.blit(UI_TEMPERAMENT_EFFECT, screenWidth * 2 - 67, 200 + 42 * i, 0, 0, 32, 32, 32, 32);
+                    }
+                }
+            }else {
+                int count = 0;
+                for (int i = 0; i < 7; i ++) {
+                    int t = capT.getTemperament(i);
+                    int eP = capT.getEffectTemperamentPlus(i);
+                    int eM = capT.getEffectTemperamentMinus(i);
+                    int temperament = t + eP + eM;
+                    if (temperament != 0) {
+                        guiGraphics.blit(UI_TEMPERAMENT.get(temperamentName[i]), screenWidth*2 - 40 - 40*count, (screenHeight - 20)*2, 0, 0, 32, 32, 32, 32);
+
+                        ResourceLocation UI_TEMPERAMENT_EFFECT = null;
+                        if (temperament <= -2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN_MINUS;
+                        if (temperament == -1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_DOWN;
+                        if (temperament == 1) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP;
+                        if (temperament >= 2) UI_TEMPERAMENT_EFFECT = UI_TEMPERAMENT_EFFECT_UP_PLUS;
+                        if (UI_TEMPERAMENT_EFFECT != null) guiGraphics.blit(UI_TEMPERAMENT_EFFECT, screenWidth*2 - 40 - 40*count, (screenHeight - 20)*2 - 40, 0, 0, 32, 32, 32, 32);
+                        count ++;
+                    }
+                }
+            }
+
+        });
+        poseStack.popPose();
+    }
+
+    private static void renderTacticalAbility(GuiGraphics guiGraphics, RenderGuiOverlayEvent.Post event, Minecraft mc) {
+        if (mc == null) return;
+        var player = mc.player;
+        if (player == null) return;
+        PoseStack poseStack = guiGraphics.pose();
+        poseStack.pushPose();
+        poseStack.scale(0.75F, 0.75F, 1.0F);
+        player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+            String soul = cap.getSoul();
+            ResourceLocation UI_ABILITY_1 = null;
+            ResourceLocation UI_ABILITY_2 = null;
+            ResourceLocation UI_ABILITY_3 = null;
+            ResourceLocation UI_ABILITY_4 = null;
+            int textColor = 0;
+            if ("Rumia".equals(soul)) {
+                textColor = 0xFFFFFFFF;
+                UI_ABILITY_1 = UI_RUMIA_DARKNESS_ROOM_ABILITY;
+                UI_ABILITY_2 = UI_RUMIA_COLLECT_DARKNESS_ABILITY;
+                UI_ABILITY_3 = UI_RUMIA_DARK_AURA_ABILITY;
+                UI_ABILITY_4 = UI_RUMIA_DARK_SIDE_ABILITY;
+            }
+            if ("Cirno".equals(soul)) {
+                textColor = 0x00000000;
+                UI_ABILITY_1 = UI_CIRNO_COOLING_ABILITY;
+                UI_ABILITY_2 = UI_CIRNO_FREEZE_ABILITY;
+                UI_ABILITY_3 = UI_CIRNO_ICE_FIELD_ABILITY;
+                UI_ABILITY_4 = UI_CIRNO_PROTECT_FIRE_ABILITY;
+            }
+            if (!compuctUI) {
+                for (int i = 0; i < 4; i++) {
+                    ResourceLocation UI_ABILITY = null;
+                    if (i == 0) UI_ABILITY = UI_ABILITY_1;
+                    if (i == 1) UI_ABILITY = UI_ABILITY_2;
+                    if (i == 2) UI_ABILITY = UI_ABILITY_3;
+                    if (i == 3) UI_ABILITY = UI_ABILITY_4;
+                    if (UI_ABILITY == null) UI_ABILITY = UI_FRAME_ABILITY;
+                    if (UI_ABILITY != null)
+                        guiGraphics.blit(UI_ABILITY, (int) (screenWidth / 0.75) - 35, (int) ((screenHeight - 110) / 0.75) + 35 * i, 0, 0, 32, 32, 32, 32);
+                    UI_ABILITY = null;
+                    final int number = i;
+                    player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(capT -> {
+                        int type = capT.getType();
+                        ResourceLocation UI_SELECT;
+                        if (KeyInputHandler.canShoot() == 3) {
+                            UI_SELECT = UI_FRAME_SELECT_ABILITY;
+                        } else {
+                            UI_SELECT = UI_FRAME_SELECT_OFF_ABILITY;
+                        }
+                        if (type - 1 == number)
+                            guiGraphics.blit(UI_SELECT, (int) (screenWidth / 0.75) - 35, (int) ((screenHeight - 110) / 0.75) + 35 * number, 0, 0, 32, 32, 32, 32);
+                    });
+                    Font font = mc.font;
+                    if (cooldown1 > 0)
+                        event.getGuiGraphics().drawString(font, Integer.toString((int) Math.ceil((double) cooldown1 / 20)), (int) (screenWidth / 0.75) - 29, (int) ((screenHeight - 95) / 0.75), textColor, false);
+                    if (cooldown2 > 0)
+                        event.getGuiGraphics().drawString(font, Integer.toString((int) Math.ceil((double) cooldown2 / 20)), (int) (screenWidth / 0.75) - 29, (int) ((screenHeight - 95) / 0.75) + 35, textColor, false);
+                    if (cooldown3 > 0)
+                        event.getGuiGraphics().drawString(font, Integer.toString((int) Math.ceil((double) cooldown3 / 20)), (int) (screenWidth / 0.75) - 29, (int) ((screenHeight - 95) / 0.75) + 70, textColor, false);
+                    if (cooldown4 > 0)
+                        event.getGuiGraphics().drawString(font, Integer.toString((int) Math.ceil((double) cooldown4 / 20)), (int) (screenWidth / 0.75) - 29, (int) ((screenHeight - 95) / 0.75) + 105, textColor, false);
+                }
+            }else {
+                for (int i = 0; i < 4; i++) {
+                    ResourceLocation UI_ABILITY = null;
+                    if (i == 0) UI_ABILITY = UI_ABILITY_1;
+                    if (i == 1) UI_ABILITY = UI_ABILITY_2;
+                    if (i == 2) UI_ABILITY = UI_ABILITY_3;
+                    if (i == 3) UI_ABILITY = UI_ABILITY_4;
+                    if (UI_ABILITY == null) UI_ABILITY = UI_FRAME_ABILITY;
+                    if (UI_ABILITY != null)
+                        guiGraphics.blit(UI_ABILITY, (int) (45 / 0.75) + 35 * i, (int) ((screenHeight - 60) / 0.75), 0, 0, 32, 32, 32, 32);
+                    UI_ABILITY = null;
+                    final int number = i;
+                    player.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(capT -> {
+                        int type = capT.getType();
+                        ResourceLocation UI_SELECT;
+                        if (KeyInputHandler.canShoot() == 3) {
+                            UI_SELECT = UI_FRAME_SELECT_ABILITY;
+                        } else {
+                            UI_SELECT = UI_FRAME_SELECT_OFF_ABILITY;
+                        }
+                        if (type - 1 == number)
+                            guiGraphics.blit(UI_SELECT, (int) (45 / 0.75) + 35 * number, (int) ((screenHeight - 60) / 0.75), 0, 0, 32, 32, 32, 32);
+                    });
+                    Font font = mc.font;
+                    if (cooldown1 > 0)
+                        event.getGuiGraphics().drawString(font, Integer.toString((int) Math.ceil((double) cooldown1 / 20)), (int) (45 / 0.75) + 6, (int) ((screenHeight - 45) / 0.75), textColor, false);
+                    if (cooldown2 > 0)
+                        event.getGuiGraphics().drawString(font, Integer.toString((int) Math.ceil((double) cooldown2 / 20)), (int) (45 / 0.75) + 6 + 35, (int) ((screenHeight - 45) / 0.75), textColor, false);
+                    if (cooldown3 > 0)
+                        event.getGuiGraphics().drawString(font, Integer.toString((int) Math.ceil((double) cooldown3 / 20)), (int) (45 / 0.75) + 6 + 35 * 2, (int) ((screenHeight - 45) / 0.75), textColor, false);
+                    if (cooldown4 > 0)
+                        event.getGuiGraphics().drawString(font, Integer.toString((int) Math.ceil((double) cooldown4 / 20)), (int) (45 / 0.75) + 6 + 35 * 3, (int) ((screenHeight - 45) / 0.75), textColor, false);
+                }
+            }
+        });
+        poseStack.popPose();
+    }
 }

@@ -29,7 +29,7 @@ public class TouhouDropEvents {
 
         double dropChance = 0.05;
 
-        if (level.random.nextDouble() < dropChance || Touhou_World_Entities.isTouhouBoss(mob)) {
+        if (level.random.nextDouble() < dropChance) {
             ItemEntity drop = new ItemEntity(
                     level,
                     mob.getX(), mob.getY(), mob.getZ(),

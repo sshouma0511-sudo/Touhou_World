@@ -162,7 +162,10 @@ public class Touhou_World_Entities {
         }
     }
 
+
+
     public static void rumiaDorp(LivingDropsEvent event) {
+        // Season Drops
         if (SeasonManager.isHalloween()) {
             event.getDrops().clear();
 
@@ -195,7 +198,6 @@ public class Touhou_World_Entities {
                 );
             }
         }
-
         if (SeasonManager.isWinter()) {
             event.getDrops().clear();
 
@@ -217,11 +219,22 @@ public class Touhou_World_Entities {
                 );
             }
         }
+        // Gacha Ticket
+        event.getDrops().add(
+                new ItemEntity(
+                        event.getEntity().level(),
+                        event.getEntity().getX(),
+                        event.getEntity().getY(),
+                        event.getEntity().getZ(),
+                        new ItemStack(Touhou_World_Items.TICKETOFGACHA.get())
+                )
+        );
     }
 
 
 
     public static void cirnoDorp(LivingDropsEvent event) {
+        // Season Drops
         if (SeasonManager.isHalloween()) {
             event.getDrops().clear();
 
@@ -254,7 +267,6 @@ public class Touhou_World_Entities {
                 );
             }
         }
-
         if (SeasonManager.isWinter()) {
             event.getDrops().clear();
 
@@ -276,6 +288,16 @@ public class Touhou_World_Entities {
                 );
             }
         }
+        // Gacha Ticket
+        event.getDrops().add(
+                new ItemEntity(
+                        event.getEntity().level(),
+                        event.getEntity().getX(),
+                        event.getEntity().getY(),
+                        event.getEntity().getZ(),
+                        new ItemStack(Touhou_World_Items.TICKETOFGACHA.get())
+                )
+        );
     }
 
 

@@ -59,6 +59,14 @@ public class Touhou_World {
     }
 
 
+
+    // Damage
+    public static double getDamageRate(int power) {
+        double damage =  power * (1 - (int)((power-1)/10)*0.1F);
+        return damage;
+    }
+
+    // Config
     public static void setBulletColor1(String color) {
         Touhou_World_Config_Client.BULLET_1_COLOR.set(color);
     }
@@ -133,5 +141,12 @@ public class Touhou_World {
     }
     public static boolean getOffhandItem() {
         return Touhou_World_Config_Client.OFFHAND_ITEM.get();
+    }
+
+    public static void setBulletRenderRange(Double value) {
+        Touhou_World_Config_Client.BULLET_RENDER_RANGE.set(value);
+    }
+    public static Double getBulletRenderRange() {
+        return Touhou_World_Config_Client.BULLET_RENDER_RANGE.get();
     }
 }

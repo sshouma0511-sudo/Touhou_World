@@ -141,27 +141,7 @@ public class KeyInputHandler {
                     Minecraft.getInstance().player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                         String soul = cap.getSoul();
                         int slot = cap.getSpellSlot();
-                        if ("Rumia".equals(soul)) {
-                            if (slot < 2) {
-                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
-                            } else {
-                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
-                            }
-                        }
-                        if ("Cirno".equals(soul)) {
-                            if (slot < 1) {
-                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
-                            } else {
-                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
-                            }
-                        }
-                        if ("Reimu".equals(soul)) {
-                            if (slot < 0) {
-                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
-                            } else {
-                                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
-                            }
-                        }
+                        changeSpellCard(soul, slot);
                     });
                 }
                 if (canShoot == 3) {
@@ -227,4 +207,52 @@ public class KeyInputHandler {
     public static int canShoot() {return canShoot;}
     public static void setBulletType(int type) {bulletType = type;}
     public static int bulletType() {return bulletType;}
+
+
+    private static void changeSpellCard(String soul, int slot) {
+        if ("Reimu".equals(soul)) {
+            if (slot < 0) {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
+            } else {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+            }
+        }
+        if ("Rumia".equals(soul)) {
+            if (slot < 2) {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
+            } else {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+            }
+        }
+        if ("Cirno".equals(soul)) {
+            if (slot < 1) {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
+            } else {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+            }
+        }
+        if ("Meirin".equals(soul)) {
+            if (slot < 2) {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
+            } else {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+            }
+        }
+        if ("Patchouli".equals(soul)) {
+            if (slot < 3) {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
+            } else {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+            }
+        }
+        if ("Remilia".equals(soul)) {
+            if (slot < 4) {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
+            } else {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+            }
+        }
+    }
+
+
 }

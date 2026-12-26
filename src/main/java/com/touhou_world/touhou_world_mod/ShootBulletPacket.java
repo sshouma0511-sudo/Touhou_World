@@ -5,7 +5,7 @@ import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCap
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.entity.*;
 import com.touhou_world.touhou_world_mod.entity.bullet.*;
-import com.touhou_world.touhou_world_mod.item.Maroon.Maroon;
+import com.touhou_world.touhou_world_mod.item.character.Rumia.Maroon;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
 import com.touhou_world.touhou_world_mod.network.SyncMagicalPowerPacket;

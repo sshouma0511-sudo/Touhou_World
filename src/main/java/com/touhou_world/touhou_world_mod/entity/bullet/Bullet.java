@@ -1,5 +1,6 @@
 package com.touhou_world.touhou_world_mod.entity.bullet;
 
+import com.touhou_world.touhou_world_mod.Touhou_World;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
 import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
@@ -276,6 +277,6 @@ public class Bullet extends ThrowableItemProjectile {
 
     @Override
     public boolean shouldRenderAtSqrDistance(double distance) {
-        return distance < 512.0 * 512.0;
+        return distance < Touhou_World.getBulletRenderRange() * Touhou_World.getBulletRenderRange();
     }
 }

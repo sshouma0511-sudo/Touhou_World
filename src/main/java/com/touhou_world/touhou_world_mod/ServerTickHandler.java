@@ -258,129 +258,7 @@ public class ServerTickHandler {
                 sp.onUpdateAbilities();
             }
         }
-        event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capSP -> {
-            String soul = capSP.getSoul();
-            int[] temperament;
-            if ("Null".equals(soul)) {
-                soulS.replaceAll((uuid, value) -> "Null");
-                temperament = new int[] {0, 0, 0, 0, 0, 0, 0};
-                int[] finalTemperament = temperament;
-                event.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                    for (int i = 0; i < 7; i ++) {
-                        int index = i;
-                        int value = finalTemperament[i];
-
-                        capT.setTemperament(index, value);
-                        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
-                                new SyncTemperamentToClientPacket(index, value));
-                    }
-                });
-            }
-            if ("Reimu".equals(soul)) {
-                soulS.replaceAll((uuid, value) -> "Reimu");
-                temperament = new int[] {0, 1, 0, -1, 0, 1, 0};
-                int[] finalTemperament = temperament;
-                event.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                    for (int i = 0; i < 7; i ++) {
-                        int index = i;
-                        int value = finalTemperament[i];
-
-                        capT.setTemperament(index, value);
-                        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
-                                new SyncTemperamentToClientPacket(index, value));
-                    }
-                });
-            }
-            if ("Marisa".equals(soul)) {
-                soulS.replaceAll((uuid, value) -> "Marisa");
-                temperament = new int[] {1, 0, 0, 0, 1, 0, -1};
-                int[] finalTemperament = temperament;
-                event.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                    for (int i = 0; i < 7; i ++) {
-                        int index = i;
-                        int value = finalTemperament[i];
-
-                        capT.setTemperament(index, value);
-                        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
-                                new SyncTemperamentToClientPacket(index, value));
-                    }
-                });
-            }
-            if ("Rumia".equals(soul)) {
-                soulS.replaceAll((uuid, value) -> "Rumia");
-                temperament = new int[] {-1, 1, 0, 0, 0, -1, 1};
-                int[] finalTemperament = temperament;
-                event.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                    for (int i = 0; i < 7; i ++) {
-                        int index = i;
-                        int value = finalTemperament[i];
-
-                        capT.setTemperament(index, value);
-                        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
-                                new SyncTemperamentToClientPacket(index, value));
-                    }
-                });
-
-            }
-            if ("Cirno".equals(soul)) {
-                soulS.replaceAll((uuid, value) -> "Cirno");
-                temperament = new int[] {1, -1, 0, 0, 0, -1, 1};
-                int[] finalTemperament = temperament;
-                event.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
-                    for (int i = 0; i < 7; i ++) {
-                        int index = i;
-                        int value = finalTemperament[i];
-
-                        capT.setTemperament(index, value);
-                        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
-                                new SyncTemperamentToClientPacket(index, value));
-                    }
-                });
-            }
-            if (event.phase != TickEvent.Phase.END) return;
-            // Can Fly
-            event.player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(capP -> {
-                event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capS -> {
-                    if (event.player instanceof ServerPlayer sp) {
-                        if (("Rumia".equals(capS.getSoul()) && capP.getCompatibilityRumia() >= 100.0F) ||
-                            ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F) ||
-                            "Reimu".equals(capS.getSoul()) || sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE || sp.gameMode.getGameModeForPlayer() == GameType.SPECTATOR
-                        ) {
-                            if ("Reimu".equals(capS.getSoul()) || sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE) {
-                                sp.getAbilities().mayfly = true;
-                            }
-                            event.player.getCapability(MagicalPowerCapability.INSTANCE).ifPresent(capM -> {
-                                if ((sp.gameMode.getGameModeForPlayer() != GameType.CREATIVE && sp.gameMode.getGameModeForPlayer() != GameType.SPECTATOR) &&
-                                    (("Rumia".equals(capS.getSoul()) && capP.getCompatibilityRumia() >= 100.0F) ||
-                                    ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F))) {
-                                    if (capM.getMagicalPower() < 10) {
-                                        sp.getAbilities().mayfly = false;
-                                        if (capM.getMagicalPower() <= 0) {
-                                            sp.getAbilities().flying = false;
-                                        }
-                                    }else {
-                                        sp.getAbilities().mayfly = true;
-                                    }
-                                    if (sp.getAbilities().flying) {
-                                        flyingTime.replaceAll((uuid, value) -> flyingTime.get(id) + 1);
-                                        if (flyingTime.get(id) >= 4) {
-                                            capM.setMagicalPower(capM.getMagicalPower() - 1);
-                                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
-                                                    new SyncMagicalPowerPacket(capM.getMagicalPower()));
-                                            flyingTime.replaceAll((uuid, value) -> 0);
-                                        }
-                                    }
-                                }
-                            });
-                        }else {
-                            sp.getAbilities().mayfly = false;
-                            sp.getAbilities().flying = false;
-                        }
-                        sp.onUpdateAbilities();
-                    }
-                });
-            });
-        });
+        playerSoul(event);
     }
 
 
@@ -507,6 +385,117 @@ public class ServerTickHandler {
         }
 
         return null; // 見つからなかった
+    }
+
+
+    private static void playerSoul(TickEvent.PlayerTickEvent event) {
+        event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capSP -> {
+            String soul = capSP.getSoul();
+            if ("Null".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Null");
+                setPlayerTemperament(event, 0, 0, 0, 0, 0, 0, 0);//日, 月, 火, 水, 木, 金, 土
+            }
+            if ("Reimu".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Reimu");
+                setPlayerTemperament(event, 0, 1, 0, -1, 0, 1, 0);//日, 月, 火, 水, 木, 金, 土
+            }
+            if ("Marisa".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Marisa");
+                setPlayerTemperament(event, 1, 0, 0, 0, 1, 0, -1);//日, 月, 火, 水, 木, 金, 土
+            }
+            if ("Rumia".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Rumia");
+                setPlayerTemperament(event, -1, 1, 0, 0, 0, -1, 1);//日, 月, 火, 水, 木, 金, 土
+            }
+            if ("Cirno".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Cirno");
+                setPlayerTemperament(event, 1, -1, -1, 0, 0, -1, 1);//日, 月, 火, 水, 木, 金, 土
+            }
+            if ("Meirin".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Meirin");
+                setPlayerTemperament(event, -1, 1, 0, 1, 0, -1, 0);//日, 月, 火, 水, 木, 金, 土
+            }
+            if ("Patchouli".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Patchouli");
+                setPlayerTemperament(event, 0, 0, 1, 1, 1, 1, 1);//日, 月, 火, 水, 木, 金, 土
+            }
+            if ("Remilia".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Remilia");
+                setPlayerTemperament(event, -1, 1, -1, 0, 0, -1, 1);//日, 月, 火, 水, 木, 金, 土
+            }
+            if ("Flandre".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Flandre");
+                setPlayerTemperament(event, -1, 1, 0, -1, -1, 1, 0);//日, 月, 火, 水, 木, 金, 土
+            }
+            if (event.phase != TickEvent.Phase.END) return;
+            // Can Fly
+            playerFly(event);
+        });
+    }
+    private static void playerFly(TickEvent.PlayerTickEvent event) {
+        UUID id = event.player.getUUID();
+        event.player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(capP -> {
+            event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capS -> {
+                if (event.player instanceof ServerPlayer sp) {
+                    if (sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE || sp.gameMode.getGameModeForPlayer() == GameType.SPECTATOR ||
+                        "Reimu".equals(capS.getSoul()) ||
+                        ("Rumia".equals(capS.getSoul()) && capP.getCompatibilityRumia() >= 100.0F) ||
+                        ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F)
+                    ) {
+                        if (sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE || sp.gameMode.getGameModeForPlayer() == GameType.SPECTATOR ||
+                            "Reimu".equals(capS.getSoul())
+                        ) {
+                            sp.getAbilities().mayfly = true;
+                        }
+                        event.player.getCapability(MagicalPowerCapability.INSTANCE).ifPresent(capM -> {
+                            if ((
+                                    sp.gameMode.getGameModeForPlayer() != GameType.CREATIVE && sp.gameMode.getGameModeForPlayer() != GameType.SPECTATOR) && (
+                                    ("Rumia".equals(capS.getSoul()) && capP.getCompatibilityRumia() >= 100.0F) ||
+                                    ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F)
+                            )) {
+                                if (capM.getMagicalPower() < 10) {
+                                    sp.getAbilities().mayfly = false;
+                                    if (capM.getMagicalPower() <= 0) {
+                                        sp.getAbilities().flying = false;
+                                    }
+                                }else {
+                                    sp.getAbilities().mayfly = true;
+                                }
+                                if (sp.getAbilities().flying) {
+                                    flyingTime.replaceAll((uuid, value) -> flyingTime.get(id) + 1);
+                                    if (flyingTime.get(id) >= 4) {
+                                        capM.setMagicalPower(capM.getMagicalPower() - 1);
+                                        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                                                new SyncMagicalPowerPacket(capM.getMagicalPower()));
+                                        flyingTime.replaceAll((uuid, value) -> 0);
+                                    }
+                                }
+                            }
+                        });
+                    }else {
+                        sp.getAbilities().mayfly = false;
+                        sp.getAbilities().flying = false;
+                    }
+                    sp.onUpdateAbilities();
+                }
+            });
+        });
+    }
+    private static void setPlayerTemperament(TickEvent.PlayerTickEvent event, int sun, int moon, int fire, int water, int wood, int gold, int ground) {
+        int[] temperament = new int[7];
+        temperament[0] = sun; temperament[1] = moon; temperament[2] = fire; temperament[3] = water; temperament[4] = wood; temperament[5] = gold; temperament[6] = ground;
+        int[] finalTemperament = temperament;
+        event.player.getCapability(TemperamentCapability.INSTANCE).ifPresent(capT -> {
+            for (int i = 0; i < 7; i++) {
+                int index = i;
+                int value = finalTemperament[i];
+
+                capT.setTemperament(index, value);
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.player),
+                        new SyncTemperamentToClientPacket(index, value));
+
+            }
+        });
     }
 
 }

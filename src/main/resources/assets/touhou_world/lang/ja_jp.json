@@ -146,6 +146,7 @@
   "item.touhou_world.yakitori_fairy": "焼き鳥(妖精ブレンド)",
   "item.touhou_world.candy": "キャンディー",
   "item.touhou_world.doll": "人形代",
+  //Badge
   "item.touhou_world.badge_fragment": "バッチのかけら",
   "item.touhou_world.reimu_badge": "バッチ(霊夢)",
   "item.touhou_world.marisa_badge": "バッチ(魔理沙)",
@@ -156,9 +157,12 @@
   "item.touhou_world.cirno_badge": "バッチ(チルノ)",
   "item.touhou_world.cirno_badge_halloween": "ハロウィンバッチ(チルノ)",
   "item.touhou_world.cirno_badge_winter": "クリスマスバッチ(チルノ)",
-  "item.touhou_world.rumia_trophy": "トロフィー(ルーミア)",
-  "item.touhou_world.cirno_trophy": "トロフィー(チルノ)",
-  "item.touhou_world.reimu_trophy": "トロフィー(霊夢)",
+  "item.touhou_world.meirin_badge": "バッチ(美鈴)",
+  "item.touhou_world.patchouli_badge": "バッチ(パチュリー)",
+  "item.touhou_world.sakuya_badge": "バッチ(咲夜)",
+  "item.touhou_world.remilia_badge": "バッチ(レミリア)",
+  "item.touhou_world.flandre_badge": "バッチ(フランドール)",
+  //Soul
   "item.touhou_world.soul_fragment": "魂のかけら",
   "item.touhou_world.soul": "魂",
   "item.touhou_world.soul_clump": "魂魄",
@@ -166,9 +170,20 @@
   "item.touhou_world.soul_marisa": "魔理沙の魂(魔法を使う程度の能力)",
   "item.touhou_world.soul_rumia": "ルーミアの魂(闇を操る程度の能力)",
   "item.touhou_world.soul_cirno": "チルノの魂(氷を操る程度の能力)",
+  "item.touhou_world.soul_meirin": "美鈴の魂(気を使う程度の能力)",
+  "item.touhou_world.soul_patchouli": "パチュリーの魂(火・水・木・金・土・日・月を操る程度の能力)",
+  "item.touhou_world.soul_sakuya": "咲夜の魂(時間を操る程度の能力)",
+  "item.touhou_world.soul_remilia": "レミリアの魂(運命を操る程度の能力)",
+  "item.touhou_world.soul_flandre": "フランドールの魂(ありとあらゆるものを破壊する程度の能力)",
+  //Trophy
+  "item.touhou_world.reimu_trophy": "トロフィー(霊夢)",
+  "item.touhou_world.rumia_trophy": "トロフィー(ルーミア)",
+  "item.touhou_world.cirno_trophy": "トロフィー(チルノ)",
 
   "item.touhou_world.record_the_embodiment_of_scarlet_devil_the_damned_stalkers": "妖魔夜行(東方紅魔郷)",
   "item.touhou_world.record_the_embodiment_of_scarlet_devil_the_damned_stalkers.desc": "妖魔夜行",
+  "item.touhou_world.record_the_embodiment_of_scarlet_devil_tomboyish_girl_in_love": "おてんば恋娘(東方紅魔郷)",
+  "item.touhou_world.record_the_embodiment_of_scarlet_devil_tomboyish_girl_in_love.desc": "おてんば恋娘",
 
   "item.touhou_world.rumia_s_clothes_hat": "ルーミアの服 (帽子)",
   "item.touhou_world.rumia_s_clothes_upper_part": "ルーミアの服 (上部)",
@@ -226,6 +241,9 @@
   "text.touhou_world.protect_fire": "プロテクトファイヤー",
 
 
+  "title.touhou_world.player_status_setting": "プレイヤーステータス",
+
+
   "spell_card.touhou_world.peerless_seal": "無双封印",
 
   "spell_card.touhou_world.night_birds": "夜符「ナイトバード」",
@@ -236,7 +254,7 @@
   "spell_card.touhou_world.perfect_freeze": "凍符「パーフェクトフリーズ」",
 
   "spell_card.touhou_world.resplendent_elegance": "華符「芳華絢爛」",
-  "spell_card.touhou_world.chime_of_the_rainbowb_beeze": "虹符「彩虹の風鈴」",
+  "spell_card.touhou_world.chime_of_the_rainbow_breeze": "虹符「彩虹の風鈴」",
   "spell_card.touhou_world.prismatic_cyclone": "彩符「極彩颱風」",
 
   "spell_card.touhou_world.agni_shine": "火符「アグニシャイン」",

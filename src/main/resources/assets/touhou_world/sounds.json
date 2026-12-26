@@ -28,5 +28,16 @@
         "stream": true
       }
     ]
+  },
+
+  "record.the_embodiment_of_scarlet_devil.tomboyish_girl_in_love": {
+    "category": "record",
+    "type": "event",
+    "sounds": [
+      {
+        "name": "touhou_world:records/the_embodiment_of_scarlet_devil/tomboyish_girl_in_love",
+        "stream": true
+      }
+    ]
   }
 }

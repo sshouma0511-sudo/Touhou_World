@@ -145,6 +145,7 @@
   "item.touhou_world.yakitori_fairy": "Yakitori (fairy)",
   "item.touhou_world.candy": "Candy",
   "item.touhou_world.doll": "Doll",
+  //Badge
   "item.touhou_world.badge_fragment": "Badge Fragment",
   "item.touhou_world.reimu_badge": "Reimu Badge",
   "item.touhou_world.marisa_badge": "Marisa Badge",
@@ -155,9 +156,12 @@
   "item.touhou_world.cirno_badge": "Cirno Badge",
   "item.touhou_world.cirno_badge_halloween": "Cirno Badge of Halloween",
   "item.touhou_world.rumia_badge_winter": "Cirno Badge of Xmas",
-  "item.touhou_world.rumia_trophy": "Rumia Trophy",
-  "item.touhou_world.cirno_trophy": "Cirno Trophy",
-  "item.touhou_world.reimu_trophy": "Reimu Trophy",
+  "item.touhou_world.meirin_badge": "Meirin Badge",
+  "item.touhou_world.patchouli_badge": "Patchouli Badge",
+  "item.touhou_world.sakuya_badge": "Sakuya Badge",
+  "item.touhou_world.remilia_badge": "Remilia Badge",
+  "item.touhou_world.flandre_badge": "Flandre Badge",
+  //Soul
   "item.touhou_world.soul_fragment": "Soul Fragment",
   "item.touhou_world.soul": "Soul",
   "item.touhou_world.soul_clump": "Soul Clump",
@@ -165,9 +169,20 @@
   "item.touhou_world.soul_marisa": "Marisa's Soul (The ability to control magic)",
   "item.touhou_world.soul_rumia": "Rumia's Soul (The ability to manipulate darkness)",
   "item.touhou_world.soul_cirno": "Cirno's Soul (The ability to manipulate ice)",
+  "item.touhou_world.soul_meirin": "Meirin's Soul (The ability to use energy)",
+  "item.touhou_world.soul_patchouli": "Patchouli's Soul (The ability to manipulate fire, water, wood, metal, earth, sun, and moon)",
+  "item.touhou_world.soul_sakuya": "Sakuya's Soul (The ability to manipulate time)",
+  "item.touhou_world.soul_remilia": "Remilia's Soul (The ability to manipulate destiny)",
+  "item.touhou_world.soul_flandre": "Flandre's Soul (The ability to destroy absolutely everything)",
+  //Trophy
+  "item.touhou_world.reimu_trophy": "Reimu Trophy",
+  "item.touhou_world.rumia_trophy": "Rumia Trophy",
+  "item.touhou_world.cirno_trophy": "Cirno Trophy",
 
   "item.touhou_world.record_the_embodiment_of_scarlet_devil_the_damned_stalkers": "The Damned Stalkers (The Embodiment of Scarlet Devil)",
   "item.touhou_world.record_the_embodiment_of_scarlet_devil_the_damned_stalkers.desc": "The Damned Stalkers",
+  "item.touhou_world.record_the_embodiment_of_scarlet_devil_tomboyish_girl_in_love": "Tomboyish Girl in Love (The Embodiment of Scarlet Devil)",
+  "item.touhou_world.record_the_embodiment_of_scarlet_devil_tomboyish_girl_in_love.desc": "Tomboyish Girl in Love",
 
   "item.touhou_world.rumia_s_clothes_hat": "Rumia's Clothes (Hat)",
   "item.touhou_world.rumia_s_clothes_upper_part": "Rumia's Clothes (Upper Part)",
@@ -224,6 +239,9 @@
   "text.touhou_world.protect_fire": "Protect Fire",
 
 
+  "title.touhou_world.player_status_setting": "Player Status",
+
+
   "spell_card.touhou_world.peerless_seal": "Peerless Seal",
 
   "spell_card.touhou_world.night_birds": "Night Birds",
@@ -234,7 +252,7 @@
   "spell_card.touhou_world.perfect_freeze": "Perfect Freeze",
 
   "spell_card.touhou_world.resplendent_elegance": "Resplendent Elegance",
-  "spell_card.touhou_world.chime_of_the_rainbowb_beeze": "Chime of The Rainbowb Beeze",
+  "spell_card.touhou_world.chime_of_the_rainbow_breeze": "Chime of The Rainbow Beeze",
   "spell_card.touhou_world.prismatic_cyclone": "Prismatic Cyclone",
 
   "spell_card.touhou_world.agni_shine": "Agni Shine",

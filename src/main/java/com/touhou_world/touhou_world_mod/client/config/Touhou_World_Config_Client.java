@@ -24,6 +24,8 @@ public class Touhou_World_Config_Client {
     public static final ForgeConfigSpec.ConfigValue<Boolean> COMPACT_UI;
     public static final ForgeConfigSpec.ConfigValue<Boolean> OFFHAND_ITEM;
 
+    public static final ForgeConfigSpec.ConfigValue<Double> BULLET_RENDER_RANGE;
+
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
@@ -67,6 +69,10 @@ public class Touhou_World_Config_Client {
         OFFHAND_ITEM = builder
                 .comment("Don't shoot with item on offhand")
                 .define("offhand_item", true);
+
+        BULLET_RENDER_RANGE = builder
+                .comment("Range of Rendering Bullets")
+                .defineInRange("range", 512.0, 64, 1024.0);
 
 
         builder.pop();
