@@ -32,7 +32,7 @@ public class MoonlightRay {
     private static final String temperament_cyan_laser = SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").temperament;
     private static final String power_cyan_laser = SpellcardData.MOONLIGHT_RAY.bullet("cyan_laser").power;
 
-    public static void moonlightRay(LivingEntity user) {
+    public static void moonlightRay(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -44,52 +44,49 @@ public class MoonlightRay {
         Integer cd = cooldown.get(id);
         if (cd != null && cd > 0) return;
 
-        user.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(statusCaps -> {
-            int lightPower = statusCaps.getStatus(5);
-            int darkPower = statusCaps.getStatus(6);
-            // --- 弾幕発射 ---
-            int n = 64;
-            double goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
-            for (int i = 0; i < n; i++) {
-                double y = 1 - (i / (double) (n - 1)) * 2;
-                double radius = Math.sqrt(1 - y * y);
-                double theta = goldenAngle * i;
+        // --- 弾幕発射 ---
+        int n = 64;
+        double goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
-                double x = Math.cos(theta) * radius;
-                double z = Math.sin(theta) * radius;
+        for (int i = 0; i < n; i++) {
+            double y = 1 - (i / (double) (n - 1)) * 2;
+            double radius = Math.sqrt(1 - y * y);
+            double theta = goldenAngle * i;
 
-                Vec3 dir = new Vec3(x, y, z);
+            double x = Math.cos(theta) * radius;
+            double z = Math.sin(theta) * radius;
 
-                Vec3 rotatedDir = dir
-                        .yRot((float) Math.toRadians(-user.getYRot()))
-                        .xRot((float) Math.toRadians(-user.getXRot()));
+            Vec3 dir = new Vec3(x, y, z);
 
-                SmallBullet bullet = new SmallBullet(
-                        Touhou_World_Entities.SMALL_BULLET.get(),
-                        world
-                );
+            Vec3 rotatedDir = dir
+                    .yRot((float) Math.toRadians(-user.getYRot()))
+                    .xRot((float) Math.toRadians(-user.getXRot()));
 
-                bullet.moveTo(user.getX(), user.getEyeY(), user.getZ(), user.getYRot(), user.getXRot());
-                bullet.setDeltaMovement(rotatedDir.scale(1.5));
-                bullet.setColor(color_cyan_bullet);
-                bullet.setTemperament(temperament_cyan_bullet);
-                bullet.powerType(power_cyan_bullet);
-                bullet.bulletType("Rumia");
-                bullet.userStatus(lightPower, darkPower);
-                bullet.setOwner(user);
-
-                world.addFreshEntity(bullet);
-            }
-            user.level().playSound(
-                    null,
-                    user.blockPosition(),
-                    Touhou_World_Sounds.SHOTBULLET.get(),
-                    SoundSource.PLAYERS,
-                    1.0F,
-                    1.0F
+            SmallBullet bullet = new SmallBullet(
+                    Touhou_World_Entities.SMALL_BULLET.get(),
+                    world
             );
-        });
+
+            bullet.moveTo(user.getX(), user.getEyeY(), user.getZ(), user.getYRot(), user.getXRot());
+            bullet.setDeltaMovement(rotatedDir.scale(1.5));
+            bullet.setColor(color_cyan_bullet);
+            bullet.setTemperament(temperament_cyan_bullet);
+            bullet.powerType(power_cyan_bullet);
+            bullet.bulletType("Rumia");
+            bullet.userStatus(lightPower, darkPower);
+            bullet.setOwner(user);
+
+            world.addFreshEntity(bullet);
+        }
+        user.level().playSound(
+                null,
+                user.blockPosition(),
+                Touhou_World_Sounds.SHOTBULLET.get(),
+                SoundSource.PLAYERS,
+                1.0F,
+                1.0F
+        );
         cooldown.put(id, 20); // 1秒に1回
 
         shootLasers(user);

@@ -32,7 +32,7 @@ public class RedMagic {
     private static final String temperament_small_bullet = SpellcardData.RED_MAGIC.bullet("small_bullet").temperament;
     private static final String power_small_bullet = SpellcardData.RED_MAGIC.bullet("small_bullet").power;
 
-    public static void redMagic(LivingEntity user) {
+    public static void redMagic(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -74,6 +74,7 @@ public class RedMagic {
                 bullet.setColor(color_big_bullet);
                 bullet.setTemperament(temperament_big_bullet);
                 bullet.powerType(power_big_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
                 for (int m = 0; m < 8; m++) {
@@ -88,6 +89,7 @@ public class RedMagic {
                     bulletS.setColor(color_small_bullet);
                     bulletS.setTemperament(temperament_small_bullet);
                     bulletS.powerType(power_small_bullet);
+                    bulletS.userStatus(lightPower, darkPower);
                     bulletS.setOwner(user);
                     user.level().addFreshEntity(bulletS);
                 }
@@ -132,6 +134,7 @@ public class RedMagic {
                 bullet.setColor(color_big_bullet);
                 bullet.setTemperament(temperament_big_bullet);
                 bullet.powerType(power_big_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
                 for (int m = 0; m < 8; m++) {
@@ -146,6 +149,7 @@ public class RedMagic {
                     bulletS.setColor(color_small_bullet);
                     bulletS.setTemperament(temperament_small_bullet);
                     bulletS.powerType(power_small_bullet);
+                    bulletS.userStatus(lightPower, darkPower);
                     bulletS.setOwner(user);
                     user.level().addFreshEntity(bulletS);
                 }
@@ -190,6 +194,7 @@ public class RedMagic {
                 bullet.setColor(color_big_bullet);
                 bullet.setTemperament(temperament_big_bullet);
                 bullet.powerType(power_big_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
                 for (int m = 0; m < 8; m++) {
@@ -204,6 +209,7 @@ public class RedMagic {
                     bulletS.setColor(color_small_bullet);
                     bulletS.setTemperament(temperament_small_bullet);
                     bulletS.powerType(power_small_bullet);
+                    bulletS.userStatus(lightPower, darkPower);
                     bulletS.setOwner(user);
                     user.level().addFreshEntity(bulletS);
                 }
@@ -248,6 +254,7 @@ public class RedMagic {
                 bullet.setColor(color_big_bullet);
                 bullet.setTemperament(temperament_big_bullet);
                 bullet.powerType(power_big_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
                 for (int m = 0; m < 8; m++) {
@@ -262,6 +269,7 @@ public class RedMagic {
                     bulletS.setColor(color_small_bullet);
                     bulletS.setTemperament(temperament_small_bullet);
                     bulletS.powerType(power_small_bullet);
+                    bulletS.userStatus(lightPower, darkPower);
                     bulletS.setOwner(user);
                     user.level().addFreshEntity(bulletS);
                 }

@@ -34,7 +34,7 @@ public class Demarcation {
     private static final String temperament_aura_blue_bullet = SpellcardData.DEMARCATION.bullet("aura_blue_bullet").temperament;
     private static final String power_aura_blue_bullet = SpellcardData.DEMARCATION.bullet("aura_blue_bullet").power;
 
-    public static void demarcation(LivingEntity user) {
+    public static void demarcation(LivingEntity user, int lightPower, int darkPower) {
 
         Level world = user.level();
         if (world.isClientSide) return;
@@ -81,6 +81,7 @@ public class Demarcation {
                 bullet.setColor(color_rice_cyan_bullet);
                 bullet.setTemperament(temperament_rice_cyan_bullet);
                 bullet.powerType(power_rice_cyan_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.bulletType("Rumia");
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
@@ -119,6 +120,7 @@ public class Demarcation {
                 bullet.setColor(color_rice_green_bullet);
                 bullet.setTemperament(temperament_rice_green_bullet);
                 bullet.powerType(power_rice_green_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.bulletType("Rumia");
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
@@ -157,6 +159,7 @@ public class Demarcation {
                 bullet.setColor(color_rice_green_bullet);
                 bullet.setTemperament(temperament_rice_green_bullet);
                 bullet.powerType(power_rice_green_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.bulletType("Rumia");
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
@@ -200,6 +203,7 @@ public class Demarcation {
                 bullet.setColor(color_aura_blue_bullet);
                 bullet.setTemperament(temperament_aura_blue_bullet);
                 bullet.powerType(power_aura_blue_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.bulletType("Rumia");
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
@@ -209,6 +213,7 @@ public class Demarcation {
                 bullet2.setColor(color_aura_blue_bullet);
                 bullet2.setTemperament(temperament_aura_blue_bullet);
                 bullet2.powerType(power_aura_blue_bullet);
+                bullet2.userStatus(lightPower, darkPower);
                 bullet2.bulletType("Rumia");
                 bullet2.setOwner(user);
                 user.level().addFreshEntity(bullet2);
@@ -252,6 +257,7 @@ public class Demarcation {
                 bullet.setColor(color_aura_blue_bullet);
                 bullet.setTemperament(temperament_aura_blue_bullet);
                 bullet.powerType(power_aura_blue_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.bulletType("Rumia");
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
@@ -261,6 +267,7 @@ public class Demarcation {
                 bullet2.setColor(color_aura_blue_bullet);
                 bullet2.setTemperament(temperament_aura_blue_bullet);
                 bullet2.powerType(power_aura_blue_bullet);
+                bullet2.userStatus(lightPower, darkPower);
                 bullet2.bulletType("Rumia");
                 bullet2.setOwner(user);
                 user.level().addFreshEntity(bullet2);
@@ -304,6 +311,7 @@ public class Demarcation {
                 bullet.setColor(color_aura_blue_bullet);
                 bullet.setTemperament(temperament_aura_blue_bullet);
                 bullet.powerType(power_aura_blue_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.bulletType("Rumia");
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
@@ -313,6 +321,7 @@ public class Demarcation {
                 bullet2.setColor(color_aura_blue_bullet);
                 bullet2.setTemperament(temperament_aura_blue_bullet);
                 bullet2.powerType(power_aura_blue_bullet);
+                bullet2.userStatus(lightPower, darkPower);
                 bullet2.bulletType("Rumia");
                 bullet2.setOwner(user);
                 user.level().addFreshEntity(bullet2);
@@ -356,6 +365,7 @@ public class Demarcation {
                 bullet.setColor(color_aura_blue_bullet);
                 bullet.setTemperament(temperament_aura_blue_bullet);
                 bullet.powerType(power_aura_blue_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.bulletType("Rumia");
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
@@ -365,6 +375,7 @@ public class Demarcation {
                 bullet2.setColor(color_aura_blue_bullet);
                 bullet2.setTemperament(temperament_aura_blue_bullet);
                 bullet2.powerType(power_aura_blue_bullet);
+                bullet2.userStatus(lightPower, darkPower);
                 bullet2.bulletType("Rumia");
                 bullet2.setOwner(user);
                 user.level().addFreshEntity(bullet2);
@@ -408,6 +419,7 @@ public class Demarcation {
                 bullet.setColor(color_aura_blue_bullet);
                 bullet.setTemperament(temperament_aura_blue_bullet);
                 bullet.powerType(power_aura_blue_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.bulletType("Rumia");
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
@@ -417,6 +429,7 @@ public class Demarcation {
                 bullet2.setColor(color_aura_blue_bullet);
                 bullet2.setTemperament(temperament_aura_blue_bullet);
                 bullet2.powerType(power_aura_blue_bullet);
+                bullet2.userStatus(lightPower, darkPower);
                 bullet2.bulletType("Rumia");
                 bullet2.setOwner(user);
                 user.level().addFreshEntity(bullet2);

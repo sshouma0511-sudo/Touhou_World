@@ -32,7 +32,7 @@ public class TheCurseOfVladTepesh {
     private static final String temperament_small_bullet = SpellcardData.THE_CURSE_OF_VLAD_TEPESH.bullet("small_bullet").temperament;
     private static final String power_small_bullet = SpellcardData.THE_CURSE_OF_VLAD_TEPESH.bullet("small_bullet").power;
 
-    public static void theCurseOfVladTepesh(LivingEntity user) {
+    public static void theCurseOfVladTepesh(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -74,6 +74,7 @@ public class TheCurseOfVladTepesh {
                 bullet.setColor(color_knife_bullet);
                 bullet.setTemperament(temperament_knife_bullet);
                 bullet.powerType(power_knife_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
                 for (int m = 0; m < 8; m++) {
@@ -88,6 +89,7 @@ public class TheCurseOfVladTepesh {
                     bulletS.setColor(color_small_bullet);
                     bulletS.setTemperament(temperament_small_bullet);
                     bulletS.powerType(power_small_bullet);
+                    bulletS.userStatus(lightPower, darkPower);
                     bulletS.setOwner(user);
                     user.level().addFreshEntity(bulletS);
                 }
@@ -132,6 +134,7 @@ public class TheCurseOfVladTepesh {
                 bullet.setColor(color_knife_bullet);
                 bullet.setTemperament(temperament_knife_bullet);
                 bullet.powerType(power_knife_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 bullet.setOwner(user);
                 user.level().addFreshEntity(bullet);
                 for (int m = 0; m < 8; m++) {
@@ -146,6 +149,7 @@ public class TheCurseOfVladTepesh {
                     bulletS.setColor(color_small_bullet);
                     bulletS.setTemperament(temperament_small_bullet);
                     bulletS.powerType(power_small_bullet);
+                    bulletS.userStatus(lightPower, darkPower);
                     bulletS.setOwner(user);
                     user.level().addFreshEntity(bulletS);
                 }

@@ -44,7 +44,7 @@ public class PerfectFreeze {
     private static final String temperament_orange_bullet = SpellcardData.PERFECT_FREEZE.bullet("orange_bullet").temperament;
     private static final String power_orange_bullet = SpellcardData.PERFECT_FREEZE.bullet("orange_bullet").power;
 
-    public static void perfectFreeze(LivingEntity user) {
+    public static void perfectFreeze(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -84,43 +84,39 @@ public class PerfectFreeze {
                         Touhou_World_Entities.AURA_BULLET.get(),
                         user.level()
                 );
-                user.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(statusCaps -> {
-                    int lightPower = statusCaps.getStatus(5);
-                    int darkPower = statusCaps.getStatus(6);
-                    bullet.moveTo(user.getX(), user.getEyeY(), user.getZ(), user.getYRot(), user.getXRot());
-                    bullet.setDeltaMovement(rotatedDir.scale(1.0));
-                    int color;
-                    color = color_blue_bullet; //Blue
-                    bullet.powerType(power_blue_bullet);
-                    bullet.setTemperament(temperament_blue_bullet);
-                    if (bc % 2 == 0) {
-                        color = color_red_bullet; //Red
-                        bullet.powerType(power_red_bullet);
-                        bullet.setTemperament(temperament_red_bullet);
-                    }
-                    if (bc % 3 == 0) {
-                        color = color_green_bullet; //Green
-                        bullet.powerType(power_green_bullet);
-                        bullet.setTemperament(temperament_green_bullet);
-                    }
-                    if (bc % 4 == 0) {
-                        color = color_yellow_bullet; //Yellow
-                        bullet.powerType(power_yellow_bullet);
-                        bullet.setTemperament(temperament_yellow_bullet);
-                    }
-                    if (bc % 5 == 0) {
-                        color = color_orange_bullet; //Orange
-                        bullet.powerType(power_orange_bullet);
-                        bullet.setTemperament(temperament_orange_bullet);
-                    }
-                    bullet.setColor(color);
-                    //bullet.takeDamagePlayer(false);
-                    bullet.userStatus(lightPower, darkPower);
-                    bullet.setOwner(user);
-                    float ramRotM2 = (float) (Math.random() * 360.0);
-                    bullet.moveStopMove((35 - bc) * 2, 20, 0xDBDEE0, 100, 0.5F, ramRotM2);
-                    user.level().addFreshEntity(bullet);
-                });
+                bullet.moveTo(user.getX(), user.getEyeY(), user.getZ(), user.getYRot(), user.getXRot());
+                bullet.setDeltaMovement(rotatedDir.scale(1.0));
+                int color;
+                color = color_blue_bullet; //Blue
+                bullet.powerType(power_blue_bullet);
+                bullet.setTemperament(temperament_blue_bullet);
+                if (bc % 2 == 0) {
+                    color = color_red_bullet; //Red
+                    bullet.powerType(power_red_bullet);
+                    bullet.setTemperament(temperament_red_bullet);
+                }
+                if (bc % 3 == 0) {
+                    color = color_green_bullet; //Green
+                    bullet.powerType(power_green_bullet);
+                    bullet.setTemperament(temperament_green_bullet);
+                }
+                if (bc % 4 == 0) {
+                    color = color_yellow_bullet; //Yellow
+                    bullet.powerType(power_yellow_bullet);
+                    bullet.setTemperament(temperament_yellow_bullet);
+                }
+                if (bc % 5 == 0) {
+                    color = color_orange_bullet; //Orange
+                    bullet.powerType(power_orange_bullet);
+                    bullet.setTemperament(temperament_orange_bullet);
+                }
+                bullet.setColor(color);
+                //bullet.takeDamagePlayer(false);
+                bullet.userStatus(lightPower, darkPower);
+                bullet.setOwner(user);
+                float ramRotM2 = (float) (Math.random() * 360.0);
+                bullet.moveStopMove((35 - bc) * 2, 20, 0xDBDEE0, 100, 0.5F, ramRotM2);
+                user.level().addFreshEntity(bullet);
             }
             user.level().playSound(
                     null,

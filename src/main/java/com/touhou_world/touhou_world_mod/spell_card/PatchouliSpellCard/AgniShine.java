@@ -26,7 +26,7 @@ public class AgniShine {
     private static final String temperament_flame_bullet = SpellcardData.AGNI_SHINE.bullet("flame_bullet").temperament;
     private static final String power_flame_bullet = SpellcardData.AGNI_SHINE.bullet("flame_bullet").power;
 
-    public static void agniShine(LivingEntity user) {
+    public static void agniShine(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -73,6 +73,7 @@ public class AgniShine {
                 bullet.setTemperament(temperament_flame_bullet);
                 bullet.powerType(power_flame_bullet);
                 bullet.setOwner(user);
+                bullet.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet);
             }
             count.put(id, co + 1);
@@ -113,6 +114,7 @@ public class AgniShine {
                 bullet.setTemperament(temperament_flame_bullet);
                 bullet.powerType(power_flame_bullet);
                 bullet.setOwner(user);
+                bullet.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet);
             }
             count.put(id, co + 1);
@@ -153,6 +155,7 @@ public class AgniShine {
                 bullet.setTemperament(temperament_flame_bullet);
                 bullet.powerType(power_flame_bullet);
                 bullet.setOwner(user);
+                bullet.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet);
             }
             count.put(id, co + 1);

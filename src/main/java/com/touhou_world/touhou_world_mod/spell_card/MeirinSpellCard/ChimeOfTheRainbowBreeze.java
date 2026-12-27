@@ -38,7 +38,7 @@ public class ChimeOfTheRainbowBreeze {
 
     private static final int color_red_bullet = Integer.parseInt(SpellcardData.CHIME_OF_THE_RAINBOW_BREEZE.bullet("red_bullet").color, 16);
     
-    public static void chimeOfTheRainbowBreeze(LivingEntity user) {
+    public static void chimeOfTheRainbowBreeze(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -73,13 +73,13 @@ public class ChimeOfTheRainbowBreeze {
                             .yRot((float) Math.toRadians(-user.getYRot()))
                             .xRot((float) Math.toRadians(-user.getXRot()));
 
-                    if (l == 0) ShootBullet(user, rotatedDir1, color_purple_bullet);
-                    if (l == 1) ShootBullet(user, rotatedDir1, color_blue_bullet);
-                    if (l == 2) ShootBullet(user, rotatedDir1, color_cyan_bullet);
-                    if (l == 3) ShootBullet(user, rotatedDir1, color_lemon_bullet);
-                    if (l == 4) ShootBullet(user, rotatedDir1, color_yellow_bullet);
-                    if (l == 5) ShootBullet(user, rotatedDir1, color_orange_bullet);
-                    if (l == 6) ShootBullet(user, rotatedDir1, color_red_bullet);
+                    if (l == 0) ShootBullet(user, rotatedDir1, color_purple_bullet, lightPower, darkPower);
+                    if (l == 1) ShootBullet(user, rotatedDir1, color_blue_bullet, lightPower, darkPower);
+                    if (l == 2) ShootBullet(user, rotatedDir1, color_cyan_bullet, lightPower, darkPower);
+                    if (l == 3) ShootBullet(user, rotatedDir1, color_lemon_bullet, lightPower, darkPower);
+                    if (l == 4) ShootBullet(user, rotatedDir1, color_yellow_bullet, lightPower, darkPower);
+                    if (l == 5) ShootBullet(user, rotatedDir1, color_orange_bullet, lightPower, darkPower);
+                    if (l == 6) ShootBullet(user, rotatedDir1, color_red_bullet, lightPower, darkPower);
                 }
             }
         }
@@ -103,7 +103,7 @@ public class ChimeOfTheRainbowBreeze {
         }
     }
 
-    private static void ShootBullet(LivingEntity user, Vec3 rotatedDir1, int color) {
+    private static void ShootBullet(LivingEntity user, Vec3 rotatedDir1, int color, int lightPower, int darkPower) {
         CrystalBullet bullet = new CrystalBullet(
                 Touhou_World_Entities.CRYSTAL_BULLET.get(),
                 user.level()
@@ -114,6 +114,7 @@ public class ChimeOfTheRainbowBreeze {
         bullet.setTemperament("Mu");
         bullet.powerType("陽気");
         bullet.setOwner(user);
+        bullet.userStatus(lightPower, darkPower);
         user.level().addFreshEntity(bullet);
     }
     

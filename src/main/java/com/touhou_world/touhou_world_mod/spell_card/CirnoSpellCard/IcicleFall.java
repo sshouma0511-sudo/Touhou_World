@@ -32,7 +32,7 @@ public class IcicleFall {
     private static final String temperament_small_bullet = SpellcardData.ICICLE_FALL.bullet("small_bullet").temperament;
     private static final String power_small_bullet = SpellcardData.ICICLE_FALL.bullet("small_bullet").power;
 
-    public static void icicleFall(LivingEntity user) {
+    public static void icicleFall(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -71,6 +71,7 @@ public class IcicleFall {
                 bullet.setColor(color_crystal_bullet);
                 bullet.setTemperament(temperament_crystal_bullet);
                 bullet.powerType(power_crystal_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet);
 
                 double y2 = 0;
@@ -95,6 +96,7 @@ public class IcicleFall {
                 bullet2.setColor(color_crystal_bullet);
                 bullet2.setTemperament(temperament_crystal_bullet);
                 bullet2.powerType(power_crystal_bullet);
+                bullet2.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet2);
             }
 
@@ -140,6 +142,7 @@ public class IcicleFall {
                 bullet.setColor(color_crystal_bullet);
                 bullet.setTemperament(temperament_crystal_bullet);
                 bullet.powerType(power_crystal_bullet);
+                bullet.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet);
 
                 double y2 = 0;
@@ -164,6 +167,7 @@ public class IcicleFall {
                 bullet2.setColor(color_crystal_bullet);
                 bullet2.setTemperament(temperament_crystal_bullet);
                 bullet2.powerType(power_crystal_bullet);
+                bullet2.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet2);
             }
 
@@ -190,6 +194,7 @@ public class IcicleFall {
                 bullet3.setColor(color_small_bullet);
                 bullet3.setTemperament(temperament_small_bullet);
                 bullet3.powerType(power_small_bullet);
+                bullet3.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet3);
             }
 

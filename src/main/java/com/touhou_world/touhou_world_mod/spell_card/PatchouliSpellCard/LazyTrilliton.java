@@ -26,7 +26,7 @@ public class LazyTrilliton {
     private static final String temperament_aura_bullet = SpellcardData.LAZY_TRILLITON.bullet("aura_bullet").temperament;
     private static final String power_aura_bullet = SpellcardData.LAZY_TRILLITON.bullet("aura_bullet").power;
     
-    public static void lazyTrilliton(LivingEntity user) {
+    public static void lazyTrilliton(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -62,6 +62,7 @@ public class LazyTrilliton {
                 bullet.setTemperament(temperament_aura_bullet);
                 bullet.powerType(power_aura_bullet);
                 bullet.setOwner(user);
+                bullet.userStatus(lightPower, darkPower);
                 float ramRotM2 = (float)(Math.random() * 360.0);
                 bullet.moveStopMove(20, 10, color_aura_bullet, 100, 0.5F, ramRotM2);
                 user.level().addFreshEntity(bullet);

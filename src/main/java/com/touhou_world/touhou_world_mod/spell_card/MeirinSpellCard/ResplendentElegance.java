@@ -31,7 +31,7 @@ public class ResplendentElegance {
     private static final String temperament_red_bullet = SpellcardData.RESPLENDENT_ELEGANCE.bullet("red_bullet").temperament;
     private static final String power_red_bullet = SpellcardData.RESPLENDENT_ELEGANCE.bullet("red_bullet").power;
 
-    public static void resplendentElegance(LivingEntity user) {
+    public static void resplendentElegance(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -81,6 +81,7 @@ public class ResplendentElegance {
                 bullet1.setTemperament(temperament_yellow_bullet);
                 bullet1.powerType(power_yellow_bullet);
                 bullet1.setOwner(user);
+                bullet1.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet1);
 
                 bullet2.moveTo(user.getX(), user.getEyeY(), user.getZ(), user.getYRot(), user.getXRot());
@@ -89,6 +90,7 @@ public class ResplendentElegance {
                 bullet2.setTemperament(temperament_yellow_bullet);
                 bullet2.powerType(power_yellow_bullet);
                 bullet2.setOwner(user);
+                bullet2.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet2);
             }
         }
@@ -130,6 +132,7 @@ public class ResplendentElegance {
             bullet.setTemperament(temperament_red_bullet);
             bullet.powerType(power_red_bullet);
             bullet.setOwner(user);
+            bullet.userStatus(lightPower, darkPower);
             user.level().addFreshEntity(bullet);
         }
         cooldown.put(id, 20);

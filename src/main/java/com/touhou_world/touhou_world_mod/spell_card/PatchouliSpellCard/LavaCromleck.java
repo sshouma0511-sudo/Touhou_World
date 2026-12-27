@@ -33,7 +33,7 @@ public class LavaCromleck {
     private static final String temperament_aura_bullet = SpellcardData.LAVA_CROMLECK.bullet("aura_bullet").temperament;
     private static final String power_aura_bullet = SpellcardData.LAVA_CROMLECK.bullet("aura_bullet").power;
 
-    public static void lavaCromleck(LivingEntity user) {
+    public static void lavaCromleck(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -78,6 +78,7 @@ public class LavaCromleck {
                 bullet.setTemperament(temperament_flame_bullet);
                 bullet.powerType(power_flame_bullet);
                 bullet.setOwner(user);
+                bullet.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet);
             }
             user.level().playSound(
@@ -125,6 +126,7 @@ public class LavaCromleck {
                 bullet.setTemperament(temperament_flame_bullet);
                 bullet.powerType(power_flame_bullet);
                 bullet.setOwner(user);
+                bullet.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet);
             }
             user.level().playSound(
@@ -172,6 +174,7 @@ public class LavaCromleck {
                 bullet.setTemperament(temperament_flame_bullet);
                 bullet.powerType(power_flame_bullet);
                 bullet.setOwner(user);
+                bullet.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bullet);
             }
             user.level().playSound(
@@ -215,6 +218,7 @@ public class LavaCromleck {
                     bullet.setTemperament(temperament_aura_bullet);
                     bullet.powerType(power_aura_bullet);
                     bullet.setOwner(user);
+                    bullet.userStatus(lightPower, darkPower);
                     float ramRotM2 = (float)(Math.random() * 360.0);
                     bullet.moveStopMove(20, 10, 0xFFFF00, 100, 0.5F, ramRotM2);
                     user.level().addFreshEntity(bullet);

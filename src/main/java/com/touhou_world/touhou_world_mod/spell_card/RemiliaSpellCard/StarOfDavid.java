@@ -31,7 +31,7 @@ public class StarOfDavid {
     private static final String temperament_special_laser = SpellcardData.STAR_OF_DAVID.bullet("special_laser").temperament;
     private static final String power_special_laser = SpellcardData.STAR_OF_DAVID.bullet("special_laser").power;
 
-    public static void starOfDavid(LivingEntity user) {
+    public static void starOfDavid(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -69,6 +69,7 @@ public class StarOfDavid {
             bullet.setColor(color_small_bullet);
             bullet.setTemperament(temperament_small_bullet);
             bullet.powerType(power_small_bullet);
+            bullet.userStatus(lightPower, darkPower);
             bullet.setOwner(user);
             user.level().addFreshEntity(bullet);
         }
@@ -82,6 +83,7 @@ public class StarOfDavid {
             laser1.setColor(color_special_laser);
             laser1.setTemperament(temperament_special_laser);
             laser1.powerType(power_special_laser);
+            laser1.userStatus(lightPower, darkPower);
             user.level().addFreshEntity(laser1);
 
             SpecialLaser laser2 = new SpecialLaser(Touhou_World_Entities.SPECIAL_LASER.get(), user.level());
@@ -91,6 +93,7 @@ public class StarOfDavid {
             laser2.setColor(color_special_laser);
             laser2.setTemperament(temperament_special_laser);
             laser2.powerType(power_special_laser);
+            laser2.userStatus(lightPower, darkPower);
             user.level().addFreshEntity(laser2);
 
             if (n%2 == 0) {
@@ -101,6 +104,7 @@ public class StarOfDavid {
                 laser3.setColor(color_special_laser);
                 laser3.setTemperament(temperament_special_laser);
                 laser3.powerType(power_special_laser);
+                laser3.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(laser3);
                 SpecialLaser laser4 = new SpecialLaser(Touhou_World_Entities.SPECIAL_LASER.get(), user.level());
                 laser4.setOwner(user);
@@ -109,6 +113,7 @@ public class StarOfDavid {
                 laser4.setColor(color_special_laser);
                 laser4.setTemperament(temperament_special_laser);
                 laser4.powerType(power_special_laser);
+                laser4.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(laser4);
             }else {
                 SpecialLaser laser3 = new SpecialLaser(Touhou_World_Entities.SPECIAL_LASER.get(), user.level());
@@ -118,6 +123,7 @@ public class StarOfDavid {
                 laser3.setColor(color_special_laser);
                 laser3.setTemperament(temperament_special_laser);
                 laser3.powerType(power_special_laser);
+                laser3.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(laser3);
                 SpecialLaser laser4 = new SpecialLaser(Touhou_World_Entities.SPECIAL_LASER.get(), user.level());
                 laser4.setOwner(user);
@@ -126,6 +132,7 @@ public class StarOfDavid {
                 laser4.setColor(color_special_laser);
                 laser4.setTemperament(temperament_special_laser);
                 laser4.powerType(power_special_laser);
+                laser4.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(laser4);
             }
             if (n%2 == 0) {
@@ -136,6 +143,7 @@ public class StarOfDavid {
                 laser3.setColor(color_special_laser);
                 laser3.setTemperament(temperament_special_laser);
                 laser3.powerType(power_special_laser);
+                laser3.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(laser3);
                 SpecialLaser laser4 = new SpecialLaser(Touhou_World_Entities.SPECIAL_LASER.get(), user.level());
                 laser4.setOwner(user);
@@ -144,6 +152,7 @@ public class StarOfDavid {
                 laser4.setColor(color_special_laser);
                 laser4.setTemperament(temperament_special_laser);
                 laser4.powerType(power_special_laser);
+                laser4.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(laser4);
             }else {
                 SpecialLaser laser3 = new SpecialLaser(Touhou_World_Entities.SPECIAL_LASER.get(), user.level());
@@ -153,6 +162,7 @@ public class StarOfDavid {
                 laser3.setColor(color_special_laser);
                 laser3.setTemperament(temperament_special_laser);
                 laser3.powerType(power_special_laser);
+                laser3.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(laser3);
                 SpecialLaser laser4 = new SpecialLaser(Touhou_World_Entities.SPECIAL_LASER.get(), user.level());
                 laser4.setOwner(user);
@@ -161,6 +171,7 @@ public class StarOfDavid {
                 laser4.setColor(color_special_laser);
                 laser4.setTemperament(temperament_special_laser);
                 laser4.powerType(power_special_laser);
+                laser4.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(laser4);
             }
         }

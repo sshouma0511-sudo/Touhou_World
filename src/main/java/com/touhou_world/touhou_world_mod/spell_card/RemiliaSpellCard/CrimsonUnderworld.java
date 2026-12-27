@@ -28,7 +28,7 @@ public class CrimsonUnderworld {
     private static final String temperament_crystal_bullet = SpellcardData.CRIMSON_UNDERWORLD.bullet("crystal_bullet").temperament;
     private static final String power_crystal_bullet = SpellcardData.CRIMSON_UNDERWORLD.bullet("crystal_bullet").power;
 
-    public static void crimsonUnderworld(LivingEntity user) {
+    public static void crimsonUnderworld(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -74,6 +74,7 @@ public class CrimsonUnderworld {
                     bullet.setTemperament(temperament_crystal_bullet);
                     bullet.powerType(power_crystal_bullet);
                     bullet.setOwner(user);
+                    bullet.userStatus(lightPower, darkPower);
                     user.level().addFreshEntity(bullet);
                 }
             }
@@ -117,6 +118,7 @@ public class CrimsonUnderworld {
                     bullet.setTemperament(temperament_crystal_bullet);
                     bullet.powerType(power_crystal_bullet);
                     bullet.setOwner(user);
+                    bullet.userStatus(lightPower, darkPower);
                     user.level().addFreshEntity(bullet);
                 }
             }

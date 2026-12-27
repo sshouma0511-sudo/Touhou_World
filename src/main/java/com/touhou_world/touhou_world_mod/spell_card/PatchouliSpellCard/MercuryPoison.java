@@ -31,7 +31,7 @@ public class MercuryPoison {
     private static final String temperament_cyan_bullet = SpellcardData.MERCURY_POISON.bullet("cyan_bullet").temperament;
     private static final String power_cyan_bullet = SpellcardData.MERCURY_POISON.bullet("cyan_bullet").power;
     
-    public static void mercuryPoison(LivingEntity user) {
+    public static void mercuryPoison(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -75,6 +75,7 @@ public class MercuryPoison {
                     bullet.powerType(power_yellow_bullet);
                     bullet.rotating(2F, 0.5F + 0.25F*m, 100);
                     bullet.setOwner(user);
+                    bullet.userStatus(lightPower, darkPower);
                     user.level().addFreshEntity(bullet);
                 }
             }
@@ -120,6 +121,7 @@ public class MercuryPoison {
                     bullet.powerType(power_cyan_bullet);
                     bullet.rotating(-2F, 0.5F + 0.25F*m, 100);
                     bullet.setOwner(user);
+                    bullet.userStatus(lightPower, darkPower);
                     user.level().addFreshEntity(bullet);
                 }
             }

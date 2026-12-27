@@ -37,7 +37,7 @@ public class PrismaticCyclone {
 
     private static final int color_pink_bullet = Integer.parseInt(SpellcardData.PRISMATIC_CYCLONE.bullet("pink_bullet").color, 16);
     
-    public static void prismaticCyclone(LivingEntity user) {
+    public static void prismaticCyclone(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
         
@@ -79,6 +79,7 @@ public class PrismaticCyclone {
             bullet.setTemperament("Ka");
             bullet.powerType("陽気");
             bullet.setOwner(user);
+            bullet.userStatus(lightPower, darkPower);
             user.level().addFreshEntity(bullet);
         }
         user.level().playSound(

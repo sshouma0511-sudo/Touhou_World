@@ -38,7 +38,7 @@ public class ScarletShoot {
     private static final String temperament_aura_bullet = SpellcardData.SCARLET_SHOOT.bullet("aura_bullet").temperament;
     private static final String power_aura_bullet = SpellcardData.SCARLET_SHOOT.bullet("aura_bullet").power;
 
-    public static void scarletShoot(LivingEntity user) {
+    public static void scarletShoot(LivingEntity user, int lightPower, int darkPower) {
         Level world = user.level();
         if (world.isClientSide) return;
 
@@ -76,6 +76,7 @@ public class ScarletShoot {
                 bulletB.setColor(color_big_bullet);
                 bulletB.setTemperament(temperament_big_bullet);
                 bulletB.powerType(power_big_bullet);
+                bulletB.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bulletB);
 
                 // NormalBullet
@@ -96,6 +97,7 @@ public class ScarletShoot {
                     bulletN.setColor(color_normal_bullet);
                     bulletN.setTemperament(temperament_normal_bullet);
                     bulletN.powerType(power_normal_bullet);
+                    bulletN.userStatus(lightPower, darkPower);
                     user.level().addFreshEntity(bulletN);
                 }
 
@@ -117,6 +119,7 @@ public class ScarletShoot {
                     bulletA.setColor(color_aura_bullet);
                     bulletA.setTemperament(temperament_aura_bullet);
                     bulletA.powerType(power_aura_bullet);
+                    bulletA.userStatus(lightPower, darkPower);
                     user.level().addFreshEntity(bulletA);
                 }
             }
@@ -153,6 +156,7 @@ public class ScarletShoot {
                 bulletB.setColor(color_big_bullet);
                 bulletB.setTemperament(temperament_big_bullet);
                 bulletB.powerType(power_big_bullet);
+                bulletB.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bulletB);
 
                 // NormalBullet
@@ -173,6 +177,7 @@ public class ScarletShoot {
                     bulletN.setColor(color_normal_bullet);
                     bulletN.setTemperament(temperament_normal_bullet);
                     bulletN.powerType(power_normal_bullet);
+                    bulletN.userStatus(lightPower, darkPower);
                     user.level().addFreshEntity(bulletN);
                 }
 
@@ -194,6 +199,7 @@ public class ScarletShoot {
                     bulletA.setColor(color_aura_bullet);
                     bulletA.setTemperament(temperament_aura_bullet);
                     bulletA.powerType(power_aura_bullet);
+                    bulletA.userStatus(lightPower, darkPower);
                     user.level().addFreshEntity(bulletA);
                 }
             }
@@ -225,6 +231,7 @@ public class ScarletShoot {
                 bulletB.setColor(color_big_bullet);
                 bulletB.setTemperament(temperament_big_bullet);
                 bulletB.powerType(power_big_bullet);
+                bulletB.userStatus(lightPower, darkPower);
                 user.level().addFreshEntity(bulletB);
 
                 // NormalBullet
@@ -245,6 +252,7 @@ public class ScarletShoot {
                     bulletN.setColor(color_normal_bullet);
                     bulletN.setTemperament(temperament_normal_bullet);
                     bulletN.powerType(power_normal_bullet);
+                    bulletN.userStatus(lightPower, darkPower);
                     user.level().addFreshEntity(bulletN);
                 }
 
@@ -266,6 +274,7 @@ public class ScarletShoot {
                     bulletA.setColor(color_aura_bullet);
                     bulletA.setTemperament(temperament_aura_bullet);
                     bulletA.powerType(power_aura_bullet);
+                    bulletA.userStatus(lightPower, darkPower);
                     user.level().addFreshEntity(bulletA);
                 }
             }
