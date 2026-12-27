@@ -2,10 +2,7 @@ package com.touhou_world.touhou_world_mod.network;
 
 import java.util.function.Supplier;
 
-import com.touhou_world.touhou_world_mod.TacticalAbility.CirnoAbility;
-import com.touhou_world.touhou_world_mod.TacticalAbility.MeirinAbility;
-import com.touhou_world.touhou_world_mod.TacticalAbility.RumiaAbility;
-import com.touhou_world.touhou_world_mod.TacticalAbility.TacticalAbility;
+import com.touhou_world.touhou_world_mod.TacticalAbility.*;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,6 +38,9 @@ public class TacticalAbilityPacket {
                 }
                 if ("Meirin".equals(soul)) {
                     MeirinAbility.TacticalAbility(user, world, id);
+                }
+                if ("Patchouli".equals(soul)) {
+                    PatchouliAbility.TacticalAbility(user, world, id);
                 }
             });
         });

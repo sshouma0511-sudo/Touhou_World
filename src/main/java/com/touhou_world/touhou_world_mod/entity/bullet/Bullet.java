@@ -178,6 +178,18 @@ public class Bullet extends ThrowableItemProjectile {
                 living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 35, 0));
                 living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_MOON.get(), 35, 0));
             }
+            if ("Patchouli_Fire".equals(bulletType)) {
+                living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_FIRE.get(), 35, 0));
+            }
+            if ("Patchouli_Wood".equals(bulletType)) {
+                living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_TREE.get(), 35, 0));
+            }
+            if ("Patchouli_Water".equals(bulletType)) {
+                living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_WATER.get(), 35, 0));
+            }
+            if ("Patchouli_Gold".equals(bulletType)) {
+                living.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_DOWN_GOLD.get(), 35, 0));
+            }
         }
         this.discard();
     }
