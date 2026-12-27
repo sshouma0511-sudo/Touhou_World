@@ -1,5 +1,6 @@
 package com.touhou_world.touhou_world_mod.client;
 
+import com.touhou_world.touhou_world_mod.block.Touhou_World_Blocks;
 import com.touhou_world.touhou_world_mod.client.gui.RecordPlayerScreen;
 import com.touhou_world.touhou_world_mod.client.menu.Touhou_World_Menus;
 import com.touhou_world.touhou_world_mod.client.model.*;
@@ -25,6 +26,8 @@ import com.touhou_world.touhou_world_mod.client.sound.RecordAudioEvents;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -137,6 +140,8 @@ public class ClientModEventSubscriber {
             ItemProperties.register(SpearTheGungnir, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
             Item Levatein = Touhou_World_Items.LEVATEIN.get();
             ItemProperties.register(Levatein, new ResourceLocation("touhou_world", "custom"), (stack, world, entity, seed) -> 1.0F);
+
+            ItemBlockRenderTypes.setRenderLayer(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_WINDOW_BLOCK.get(), RenderType.translucent());
         });
     }
 

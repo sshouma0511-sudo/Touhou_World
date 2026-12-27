@@ -227,6 +227,8 @@ public class Touhou_World_Items {
             ITEMS.register("scarlet_devil_mansion_brick_board_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_BRICK_BOARD_BLOCK.get(), new Item.Properties()));
     public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_BRICK_SLAB_BLOCK_ITEM =
             ITEMS.register("scarlet_devil_mansion_brick_slab_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_BRICK_SLAB_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_WINDOW_BLOCK_ITEM =
+            ITEMS.register("scarlet_devil_mansion_window_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_WINDOW_BLOCK.get(), new Item.Properties()));
     public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_CONCRETE_BLOCK_ITEM =
             ITEMS.register("scarlet_devil_mansion_concrete_block", () -> new BlockItem(Touhou_World_Blocks.SCARLET_DEVIL_MANSION_CONCRETE_BLOCK.get(), new Item.Properties()));
     public static final RegistryObject<Item> SCARLET_DEVIL_MANSION_PURPLE_CONCRETE_BLOCK_ITEM =

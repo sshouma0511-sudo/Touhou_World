@@ -113,6 +113,15 @@ public class Touhou_World_Blocks {
                                     .lightLevel(state -> 0)
                     )
             );
+    public static final RegistryObject<Block> SCARLET_DEVIL_MANSION_WINDOW_BLOCK =
+            BLOCKS.register("scarlet_devil_mansion_window_block",
+                    () -> new ScarletDevilMansionWindowBlock(
+                            BlockBehaviour.Properties.of()
+                                    .strength(100.0F)
+                                    .lightLevel(state -> 0)
+                                    .noOcclusion()
+                    )
+            );
     public static final RegistryObject<Block> SCARLET_DEVIL_MANSION_CONCRETE_BLOCK =
             BLOCKS.register("scarlet_devil_mansion_concrete_block",
                     () -> new ScarletDevilMansionConcreteBlock(

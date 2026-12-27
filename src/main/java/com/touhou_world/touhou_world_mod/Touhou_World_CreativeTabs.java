@@ -84,6 +84,7 @@ public class Touhou_World_CreativeTabs {
                                 output.accept(Touhou_World_Items.SCARLET_DEVIL_MANSION_BRICK_STAIR_BLOCK_ITEM.get());
                                 output.accept(Touhou_World_Items.SCARLET_DEVIL_MANSION_BRICK_BOARD_BLOCK_ITEM.get());
                                 output.accept(Touhou_World_Items.SCARLET_DEVIL_MANSION_BRICK_SLAB_BLOCK_ITEM.get());
+                                output.accept(Touhou_World_Items.SCARLET_DEVIL_MANSION_WINDOW_BLOCK_ITEM.get());
                                 output.accept(Touhou_World_Items.SCARLET_DEVIL_MANSION_CONCRETE_BLOCK_ITEM.get());
                                 output.accept(Touhou_World_Items.SCARLET_DEVIL_MANSION_PURPLE_CONCRETE_BLOCK_ITEM.get());
                                 output.accept(Touhou_World_Items.SCARLET_DEVIL_MANSION_PURPLE_CONCRETE_PILLAR_BLOCK_ITEM.get());
