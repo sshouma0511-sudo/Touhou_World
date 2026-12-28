@@ -20,9 +20,12 @@ import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 public class Bullet extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Integer> COLOR =
@@ -125,6 +128,12 @@ public class Bullet extends ThrowableItemProjectile {
         return this.entityData.get(COLOR);
     }
     public float damage = 0;
+
+    private int liveTime = 0;
+    public void setLiveTime(int liveTime) {
+        this.liveTime = liveTime;
+    }
+
     @Override
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
@@ -201,9 +210,13 @@ public class Bullet extends ThrowableItemProjectile {
         }
     }
 
+    private boolean gravity = true;
+    public void useGravity(boolean gravity) {
+        this.gravity = !gravity;
+    }
     @Override
     public boolean isNoGravity() {
-        return true; // 常に重力なし
+        return gravity; // 常に重力なし
     }
     @Override
     public boolean isInWater() {
@@ -224,6 +237,24 @@ public class Bullet extends ThrowableItemProjectile {
     public void tick() {
         super.tick();
         tickCount++;
+        if (this.getDeltaMovement().length() <= 0.01 * 0.01) {
+            // 弾の当たり判定を少し拡張
+            AABB hitbox = this.getBoundingBox().inflate(0.2);
+            List<LivingEntity> targets = this.level().getEntitiesOfClass(
+                    LivingEntity.class,
+                    hitbox,
+                    entity -> entity.isAlive()
+                            && entity != this.getOwner()
+                            && !entity.isSpectator()
+            );
+            for (LivingEntity target : targets) {
+                // 実際に当たり判定が発生したときの処理
+                EntityHitResult hitResult = new EntityHitResult(target);
+                this.onHitEntity(hitResult);
+                // 1回当たったら終了
+                break;
+            }
+        }
         if (rotating && rotatingTime > 0) {
             savedDirection = this.getDeltaMovement().normalize();
             Vec3 dir = savedDirection;
@@ -281,7 +312,7 @@ public class Bullet extends ThrowableItemProjectile {
             }
         }
         else {
-            if (tickCount > Touhou_World_Entities.bulletTimeMax()) {
+            if (liveTime == 0 ? (tickCount > Touhou_World_Entities.bulletTimeMax()) : (tickCount > liveTime)) {
                 this.discard();
             }
         }

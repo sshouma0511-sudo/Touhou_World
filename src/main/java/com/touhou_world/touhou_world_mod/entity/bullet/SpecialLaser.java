@@ -56,6 +56,12 @@ public class SpecialLaser extends Entity {
         this.rotationTime = rotationTime;
         rotationTimeMax = rotationTime;
     }
+    private float rotationNew = 0F;
+    private int rotationTimeNew = 0;
+    public void setNewRotation(float rotation, int rotationTime) {
+        this.rotationNew = rotation;
+        this.rotationTimeNew = rotationTime;
+    }
 
     private boolean takeDamageTouhou = true;
     public void takeDamageTouhou(boolean take) {
@@ -130,6 +136,20 @@ public class SpecialLaser extends Entity {
             this.xRotO = pitch;
 
             rotationTime--;
+        }
+        if (rotationNew != 0) {
+            float angle = (float) Math.toRadians(rotationNew) / rotationTimeNew;
+
+            Vec3 newDir = dir.yRot(angle);
+            this.setDeltaMovement(newDir);
+
+            float yaw = (float) Math.toDegrees(Math.atan2(-newDir.x, newDir.z));
+            float pitch = (float) Math.toDegrees(-Math.asin(newDir.y));
+
+            this.setYRot(yaw);
+            this.setXRot(pitch);
+            this.yRotO = yaw;
+            this.xRotO = pitch;
         }
 
         // ★クライアント側ではダメージ処理をしない

@@ -119,6 +119,7 @@
   "entity.touhou_world.sakuya": "十六夜咲夜",
   "entity.touhou_world.remilia": "レミリア・スカーレット",
   "entity.touhou_world.flandre": "フランドール・スカーレット",
+  "entity.touhou_world.flandre_clone": "フランドール・スカーレット",
 
 
   "gui.touhou_world.player_status.balance_status_value": "残高ステータス値",
@@ -267,6 +268,17 @@
   "spell_card.touhou_world.the_curse_of_vlad_tepesh": "呪詛「ブラド・ツェペシュの呪い」",
   "spell_card.touhou_world.scarlet_shoot": "紅符「スカーレットシュート」",
   "spell_card.touhou_world.red_magic": "「レッドマジック」",
+
+  "spell_card.touhou_world.cranberry_trap": "禁忌「クランベリートラップ」",
+  "spell_card.touhou_world.levatein": "禁忌「レーヴァテイン」",
+  "spell_card.touhou_world.four_of_a_kind": "禁忌「フォーオブアカインド」",
+  "spell_card.touhou_world.kagome_kagome": "禁忌「カゴメカゴメ」",
+  "spell_card.touhou_world.love_maze": "禁忌「恋の迷路」",
+  "spell_card.touhou_world.star_bow_break": "禁弾「スターボウブレイク」",
+  "spell_card.touhou_world.catadioptric": "禁弾「カタディオプトリック」",
+  "spell_card.touhou_world.the_clock_that_marks_the_past": "禁弾「過去を刻む時計」",
+  "spell_card.touhou_world.and_then_there_were_none": "秘弾「そして誰もいなくなるか?」",
+  "spell_card.touhou_world.the_ripple_of_495": "QED「495年の波紋」",
 
 
   "saying.touhou_world.rumia.1": "私は闇を操るけど、自分自身も闇で見えなくなっちゃうんだよね～",

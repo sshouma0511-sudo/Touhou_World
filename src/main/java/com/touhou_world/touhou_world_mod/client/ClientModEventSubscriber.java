@@ -86,6 +86,7 @@ public class ClientModEventSubscriber {
         event.registerEntityRenderer(Touhou_World_Entities.SAKUYA.get(), SakuyaRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.REMILIA.get(), RemiliaRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.FLANDRE.get(), FlandreRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.FLANDRE_CLONE.get(), FlandreCloneRenderer::new);
     }
 
     @SubscribeEvent

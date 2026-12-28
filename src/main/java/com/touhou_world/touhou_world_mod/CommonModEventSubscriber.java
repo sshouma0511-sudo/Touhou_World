@@ -38,5 +38,6 @@ public class CommonModEventSubscriber {
         event.put(Touhou_World_Entities.SAKUYA.get(), Sakuya.createAttributes().build());
         event.put(Touhou_World_Entities.REMILIA.get(), Remilia.createAttributes().build());
         event.put(Touhou_World_Entities.FLANDRE.get(), Flandre.createAttributes().build());
+        event.put(Touhou_World_Entities.FLANDRE_CLONE.get(), FlandreClone.createAttributes().build());
     }
 }

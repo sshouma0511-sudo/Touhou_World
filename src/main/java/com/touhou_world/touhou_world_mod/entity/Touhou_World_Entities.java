@@ -110,6 +110,8 @@ public class Touhou_World_Entities {
             ENTITIES.register("remilia", () -> EntityType.Builder.<Remilia>of(Remilia::new, MobCategory.MONSTER).sized(0.7F, 1.6F).clientTrackingRange(32).build("remilia"));
     public static final RegistryObject<EntityType<Flandre>> FLANDRE =
             ENTITIES.register("flandre", () -> EntityType.Builder.<Flandre>of(Flandre::new, MobCategory.MONSTER).sized(0.7F, 1.6F).clientTrackingRange(32).build("flandre"));
+    public static final RegistryObject<EntityType<FlandreClone>> FLANDRE_CLONE =
+            ENTITIES.register("flandre_clone", () -> EntityType.Builder.<FlandreClone>of(FlandreClone::new, MobCategory.MONSTER).sized(0.7F, 1.6F).clientTrackingRange(32).build("flandre_clone"));
 
 
     public static void register(IEventBus bus) {
@@ -133,7 +135,8 @@ public class Touhou_World_Entities {
                 || type == PATCHOULI.get()
                 || type == SAKUYA.get()
                 || type == REMILIA.get()
-                || type == FLANDRE.get();
+                || type == FLANDRE.get()
+                || type == FLANDRE_CLONE.get();
     }
     public static boolean isTouhouBoss(Entity entity) {
         EntityType<?> type = entity.getType();

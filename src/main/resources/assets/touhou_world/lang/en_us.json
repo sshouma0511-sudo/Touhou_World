@@ -118,6 +118,7 @@
   "entity.touhou_world.sakuya": "Sakuya Izayoi",
   "entity.touhou_world.remilia": "Remilia Scarlet",
   "entity.touhou_world.flandre": "Flandre Scarlet",
+  "entity.touhou_world.flandre_clone": "Flandre Scarlet",
 
 
   "gui.touhou_world.player_status.balance_status_value": "Balance status value",
@@ -265,6 +266,17 @@
   "spell_card.touhou_world.the_curse_of_vlad_tepesh": "The Curse Of Vlad Tepesh",
   "spell_card.touhou_world.scarlet_shoot": "Scarlet Shoot",
   "spell_card.touhou_world.red_magic": "Red Magic",
+
+  "spell_card.touhou_world.cranberry_trap": "Cranberry Trap",
+  "spell_card.touhou_world.levatein": "Levatein",
+  "spell_card.touhou_world.four_of_a_kind": "Four of A Kind",
+  "spell_card.touhou_world.kagome_kagome": "Kagome Kagome",
+  "spell_card.touhou_world.love_maze": "Love Maze",
+  "spell_card.touhou_world.star_bow_break": "Starbow Break",
+  "spell_card.touhou_world.catadioptric": "Catadioptric",
+  "spell_card.touhou_world.the_clock_that_marks_the_past": "The Clock That Marks The Past",
+  "spell_card.touhou_world.and_then_there_were_none": "And Then There Were None",
+  "spell_card.touhou_world.the_ripple_of_495": "The Ripple of 495",
 
 
   "saying.touhou_world.rumia.1": "I can control darkness, but… I kinda disappear in it too, y’know~",
