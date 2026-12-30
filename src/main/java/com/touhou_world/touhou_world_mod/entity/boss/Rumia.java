@@ -133,7 +133,7 @@ public class Rumia extends Monster implements IRumiaSpellCardUsed {
         NearestAttackableTargetGoal<Player> goal =
             new NearestAttackableTargetGoal<>(this, Player.class, true);
             goal.setUnseenMemoryTicks(600); // 10秒間見失っても追う
-            this.targetSelector.addGoal(2, goal);
+        this.targetSelector.addGoal(2, goal);
     }
 
     @Override

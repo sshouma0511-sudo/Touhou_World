@@ -181,6 +181,17 @@ public class SpellCardScreen extends Screen {
             if ("the_curse_of_vlad_tepesh".equals(PageName)) RemiliaScreen.theCurseOfVladTepesh(graphics);
             if ("scarlet_shoot".equals(PageName)) RemiliaScreen.scarletShoot(graphics);
             if ("red_magic".equals(PageName)) RemiliaScreen.redMagic(graphics);
+            //Flandre
+            if ("cranberry_trap".equals(PageName)) FlandreScreen.cranberry_trap(graphics);
+            if ("levatein".equals(PageName)) FlandreScreen.levatein(graphics);
+            if ("four_of_a_kind".equals(PageName)) FlandreScreen.four_of_a_kind(graphics);
+            if ("kagome_kagome".equals(PageName)) FlandreScreen.kagome_kagome(graphics);
+            if ("love_maze".equals(PageName)) FlandreScreen.love_maze(graphics);
+            if ("star_bow_break".equals(PageName)) FlandreScreen.star_bow_break(graphics);
+            if ("catadioptric".equals(PageName)) FlandreScreen.catadioptric(graphics);
+            if ("the_clock_that_marks_the_past".equals(PageName)) FlandreScreen.the_clock_that_marks_the_past(graphics);
+            if ("and_then_there_were_none".equals(PageName)) FlandreScreen.and_then_there_were_none(graphics);
+            if ("the_ripple_of_495".equals(PageName)) FlandreScreen.the_ripple_of_495(graphics);
         });
 
         super.render(graphics, mouseX, mouseY, partialTicks);

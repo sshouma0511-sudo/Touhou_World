@@ -22,8 +22,6 @@ public class MeirinAbility {
         cooldown4.putIfAbsent(id, 0);
         user.getCapability(TacticalAbilityTypeCapability.INSTANCE).ifPresent(cap -> {
             int type = cap.getType();
-            Block block = Touhou_World_Blocks.DARKNESS_BLOCK.get();
-            BlockPos center = user.blockPosition();
             //
             if (type == 1 && cooldown1.get(id) <= 0) {
                 user.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 30 * 20, 2, true, true));

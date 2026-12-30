@@ -27,8 +27,6 @@ public class ShootBulletPacket {
     public static int mpCost3 = 13;
     public static int mpCost4 = 8;
 
-    public static String tem = "Mu";
-
     public static boolean shoot = false;
 
     public int select = 1;
@@ -42,8 +40,10 @@ public class ShootBulletPacket {
     public String power2 = "";
     public String power3 = "";
     public String power4 = "";
+
+    private static String tem = "";
     // 空のコンストラクタ必須
-    public ShootBulletPacket(int select, int color1, int color2, int color3, int color4, String power1, String power2, String power3, String power4) {
+    public ShootBulletPacket(int select, int color1, int color2, int color3, int color4, String power1, String power2, String power3, String power4, String tem) {
         this.select = select;
 
         this.color1 = color1;
@@ -55,6 +55,8 @@ public class ShootBulletPacket {
         this.power2 = power2;
         this.power3 = power3;
         this.power4 = power4;
+
+        this.tem = tem;
     }
 
     public static void encode(ShootBulletPacket msg, FriendlyByteBuf buf) {
@@ -67,6 +69,7 @@ public class ShootBulletPacket {
         buf.writeUtf(msg.power2);
         buf.writeUtf(msg.power3);
         buf.writeUtf(msg.power4);
+        buf.writeUtf(msg.tem);
     }
 
     public static ShootBulletPacket decode(FriendlyByteBuf buf) {
@@ -76,6 +79,7 @@ public class ShootBulletPacket {
                 buf.readInt(),
                 buf.readInt(),
                 buf.readInt(),
+                buf.readUtf(),
                 buf.readUtf(),
                 buf.readUtf(),
                 buf.readUtf(),

@@ -91,12 +91,6 @@ public class Patchouli extends Monster implements IPatchouliSpellCardUsed {
     }
 
     @Override
-    public boolean checkSpawnRules(LevelAccessor level, MobSpawnType spawnType) {
-        if (!(level instanceof ServerLevelAccessor serverLevel)) return false;
-        return TouhouSpawnRules.rumiaDaytimeRule(this.getType(), serverLevel, spawnType, this.blockPosition(), serverLevel.getRandom());
-    }
-
-    @Override
     public boolean causeFallDamage(float fallDistance, float damageMultiplier, DamageSource source) {
         // 飛行可能なので落下ダメージ無効
         return false;
@@ -113,7 +107,6 @@ public class Patchouli extends Monster implements IPatchouliSpellCardUsed {
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 2.0D, true));
         this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(0, new ShadowSeekGoal(this, 1.0D));
 
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
@@ -279,7 +272,7 @@ public class Patchouli extends Monster implements IPatchouliSpellCardUsed {
     public void onAddedToWorld() {
         super.onAddedToWorld();
 
-        int[] temper = {0, 0, 0, 0, 0, 0, 0};
+        int[] temper = {0, 0, 1, 1, 1, 1, 1};
         if (!this.level().isClientSide) {
             this.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
                 for (int i = 0; i < 7; i++) {

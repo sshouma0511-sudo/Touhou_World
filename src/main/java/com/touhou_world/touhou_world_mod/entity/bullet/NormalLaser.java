@@ -159,7 +159,10 @@ public class NormalLaser extends Entity {
 
                 if (target == owner) continue;
                 if (!takeDamageTouhou && Touhou_World_Entities.isTouhouEntity(target)) continue;
-                if (!takeDamagePlayer && target instanceof Player) continue;
+                if (!takeDamagePlayer) {
+                    if (target instanceof Player) continue;
+                    if (Touhou_World_Entities.isFriendly(target)) continue;
+                }
 
                 // エンティティの中心
                 Vec3 p = target.getBoundingBox().getCenter();

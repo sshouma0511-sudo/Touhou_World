@@ -87,7 +87,7 @@ public class SpellCardGoal_TheRippleOf495 extends Goal {
                 bullet.setOwner(mob);
                 mob.level().addFreshEntity(bullet);
             }
-            cooldown = Math.max(5, 40-count*2);
+            cooldown = Math.max(5, 40-count*4);
             count++;
             mob.level().playSound(
                     null,

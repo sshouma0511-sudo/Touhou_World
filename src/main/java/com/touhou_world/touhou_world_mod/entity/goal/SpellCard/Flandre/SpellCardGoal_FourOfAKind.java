@@ -4,6 +4,7 @@ import com.touhou_world.touhou_world_mod.entity.IFlandreSpellCardUsed;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import com.touhou_world.touhou_world_mod.entity.boss.FlandreClone;
 import com.touhou_world.touhou_world_mod.entity.bullet.RiceBullet;
+import com.touhou_world.touhou_world_mod.entity.friendly.FlandreFriendlyClone;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -56,10 +57,17 @@ public class SpellCardGoal_FourOfAKind extends Goal {
         if (target != null) {
             if (!user.isFour()) {
                 for (int i = 1; i <= 3; i++) {
-                    FlandreClone flandre = new FlandreClone(Touhou_World_Entities.FLANDRE_CLONE.get(), mob.level());
-                    flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
-                    flandre.setCloneID(i);
-                    mob.level().addFreshEntity(flandre);
+                    if (takePlayer) {
+                        FlandreClone flandre = new FlandreClone(Touhou_World_Entities.FLANDRE_CLONE.get(), mob.level());
+                        flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                        flandre.setCloneID(i);
+                        mob.level().addFreshEntity(flandre);
+                    }else {
+                        FlandreFriendlyClone flandre = new FlandreFriendlyClone(Touhou_World_Entities.FLANDRE_FRIENDLY_CLONE.get(), mob.level());
+                        flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                        flandre.setCloneID(i);
+                        mob.level().addFreshEntity(flandre);
+                    }
                 }
                 user.setFour(true);
             }

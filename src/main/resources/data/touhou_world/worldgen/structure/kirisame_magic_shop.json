@@ -1,7 +1,7 @@
 {
   "type": "minecraft:jigsaw",
   "start_pool": "touhou_world:kirisame_magic_shop_start",
-  "size": 2,
+  "size": 0,
   "step": "surface_structures",
   "terrain_adaptation": "beard_thin",
   "start_height": {

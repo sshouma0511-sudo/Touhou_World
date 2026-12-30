@@ -6,6 +6,7 @@ import com.touhou_world.touhou_world_mod.entity.boss.FlandreClone;
 import com.touhou_world.touhou_world_mod.entity.bullet.RiceBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.SmallBullet;
 import com.touhou_world.touhou_world_mod.entity.bullet.SpecialLaser;
+import com.touhou_world.touhou_world_mod.entity.friendly.FlandreFriendlyClone;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -96,6 +97,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                 SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                 bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(0.1));
+                bullet.setLiveTime(300);
                 bullet.setColor(0x0000FF);
                 bullet.setTemperament("Mu");
                 bullet.takeDamageTouhou(!takePlayer);
@@ -117,11 +119,19 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
             return;
         }
         if (partCount == 2) {
-            FlandreClone flandre = new FlandreClone(Touhou_World_Entities.FLANDRE_CLONE.get(), mob.level());
-            flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
-            flandre.setCloneID(4);
-            flandre.setLiveTime(20*15);
-            mob.level().addFreshEntity(flandre);
+            if (takePlayer) {
+                FlandreClone flandre = new FlandreClone(Touhou_World_Entities.FLANDRE_CLONE.get(), mob.level());
+                flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                flandre.setCloneID(4);
+                flandre.setLiveTime(20*15);
+                mob.level().addFreshEntity(flandre);
+            }else {
+                FlandreFriendlyClone flandre = new FlandreFriendlyClone(Touhou_World_Entities.FLANDRE_FRIENDLY_CLONE.get(), mob.level());
+                flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                flandre.setCloneID(4);
+                flandre.setLiveTime(20*15);
+                mob.level().addFreshEntity(flandre);
+            }
             partCount = 3;
             return;
         }
@@ -139,6 +149,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                 SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                 bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(0.1));
+                bullet.setLiveTime(300);
                 bullet.setColor(0x0000FF);
                 bullet.setTemperament("Mu");
                 bullet.takeDamageTouhou(!takePlayer);
@@ -160,11 +171,19 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
             return;
         }
         if (partCount == 4) {
-            FlandreClone flandre = new FlandreClone(Touhou_World_Entities.FLANDRE_CLONE.get(), mob.level());
-            flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
-            flandre.setCloneID(4);
-            flandre.setLiveTime(20*14);
-            mob.level().addFreshEntity(flandre);
+            if (takePlayer) {
+                FlandreClone flandre = new FlandreClone(Touhou_World_Entities.FLANDRE_CLONE.get(), mob.level());
+                flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                flandre.setCloneID(4);
+                flandre.setLiveTime(20*14);
+                mob.level().addFreshEntity(flandre);
+            }else {
+                FlandreFriendlyClone flandre = new FlandreFriendlyClone(Touhou_World_Entities.FLANDRE_FRIENDLY_CLONE.get(), mob.level());
+                flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                flandre.setCloneID(4);
+                flandre.setLiveTime(20*14);
+                mob.level().addFreshEntity(flandre);
+            }
             partCount = 5;
             return;
         }
@@ -182,6 +201,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                 SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                 bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(0.1));
+                bullet.setLiveTime(300);
                 bullet.setColor(0x0000FF);
                 bullet.setTemperament("Mu");
                 bullet.takeDamageTouhou(!takePlayer);
@@ -203,11 +223,19 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
             return;
         }
         if (partCount == 6) {
-            FlandreClone flandre = new FlandreClone(Touhou_World_Entities.FLANDRE_CLONE.get(), mob.level());
-            flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
-            flandre.setCloneID(4);
-            flandre.setLiveTime(20*13);
-            mob.level().addFreshEntity(flandre);
+            if (takePlayer) {
+                FlandreClone flandre = new FlandreClone(Touhou_World_Entities.FLANDRE_CLONE.get(), mob.level());
+                flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                flandre.setCloneID(4);
+                flandre.setLiveTime(20*13);
+                mob.level().addFreshEntity(flandre);
+            }else {
+                FlandreFriendlyClone flandre = new FlandreFriendlyClone(Touhou_World_Entities.FLANDRE_FRIENDLY_CLONE.get(), mob.level());
+                flandre.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
+                flandre.setCloneID(4);
+                flandre.setLiveTime(20*13);
+                mob.level().addFreshEntity(flandre);
+            }
             partCount = 7;
             return;
         }
@@ -225,6 +253,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                 SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                 bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(0.1));
+                bullet.setLiveTime(300);
                 bullet.setColor(0x0000FF);
                 bullet.setTemperament("Mu");
                 bullet.takeDamageTouhou(!takePlayer);
@@ -240,7 +269,9 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                         1.0F
                 );
             }
-            partCount = 8;
+            if (noneTime >= 20*30) {
+                partCount = 8;
+            }
             return;
         }
         if (partCount == 8) {
@@ -262,6 +293,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                             SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                             bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                             bullet.setDeltaMovement(direction.scale(0.2));
+                            bullet.setLiveTime(200);
                             bullet.setColor(0xFF0000);
                             bullet.setTemperament("Ka");
                             bullet.takeDamageTouhou(!takePlayer);
@@ -311,6 +343,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                                 SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                                 bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                                 bullet.setDeltaMovement(direction);
+                                bullet.setLiveTime(200);
                                 bullet.setColor(0x0000FF);
                                 bullet.setTemperament("Gatu");
                                 bullet.takeDamageTouhou(!takePlayer);
@@ -362,6 +395,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                                 SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                                 bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                                 bullet.setDeltaMovement(direction);
+                                bullet.setLiveTime(200);
                                 bullet.setColor(0x00FF00);
                                 bullet.setTemperament("Moku");
                                 bullet.takeDamageTouhou(!takePlayer);
@@ -403,6 +437,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                             SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                             bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                             bullet.setDeltaMovement(direction.scale(0.2));
+                            bullet.setLiveTime(200);
                             bullet.setColor(0xFFBC00);
                             bullet.setTemperament("Do");
                             bullet.takeDamageTouhou(!takePlayer);
@@ -443,6 +478,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                             SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                             bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                             bullet.setDeltaMovement(direction.scale(0.2));
+                            bullet.setLiveTime(200);
                             bullet.setColor(0xFFFF00);
                             bullet.setTemperament("Kin");
                             bullet.takeDamageTouhou(!takePlayer);
@@ -483,6 +519,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                             SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                             bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                             bullet.setDeltaMovement(direction.scale(0.2));
+                            bullet.setLiveTime(200);
                             bullet.setColor(0xFF0000);
                             bullet.setTemperament("Ka");
                             bullet.takeDamageTouhou(!takePlayer);
@@ -532,6 +569,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                                 SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                                 bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                                 bullet.setDeltaMovement(direction);
+                                bullet.setLiveTime(200);
                                 bullet.setColor(0x0000FF);
                                 bullet.setTemperament("Gatu");
                                 bullet.takeDamageTouhou(!takePlayer);
@@ -583,6 +621,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                                 SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                                 bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                                 bullet.setDeltaMovement(direction);
+                                bullet.setLiveTime(200);
                                 bullet.setColor(0x00FF00);
                                 bullet.setTemperament("Moku");
                                 bullet.takeDamageTouhou(!takePlayer);
@@ -624,6 +663,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                             SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                             bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                             bullet.setDeltaMovement(direction.scale(0.2));
+                            bullet.setLiveTime(200);
                             bullet.setColor(0xFFBC00);
                             bullet.setTemperament("Do");
                             bullet.takeDamageTouhou(!takePlayer);
@@ -664,6 +704,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                             SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                             bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                             bullet.setDeltaMovement(direction.scale(0.2));
+                            bullet.setLiveTime(200);
                             bullet.setColor(0xFFFF00);
                             bullet.setTemperament("Kin");
                             bullet.takeDamageTouhou(!takePlayer);
@@ -704,6 +745,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                             SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                             bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                             bullet.setDeltaMovement(direction.scale(0.2));
+                            bullet.setLiveTime(200);
                             bullet.setColor(0xFF0000);
                             bullet.setTemperament("Ka");
                             bullet.takeDamageTouhou(!takePlayer);
@@ -753,6 +795,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                                 SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                                 bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                                 bullet.setDeltaMovement(direction);
+                                bullet.setLiveTime(200);
                                 bullet.setColor(0x0000FF);
                                 bullet.setTemperament("Gatu");
                                 bullet.takeDamageTouhou(!takePlayer);
@@ -804,6 +847,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                                 SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                                 bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                                 bullet.setDeltaMovement(direction);
+                                bullet.setLiveTime(200);
                                 bullet.setColor(0x00FF00);
                                 bullet.setTemperament("Moku");
                                 bullet.takeDamageTouhou(!takePlayer);
@@ -845,6 +889,7 @@ public class SpellCardGoal_AndThenThereWereNone extends Goal {
                             SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                             bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mob.getYRot(), mob.getXRot());
                             bullet.setDeltaMovement(direction.scale(0.2));
+                            bullet.setLiveTime(200);
                             bullet.setColor(0xFFBC00);
                             bullet.setTemperament("Do");
                             bullet.takeDamageTouhou(!takePlayer);

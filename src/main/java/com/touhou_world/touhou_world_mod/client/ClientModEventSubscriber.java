@@ -18,8 +18,10 @@ import com.touhou_world.touhou_world_mod.client.model.item.LevateinModel;
 import com.touhou_world.touhou_world_mod.client.model.item.MaroonModel;
 import com.touhou_world.touhou_world_mod.client.model.item.SpearTheGungnirModel;
 import com.touhou_world.touhou_world_mod.client.renderer.*;
+import com.touhou_world.touhou_world_mod.client.renderer.boss.*;
 import com.touhou_world.touhou_world_mod.client.renderer.bullet.*;
 import com.touhou_world.touhou_world_mod.client.renderer.fairy.*;
+import com.touhou_world.touhou_world_mod.client.renderer.friendly.*;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.MaidDeliveryRenderer;
 import com.touhou_world.touhou_world_mod.client.renderer.maid.*;
 import com.touhou_world.touhou_world_mod.client.sound.RecordAudioEvents;
@@ -81,12 +83,18 @@ public class ClientModEventSubscriber {
         event.registerEntityRenderer(Touhou_World_Entities.RUMIA.get(), RumiaRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.RUMIA_FRIENDLY.get(), RumiaFriendlyRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.CIRNO.get(), CirnoRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.CIRNO_FRIENDLY.get(), CirnoFriendlyRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.MEIRIN.get(), MeirinRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.MEIRIN_FRIENDLY.get(), MeirinFriendlyRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.PATCHOULI.get(), PatchouliRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.PATCHOULI_FRIENDLY.get(), PatchouliFriendlyRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.SAKUYA.get(), SakuyaRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.REMILIA.get(), RemiliaRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.REMILIA_FRIENDLY.get(), RemiliaFriendlyRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.FLANDRE.get(), FlandreRenderer::new);
         event.registerEntityRenderer(Touhou_World_Entities.FLANDRE_CLONE.get(), FlandreCloneRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.FLANDRE_FRIENDLY.get(), FlandreFriendlyRenderer::new);
+        event.registerEntityRenderer(Touhou_World_Entities.FLANDRE_FRIENDLY_CLONE.get(), FlandreFriendlyCloneRenderer::new);
     }
 
     @SubscribeEvent

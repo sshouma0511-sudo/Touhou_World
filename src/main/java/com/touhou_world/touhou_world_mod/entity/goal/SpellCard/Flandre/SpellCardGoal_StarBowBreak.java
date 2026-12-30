@@ -61,13 +61,13 @@ public class SpellCardGoal_StarBowBreak extends Goal {
             if (partCount == 1) {
                 for (int i = 0; i < 19; i++) {
                     Vec3 spawnPosR = targetPos.add(-9 + i, 9, count);
-                    setBlock(spawnPosR, 0xFF0000, "Ka");
+                    setBullet(spawnPosR, 0xFF0000, "Ka");
                     Vec3 spawnPosP = targetPos.add(-9 + i, 9, -count);
-                    setBlock(spawnPosP, 0xFF00FF, "Mu");
+                    setBullet(spawnPosP, 0xFF00FF, "Mu");
                     Vec3 spawnPosY = targetPos.add(count, 10, -9 + i);
-                    setBlock(spawnPosY, 0xFFFF00, "Kin");
+                    setBullet(spawnPosY, 0xFFFF00, "Kin");
                     Vec3 spawnPosC = targetPos.add(-count, 10, -9 + i);
-                    setBlock(spawnPosC, 0x00FFFF, "Sui");
+                    setBullet(spawnPosC, 0x00FFFF, "Sui");
                 }
                 if (count <= 9) {
                     count++;
@@ -89,17 +89,17 @@ public class SpellCardGoal_StarBowBreak extends Goal {
             if (partCount == 2) {
                 for (int i = 0; i < 19; i++) {
                     Vec3 spawnPosP = targetPos.add(-9 + i, 8, -9+count);
-                    setBlock(spawnPosP, 0xFF00FF, "Mu");
+                    setBullet(spawnPosP, 0xFF00FF, "Mu");
                     Vec3 spawnPosB = targetPos.add(-9 + i, 8.5, -9+count);
-                    setBlock(spawnPosB, 0x0000FF, "Getu");
+                    setBullet(spawnPosB, 0x0000FF, "Getu");
                     Vec3 spawnPosC = targetPos.add(-9 + i, 9, -9+count);
-                    setBlock(spawnPosC, 0x00FFFF, "Sui");
+                    setBullet(spawnPosC, 0x00FFFF, "Sui");
                     Vec3 spawnPosG = targetPos.add(-9 + i, 9.5, -9+count);
-                    setBlock(spawnPosG, 0x00FF00, "Moku");
+                    setBullet(spawnPosG, 0x00FF00, "Moku");
                     Vec3 spawnPosY = targetPos.add(-9 + i, 10, -9+count);
-                    setBlock(spawnPosY, 0xFFFF00, "Kin");
+                    setBullet(spawnPosY, 0xFFFF00, "Kin");
                     Vec3 spawnPosR = targetPos.add(-9 + i, 10.5, -9+count);
-                    setBlock(spawnPosR, 0xFF0000, "Ka");
+                    setBullet(spawnPosR, 0xFF0000, "Ka");
                 }
                 if (count <= 19) {
                     count++;
@@ -121,17 +121,17 @@ public class SpellCardGoal_StarBowBreak extends Goal {
             if (partCount == 3) {
                 for (int i = 0; i < 19; i++) {
                     Vec3 spawnPosP = targetPos.add(-9 + i, 8, 9-count);
-                    setBlock(spawnPosP, 0xFF00FF, "Mu");
+                    setBullet(spawnPosP, 0xFF00FF, "Mu");
                     Vec3 spawnPosB = targetPos.add(-9 + i, 8.5, 9-count);
-                    setBlock(spawnPosB, 0x0000FF, "Getu");
+                    setBullet(spawnPosB, 0x0000FF, "Getu");
                     Vec3 spawnPosC = targetPos.add(-9 + i, 9, 9-count);
-                    setBlock(spawnPosC, 0x00FFFF, "Sui");
+                    setBullet(spawnPosC, 0x00FFFF, "Sui");
                     Vec3 spawnPosG = targetPos.add(-9 + i, 9.5, 9-count);
-                    setBlock(spawnPosG, 0x00FF00, "Moku");
+                    setBullet(spawnPosG, 0x00FF00, "Moku");
                     Vec3 spawnPosY = targetPos.add(-9 + i, 10, 9-count);
-                    setBlock(spawnPosY, 0xFFFF00, "Kin");
+                    setBullet(spawnPosY, 0xFFFF00, "Kin");
                     Vec3 spawnPosR = targetPos.add(-9 + i, 10.5, 9-count);
-                    setBlock(spawnPosR, 0xFF0000, "Ka");
+                    setBullet(spawnPosR, 0xFF0000, "Ka");
                 }
                 if (count <= 19) {
                     count++;
@@ -153,7 +153,7 @@ public class SpellCardGoal_StarBowBreak extends Goal {
         }
     }
 
-    private void setBlock(Vec3 spawnPos, int color, String temperament) {
+    private void setBullet(Vec3 spawnPos, int color, String temperament) {
         Vec3 dir = new Vec3(0, RAND.nextFloat(4)*0.3 + 0.05, 0);
 
         SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());

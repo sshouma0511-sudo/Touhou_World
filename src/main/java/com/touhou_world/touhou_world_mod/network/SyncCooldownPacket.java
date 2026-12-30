@@ -2,7 +2,7 @@ package com.touhou_world.touhou_world_mod.network;
 
 import java.util.function.Supplier;
 
-import com.touhou_world.touhou_world_mod.HUDOverlay;
+import com.touhou_world.touhou_world_mod.client.HUD.HUDOverlay;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
 

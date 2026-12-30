@@ -7,6 +7,7 @@ import com.touhou_world.touhou_world_mod.client.config.Touhou_World_Config_Commo
 import com.touhou_world.touhou_world_mod.client.menu.Touhou_World_Menus;
 import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
+import com.touhou_world.touhou_world_mod.entity.boss.Patchouli;
 import com.touhou_world.touhou_world_mod.item.*;
 import com.touhou_world.touhou_world_mod.network.PacketHandler;
 import com.touhou_world.touhou_world_mod.particle.Touhou_World_Particles;
@@ -59,6 +60,20 @@ public class Touhou_World {
     }
 
 
+    public static String patchouliTem = "Ka";
+    public static String shotBulletTem(String soul) {
+        String tem = "Mu";
+        if ("Reimu".equals(soul)) tem = "Niti";
+        if ("Marisa".equals(soul)) tem = "Niti";
+        if ("Rumia".equals(soul)) tem = "Getu";
+        if ("Cirno".equals(soul)) tem = "Sui";
+        if ("Meirin".equals(soul)) tem = "Ka";
+        if ("Patchouli".equals(soul)) tem = patchouliTem;
+        if ("Sakuya".equals(soul)) tem = "Kin";
+        if ("Remilia".equals(soul)) tem = "Getu";
+        if ("Flandre".equals(soul)) tem = "Ka";
+        return tem;
+    }
 
     // Damage
     public static double getDamageRate(int power) {

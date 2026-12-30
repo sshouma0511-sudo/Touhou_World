@@ -142,7 +142,6 @@ public class SpellCardGoal_KagomeKagome extends Goal {
                     AuraBullet bullet = new AuraBullet(Touhou_World_Entities.AURA_BULLET.get(), mob.level());
                     bullet.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, mobRX, mobRY);
                     bullet.setDeltaMovement(rotatedDir.scale(0));
-                    bullet.setLiveTime(200);
                     bullet.setColor(0x00FF00);
                     bullet.setTemperament("Mu");
                     bullet.takeDamageTouhou(!takePlayer);

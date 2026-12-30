@@ -1,6 +1,7 @@
 package com.touhou_world.touhou_world_mod.client;
 
 import com.touhou_world.touhou_world_mod.*;
+import com.touhou_world.touhou_world_mod.client.HUD.HUDOverlay;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.network.SyncPlayerStatusPacket;
 import net.minecraft.client.Minecraft;
@@ -43,7 +44,10 @@ public class ClientEvents {
 
     public static void checkStatus(Player player) {
         if (statusB) return;
+
         player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+
+            // 現在のステータス
             int xp = cap.getStatus(0);
             int xpNeedAdd = cap.getStatus(1);
             int xpNeed = cap.getStatus(2);
@@ -53,81 +57,208 @@ public class ClientEvents {
             int darkPower = cap.getStatus(6);
             int maxMana = cap.getStatus(7);
 
+            // 正しい値を計算
             int correctStatusPoint = 0;
             int correctXpNeedAdd = 100;
             int correctXpNeed = 100;
-            for (int n = 1; xp >= 25 * n * n + 25 * n + 50; n++) {
-                correctStatusPoint++;
+
+            // レベルアップ処理と同じ計算式
+            while (xp >= correctXpNeed && correctStatusPoint < 100) {
+
+                correctXpNeed += correctXpNeedAdd;
                 correctXpNeedAdd += 50;
-                correctXpNeed = 25 * (n + 1) * (n + 1) + 25 * (n + 1) + 50;
+
+                correctStatusPoint++;
             }
-            System.out.println("correctStatusPoint: " + correctStatusPoint);
-            System.out.println("correctXpNeedAdd: " + correctXpNeedAdd);
-            System.out.println("correctXpNeed: " + correctXpNeed);
 
-            correctStatusPoint = Math.min(100 , correctStatusPoint);
-            int allStatusPoint = 0;
-            allStatusPoint += statusPoint;
-            allStatusPoint += (maxHP-20)/4;
-            allStatusPoint += lightPower;
-            allStatusPoint += darkPower;
-            allStatusPoint += (maxMana-100)/50;
-            boolean statusBool = allStatusPoint == correctStatusPoint && allStatusPoint <= 100;
-            boolean xpNeedAddBool = xpNeedAdd == correctXpNeedAdd;
-            boolean xpNeedBool = xpNeed == correctXpNeed;
-            if (statusBool && xpNeedAddBool && xpNeedBool && statusPoint <= 100) {
-                //NetworkHandler.sendToServer(new SendPrivateMessage("Your status is Correct!"));
-            } else {
-                int statusPointOld = statusPoint;
-                int maxHPOld = maxHP;
-                int lightPowerOld = lightPower;
-                int darkPowerOld = darkPower;
-                int maxManaOld = maxMana;
-                NetworkHandler.sendToServer(new SendPrivateMessage("Your status is NOT Correct!"));
-                //XpNeedAdd
-                NetworkHandler.sendToServer(new SendPrivateMessage("IncreaseNecessaryXp: " + xpNeedAdd + " => " + correctXpNeedAdd));
-                NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(1, correctXpNeedAdd));
-                //XpNeed
-                NetworkHandler.sendToServer(new SendPrivateMessage("NecessaryXp: " + xpNeed + " => " + correctXpNeed));
-                NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(2, correctXpNeed));
+            // 最大100ポイント
+            correctStatusPoint = Math.min(100, correctStatusPoint);
 
-                if (allStatusPoint - correctStatusPoint > 0) {
-                    int exStatus = allStatusPoint - correctStatusPoint + Math.max(0, allStatusPoint - 100);
-                    for (int i = 0; exStatus > 0; exStatus--) {
-                        if (statusPoint > 0) {
-                            statusPoint--;
-                        } else if ((maxHP - 20) / 4 >= lightPower && (maxHP - 20) / 4 >= darkPower && (maxHP - 20) / 4 >= (maxMana - 100) / 50) {
-                            maxHP -= 4;
-                        } else if (lightPower >= (maxHP - 20) / 4 && lightPower >= darkPower && lightPower >= (maxMana - 100) / 50) {
-                            lightPower--;
-                        } else if (darkPower >= (maxHP - 20) / 4 && darkPower >= lightPower && darkPower >= (maxMana - 100) / 50) {
-                            darkPower--;
-                        } else {
-                            maxMana -= 50;
-                        }
+            // 使用済みステータスポイント
+            int usedStatusPoint = 0;
+
+            usedStatusPoint += Math.max(0, (maxHP - 20) / 4);
+            usedStatusPoint += Math.max(0, lightPower);
+            usedStatusPoint += Math.max(0, darkPower);
+            usedStatusPoint += Math.max(0, (maxMana - 100) / 50);
+
+            // 現在の合計ポイント
+            int allStatusPoint = statusPoint + usedStatusPoint;
+
+            // 本来持っているはずの未使用ポイント
+            int correctRemainingPoint = Math.max(
+                    0,
+                    correctStatusPoint - usedStatusPoint
+            );
+
+            // デバッグ表示
+            System.out.println("========== Status Check ==========");
+            System.out.println("XP: " + xp);
+            System.out.println("CorrectStatusPoint: " + correctStatusPoint);
+            System.out.println("UsedStatusPoint: " + usedStatusPoint);
+            System.out.println("CurrentStatusPoint: " + statusPoint);
+            System.out.println("AllStatusPoint: " + allStatusPoint);
+            System.out.println("CorrectRemainingPoint: " + correctRemainingPoint);
+            System.out.println("CorrectXpNeedAdd: " + correctXpNeedAdd);
+            System.out.println("CorrectXpNeed: " + correctXpNeed);
+            System.out.println("==================================");
+
+            // 必要経験値の増加量を修正
+            if (xpNeedAdd != correctXpNeedAdd) {
+
+                NetworkHandler.sendToServer(
+                        new SendPrivateMessage(
+                                "IncreaseNecessaryXp: "
+                                        + xpNeedAdd
+                                        + " => "
+                                        + correctXpNeedAdd
+                        )
+                );
+
+                NetworkHandler.INSTANCE.sendToServer(
+                        new SyncPlayerStatusPacket(1, correctXpNeedAdd)
+                );
+            }
+
+            // 次の必要経験値を修正
+            if (xpNeed != correctXpNeed) {
+
+                NetworkHandler.sendToServer(
+                        new SendPrivateMessage(
+                                "NecessaryXp: "
+                                        + xpNeed
+                                        + " => "
+                                        + correctXpNeed
+                        )
+                );
+
+                NetworkHandler.INSTANCE.sendToServer(
+                        new SyncPlayerStatusPacket(2, correctXpNeed)
+                );
+            }
+
+            // ステータスポイントが不足している場合のみ補充
+            if (allStatusPoint < correctStatusPoint) {
+
+                int missingPoint = correctStatusPoint - allStatusPoint;
+                int newStatusPoint = statusPoint + missingPoint;
+
+                NetworkHandler.sendToServer(
+                        new SendPrivateMessage(
+                                "StatusPoint: "
+                                        + statusPoint
+                                        + " => "
+                                        + newStatusPoint
+                        )
+                );
+
+                NetworkHandler.INSTANCE.sendToServer(
+                        new SyncPlayerStatusPacket(3, newStatusPoint)
+                );
+            }
+
+            // ポイントが多い場合は超過分だけ減らす
+            else if (allStatusPoint > correctStatusPoint) {
+
+                int excessPoint = allStatusPoint - correctStatusPoint;
+
+                int newStatusPoint = statusPoint;
+                int newMaxHP = maxHP;
+                int newLightPower = lightPower;
+                int newDarkPower = darkPower;
+                int newMaxMana = maxMana;
+
+                // 1. 未使用ポイントから減らす
+                int removePoint = Math.min(
+                        excessPoint,
+                        Math.max(0, newStatusPoint)
+                );
+
+                newStatusPoint -= removePoint;
+                excessPoint -= removePoint;
+
+                // 2. まだ超過している場合は強化値から減らす
+                while (excessPoint > 0) {
+
+                    int hpPoint = Math.max(0, (newMaxHP - 20) / 4);
+                    int lightPoint = Math.max(0, newLightPower);
+                    int darkPoint = Math.max(0, newDarkPower);
+                    int manaPoint = Math.max(0, (newMaxMana - 100) / 50);
+
+                    // 最も多く振り分けられているステータスから減らす
+                    if (hpPoint > 0 &&
+                            hpPoint >= lightPoint &&
+                            hpPoint >= darkPoint &&
+                            hpPoint >= manaPoint) {
+
+                        newMaxHP -= 4;
+
+                    } else if (lightPoint > 0 &&
+                            lightPoint >= darkPoint &&
+                            lightPoint >= manaPoint) {
+
+                        newLightPower--;
+
+                    } else if (darkPoint > 0 &&
+                            darkPoint >= manaPoint) {
+
+                        newDarkPower--;
+
+                    } else if (manaPoint > 0) {
+
+                        newMaxMana -= 50;
+
+                    } else {
+                        // これ以上減らせない場合
+                        break;
                     }
-                    //StatusPoint
-                    NetworkHandler.sendToServer(new SendPrivateMessage("StatusPoint: " + statusPointOld + " => " + statusPoint));
-                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(3, statusPoint));
-                    //MaxHP
-                    NetworkHandler.sendToServer(new SendPrivateMessage("MaxHP: " + maxHPOld + " => " + maxHP));
-                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(4, maxHP));
-                    //LightPower
-                    NetworkHandler.sendToServer(new SendPrivateMessage("LightPower: " + lightPowerOld + " => " + lightPower));
-                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(5, lightPower));
-                    //DarkPower
-                    NetworkHandler.sendToServer(new SendPrivateMessage("DarkPower: " + darkPowerOld + " => " + darkPower));
-                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(6, darkPower));
-                    //MaxMana
-                    NetworkHandler.sendToServer(new SendPrivateMessage("MaxMana: " + maxManaOld + " => " + maxMana));
-                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(7, maxMana));
-                }else {
-                    int exStatus = correctStatusPoint - allStatusPoint;
-                    NetworkHandler.sendToServer(new SendPrivateMessage("StatusPoint: " + statusPointOld + " => " + statusPoint + exStatus));
-                    NetworkHandler.INSTANCE.sendToServer(new SyncPlayerStatusPacket(3, statusPoint + exStatus));
+
+                    excessPoint--;
                 }
+
+                // 変更された値だけ同期
+                if (statusPoint != newStatusPoint) {
+                    NetworkHandler.INSTANCE.sendToServer(
+                            new SyncPlayerStatusPacket(3, newStatusPoint)
+                    );
+                }
+
+                if (maxHP != newMaxHP) {
+                    NetworkHandler.INSTANCE.sendToServer(
+                            new SyncPlayerStatusPacket(4, newMaxHP)
+                    );
+                }
+
+                if (lightPower != newLightPower) {
+                    NetworkHandler.INSTANCE.sendToServer(
+                            new SyncPlayerStatusPacket(5, newLightPower)
+                    );
+                }
+
+                if (darkPower != newDarkPower) {
+                    NetworkHandler.INSTANCE.sendToServer(
+                            new SyncPlayerStatusPacket(6, newDarkPower)
+                    );
+                }
+
+                if (maxMana != newMaxMana) {
+                    NetworkHandler.INSTANCE.sendToServer(
+                            new SyncPlayerStatusPacket(7, newMaxMana)
+                    );
+                }
+
+                NetworkHandler.sendToServer(
+                        new SendPrivateMessage(
+                                "Status corrected: "
+                                        + allStatusPoint
+                                        + " => "
+                                        + correctStatusPoint
+                        )
+                );
             }
+
         });
+
         statusB = true;
     }
 

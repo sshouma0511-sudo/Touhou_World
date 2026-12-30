@@ -58,9 +58,11 @@ public class SpecialLaser extends Entity {
     }
     private float rotationNew = 0F;
     private int rotationTimeNew = 0;
+    private boolean newRotationEnabled = false;
     public void setNewRotation(float rotation, int rotationTime) {
         this.rotationNew = rotation;
         this.rotationTimeNew = rotationTime;
+        this.newRotationEnabled = true;
     }
 
     private boolean takeDamageTouhou = true;
@@ -137,7 +139,7 @@ public class SpecialLaser extends Entity {
 
             rotationTime--;
         }
-        if (rotationNew != 0) {
+        if (newRotationEnabled && rotationNew != 0F && rotationTimeNew > 0) {
             float angle = (float) Math.toRadians(rotationNew) / rotationTimeNew;
 
             Vec3 newDir = dir.yRot(angle);
@@ -182,7 +184,10 @@ public class SpecialLaser extends Entity {
 
                 if (target == owner) continue;
                 if (!takeDamageTouhou && Touhou_World_Entities.isTouhouEntity(target)) continue;
-                if (!takeDamagePlayer && target instanceof Player) continue;
+                if (!takeDamagePlayer) {
+                    if (target instanceof Player) continue;
+                    if (Touhou_World_Entities.isFriendly(target)) continue;
+                }
 
                 // エンティティの中心
                 Vec3 p = target.getBoundingBox().getCenter();

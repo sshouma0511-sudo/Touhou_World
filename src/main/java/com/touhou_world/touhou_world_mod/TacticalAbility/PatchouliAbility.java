@@ -1,5 +1,6 @@
 package com.touhou_world.touhou_world_mod.TacticalAbility;
 
+import com.touhou_world.touhou_world_mod.Touhou_World;
 import com.touhou_world.touhou_world_mod.block.Touhou_World_Blocks;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
@@ -50,6 +51,7 @@ public class PatchouliAbility {
                     smallBullet.setTemperament("Ka");
                     smallBullet.bulletType("Patchouli_Fire");
                     level.addFreshEntity(smallBullet);
+                    Touhou_World.patchouliTem = "Ka";
                     cooldown1.put(id, 5*20);
                 }
                 //
@@ -64,6 +66,7 @@ public class PatchouliAbility {
                     smallBullet.setTemperament("Moku");
                     smallBullet.bulletType("Patchouli_Wood");
                     level.addFreshEntity(smallBullet);
+                    Touhou_World.patchouliTem = "Moku";
                     cooldown2.put(id, 5*20);
                 }
                 //
@@ -78,6 +81,7 @@ public class PatchouliAbility {
                     smallBullet.setTemperament("Sui");
                     smallBullet.bulletType("Patchouli_Water");
                     level.addFreshEntity(smallBullet);
+                    Touhou_World.patchouliTem = "Sui";
                     cooldown3.put(id, 5*20);
                 }
                 //
@@ -92,6 +96,7 @@ public class PatchouliAbility {
                     smallBullet.setTemperament("Kin");
                     smallBullet.bulletType("Patchouli_Gold");
                     level.addFreshEntity(smallBullet);
+                    Touhou_World.patchouliTem = "Kin";
                     cooldown4.put(id, 5*20);
                 }
 

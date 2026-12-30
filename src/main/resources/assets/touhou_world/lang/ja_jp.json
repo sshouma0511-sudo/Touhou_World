@@ -109,17 +109,24 @@
   "entity.touhou_world.fairy_yellow": "妖精(黄)",
   "entity.touhou_world.maid_farmer": "妖精メイド (農民)",
   "entity.touhou_world.maid_delivery": "妖精メイド (配達者)",
+  "entity.touhou_world.maid_battle": "妖精メイド (戦闘者)",
   "entity.touhou_world.reimu": "博麗霊夢",
   "entity.touhou_world.marisa": "霧雨魔理沙",
   "entity.touhou_world.rumia": "ルーミア",
   "entity.touhou_world.rumia_friendly": "ルーミア (フレンドリー)",
   "entity.touhou_world.cirno": "チルノ",
+  "entity.touhou_world.cirno_friendly": "チルノ (フレンドリー)",
   "entity.touhou_world.meirin": "紅美鈴",
+  "entity.touhou_world.meirin_friendly": "紅美鈴 (フレンドリー)",
   "entity.touhou_world.patchouli": "パチュリー・ノーレッジ",
+  "entity.touhou_world.patchouli_friendly": "パチュリー・ノーレッジ (フレンドリー)",
   "entity.touhou_world.sakuya": "十六夜咲夜",
   "entity.touhou_world.remilia": "レミリア・スカーレット",
+  "entity.touhou_world.remilia_friendly": "レミリア・スカーレット (フレンドリー)",
   "entity.touhou_world.flandre": "フランドール・スカーレット",
+  "entity.touhou_world.flandre_friendly": "フランドール・スカーレット (フレンドリー)",
   "entity.touhou_world.flandre_clone": "フランドール・スカーレット",
+  "entity.touhou_world.flandre_friendly_clone": "フランドール・スカーレット (フレンドリー)",
 
 
   "gui.touhou_world.player_status.balance_status_value": "残高ステータス値",
@@ -241,6 +248,31 @@
   "text.touhou_world.ice_field": "アイスフィールド",
   "text.touhou_world.protect_fire": "プロテクトファイヤー",
 
+  "text.touhou_world.power": "気 (力)",
+  "text.touhou_world.dig": "気 (採掘)",
+  "text.touhou_world.speed": "気 (敏捷)",
+  "text.touhou_world.jump": "気 (跳躍)",
+
+  "text.touhou_world.flame_fire": "火",
+  "text.touhou_world.flame_wood": "木",
+  "text.touhou_world.flame_water": "水",
+  "text.touhou_world.flame_gold": "金",
+
+  "text.touhou_world.time_barrier": "時間結界",
+  "text.touhou_world.time_heal": "時間再生",
+  "text.touhou_world.completely_stealthy": "完全隠密",
+  "text.touhou_world.perfect_world": "完全世界",
+
+  "text.touhou_world.blood_heal": "ブラッディーヒール",
+  "text.touhou_world.blood_mana": "ブラッディーマナリジェネーション",
+  "text.touhou_world.blood_power": "ブラッディーパワー",
+  "text.touhou_world.blood_speed": "ブラッディースピード",
+
+  "text.touhou_world.bat_heal": "バットヒール",
+  "text.touhou_world.bat_power": "バットパワー",
+  "text.touhou_world.exprotion_block": "破壊",
+  "text.touhou_world.grip_and_break_down": "きゅっとしてドッカーン！",
+
 
   "title.touhou_world.player_status_setting": "プレイヤーステータス",
 
@@ -288,7 +320,8 @@
   "saying.touhou_world.rumia.5": "君って食べても食べても復活するよね、私のご飯役になってくれない？",
 
 
-  "touhou_world.gensokyo_dimensionbiome.touhou_world.gensokyo_biome": "平野",
-  "touhou_world.gensokyo_dimensionbiome.touhou_world.magic_forest": "魔法の森",
-  "touhou_world.gensokyo_dimensionbiome.touhou_world.misty_lake": "霧の湖"
+  "touhou_world:gensokyo_dimension": "幻想郷",
+  "biome.touhou_world.gensokyo_biome": "平野",
+  "biome.touhou_world.magic_forest": "魔法の森",
+  "biome.touhou_world.misty_lake": "霧の湖"
 }

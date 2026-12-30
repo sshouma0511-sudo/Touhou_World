@@ -6,7 +6,7 @@ import com.touhou_world.touhou_world_mod.client.gui.BulletColorScreen;
 import com.touhou_world.touhou_world_mod.client.gui.PlayerStatusScreen;
 import com.touhou_world.touhou_world_mod.client.gui.SpellCardScreen;
 import com.touhou_world.touhou_world_mod.client.gui.TouhouWorldScreen;
-import com.touhou_world.touhou_world_mod.entity.RumiaFriendly;
+import com.touhou_world.touhou_world_mod.entity.friendly.RumiaFriendly;
 import com.touhou_world.touhou_world_mod.gacha.RequestGachaPacket;
 import com.touhou_world.touhou_world_mod.item.Touhou_World_Items;
 import com.touhou_world.touhou_world_mod.network.*;
@@ -25,7 +25,6 @@ import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.Random;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 import static com.touhou_world.touhou_world_mod.client.ClientKeybinds.*;
 
@@ -72,8 +71,12 @@ public class KeyInputHandler {
                     String power2 = Touhou_World.getBulletPower2();
                     String power3 = Touhou_World.getBulletPower3();
                     String power4 = Touhou_World.getBulletPower4();
-                    NetworkHandler.sendToServer(new ShootBulletPacket(select, color1, color2, color3, color4, power1, power2, power3, power4));
-                    Touhou_World_Events.shotBullet = 15;
+                    player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                        String soul = cap.getSoul();
+                        String tem = Touhou_World.shotBulletTem(soul);
+                        NetworkHandler.sendToServer(new ShootBulletPacket(select, color1, color2, color3, color4, power1, power2, power3, power4, tem));
+                        Touhou_World_Events.shotBullet = 15;
+                    });
                 }
 
                 if (KeyInputHandler.canShoot() == 2) {
@@ -247,6 +250,13 @@ public class KeyInputHandler {
         }
         if ("Remilia".equals(soul)) {
             if (slot < 4) {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
+            } else {
+                NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));
+            }
+        }
+        if ("Flandre".equals(soul)) {
+            if (slot < 9) {
                 NetworkHandler.sendToServer(new SyncSpellSlotPacket(slot + 1));
             } else {
                 NetworkHandler.sendToServer(new SyncSpellSlotPacket(0));

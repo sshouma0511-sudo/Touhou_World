@@ -116,7 +116,10 @@ public class Cirno extends Monster implements ICirnoSpellCardUsed {
 
         // プレイヤーをターゲットにする
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        NearestAttackableTargetGoal<Player> goal =
+                new NearestAttackableTargetGoal<>(this, Player.class, true);
+        goal.setUnseenMemoryTicks(600); // 10秒間見失っても追う
+        this.targetSelector.addGoal(2, goal);
     }
 
     @Override

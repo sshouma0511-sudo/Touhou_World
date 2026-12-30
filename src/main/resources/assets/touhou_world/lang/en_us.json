@@ -108,17 +108,24 @@
   "entity.touhou_world.fairy_yellow": "Fairy (Yellow)",
   "entity.touhou_world.maid_farmer": "Fairy Maid (Farmer)",
   "entity.touhou_world.maid_delivery": "Fairy Maid (Delivery)",
+  "entity.touhou_world.maid_battle": "Fairy Maid (Battle)",
   "entity.touhou_world.reimu": "Reimu Hakurei",
   "entity.touhou_world.marisa": "Marisa Kirisame",
   "entity.touhou_world.rumia": "Rumia",
   "entity.touhou_world.rumia_friendly": "Rumia (Friendly)",
   "entity.touhou_world.cirno": "Cirno",
+  "entity.touhou_world.cirno_friendly": "Cirno (Friendly)",
   "entity.touhou_world.meirin": "Hong Meiling",
+  "entity.touhou_world.meirin_friendly": "Hong Meiling (Friendly)",
   "entity.touhou_world.patchouli": "Patchouli Knowledge",
+  "entity.touhou_world.patchouli_friendly": "Patchouli Knowledge (Friendly)",
   "entity.touhou_world.sakuya": "Sakuya Izayoi",
   "entity.touhou_world.remilia": "Remilia Scarlet",
+  "entity.touhou_world.remilia_friendly": "Remilia Scarlet (Friendly)",
   "entity.touhou_world.flandre": "Flandre Scarlet",
+  "entity.touhou_world.flandre_friendly": "Flandre Scarlet (Friendly)",
   "entity.touhou_world.flandre_clone": "Flandre Scarlet",
+  "entity.touhou_world.flandre_friendly_clone": "Flandre Scarlet (Friendly)",
 
 
   "gui.touhou_world.player_status.balance_status_value": "Balance status value",
@@ -239,6 +246,31 @@
   "text.touhou_world.ice_field": "The Ice Field",
   "text.touhou_world.protect_fire": "Protect Fire",
 
+  "text.touhou_world.power": "Energy (Power)",
+  "text.touhou_world.dig": "Energy (Dig)",
+  "text.touhou_world.speed": "Energy (Speed)",
+  "text.touhou_world.jump": "Energy (Jump)",
+
+  "text.touhou_world.flame_fire": "Fire",
+  "text.touhou_world.flame_wood": "Wood",
+  "text.touhou_world.flame_water": "Water",
+  "text.touhou_world.flame_gold": "Gold",
+
+  "text.touhou_world.time_barrier": "Time Barrier",
+  "text.touhou_world.time_heal": "Time Heal",
+  "text.touhou_world.completely_stealthy": "Completely Stealthy",
+  "text.touhou_world.perfect_world": "Perfect World",
+
+  "text.touhou_world.blood_heal": "Blood Heal",
+  "text.touhou_world.blood_mana": "Blood Mana",
+  "text.touhou_world.blood_power": "Blood Power",
+  "text.touhou_world.blood_speed": "Blood Speed",
+
+  "text.touhou_world.bat_heal": "Bat Heal",
+  "text.touhou_world.bat_power": "Bat Power",
+  "text.touhou_world.exprotion_block": "Exprotion Block",
+  "text.touhou_world.grip_and_break_down": "Grip and Break Down",
+
 
   "title.touhou_world.player_status_setting": "Player Status",
 
@@ -286,8 +318,9 @@
   "saying.touhou_world.rumia.5": "You keep coming back no matter how much I eat you… so can you be my food buddy~?",
 
 
-  "touhou_world.gensokyo_dimensionbiome.touhou_world.gensokyo_biome": "Field",
-  "touhou_world.gensokyo_dimensionbiome.touhou_world.magic_forest": "Magic Forest",
-  "touhou_world.gensokyo_dimensionbiome.touhou_world.misty_lake": "Misty Lake"
+  "touhou_world:gensokyo_dimension": "Gensokyo",
+  "biome.touhou_world.gensokyo_biome": "Field",
+  "biome.touhou_world.magic_forest": "Magic Forest",
+  "biome.touhou_world.misty_lake": "Misty Lake"
 }
 

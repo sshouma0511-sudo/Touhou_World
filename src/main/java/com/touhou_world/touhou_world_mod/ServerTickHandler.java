@@ -274,55 +274,91 @@ public class ServerTickHandler {
                 player.getItemBySlot(EquipmentSlot.LEGS).getItem() instanceof CirnoSClothesArmorItem &&
                 player.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof CirnoSClothesArmorItem;
     }
-    public static int exe = 0;
-    public static int exeM = 0;
 
     public static void onArmorTick(ItemStack stack, Level level, Player player) {
         if (level.isClientSide()) return;
 
-        if (exe == 0) {
-            player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
-                String soul = cap.getSoul();
-                if ("Rumia".equals(soul)) {
-                    if (hasFullSetRumia(player)) {
-                        player.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_UP_MOON.get(), 100, 0, true, false));
-                    }
+        // 20tickごとに実行
+        if (player.tickCount % 20 != 0) return;
+
+        player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+            String soul = cap.getSoul();
+
+            if ("Rumia".equals(soul)) {
+                if (hasFullSetRumia(player)) {
+                    player.addEffect(new MobEffectInstance(
+                            Touhou_World_Effects.TEMPERAMENT_UP_MOON.get(),
+                            100, 0, true, false
+                    ));
                 }
-                if ("Cirno".equals(soul)) {
-                    if (hasFullSetCirno(player)) {
-                        player.addEffect(new MobEffectInstance(Touhou_World_Effects.TEMPERAMENT_UP_FIRE.get(), 100, 0, true, false));
-                    }
+            }
+
+            if ("Cirno".equals(soul)) {
+                if (hasFullSetCirno(player)) {
+                    player.addEffect(new MobEffectInstance(
+                            Touhou_World_Effects.TEMPERAMENT_UP_FIRE.get(),
+                            100, 0, true, false
+                    ));
                 }
-            });
-            exe = 20;
-        } else {
-            exe--;
-        }
+            }
+        });
     }
 
     public static void onMagatamaTick(Level level, Player player) {
         if (level.isClientSide()) return;
 
+        // 10tickごとに実行
+        if (player.tickCount % 10 != 0) return;
+
         int speed_magatama = 0;
         int heal_magatama = 0;
         int recovery_magical_magatama = 0;
 
+        for (int i = 0; i < 9; i++) {
+            ItemStack stack = player.getInventory().items.get(i);
 
-        if (exeM == 0 || exeM == 10 || exeM == 20 || exeM == 30 || exeM == 40) {
-            for (int i = 0; i < 9; i++) { // ホットバーは0〜8
-                ItemStack stack = player.getInventory().items.get(i);
-                if (stack.getItem() instanceof SpeedMagatama) { speed_magatama++; }
-                if (stack.getItem() instanceof HealMagatama) { heal_magatama++; }
-                if (stack.getItem() instanceof RecoveryMagicalMagatama) { recovery_magical_magatama++; }
+            if (stack.getItem() instanceof SpeedMagatama) {
+                speed_magatama++;
             }
-            if (recovery_magical_magatama > 0) player.addEffect(new MobEffectInstance(Touhou_World_Effects.RECOVERYMAGICALPOWER.get(), 1, recovery_magical_magatama-1, true, false));
+
+            if (stack.getItem() instanceof HealMagatama) {
+                heal_magatama++;
+            }
+
+            if (stack.getItem() instanceof RecoveryMagicalMagatama) {
+                recovery_magical_magatama++;
+            }
         }
-        if (exeM == 0) {
-            if (speed_magatama > 0) player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, speed_magatama-1, true, false));
-            if (heal_magatama > 0) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, heal_magatama-1, true, false));
-            exeM = 50;
-        } else {
-            exeM--;
+
+        if (recovery_magical_magatama > 0) {
+            player.addEffect(new MobEffectInstance(
+                    Touhou_World_Effects.RECOVERYMAGICALPOWER.get(),
+                    1,
+                    recovery_magical_magatama - 1,
+                    true,
+                    false
+            ));
+        }
+
+        if (player.tickCount % 50 != 0) return;
+        if (speed_magatama > 0) {
+            player.addEffect(new MobEffectInstance(
+                    MobEffects.MOVEMENT_SPEED,
+                    60,
+                    speed_magatama - 1,
+                    true,
+                    false
+            ));
+        }
+
+        if (heal_magatama > 0) {
+            player.addEffect(new MobEffectInstance(
+                    MobEffects.REGENERATION,
+                    60,
+                    heal_magatama - 1,
+                    true,
+                    false
+            ));
         }
     }
 

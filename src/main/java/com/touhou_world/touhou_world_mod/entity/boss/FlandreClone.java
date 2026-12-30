@@ -44,7 +44,7 @@ public class FlandreClone extends Monster {
 
     public final ServerBossEvent bossEvent =
             new ServerBossEvent(
-                    Component.translatable("entity.touhou_world.flandre"),
+                    Component.translatable("entity.touhou_world.flandre_clone"),
                     BossEvent.BossBarColor.RED,
                     BossEvent.BossBarOverlay.PROGRESS
             );
@@ -100,12 +100,6 @@ public class FlandreClone extends Monster {
     }
 
     @Override
-    public boolean checkSpawnRules(LevelAccessor level, MobSpawnType spawnType) {
-        if (!(level instanceof ServerLevelAccessor serverLevel)) return false;
-        return TouhouSpawnRules.rumiaDaytimeRule(this.getType(), serverLevel, spawnType, this.blockPosition(), serverLevel.getRandom());
-    }
-
-    @Override
     public boolean causeFallDamage(float fallDistance, float damageMultiplier, DamageSource source) {
         // 飛行可能なので落下ダメージ無効
         return false;
@@ -136,7 +130,7 @@ public class FlandreClone extends Monster {
     @Override
     public void tick() {
         super.tick();
-        Component bossBarBase = Component.literal("").append(Component.translatable("entity.touhou_world.flandre")).append(" ").append(String.valueOf((int)this.getHealth())).append("/").append(String.valueOf((int)this.getMaxHealth()));
+        Component bossBarBase = Component.literal("").append(Component.translatable("entity.touhou_world.flandre_clone")).append(" ").append(String.valueOf((int)this.getHealth())).append("/").append(String.valueOf((int)this.getMaxHealth()));
         bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         bossEvent.setName(Component.literal("").append(bossBarBase));
 

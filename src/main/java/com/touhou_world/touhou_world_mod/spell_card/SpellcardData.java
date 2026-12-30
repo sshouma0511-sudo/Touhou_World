@@ -45,6 +45,18 @@ public class SpellcardData {
             if (slot == 3) name = "scarlet_shoot";
             if (slot == 4) name = "red_magic";
         }
+        if ("Flandre".equals(soul)) {
+            if (slot == 0) name = "cranberry_trap";
+            if (slot == 1) name = "levatein";
+            if (slot == 2) name = "four_of_a_kind";
+            if (slot == 3) name = "kagome_kagome";
+            if (slot == 4) name = "love_maze";
+            if (slot == 5) name = "star_bow_break";
+            if (slot == 6) name = "catadioptric";
+            if (slot == 7) name = "the_clock_that_marks_the_past";
+            if (slot == 8) name = "and_then_there_were_none";
+            if (slot == 9) name = "the_ripple_of_495";
+        }
         return name;
     }
     private static final Map<String, Component> SPELL_NAME_CACHE = new HashMap<>();
@@ -199,6 +211,89 @@ public class SpellcardData {
                     Map.of(
                             "big_bullet", new Bullet("FF0000", "Getu", "陰気"),
                             "small_bullet", new Bullet("FF0000", "Ka", "陰気")
+                    )
+            );
+    //Flandre
+    public static final SpellCard CRANBERRY_TRAP =
+            new SpellCard(
+                    Map.of(
+                            "purple_bullet", new Bullet("FF00FF", "Mu", "陽気"),
+                            "blue_bullet", new Bullet("0000FF", "Getu", "陰気")
+                    )
+            );
+    public static final SpellCard LEVATEIN =
+            new SpellCard(
+                    Map.of(
+                            "special_laser", new Bullet("FF0000", "Ka", "陰気"),
+                            "rice_bullet", new Bullet("FF0000", "Ka", "陰気")
+                    )
+            );
+    public static final SpellCard FOUR_OF_A_KIND =
+            new SpellCard(
+                    Map.of(
+                            "rice_bullet", new Bullet("FF0000", "Mu", "陰気"),
+                            "yellow_bullet", new Bullet("FFFF00", "Kin", "陰気"),
+                            "green_bullet", new Bullet("00FF00", "Moku", "陰気"),
+                            "blue_bullet", new Bullet("0000FF", "Getu", "陰気")
+                    )
+            );
+    public static final SpellCard KAGOME_KAGOME =
+            new SpellCard(
+                    Map.of(
+                            "green_bullet", new Bullet("00FF00", "Mu", "陰気"),
+                            "yellow_bullet", new Bullet("FFFF00", "Kin", "陽気")
+                    )
+            );
+    public static final SpellCard LOVE_MAZE =
+            new SpellCard(
+                    Map.of(
+                            "cyan_bullet", new Bullet("00FFFF", "Mu", "陰気"),
+                            "blue_bullet", new Bullet("0000FF", "Getu", "陰気"),
+                            "yellow_bullet", new Bullet("FFFF00", "Mu", "陽気"),
+                            "red_bullet", new Bullet("FF0000", "Ka", "陽気")
+                    )
+            );
+    public static final SpellCard STAR_BOW_BREAK =
+            new SpellCard(
+                    Map.of(
+                            "purple_bullet", new Bullet("FF00FF", "Mu", "陰気"),
+                            "blue_bullet", new Bullet("0000FF", "Getu", "陰気"),
+                            "cyan_bullet", new Bullet("00FFFF", "Sui", "陰気"),
+                            "green_bullet", new Bullet("00FF00", "Moku", "陰気"),
+                            "yellow_bullet", new Bullet("FFFF00", "Kin", "陰気"),
+                            "red_bullet", new Bullet("FF0000", "Ka", "陰気")
+                    )
+            );
+    public static final SpellCard CATADIOPTRIC =
+            new SpellCard(
+                    Map.of(
+                            "big_bullet", new Bullet("0000FF", "Getu", "陰気"),
+                            "normal_bullet", new Bullet("0000FF", "Getu", "陰気"),
+                            "aura_bullet", new Bullet("0000FF", "Getu", "陰気")
+                    )
+            );
+    public static final SpellCard THE_CLOCK_THAT_MARKS_THE_PAST =
+            new SpellCard(
+                    Map.of(
+                            "special_laser", new Bullet("0000FF", "Getu", "陽気"),
+                            "small_bullet", new Bullet("FF0000", "Ka", "陰気")
+                    )
+            );
+    public static final SpellCard AND_THEN_THERE_WERE_NONE =
+            new SpellCard(
+                    Map.of(
+                            "small_bullet", new Bullet("0000FF", "Mu", "陰気"),
+                            "red_bullet", new Bullet("FF0000", "ka", "陰気"),
+                            "blue_bullet", new Bullet("0000FF", "Getu", "陰気"),
+                            "green_bullet", new Bullet("00FF00", "Moku", "陰気"),
+                            "orange_bullet", new Bullet("FFBC00", "Do", "陰気"),
+                            "yellow_bullet", new Bullet("FFFF00", "Kin", "陰気")
+                    )
+            );
+    public static final SpellCard THE_RIPPLE_OF_495 =
+            new SpellCard(
+                    Map.of(
+                            "rice_bullet", new Bullet("0000FF", "Mu", "陰気")
                     )
             );
 }

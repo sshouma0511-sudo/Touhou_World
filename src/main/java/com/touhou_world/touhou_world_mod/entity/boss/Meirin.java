@@ -93,12 +93,6 @@ public class Meirin extends Monster implements IMeirinSpellCardUsed {
     }
 
     @Override
-    public boolean checkSpawnRules(LevelAccessor level, MobSpawnType spawnType) {
-        if (!(level instanceof ServerLevelAccessor serverLevel)) return false;
-        return TouhouSpawnRules.rumiaDaytimeRule(this.getType(), serverLevel, spawnType, this.blockPosition(), serverLevel.getRandom());
-    }
-
-    @Override
     public boolean causeFallDamage(float fallDistance, float damageMultiplier, DamageSource source) {
         // 飛行可能なので落下ダメージ無効
         return false;
@@ -301,7 +295,7 @@ public class Meirin extends Monster implements IMeirinSpellCardUsed {
     public void onAddedToWorld() {
         super.onAddedToWorld();
 
-        int[] temper = {1, 1, 0, 0, 0, 0, -1};
+        int[] temper = {-1, 1, 0, 1, 0, -1, 0};
         if (!this.level().isClientSide) {
             this.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
                 for (int i = 0; i < 7; i++) {

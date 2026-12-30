@@ -3,6 +3,7 @@ package com.touhou_world.touhou_world_mod.spell_card;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.spell_card.CirnoSpellCard.*;
+import com.touhou_world.touhou_world_mod.spell_card.FlandreSpellCard.*;
 import com.touhou_world.touhou_world_mod.spell_card.MeirinSpellCard.*;
 import com.touhou_world.touhou_world_mod.spell_card.PatchouliSpellCard.*;
 import com.touhou_world.touhou_world_mod.spell_card.RemiliaSpellCard.*;
@@ -46,6 +47,17 @@ public class SpellCardAttack {
                 if ("the_curse_of_vlad_tepesh".equals(spellName)) TheCurseOfVladTepesh.theCurseOfVladTepesh(user, lightPower, darkPower);
                 if ("scarlet_shoot".equals(spellName)) ScarletShoot.scarletShoot(user, lightPower, darkPower);
                 if ("red_magic".equals(spellName)) RedMagic.redMagic(user, lightPower, darkPower);
+                //flandre
+                if ("cranberry_trap".equals(spellName)) CranberryTrap.cranberryTrap(user, lightPower, darkPower);
+                if ("levatein".equals(spellName)) Levatein.levatein(user, lightPower, darkPower);
+                if ("four_of_a_kind".equals(spellName)) FourOfAKind.fourOfAKind(user, lightPower, darkPower);
+                if ("kagome_kagome".equals(spellName)) KagomeKagome.kagomeKagome(user, lightPower, darkPower);
+                if ("love_maze".equals(spellName)) LoveMaze.loveMaze(user, lightPower, darkPower);
+                if ("star_bow_break".equals(spellName)) StarBowBreak.starBowBreak(user, lightPower, darkPower);
+                if ("catadioptric".equals(spellName)) Catadioptric.catadioptric(user, lightPower, darkPower);
+                if ("the_clock_that_marks_the_past".equals(spellName)) TheClockThatMarksThePast.theClockThatMarksThePast(user, lightPower, darkPower);
+                if ("and_then_there_were_none".equals(spellName)) AndThenThereWereNone.andThenThereWereNone(user, lightPower, darkPower);
+                if ("the_ripple_of_495".equals(spellName)) TheRippleOf495.theRippleOf495(user, lightPower, darkPower);
             });
         });
     }

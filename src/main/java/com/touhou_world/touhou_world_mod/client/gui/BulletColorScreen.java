@@ -2,7 +2,7 @@ package com.touhou_world.touhou_world_mod.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.touhou_world.touhou_world_mod.HUDOverlay;
+import com.touhou_world.touhou_world_mod.client.HUD.HUDOverlay;
 import com.touhou_world.touhou_world_mod.Touhou_World;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import net.minecraft.client.Minecraft;
@@ -216,10 +216,15 @@ public class BulletColorScreen extends Screen {
 
         player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
             String soul = cap.getSoul();
-            if ("None".equals(soul)) BULLET_T.set(BG_MU);
-            if ("Rumia".equals(soul)) BULLET_T.set(BG_GETU);
-            if ("Cirno".equals(soul)) BULLET_T.set(BG_SUI);
-            if ("Reimu".equals(soul)) BULLET_T.set(BG_NITI);
+            String tem = Touhou_World.shotBulletTem(soul);
+            if ("Mu".equals(tem)) BULLET_T.set(BG_MU);
+            if ("Getu".equals(tem)) BULLET_T.set(BG_GETU);
+            if ("Ka".equals(tem)) BULLET_T.set(BG_KA);
+            if ("Sui".equals(tem)) BULLET_T.set(BG_SUI);
+            if ("Moku".equals(tem)) BULLET_T.set(BG_MOKU);
+            if ("Kin".equals(tem)) BULLET_T.set(BG_KIN);
+            if ("Do".equals(tem)) BULLET_T.set(BG_DO);
+            if ("Niti".equals(tem)) BULLET_T.set(BG_NITI);
         });
 
         // Small

@@ -1,5 +1,6 @@
 package com.touhou_world.touhou_world_mod;
 
+import com.touhou_world.touhou_world_mod.client.HUD.HUDOverlay;
 import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.network.RequestSetSpellGaugePacket;
@@ -49,8 +50,12 @@ public class Touhou_World_Events {
             String power2 = Touhou_World.getBulletPower2();
             String power3 = Touhou_World.getBulletPower3();
             String power4 = Touhou_World.getBulletPower4();
-            NetworkHandler.sendToServer(new ShootBulletPacket(select, color1, color2, color3, color4, power1, power2, power3, power4));
-            shotBullet = 15;
+            player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
+                String soul = cap.getSoul();
+                String tem = Touhou_World.shotBulletTem(soul);
+                NetworkHandler.sendToServer(new ShootBulletPacket(select, color1, color2, color3, color4, power1, power2, power3, power4, tem));
+                Touhou_World_Events.shotBullet = 15;
+            });
         }
 
         if (KeyInputHandler.canShoot() == 2) {

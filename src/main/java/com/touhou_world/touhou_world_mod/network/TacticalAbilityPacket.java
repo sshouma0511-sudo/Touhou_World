@@ -45,6 +45,12 @@ public class TacticalAbilityPacket {
                 if ("Sakuya".equals(soul)) {
                     SakuyaAbility.TacticalAbility(user, world, id);
                 }
+                if ("Remilia".equals(soul)) {
+                    RemiliaAbility.TacticalAbility(user, world, id);
+                }
+                if ("Flandre".equals(soul)) {
+                    FlanderAbility.TacticalAbility(user, world, id);
+                }
             });
         });
         ctx.get().setPacketHandled(true);

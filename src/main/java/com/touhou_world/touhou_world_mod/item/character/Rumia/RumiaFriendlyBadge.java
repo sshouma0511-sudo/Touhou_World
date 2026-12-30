@@ -1,6 +1,6 @@
 package com.touhou_world.touhou_world_mod.item.character.Rumia;
 
-import com.touhou_world.touhou_world_mod.entity.RumiaFriendly;
+import com.touhou_world.touhou_world_mod.entity.friendly.RumiaFriendly;
 import com.touhou_world.touhou_world_mod.entity.Touhou_World_Entities;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;

@@ -5,8 +5,8 @@ import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCap
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.capability.TacticalAbilityType.TacticalAbilityTypeCapability;
 import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapability;
-import com.touhou_world.touhou_world_mod.entity.*;
 import com.touhou_world.touhou_world_mod.entity.boss.*;
+import com.touhou_world.touhou_world_mod.entity.friendly.*;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.AllPacket.*;
 import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
@@ -385,29 +385,57 @@ public class PlayerEvents {
         for (Marisa marisa : level.getEntitiesOfClass(Marisa.class, borderBox)) {
             marisa.bossEvent.removePlayer(oldPlayer);
         }
+        // Rumia
         for (Rumia rumia : level.getEntitiesOfClass(Rumia.class, borderBox)) {
             rumia.bossEvent.removePlayer(oldPlayer);
         }
         for (RumiaFriendly rumiaFriendly : level.getEntitiesOfClass(RumiaFriendly.class, borderBox)) {
             rumiaFriendly.bossEvent.removePlayer(oldPlayer);
         }
+        // Cirno
         for (Cirno cirno : level.getEntitiesOfClass(Cirno.class, borderBox)) {
             cirno.bossEvent.removePlayer(oldPlayer);
         }
+        for (CirnoFriendly cirnoFriendly : level.getEntitiesOfClass(CirnoFriendly.class, borderBox)) {
+            cirnoFriendly.bossEvent.removePlayer(oldPlayer);
+        }
+        // Meirin
         for (Meirin meirin : level.getEntitiesOfClass(Meirin.class, borderBox)) {
             meirin.bossEvent.removePlayer(oldPlayer);
         }
+        for (MeirinFriendly meirinFriendly : level.getEntitiesOfClass(MeirinFriendly.class, borderBox)) {
+            meirinFriendly.bossEvent.removePlayer(oldPlayer);
+        }
+        // Patchouli
         for (Patchouli patchouli : level.getEntitiesOfClass(Patchouli.class, borderBox)) {
             patchouli.bossEvent.removePlayer(oldPlayer);
         }
+        for (PatchouliFriendly patchouliFriendly : level.getEntitiesOfClass(PatchouliFriendly.class, borderBox)) {
+            patchouliFriendly.bossEvent.removePlayer(oldPlayer);
+        }
+        // Sakuya
         for (Sakuya sakuya : level.getEntitiesOfClass(Sakuya.class, borderBox)) {
             sakuya.bossEvent.removePlayer(oldPlayer);
         }
+        // Remilia
         for (Remilia remilia : level.getEntitiesOfClass(Remilia.class, borderBox)) {
             remilia.bossEvent.removePlayer(oldPlayer);
         }
+        for (RemiliaFriendly remiliaFriendly : level.getEntitiesOfClass(RemiliaFriendly.class, borderBox)) {
+            remiliaFriendly.bossEvent.removePlayer(oldPlayer);
+        }
+        // Flandre
         for (Flandre flandre : level.getEntitiesOfClass(Flandre.class, borderBox)) {
             flandre.bossEvent.removePlayer(oldPlayer);
+        }
+        for (FlandreClone flandreClone : level.getEntitiesOfClass(FlandreClone.class, borderBox)) {
+            flandreClone.bossEvent.removePlayer(oldPlayer);
+        }
+        for (FlandreFriendly flandreFriendly : level.getEntitiesOfClass(FlandreFriendly.class, borderBox)) {
+            flandreFriendly.bossEvent.removePlayer(oldPlayer);
+        }
+        for (FlandreFriendlyClone flandreFriendlyClone : level.getEntitiesOfClass(FlandreFriendlyClone.class, borderBox)) {
+            flandreFriendlyClone.bossEvent.removePlayer(oldPlayer);
         }
     }
 }

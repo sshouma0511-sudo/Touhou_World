@@ -26,12 +26,16 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.FlyNodeEvaluator;
+import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -104,8 +108,30 @@ public class MaidFarmer extends PathfinderMob {
 
     @Override
     protected PathNavigation createNavigation(Level level) {
-        // 飛行用ナビゲーション
-        return new FlyingPathNavigation(this, level);
+        return new FlyingPathNavigation(this, level) {
+            @Override
+            protected PathFinder createPathFinder(int maxVisitedNodes) {
+
+                this.nodeEvaluator = new FlyNodeEvaluator() {
+
+                    @Override
+                    public BlockPathTypes getBlockPathType(
+                            BlockGetter level,
+                            int x, int y, int z
+                    ) {
+                        BlockState state = level.getBlockState(new BlockPos(x, y, z));
+
+                        if (state.getBlock() instanceof SweetBerryBushBlock) {
+                            return BlockPathTypes.WALKABLE;
+                        }
+
+                        return super.getBlockPathType(level, x, y, z);
+                    }
+                };
+
+                return new PathFinder(this.nodeEvaluator, maxVisitedNodes);
+            }
+        };
     }
 
     @Override
@@ -129,13 +155,15 @@ public class MaidFarmer extends PathfinderMob {
 
     @Override
     protected void registerGoals() {
+        this.setPathfindingMalus(BlockPathTypes.WALKABLE, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.DANGER_OTHER, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.DAMAGE_OTHER, 0.0F);
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new SeedPickupGoal(this));
         this.goalSelector.addGoal(2, new FarmWorkGoal(this));
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0F));
     }
-
 
     @Override
     public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {

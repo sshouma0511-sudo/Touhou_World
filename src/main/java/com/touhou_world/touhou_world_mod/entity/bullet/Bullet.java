@@ -145,7 +145,10 @@ public class Bullet extends ThrowableItemProjectile {
             return; // 自分自身には当たらない
         }
         if (!takeDamageTouhou && Touhou_World_Entities.isTouhouEntity(target)) return;
-        if (!takeDamagePlayer && target instanceof Player) return;
+        if (!takeDamagePlayer) {
+            if (target instanceof Player) return;
+            if (Touhou_World_Entities.isFriendly(target)) return;
+        }
 
         if (target instanceof LivingEntity living) {
             if (powerType != null) {
@@ -231,15 +234,36 @@ public class Bullet extends ThrowableItemProjectile {
         return false; // 常に燃えていない扱い
     }
 
-    public int tickCount;
     private Vec3 savedDirection = null;
     @Override
     public void tick() {
         super.tick();
-        tickCount++;
-        if (this.getDeltaMovement().length() <= 0.01 * 0.01) {
-            // 弾の当たり判定を少し拡張
+
+        if (this.level().isClientSide) return;
+        if (this.isRemoved()) return;
+
+        // 消滅までの時間
+        int maxTime;
+
+        if (moveStopMove || moveStopMoveNew) {
+            maxTime = moveTime1 + stopTime + moveTime2;
+        } else {
+            maxTime = liveTime > 0
+                    ? liveTime
+                    : Touhou_World_Entities.bulletTimeMax();
+        }
+
+        // 指定時間で必ず消滅
+        if (this.tickCount >= maxTime) {
+            this.discard();
+            return;
+        }
+
+        // 低速時の当たり判定
+        if (this.getDeltaMovement().lengthSqr() <= 0.01 * 0.01) {
+
             AABB hitbox = this.getBoundingBox().inflate(0.2);
+
             List<LivingEntity> targets = this.level().getEntitiesOfClass(
                     LivingEntity.class,
                     hitbox,
@@ -247,73 +271,75 @@ public class Bullet extends ThrowableItemProjectile {
                             && entity != this.getOwner()
                             && !entity.isSpectator()
             );
+
             for (LivingEntity target : targets) {
-                // 実際に当たり判定が発生したときの処理
                 EntityHitResult hitResult = new EntityHitResult(target);
                 this.onHitEntity(hitResult);
-                // 1回当たったら終了
                 break;
             }
+
+            if (this.isRemoved()) return;
         }
+
+        // 回転処理
         if (rotating && rotatingTime > 0) {
-            savedDirection = this.getDeltaMovement().normalize();
-            Vec3 dir = savedDirection;
-            dir = dir.yRot((float) Math.toRadians(rotatingRotation));
-            this.setDeltaMovement(dir.scale(rotatingSpeed));
-            rotatingTime --;
-        }
-        if (moveStopMoveNew) {
-            // ① 停止前に元の方向を保存
-            if (tickCount == moveTime1 - 1) {
-                savedDirection = this.getDeltaMovement().normalize();
+
+            Vec3 movement = this.getDeltaMovement();
+
+            if (movement.lengthSqr() > 1.0E-8) {
+                savedDirection = movement.normalize();
+
+                Vec3 dir = savedDirection.yRot(
+                        (float) Math.toRadians(rotatingRotation)
+                );
+
+                this.setDeltaMovement(dir.scale(rotatingSpeed));
             }
-            // ② 停止フェーズ
-            if (tickCount >= moveTime1 && tickCount < moveTime1 + stopTime) {
+
+            rotatingTime--;
+        }
+
+        // 移動 → 停止 → 再移動
+        if (moveStopMove || moveStopMoveNew) {
+
+            // 停止直前に方向を保存
+            if (this.tickCount == moveTime1 - 1) {
+
+                Vec3 movement = this.getDeltaMovement();
+
+                if (movement.lengthSqr() > 1.0E-8) {
+                    savedDirection = movement.normalize();
+                }
+            }
+
+            // 停止フェーズ
+            if (this.tickCount >= moveTime1
+                    && this.tickCount < moveTime1 + stopTime) {
+
                 this.setDeltaMovement(Vec3.ZERO);
+
+                // moveStopMove の場合だけ色を変更
+                if (moveStopMove && !moveStopMoveNew) {
+                    this.entityData.set(COLOR, color);
+                }
+
                 return;
             }
-            // ③ 停止後に savedDirection を使って再加速
-            if (tickCount == moveTime1 + stopTime) {
-                if (savedDirection == null) {
-                    savedDirection = new Vec3(0, 0, 1); // 念のための保険
+
+            // 再移動開始
+            if (this.tickCount == moveTime1 + stopTime) {
+
+                if (savedDirection == null
+                        || savedDirection.lengthSqr() < 1.0E-8) {
+
+                    savedDirection = new Vec3(0, 0, 1);
                 }
-                Vec3 dir = savedDirection;
-                dir = dir.yRot((float) Math.toRadians(rotation));
+
+                Vec3 dir = savedDirection.yRot(
+                        (float) Math.toRadians(rotation)
+                );
+
                 this.setDeltaMovement(dir.scale(speed));
-            }
-            // ④ moveTime2 終了後に消す
-            if (tickCount > moveTime1 + stopTime + moveTime2) {
-                this.discard();
-            }
-        }
-        if (moveStopMove) {
-            // ① 停止前に元の方向を保存
-            if (tickCount == moveTime1 - 1) {
-                savedDirection = this.getDeltaMovement().normalize();
-            }
-            // ② 停止フェーズ
-            if (tickCount >= moveTime1 && tickCount < moveTime1 + stopTime) {
-                this.setDeltaMovement(Vec3.ZERO);
-                this.entityData.set(COLOR, color);
-                return;
-            }
-            // ③ 停止後に savedDirection を使って再加速
-            if (tickCount == moveTime1 + stopTime) {
-                if (savedDirection == null) {
-                    savedDirection = new Vec3(0, 0, 1); // 念のための保険
-                }
-                Vec3 dir = savedDirection;
-                dir = dir.yRot((float) Math.toRadians(rotation));
-                this.setDeltaMovement(dir.scale(speed));
-            }
-            // ④ moveTime2 終了後に消す
-            if (tickCount > moveTime1 + stopTime + moveTime2) {
-                this.discard();
-            }
-        }
-        else {
-            if (liveTime == 0 ? (tickCount > Touhou_World_Entities.bulletTimeMax()) : (tickCount > liveTime)) {
-                this.discard();
             }
         }
     }

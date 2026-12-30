@@ -62,6 +62,7 @@ public class SpellCardGoal_AndThenThereWereNone_Clone extends Goal {
                 SmallBullet bullet = new SmallBullet(Touhou_World_Entities.SMALL_BULLET.get(), mob.level());
                 bullet.moveTo(mob.getX(), mob.getEyeY(), mob.getZ(), mob.getYRot(), mob.getXRot());
                 bullet.setDeltaMovement(rotatedDir.scale(0.1));
+                bullet.setLiveTime(300);
                 bullet.setColor(0x0000FF);
                 bullet.setTemperament("Mu");
                 bullet.takeDamageTouhou(!takePlayer);

@@ -44,7 +44,7 @@ public class MaidBattle extends Monster {
 
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
-        return true; // ★ 敵キャラなのでデスポーンする
+        return false; // ★ 敵キャラなのでデスポーンする
     }
 
     @Override

@@ -36,10 +36,11 @@ public class SpecialLaserRenderer extends EntityRenderer<SpecialLaser> {
         poseStack.pushPose();
 
         // 回転（矢と同じ）
-        //poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot()) - 90));
-        //poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot())));
-        poseStack.mulPose(Axis.YP.rotationDegrees(-entity.getYRot() - 90)); // 水平方向
-        poseStack.mulPose(Axis.XP.rotationDegrees(entity.getXRot()));  // 垂直方向
+        float yaw1 = Mth.rotLerp(partialTicks, entity.yRotO, entity.getYRot());
+        float pitch = Mth.lerp(partialTicks, entity.xRotO, entity.getXRot());
+
+        poseStack.mulPose(Axis.YP.rotationDegrees(-yaw1 - 90));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-pitch));
 
         int rgb = entity.getColor();
         int r = (rgb >> 16) & 0xFF;

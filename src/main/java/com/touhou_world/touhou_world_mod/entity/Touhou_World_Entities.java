@@ -5,6 +5,7 @@ import com.touhou_world.touhou_world_mod.Touhou_World;
 import com.touhou_world.touhou_world_mod.entity.boss.*;
 import com.touhou_world.touhou_world_mod.entity.bullet.*;
 import com.touhou_world.touhou_world_mod.entity.fairy.*;
+import com.touhou_world.touhou_world_mod.entity.friendly.*;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidBattle;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidDelivery;
 import com.touhou_world.touhou_world_mod.entity.maid.MaidFarmer;
@@ -94,24 +95,43 @@ public class Touhou_World_Entities {
             ENTITIES.register("reimu", () -> EntityType.Builder.<Reimu>of(Reimu::new, MobCategory.MISC).sized(0.8F, 1.8F).clientTrackingRange(32).build("reimu"));
     public static final RegistryObject<EntityType<Marisa>> MARISA =
             ENTITIES.register("marisa", () -> EntityType.Builder.<Marisa>of(Marisa::new, MobCategory.MISC).sized(0.8F, 1.8F).clientTrackingRange(32).build("marisa"));
+
     public static final RegistryObject<EntityType<Rumia>> RUMIA =
             ENTITIES.register("rumia", () -> EntityType.Builder.<Rumia>of(Rumia::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(32).build("rumia"));
     public static final RegistryObject<EntityType<RumiaFriendly>> RUMIA_FRIENDLY =
             ENTITIES.register("rumia_friendly", () -> EntityType.Builder.<RumiaFriendly>of(RumiaFriendly::new, MobCategory.MISC).sized(0.5F, 1.4F).clientTrackingRange(32).build("rumia_friendly"));
+
     public static final RegistryObject<EntityType<Cirno>> CIRNO =
             ENTITIES.register("cirno", () -> EntityType.Builder.<Cirno>of(Cirno::new, MobCategory.MONSTER).sized(0.5F, 1.4F).clientTrackingRange(32).build("cirno"));
+    public static final RegistryObject<EntityType<CirnoFriendly>> CIRNO_FRIENDLY =
+            ENTITIES.register("cirno_friendly", () -> EntityType.Builder.<CirnoFriendly>of(CirnoFriendly::new, MobCategory.MISC).sized(0.5F, 1.4F).clientTrackingRange(32).build("cirno_friendly"));
+
     public static final RegistryObject<EntityType<Meirin>> MEIRIN =
             ENTITIES.register("meirin", () -> EntityType.Builder.<Meirin>of(Meirin::new, MobCategory.MONSTER).sized(0.8F, 2.3F).clientTrackingRange(32).build("meirin"));
+    public static final RegistryObject<EntityType<MeirinFriendly>> MEIRIN_FRIENDLY =
+            ENTITIES.register("meirin_friendly", () -> EntityType.Builder.<MeirinFriendly>of(MeirinFriendly::new, MobCategory.MISC).sized(0.8F, 2.3F).clientTrackingRange(32).build("meirin_friendly"));
+
     public static final RegistryObject<EntityType<Patchouli>> PATCHOULI =
             ENTITIES.register("patchouli", () -> EntityType.Builder.<Patchouli>of(Patchouli::new, MobCategory.MONSTER).sized(0.8F, 2.1F).clientTrackingRange(32).build("patchouli"));
+    public static final RegistryObject<EntityType<PatchouliFriendly>> PATCHOULI_FRIENDLY =
+            ENTITIES.register("patchouli_friendly", () -> EntityType.Builder.<PatchouliFriendly>of(PatchouliFriendly::new, MobCategory.MISC).sized(0.8F, 2.1F).clientTrackingRange(32).build("patchouli_friendly"));
+
     public static final RegistryObject<EntityType<Sakuya>> SAKUYA =
             ENTITIES.register("sakuya", () -> EntityType.Builder.<Sakuya>of(Sakuya::new, MobCategory.MONSTER).sized(0.8F, 2.2F).clientTrackingRange(32).build("sakuya"));
+
     public static final RegistryObject<EntityType<Remilia>> REMILIA =
             ENTITIES.register("remilia", () -> EntityType.Builder.<Remilia>of(Remilia::new, MobCategory.MONSTER).sized(0.7F, 1.6F).clientTrackingRange(32).build("remilia"));
+    public static final RegistryObject<EntityType<RemiliaFriendly>> REMILIA_FRIENDLY =
+            ENTITIES.register("remilia_friendly", () -> EntityType.Builder.<RemiliaFriendly>of(RemiliaFriendly::new, MobCategory.MISC).sized(0.7F, 1.6F).clientTrackingRange(32).build("remilia_friendly"));
+
     public static final RegistryObject<EntityType<Flandre>> FLANDRE =
             ENTITIES.register("flandre", () -> EntityType.Builder.<Flandre>of(Flandre::new, MobCategory.MONSTER).sized(0.7F, 1.6F).clientTrackingRange(32).build("flandre"));
     public static final RegistryObject<EntityType<FlandreClone>> FLANDRE_CLONE =
             ENTITIES.register("flandre_clone", () -> EntityType.Builder.<FlandreClone>of(FlandreClone::new, MobCategory.MONSTER).sized(0.7F, 1.6F).clientTrackingRange(32).build("flandre_clone"));
+    public static final RegistryObject<EntityType<FlandreFriendly>> FLANDRE_FRIENDLY =
+            ENTITIES.register("flandre_friendly", () -> EntityType.Builder.<FlandreFriendly>of(FlandreFriendly::new, MobCategory.MISC).sized(0.7F, 1.6F).clientTrackingRange(32).build("flandre_friendly"));
+    public static final RegistryObject<EntityType<FlandreFriendlyClone>> FLANDRE_FRIENDLY_CLONE =
+            ENTITIES.register("flandre_friendly_clone", () -> EntityType.Builder.<FlandreFriendlyClone>of(FlandreFriendlyClone::new, MobCategory.MISC).sized(0.7F, 1.6F).clientTrackingRange(32).build("flandre_friendly_clone"));
 
 
     public static void register(IEventBus bus) {
@@ -150,6 +170,16 @@ public class Touhou_World_Entities {
                 || type == REMILIA.get()
                 || type == FLANDRE.get();
     }
+    public static boolean isFriendly(Entity entity) {
+        EntityType<?> type = entity.getType();
+        return type == RUMIA_FRIENDLY.get()
+                || type == CIRNO_FRIENDLY.get()
+                || type == MEIRIN_FRIENDLY.get()
+                || type == PATCHOULI_FRIENDLY.get()
+                || type == REMILIA_FRIENDLY.get()
+                || type == FLANDRE_FRIENDLY.get()
+                || type == FLANDRE_FRIENDLY_CLONE.get();
+    }
 
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent event) {
@@ -162,6 +192,21 @@ public class Touhou_World_Entities {
         }
         if (event.getEntity().getType() == Touhou_World_Entities.CIRNO.get()) {
             cirnoDorp(event);
+        }
+        if (event.getEntity().getType() == Touhou_World_Entities.MEIRIN.get()) {
+            meirinDorp(event);
+        }
+        if (event.getEntity().getType() == Touhou_World_Entities.PATCHOULI.get()) {
+            patchouliDorp(event);
+        }
+        if (event.getEntity().getType() == Touhou_World_Entities.SAKUYA.get()) {
+            sakuyaDorp(event);
+        }
+        if (event.getEntity().getType() == Touhou_World_Entities.REMILIA.get()) {
+            remiliaDorp(event);
+        }
+        if (event.getEntity().getType() == Touhou_World_Entities.FLANDRE.get()) {
+            flandreDorp(event);
         }
     }
 
@@ -303,6 +348,68 @@ public class Touhou_World_Entities {
         );
     }
 
+    public static void meirinDorp(LivingDropsEvent event) {
+        // Gacha Ticket
+        event.getDrops().add(
+                new ItemEntity(
+                        event.getEntity().level(),
+                        event.getEntity().getX(),
+                        event.getEntity().getY(),
+                        event.getEntity().getZ(),
+                        new ItemStack(Touhou_World_Items.TICKETOFGACHA.get())
+                )
+        );
+    }
+
+    public static void patchouliDorp(LivingDropsEvent event) {
+        // Gacha Ticket
+        event.getDrops().add(
+                new ItemEntity(
+                        event.getEntity().level(),
+                        event.getEntity().getX(),
+                        event.getEntity().getY(),
+                        event.getEntity().getZ(),
+                        new ItemStack(Touhou_World_Items.TICKETOFGACHA.get())
+                )
+        );
+    }
+
+    public static void sakuyaDorp(LivingDropsEvent event) {
+        // Gacha Ticket
+        event.getDrops().add(
+                new ItemEntity(
+                        event.getEntity().level(),
+                        event.getEntity().getX(),
+                        event.getEntity().getY(),
+                        event.getEntity().getZ(),
+                        new ItemStack(Touhou_World_Items.TICKETOFGACHA.get())
+                )
+        );
+    }
+    public static void remiliaDorp(LivingDropsEvent event) {
+        // Gacha Ticket
+        event.getDrops().add(
+                new ItemEntity(
+                        event.getEntity().level(),
+                        event.getEntity().getX(),
+                        event.getEntity().getY(),
+                        event.getEntity().getZ(),
+                        new ItemStack(Touhou_World_Items.TICKETOFGACHA.get())
+                )
+        );
+    }
+    public static void flandreDorp(LivingDropsEvent event) {
+        // Gacha Ticket
+        event.getDrops().add(
+                new ItemEntity(
+                        event.getEntity().level(),
+                        event.getEntity().getX(),
+                        event.getEntity().getY(),
+                        event.getEntity().getZ(),
+                        new ItemStack(Touhou_World_Items.TICKETOFGACHA.get())
+                )
+        );
+    }
 
 
 }
