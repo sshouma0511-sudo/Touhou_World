@@ -42,6 +42,9 @@ public class TacticalAbilityPacket {
                 if ("Patchouli".equals(soul)) {
                     PatchouliAbility.TacticalAbility(user, world, id);
                 }
+                if ("Sakuya".equals(soul)) {
+                    SakuyaAbility.TacticalAbility(user, world, id);
+                }
             });
         });
         ctx.get().setPacketHandled(true);
