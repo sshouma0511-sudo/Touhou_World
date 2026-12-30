@@ -15,14 +15,14 @@ public class RumiaModelWinter<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("modid", "rumiamodelwinter"), "main");
 	private final ModelPart rumia;
-	private final ModelPart left_leg;
-	private final ModelPart right_leg;
+	public final ModelPart left_leg;
+	public final ModelPart right_leg;
 	private final ModelPart body;
 	private final ModelPart bone4;
 	private final ModelPart bone2;
 	private final ModelPart bone;
-	private final ModelPart left_arm;
-	private final ModelPart right_arm;
+	public final ModelPart left_arm;
+	public final ModelPart right_arm;
 	private final ModelPart head;
 	private final ModelPart hear;
 	private final ModelPart bone3;

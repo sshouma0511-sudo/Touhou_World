@@ -39,7 +39,7 @@ public class SpellCardGoal_PerfectFreeze extends Goal {
     @Override
     public void tick() {
         LivingEntity target = mob.getTarget();
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             mob.getLookControl().setLookAt(target, 30, 30);
             // ② 距離が遠いなら近寄る
             double dist = mob.distanceTo(target);
@@ -57,7 +57,7 @@ public class SpellCardGoal_PerfectFreeze extends Goal {
         if (cooldown <= 0 && bulletCount < 30) {
             float ramRotX = (float)(Math.random() * 45.0);
             float ramRotY = (float)(Math.random() * 45.0);
-            if (target != null) {
+            if (target != null && target.isAlive()) {
                 int n = 64;
                 double goldenAngle = Math.PI * (3 - Math.sqrt(5));
 

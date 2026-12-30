@@ -53,7 +53,6 @@ public class ShootBulletGoal extends Goal {
 
     @Override
     public void tick() {
-        if (!mob.isAlive()) return;
         LivingEntity tgt = mob.getTarget();
         if (tgt == null || !tgt.isAlive()) return;
 

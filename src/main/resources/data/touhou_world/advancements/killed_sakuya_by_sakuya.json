@@ -1,0 +1,22 @@
+{
+  "parent": "touhou_world:soul_sakuya",
+
+  "display": {
+    "icon": { "item": "touhou_world:sakuya_trophy" },
+    "title": {
+      "translate": "advancement.touhou_world.killed_sakuya_by_sakuya"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.killed_sakuya_by_sakuya.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

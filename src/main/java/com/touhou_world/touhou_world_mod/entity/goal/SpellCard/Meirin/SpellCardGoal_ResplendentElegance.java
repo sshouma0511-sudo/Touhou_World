@@ -40,7 +40,7 @@ public class SpellCardGoal_ResplendentElegance extends Goal {
     @Override
     public void tick() {
         LivingEntity target = mob.getTarget();
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             mob.getLookControl().setLookAt(target, 30, 30);
             // ② 距離が遠いなら近寄る
             double dist = mob.distanceTo(target);
@@ -51,7 +51,7 @@ public class SpellCardGoal_ResplendentElegance extends Goal {
         if (cooldown > 0) {
             cooldown--;
         }
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             int groups = 48;
             for (int i = 0; i < 6; i++) {
                 double theta1 = (Math.PI * 2 / groups) * (count + i * 3);

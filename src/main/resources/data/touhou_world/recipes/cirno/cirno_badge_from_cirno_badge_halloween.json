@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "touhou_world:cirno_badge_halloween" }
+  ],
+  "result": {
+    "item": "touhou_world:cirno_badge",
+    "count": 1
+  }
+}

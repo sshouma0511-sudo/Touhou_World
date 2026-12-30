@@ -323,9 +323,15 @@ public class PlayerEvents {
         if (!(event.getSource().getEntity() instanceof Player player)) return;
 
         String entityName;
-        if ((event.getEntity() instanceof Rumia)) entityName = "Rumia";
+        if ((event.getEntity() instanceof Reimu)) entityName = "Reimu";
+        else if ((event.getEntity() instanceof Marisa)) entityName = "Marisa";
+        else if ((event.getEntity() instanceof Rumia)) entityName = "Rumia";
         else if ((event.getEntity() instanceof Cirno)) entityName = "Cirno";
-        else if ((event.getEntity() instanceof Reimu)) entityName = "Reimu";
+        else if ((event.getEntity() instanceof Meirin)) entityName = "Meirin";
+        else if ((event.getEntity() instanceof Patchouli)) entityName = "Patchouli";
+        else if ((event.getEntity() instanceof Sakuya)) entityName = "Sakuya";
+        else if ((event.getEntity() instanceof Remilia)) entityName = "Remilia";
+        else if ((event.getEntity() instanceof Flandre)) entityName = "Flandre";
         else {
             entityName = "";
         }
@@ -337,6 +343,16 @@ public class PlayerEvents {
                     sp.getAdvancements().award(
                             sp.server.getAdvancements().getAdvancement(
                                     new ResourceLocation("touhou_world", "killed_reimu_by_reimu")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
+            if ("Marisa".equals(cap.getSoul()) && "Marisa".equals(entityName)) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_marisa_by_marisa")
                             ),
                             "triggered"
                     );
@@ -357,6 +373,56 @@ public class PlayerEvents {
                     sp.getAdvancements().award(
                             sp.server.getAdvancements().getAdvancement(
                                     new ResourceLocation("touhou_world", "killed_cirno_by_cirno")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
+            if ("Meirin".equals(cap.getSoul()) && "Meirin".equals(entityName)) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_meirin_by_meirin")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
+            if ("Patchouli".equals(cap.getSoul()) && "Patchouli".equals(entityName)) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_patchouli_by_patchouli")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
+            if ("Sakuya".equals(cap.getSoul()) && "Sakuya".equals(entityName)) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_sakuya_by_sakuya")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
+            if ("Remilia".equals(cap.getSoul()) && "Remilia".equals(entityName)) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_remilia_by_remilia")
+                            ),
+                            "triggered"
+                    );
+                }
+            }
+            if ("Flandre".equals(cap.getSoul()) && "Flandre".equals(entityName)) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.getAdvancements().award(
+                            sp.server.getAdvancements().getAdvancement(
+                                    new ResourceLocation("touhou_world", "killed_flandre_by_flandre")
                             ),
                             "triggered"
                     );

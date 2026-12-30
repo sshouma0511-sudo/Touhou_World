@@ -5,16 +5,17 @@
   "advancement.touhou_world.it_is_halloween.desc": "10月にワールドに入る。",
   "advancement.touhou_world.it_is_winter": "メリークリスマス！",
   "advancement.touhou_world.it_is_winter.desc": "1２月にワールドに入る。",
-
-  "advancement.touhou_world.killed_reimu": "異変?",
-  "advancement.touhou_world.killed_reimu.desc": "初めて霊夢を倒した！",
-  "advancement.touhou_world.killed_marisa": "人間？魔法使い？",
-  "advancement.touhou_world.killed_marisa.desc": "初めて魔理沙を倒した！",
+  // Killed
   "advancement.touhou_world.killed_fairy": "妖精にはご注意を",
   "advancement.touhou_world.killed_fairy.desc": "初めて妖精を倒した！",
-
   "advancement.touhou_world.killed_yokai": "妖怪退治",
   "advancement.touhou_world.killed_yokai.desc": "初めて妖怪を倒した！",
+  //reimu
+  "advancement.touhou_world.killed_reimu": "異変?",
+  "advancement.touhou_world.killed_reimu.desc": "初めて霊夢を倒した！",
+  //marisa
+  "advancement.touhou_world.killed_marisa": "人間？魔法使い？",
+  "advancement.touhou_world.killed_marisa.desc": "初めて魔理沙を倒した！",
   //rumia
   "advancement.touhou_world.killed_rumia": "そ～なのか～",
   "advancement.touhou_world.killed_rumia.desc": "初めてルーミアを倒した！",
@@ -29,24 +30,68 @@
   "advancement.touhou_world.killed_cirno_halloween.desc": "初めてハロウィン期間にチルノを倒した！",
   "advancement.touhou_world.killed_cirno_winter": "悪い子にはプレゼントあげないぞ！",
   "advancement.touhou_world.killed_cirno_winter.desc": "初めて冬の期間にチルノを倒した！",
-
+  //meirin
+  "advancement.touhou_world.killed_meirin": "済みません、お嬢様～",
+  "advancement.touhou_world.killed_meirin.desc": "初めて美鈴を倒した！",
+  //patchouli
+  "advancement.touhou_world.killed_patchouli": "むきゅー・・・",
+  "advancement.touhou_world.killed_patchouli.desc": "初めてパチュリーを倒した！",
+  //sakuya
+  "advancement.touhou_world.killed_sakuya": "強い・・・でも、お嬢様ならあるいは",
+  "advancement.touhou_world.killed_sakuya.desc": "初めて咲夜を倒した！",
+  //remilia
+  "advancement.touhou_world.killed_remilia": "うー☆",
+  "advancement.touhou_world.killed_remilia.desc": "初めてレミリアを倒した！",
+  //flandre
+  "advancement.touhou_world.killed_flandre": "あなたが、コンティニュー出来ないのさ！",
+  "advancement.touhou_world.killed_flandre.desc": "初めてフランドールを倒した！",
+    // KilledBy
+  //reimu
   "advancement.touhou_world.killed_reimu_by_reimu": "偽物は引っ込んでなさい。",
   "advancement.touhou_world.killed_reimu_by_reimu.desc": "霊夢の魂を憑依して霊夢を倒した！",
+  //marisa
+  "advancement.touhou_world.killed_marisa_by_marisa": "いい戦いだったぜ",
+  "advancement.touhou_world.killed_marisa_by_marisa.desc": "魔理沙の魂を憑依して魔理沙を倒した！",
   //rumia
   "advancement.touhou_world.killed_rumia_by_rumia": "私たち仲良くなりたかったのだ～",
   "advancement.touhou_world.killed_rumia_by_rumia.desc": "ルーミアの魂を憑依してルーミアを倒した！",
   //cirno
   "advancement.touhou_world.killed_cirno_by_cirno": "あたいが本当の「最強」ね！",
   "advancement.touhou_world.killed_cirno_by_cirno.desc": "チルノの魂を憑依してチルノを倒した！",
+  //meirin
+  "advancement.touhou_world.killed_meirin_by_meirin": "私が番人よ！",
+  "advancement.touhou_world.killed_meirin_by_meirin.desc": "美鈴の魂を憑依して美鈴を倒した！",
+  //patchouli
+  "advancement.touhou_world.killed_patchouli_by_patchouli": "まぁその程度の価値しか無いんだよ",
+  "advancement.touhou_world.killed_patchouli_by_patchouli.desc": "パチュリーの魂を憑依してパチュリーを倒した！",
+  //sakuya
+  "advancement.touhou_world.killed_sakuya_by_sakuya": "お嬢様に使えるのはメイド長は2人もいらないわ",
+  "advancement.touhou_world.killed_sakuya_by_sakuya.desc": "咲夜の魂を憑依して咲夜を倒した！",
+  //remilia
+  "advancement.touhou_world.killed_remilia_by_remilia": "ここは、私の城よ？",
+  "advancement.touhou_world.killed_remilia_by_remilia.desc": "レミリアの魂を憑依してレミリアを倒した！",
+  //flandre
+  "advancement.touhou_world.killed_flandre_by_flandre": "あははは、楽のしかったわ",
+  "advancement.touhou_world.killed_flandre_by_flandre.desc": "フランドールの魂を憑依してフランドールを倒した！",
 
   "advancement.touhou_world.soul_reimu": "空を飛ぶ程度の能力",
   "advancement.touhou_world.soul_reimu.desc": "初めて霊夢の力を得た！",
   "advancement.touhou_world.soul_marisa": "魔法を使う程度の能力",
   "advancement.touhou_world.soul_marisa.desc": "初めて魔理沙の力を得た！",
-  "advancement.touhou_world.soul_cirno": "氷を操る程度の能力",
-  "advancement.touhou_world.soul_cirno.desc": "初めてチルノの力を得た！",
   "advancement.touhou_world.soul_rumia": "闇を操る程度の能力",
   "advancement.touhou_world.soul_rumia.desc": "初めてルーミアの力を得た！",
+  "advancement.touhou_world.soul_cirno": "氷を操る程度の能力",
+  "advancement.touhou_world.soul_cirno.desc": "初めてチルノの力を得た！",
+  "advancement.touhou_world.soul_meirin": "気を使う程度の能力",
+  "advancement.touhou_world.soul_meirin.desc": "初めて美鈴の力を得た！",
+  "advancement.touhou_world.soul_patchouli": "火・水・木・金・土・日・月を操る程度の能力",
+  "advancement.touhou_world.soul_patchouli.desc": "初めてパチュリーの力を得た！",
+  "advancement.touhou_world.soul_sakuya": "時間を操る程度の能力",
+  "advancement.touhou_world.soul_sakuya.desc": "初めて咲夜の力を得た！",
+  "advancement.touhou_world.soul_remilia": "運命を操る程度の能力",
+  "advancement.touhou_world.soul_remilia.desc": "初めてレミリアの力を得た！",
+  "advancement.touhou_world.soul_flandre": "ありとあらゆるものを破壊する程度の能力",
+  "advancement.touhou_world.soul_flandre.desc": "初めてフランドールの力を得た！",
 
   "advancement.touhou_world.verb_fairy_farmer": "お手伝いさん（農民）",
   "advancement.touhou_world.verb_fairy_farmer.desc": "妖精メイド（農民）を雇う。",
@@ -156,6 +201,9 @@
   "item.touhou_world.doll": "人形代",
   //Badge
   "item.touhou_world.badge_fragment": "バッチのかけら",
+  "item.touhou_world.badge_fragment_summer": "サマーバッチのかけら",
+  "item.touhou_world.badge_fragment_halloween": "ハロウィンバッチのかけら",
+  "item.touhou_world.badge_fragment_winter": "クリスマスバッチのかけら",
   "item.touhou_world.reimu_badge": "バッチ(霊夢)",
   "item.touhou_world.marisa_badge": "バッチ(魔理沙)",
   "item.touhou_world.rumia_badge": "バッチ(ルーミア)",
@@ -165,11 +213,16 @@
   "item.touhou_world.cirno_badge": "バッチ(チルノ)",
   "item.touhou_world.cirno_badge_halloween": "ハロウィンバッチ(チルノ)",
   "item.touhou_world.cirno_badge_winter": "クリスマスバッチ(チルノ)",
+  "item.touhou_world.cirno_friendly_badge": "チルノ(フレンドリー)スポーンバッチ",
   "item.touhou_world.meirin_badge": "バッチ(美鈴)",
+  "item.touhou_world.meirin_friendly_badge": "美鈴(フレンドリー)スポーンバッチ",
   "item.touhou_world.patchouli_badge": "バッチ(パチュリー)",
+  "item.touhou_world.patchouli_friendly_badge": "パチュリー(フレンドリー)スポーンバッチ",
   "item.touhou_world.sakuya_badge": "バッチ(咲夜)",
   "item.touhou_world.remilia_badge": "バッチ(レミリア)",
+  "item.touhou_world.remilia_friendly_badge": "レミリア(フレンドリー)スポーンバッチ",
   "item.touhou_world.flandre_badge": "バッチ(フランドール)",
+  "item.touhou_world.flandre_friendly_badge": "フランドール(フレンドリー)スポーンバッチ",
   //Soul
   "item.touhou_world.soul_fragment": "魂のかけら",
   "item.touhou_world.soul": "魂",
@@ -185,8 +238,20 @@
   "item.touhou_world.soul_flandre": "フランドールの魂(ありとあらゆるものを破壊する程度の能力)",
   //Trophy
   "item.touhou_world.reimu_trophy": "トロフィー(霊夢)",
+  "item.touhou_world.marisa_trophy": "トロフィー(魔理沙)",
   "item.touhou_world.rumia_trophy": "トロフィー(ルーミア)",
+  "item.touhou_world.rumia_trophy_summer": "サマートロフィー(ルーミア)",
+  "item.touhou_world.rumia_trophy_halloween": "ハロウィントロフィー(ルーミア)",
+  "item.touhou_world.rumia_trophy_winter": "クリスマストロフィー(ルーミア)",
   "item.touhou_world.cirno_trophy": "トロフィー(チルノ)",
+  "item.touhou_world.cirno_trophy_summer": "サマートロフィー(チルノ)",
+  "item.touhou_world.cirno_trophy_halloween": "ハロウィントロフィー(チルノ)",
+  "item.touhou_world.cirno_trophy_winter": "クリスマストロフィー(チルノ)",
+  "item.touhou_world.meirin_trophy": "トロフィー(美鈴)",
+  "item.touhou_world.patchouli_trophy": "トロフィー(パチュリー)",
+  "item.touhou_world.sakuya_trophy": "トロフィー(咲夜)",
+  "item.touhou_world.remilia_trophy": "トロフィー(レミリア)",
+  "item.touhou_world.flandre_trophy": "トロフィー(フランドール)",
 
   "item.touhou_world.record_the_embodiment_of_scarlet_devil_the_damned_stalkers": "妖魔夜行(東方紅魔郷)",
   "item.touhou_world.record_the_embodiment_of_scarlet_devil_the_damned_stalkers.desc": "妖魔夜行",

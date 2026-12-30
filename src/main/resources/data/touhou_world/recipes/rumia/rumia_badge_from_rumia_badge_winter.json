@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "touhou_world:rumia_badge_winter" }
+  ],
+  "result": {
+    "item": "touhou_world:rumia_badge",
+    "count": 1
+  }
+}

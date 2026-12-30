@@ -9,6 +9,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -74,6 +75,73 @@ public class FlandreOverlay {
                 mc.player.getBoundingBox().inflate(64))) {
             UUID id = mob.getUUID();
             if (!mob.isAlive()) {
+                uiReset(id);
+                continue;
+            }
+
+            double x = Mth.lerp(partialTick, mob.xo, mob.getX());
+            double y = Mth.lerp(partialTick, mob.yo, mob.getY());
+            double z = Mth.lerp(partialTick, mob.zo, mob.getZ());
+
+            Vec3 mobCenter = new Vec3(x, y + mob.getBbHeight() * 0.5, z);
+
+            // 壁越し表示を防止（必要なら一時的にコメントアウトして位置だけ確認）
+            BlockHitResult hit = mc.level.clip(
+                    new ClipContext(
+                            cameraPos,
+                            mobCenter,
+                            ClipContext.Block.COLLIDER,
+                            ClipContext.Fluid.NONE,
+                            mc.player
+                    )
+            );
+            if (hit.getType() == HitResult.Type.BLOCK) {
+                uiReset(id);
+                continue;
+            }
+
+            Vector4f clipPos = new Vector4f(
+                    (float) mobCenter.x,
+                    (float) mobCenter.y,
+                    (float) mobCenter.z,
+                    1.0f
+            );
+            cachedWorldToClip.transform(clipPos);
+
+            // カメラの後ろは除外
+            if (clipPos.w <= 0.05f) {
+                uiReset(id);
+                continue;
+            }
+
+            // NDC (-1..1) -> スクリーン座標
+            float ndcX = clipPos.x / clipPos.w;
+            float ndcY = clipPos.y / clipPos.w;
+
+            double screenX = (ndcX * 0.5 + 0.5) * screenWidth;
+            double screenY = (-ndcY * 0.5 + 0.5) * screenHeight;
+
+            if (screenX < 0 || screenX >= screenWidth || screenY < 0 || screenY >= screenHeight) {
+                uiReset(id);
+                continue;
+            }
+
+            // 描画
+            uiTick.putIfAbsent(id, 0);
+            int ut = uiTick.get(id);
+
+            int drawX = (int) Math.round(screenX);
+            int drawY = (int) Math.round(screenY);
+
+            thingsEye(ut, graphics, drawX, drawY);
+
+            uiTick.put(id, Math.min(200, ut + 1));
+        }
+        for (Player mob : mc.level.getEntitiesOfClass(
+                Player.class,
+                mc.player.getBoundingBox().inflate(64))) {
+            UUID id = mob.getUUID();
+            if (!mob.isAlive() || mob == mc.player) {
                 uiReset(id);
                 continue;
             }

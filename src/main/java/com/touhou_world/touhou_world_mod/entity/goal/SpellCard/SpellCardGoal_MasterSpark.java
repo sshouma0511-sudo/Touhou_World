@@ -45,7 +45,7 @@ public class SpellCardGoal_MasterSpark extends Goal {
         float baseYaw = mob.getYRot();
         float pitch = mob.getXRot();
 
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             mob.getLookControl().setLookAt(target, 30, 30);
 
             double dist = mob.distanceTo(target);

@@ -5,15 +5,17 @@
   "advancement.touhou_world.it_is_halloween.desc": "Join the world in October.",
   "advancement.touhou_world.it_is_winter": "Merry Christmas!",
   "advancement.touhou_world.it_is_winter.desc": "Join the world in December.",
-
-  "advancement.touhou_world.killed_reimu": "Abnormality?",
-  "advancement.touhou_world.killed_reimu.desc": "Defeat a Reimu for the first time.",
-  "advancement.touhou_world.killed_marisa": "Human? Wizard?",
-  "advancement.touhou_world.killed_marisa.desc": "Defeat a Marisa for the first time.",
+  // Killed
   "advancement.touhou_world.killed_fairy": "Beware of fairies",
   "advancement.touhou_world.killed_fairy.desc": "Defeat a fairy for the first time.",
   "advancement.touhou_world.killed_yokai": "Yokai Extermination",
   "advancement.touhou_world.killed_yokai.desc": "Defeat a yokai for the first time.",
+  //reimu
+  "advancement.touhou_world.killed_reimu": "Abnormality?",
+  "advancement.touhou_world.killed_reimu.desc": "Defeat a Reimu for the first time.",
+  //marisa
+  "advancement.touhou_world.killed_marisa": "Human? Wizard?",
+  "advancement.touhou_world.killed_marisa.desc": "Defeat a Marisa for the first time.",
   //rumia
   "advancement.touhou_world.killed_rumia": "Sooonanoka!",
   "advancement.touhou_world.killed_rumia.desc": "Defeat a Rumia for the first time.",
@@ -28,15 +30,49 @@
   "advancement.touhou_world.killed_cirno_halloween.desc": "Defeat a Cirno during Halloween for the first time.",
   "advancement.touhou_world.killed_cirno_winter": "I won't give presents to bad kids.",
   "advancement.touhou_world.killed_cirno_winter.desc": "Defeat a Cirno in Winter for the first time.",
-
+  //meirin
+  "advancement.touhou_world.killed_meirin": "Sorry, milady~",
+  "advancement.touhou_world.killed_meirin.desc": "Defeat a Meirin for the first time.",
+  //patchouli
+  "advancement.touhou_world.killed_patchouli": "Mukyuu...",
+  "advancement.touhou_world.killed_patchouli.desc": "Defeat a Patchouli for the first time.",
+  //sakuya
+  "advancement.touhou_world.killed_sakuya": "Strong... but if it's you, my lady, maybe.",
+  "advancement.touhou_world.killed_sakuya.desc": "Defeat a Sakuya for the first time.",
+  //remilia
+  "advancement.touhou_world.killed_remilia": "Uu~☆",
+  "advancement.touhou_world.killed_remilia.desc": "Defeat a Remilia for the first time.",
+  //flandre
+  "advancement.touhou_world.killed_flandre": "You can't continue!",
+  "advancement.touhou_world.killed_flandre.desc": "Defeat a Flandre for the first time.",
+    // KilledBy
+  //reimu
   "advancement.touhou_world.killed_reimu_by_reimu": "Fakes, stay out of the way.",
   "advancement.touhou_world.killed_reimu_by_reimu.desc": "I possessed Reimu's soul and defeated Reimu.",
+  //marisa
+  "advancement.touhou_world.killed_marisa_by_marisa": "いい戦いだったぜ",
+  "advancement.touhou_world.killed_marisa_by_marisa.desc": "魔理沙の魂を憑依して魔理沙を倒した！",
   //rumia
   "advancement.touhou_world.killed_rumia_by_rumia": "We wanted to become close.",
   "advancement.touhou_world.killed_rumia_by_rumia.desc": "I possessed Rumia's soul and defeated Rumia.",
   //cirno
   "advancement.touhou_world.killed_cirno_by_cirno": "I am the real 'strongest'!",
   "advancement.touhou_world.killed_cirno_by_cirno.desc": "I possessed Cirno's soul and defeated Cirno.",
+  //meirin
+  "advancement.touhou_world.killed_meirin_by_meirin": "I'm the guard!",
+  "advancement.touhou_world.killed_meirin_by_meirin.desc": "I possessed Meirin's soul and defeated Meirin.",
+  //patchouli
+  "advancement.touhou_world.killed_patchouli_by_patchouli": "Well, it’s only worth that much.",
+  "advancement.touhou_world.killed_patchouli_by_patchouli.desc": "I possessed Patchouli's soul and defeated Patchouli.",
+  //sakuya
+  "advancement.touhou_world.killed_sakuya_by_sakuya": "We don't need two head maids serving the young lady.",
+  "advancement.touhou_world.killed_sakuya_by_sakuya.desc": "I possessed Sakuya's soul and defeated Sakuya.",
+  //remilia
+  "advancement.touhou_world.killed_remilia_by_remilia": "This is my castle, you know?",
+  "advancement.touhou_world.killed_remilia_by_remilia.desc": "I possessed Remilia's soul and defeated Remilia.",
+  //flandre
+  "advancement.touhou_world.killed_flandre_by_flandre": "Ahahaha, that was fun!",
+  "advancement.touhou_world.killed_flandre_by_flandre.desc": "I possessed Flandre's soul and defeated Flandre.",
 
   "advancement.touhou_world.soul_reimu": "The ability to fly in the sky",
   "advancement.touhou_world.soul_reimu.desc": "Get Reimu's ability for the first time.",
@@ -46,6 +82,16 @@
   "advancement.touhou_world.soul_rumia.desc": "Get Rumia's ability for the first time.",
   "advancement.touhou_world.soul_cirno": "The ability to manipulate ice",
   "advancement.touhou_world.soul_cirno.desc": "Get Cirno's ability for the first time.",
+  "advancement.touhou_world.soul_meirin": "The ability to use energy",
+  "advancement.touhou_world.soul_meirin.desc": "Get Meirin's ability for the first time.",
+  "advancement.touhou_world.soul_patchouli": "The ability to manipulate fire, water, wood, metal, earth, sun, and moon",
+  "advancement.touhou_world.soul_patchouli.desc": "Get Patchouli's ability for the first time.",
+  "advancement.touhou_world.soul_sakuya": "The ability to manipulate time",
+  "advancement.touhou_world.soul_sakuya.desc": "Get Sakuya's ability for the first time.",
+  "advancement.touhou_world.soul_remilia": "The ability to manipulate destiny",
+  "advancement.touhou_world.soul_remilia.desc": "Get Remilia's ability for the first time.",
+  "advancement.touhou_world.soul_flandre": "The ability to destroy absolutely everything",
+  "advancement.touhou_world.soul_flandre.desc": "Get Flandre's ability for the first time.",
 
   "advancement.touhou_world.verb_fairy_farmer": "The maid of farmer",
   "advancement.touhou_world.verb_fairy_farmer.desc": "Verb the fairy maid of farmer.",
@@ -155,20 +201,28 @@
   "item.touhou_world.doll": "Doll",
   //Badge
   "item.touhou_world.badge_fragment": "Badge Fragment",
+  "item.touhou_world.badge_fragment_summer": "Badge Fragment in Summer",
+  "item.touhou_world.badge_fragment_halloween": "Badge Fragment of Halloween",
+  "item.touhou_world.badge_fragment_winter": "Badge Fragment of Xmas",
   "item.touhou_world.reimu_badge": "Reimu Badge",
   "item.touhou_world.marisa_badge": "Marisa Badge",
   "item.touhou_world.rumia_badge": "Rumia Badge",
   "item.touhou_world.rumia_badge_halloween": "Rumia Badge of Halloween",
-  "item.touhou_world.cirno_badge_winter": "Rumia Badge of Xmas",
+  "item.touhou_world.rumia_badge_winter": "Rumia Badge of Xmas",
   "item.touhou_world.rumia_friendly_badge": "Friendly Rumia Spawn Badge",
   "item.touhou_world.cirno_badge": "Cirno Badge",
   "item.touhou_world.cirno_badge_halloween": "Cirno Badge of Halloween",
-  "item.touhou_world.rumia_badge_winter": "Cirno Badge of Xmas",
+  "item.touhou_world.cirno_badge_winter": "Cirno Badge of Xmas",
+  "item.touhou_world.cirno_friendly_badge": "Friendly Cirno Spawn Badge",
   "item.touhou_world.meirin_badge": "Meirin Badge",
+  "item.touhou_world.meirin_friendly_badge": "Friendly Meirin Spawn Badge",
   "item.touhou_world.patchouli_badge": "Patchouli Badge",
+  "item.touhou_world.patchouli_friendly_badge": "Friendly Patchouli Spawn Badge",
   "item.touhou_world.sakuya_badge": "Sakuya Badge",
   "item.touhou_world.remilia_badge": "Remilia Badge",
+  "item.touhou_world.remilia_friendly_badge": "Friendly Remilia Spawn Badge",
   "item.touhou_world.flandre_badge": "Flandre Badge",
+  "item.touhou_world.flandre_friendly_badge": "Friendly Flandre Spawn Badge",
   //Soul
   "item.touhou_world.soul_fragment": "Soul Fragment",
   "item.touhou_world.soul": "Soul",
@@ -184,8 +238,20 @@
   "item.touhou_world.soul_flandre": "Flandre's Soul (The ability to destroy absolutely everything)",
   //Trophy
   "item.touhou_world.reimu_trophy": "Reimu Trophy",
+  "item.touhou_world.marisa_trophy": "Marisa Trophy",
   "item.touhou_world.rumia_trophy": "Rumia Trophy",
+  "item.touhou_world.rumia_trophy_summer": "Rumia Trophy in Summer",
+  "item.touhou_world.rumia_trophy_halloween": "Rumia Trophy of Halloween",
+  "item.touhou_world.rumia_trophy_winter": "Rumia Trophy of Xmas",
   "item.touhou_world.cirno_trophy": "Cirno Trophy",
+  "item.touhou_world.cirno_trophy_summer": "Cirno Trophy in Summer",
+  "item.touhou_world.cirno_trophy_halloween": "Cirno Trophy of Halloween",
+  "item.touhou_world.cirno_trophy_winter": "Cirno Trophy of Xmas",
+  "item.touhou_world.meirin_trophy": "Meirin Trophy",
+  "item.touhou_world.patchouli_trophy": "Patchouli Trophy",
+  "item.touhou_world.sakuya_trophy": "Sakuya Trophy",
+  "item.touhou_world.remilia_trophy": "Remilia Trophy",
+  "item.touhou_world.flandre_trophy": "Flandre Trophy",
 
   "item.touhou_world.record_the_embodiment_of_scarlet_devil_the_damned_stalkers": "The Damned Stalkers (The Embodiment of Scarlet Devil)",
   "item.touhou_world.record_the_embodiment_of_scarlet_devil_the_damned_stalkers.desc": "The Damned Stalkers",

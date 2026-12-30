@@ -1,0 +1,21 @@
+{
+  "parent": "touhou_world:killed_flandre",
+
+  "display": {
+    "icon": { "item": "touhou_world:soul_flandre" },
+    "title": {
+      "translate": "advancement.touhou_world.soul_flandre"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.soul_flandre.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

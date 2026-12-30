@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BSB",
+    "BBB"
+  ],
+  "key": {
+    "S": {
+      "item": "touhou_world:soul"
+    },
+    "B": {
+      "item": "touhou_world:sakuya_badge"
+    }
+  },
+  "result": {
+    "item": "touhou_world:soul_sakuya",
+    "count": 1
+  }
+}

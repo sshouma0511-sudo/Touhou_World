@@ -1,0 +1,25 @@
+{
+  "parent": "touhou_world:killed_yokai",
+
+  "display": {
+    "icon": {
+      "item": "touhou_world:flandre_badge"
+    },
+    "title": {
+      "translate": "advancement.touhou_world.killed_flandre"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.killed_flandre.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill_blue": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:flandre" } }
+    }
+  }
+}a

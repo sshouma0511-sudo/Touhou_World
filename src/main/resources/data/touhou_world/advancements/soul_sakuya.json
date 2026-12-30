@@ -1,0 +1,21 @@
+{
+  "parent": "touhou_world:killed_sakuya",
+
+  "display": {
+    "icon": { "item": "touhou_world:soul_sakuya" },
+    "title": {
+      "translate": "advancement.touhou_world.soul_sakuya"
+    },
+    "description": {
+      "translate": "advancement.touhou_world.soul_sakuya.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

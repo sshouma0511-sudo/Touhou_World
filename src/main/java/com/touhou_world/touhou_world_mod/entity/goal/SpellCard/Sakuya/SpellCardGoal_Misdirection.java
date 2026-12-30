@@ -42,7 +42,7 @@ public class SpellCardGoal_Misdirection extends Goal {
 
         LivingEntity target = mob.getTarget();
 
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             mob.getLookControl().setLookAt(target, 30, 30);
 
             double dist = mob.distanceTo(target);

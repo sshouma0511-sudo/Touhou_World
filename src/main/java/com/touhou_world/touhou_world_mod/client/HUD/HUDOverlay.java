@@ -88,6 +88,11 @@ public class HUDOverlay {
             Map.entry("chime_of_the_rainbow_breeze", new ResourceLocation("touhou_world", "textures/gui/spell_card/meirin_chime_of_the_rainbow_breeze.png")),
             Map.entry("prismatic_cyclone", new ResourceLocation("touhou_world", "textures/gui/spell_card/meirin_prismatic_cyclone.png")),
 
+            Map.entry("agni_shine", new ResourceLocation("touhou_world", "textures/gui/spell_card/patchouli_agni_shine.png")),
+            Map.entry("lazy_trilliton", new ResourceLocation("touhou_world", "textures/gui/spell_card/patchouli_lazy_trilliton.png")),
+            Map.entry("lava_cromleck", new ResourceLocation("touhou_world", "textures/gui/spell_card/patchouli_lava_cromleck.png")),
+            Map.entry("mercury_poison", new ResourceLocation("touhou_world", "textures/gui/spell_card/patchouli_mercury_poison.png")),
+
             Map.entry("star_of_david", new ResourceLocation("touhou_world", "textures/gui/spell_card/remilia_star_of_david.png")),
             Map.entry("crimson_underworld", new ResourceLocation("touhou_world", "textures/gui/spell_card/remilia_crimson_underworld.png")),
             Map.entry("the_curse_of_vlad_tepesh", new ResourceLocation("touhou_world", "textures/gui/spell_card/remilia_the_curse_of_vlad_tepesh.png")),

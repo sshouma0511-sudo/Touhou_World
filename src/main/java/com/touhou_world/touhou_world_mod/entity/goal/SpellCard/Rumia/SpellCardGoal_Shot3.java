@@ -38,7 +38,7 @@ public class SpellCardGoal_Shot3 extends Goal {
     @Override
     public void tick() {
         LivingEntity target = mob.getTarget();
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             mob.getLookControl().setLookAt(target, 30, 30);
             // ② 距離が遠いなら近寄る
             double dist = mob.distanceTo(target);
@@ -50,7 +50,7 @@ public class SpellCardGoal_Shot3 extends Goal {
             cooldown--;
             return;
         }
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             float baseYaw = mob.getYRot();
             float pitch = mob.getXRot();
 

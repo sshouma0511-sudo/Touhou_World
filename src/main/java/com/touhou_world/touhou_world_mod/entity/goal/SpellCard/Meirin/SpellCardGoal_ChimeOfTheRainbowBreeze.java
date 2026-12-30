@@ -40,7 +40,7 @@ public class SpellCardGoal_ChimeOfTheRainbowBreeze extends Goal {
     @Override
     public void tick() {
         LivingEntity target = mob.getTarget();
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             mob.getLookControl().setLookAt(target, 30, 30);
             // ② 距離が遠いなら近寄る
             double dist = mob.distanceTo(target);
@@ -52,7 +52,7 @@ public class SpellCardGoal_ChimeOfTheRainbowBreeze extends Goal {
             cooldown--;
             return;
         }
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             int groups = 60;
             for (int i = 0; i < 4; i++) {
                 for (int l = 0; l < 7; l++) {

@@ -72,7 +72,7 @@ public class SpellCardGoal_ManipulatingDoll extends Goal {
     public void tick() {
 
         LivingEntity target = mob.getTarget();
-        if (target == null) return;
+        if (target == null || !target.isAlive()) return;
 
         mob.getLookControl().setLookAt(target, 30, 30);
 

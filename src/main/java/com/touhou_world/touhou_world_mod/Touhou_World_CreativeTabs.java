@@ -45,16 +45,27 @@ public class Touhou_World_CreativeTabs {
                                 output.accept(Touhou_World_Items.RUMIA_BADGE.get());
                                 output.accept(Touhou_World_Items.RUMIA_FRIENDLY_BADGE.get());
                                 output.accept(Touhou_World_Items.CIRNO_BADGE.get());
+                                output.accept(Touhou_World_Items.CIRNO_FRIENDLY_BADGE.get());
                                 output.accept(Touhou_World_Items.MEIRIN_BADGE.get());
+                                output.accept(Touhou_World_Items.MEIRIN_FRIENDLY_BADGE.get());
                                 output.accept(Touhou_World_Items.PATCHOULI_BADGE.get());
+                                output.accept(Touhou_World_Items.PATCHOULI_FRIENDLY_BADGE.get());
                                 output.accept(Touhou_World_Items.SAKUYA_BADGE.get());
                                 output.accept(Touhou_World_Items.REMILIA_BADGE.get());
+                                output.accept(Touhou_World_Items.REMILIA_FRIENDLY_BADGE.get());
                                 output.accept(Touhou_World_Items.FlANDRE_BADGE.get());
+                                output.accept(Touhou_World_Items.FlANDRE_FRIENDLY_BADGE.get());
                                 //
                                 output.accept(Touhou_World_Items.DOLL.get());
                                 output.accept(Touhou_World_Items.REIMU_TROPHY.get());
+                                output.accept(Touhou_World_Items.MARISA_TROPHY.get());
                                 output.accept(Touhou_World_Items.RUMIA_TROPHY.get());
                                 output.accept(Touhou_World_Items.CIRNO_TROPHY.get());
+                                output.accept(Touhou_World_Items.MEIRIN_TROPHY.get());
+                                output.accept(Touhou_World_Items.PATCHOULI_TROPHY.get());
+                                output.accept(Touhou_World_Items.SAKUYA_TROPHY.get());
+                                output.accept(Touhou_World_Items.REMILIA_TROPHY.get());
+                                output.accept(Touhou_World_Items.FlANDRE_TROPHY.get());
                                 /*
                                 output.accept(Touhou_World_Items.MAROON.get());
                                 output.accept(Touhou_World_Items.SPEAR_THE_GUNGNIR.get());

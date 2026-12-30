@@ -43,7 +43,7 @@ public class SpellCardGoal_LoveMaze  extends Goal {
     @Override
     public void tick() {
         LivingEntity target = mob.getTarget();
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             mob.getLookControl().setLookAt(target, 30, 30);
             // ② 距離が遠いなら近寄る
             double dist = mob.distanceTo(target);
@@ -55,7 +55,7 @@ public class SpellCardGoal_LoveMaze  extends Goal {
             cooldown--;
             return;
         }
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             if (partCount == 1) {
                 if (clear != count) {
                     for (int m = 0; m <  8; m++) {

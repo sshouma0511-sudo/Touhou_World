@@ -20,9 +20,25 @@
     "kill_rumia": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": { "entity": { "type": "touhou_world:rumia" } }
+    },
+    "kill_meirin": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:meirin" } }
+    },
+    "kill_patchouli": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:patchouli" } }
+    },
+    "kill_remilia": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:remilia" } }
+    },
+    "kill_flandre": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "touhou_world:flandre" } }
     }
   },
   "requirements": [
-    ["kill_rumia"]
+    ["kill_rumia", "kill_meirin", "kill_patchouli", "kill_remilia", "kill_flandre"]
   ]
 }

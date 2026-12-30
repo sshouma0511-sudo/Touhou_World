@@ -54,6 +54,13 @@ public class SpellCard_PeerlessSeal extends Goal {
         LivingEntity tgt = mob.getTarget();
         if (tgt == null || !tgt.isAlive()) return;
 
+        mob.getLookControl().setLookAt(tgt, 30, 30);
+
+        double dist = mob.distanceTo(tgt);
+        if (dist > 32.0D) {
+            mob.getNavigation().moveTo(tgt, 1.2D);
+        }
+
         mob.getLookControl().setLookAt(tgt, 30.0F, 30.0F);
         if (!mob.hasLineOfSight(tgt)) {
             return; // 射線が通っていないなら撃たない

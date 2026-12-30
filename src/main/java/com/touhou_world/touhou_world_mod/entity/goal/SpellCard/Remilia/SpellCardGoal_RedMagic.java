@@ -43,7 +43,7 @@ public class SpellCardGoal_RedMagic extends Goal {
     @Override
     public void tick() {
         LivingEntity target = mob.getTarget();
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             mob.getLookControl().setLookAt(target, 30, 30);
             // ② 距離が遠いなら近寄る
             double dist = mob.distanceTo(target);
@@ -55,7 +55,7 @@ public class SpellCardGoal_RedMagic extends Goal {
             cooldown--;
             return;
         }
-        if (target != null) {
+        if (target != null && target.isAlive()) {
             if (partCount == 1) {
                 int n = 64;
                 double goldenAngle = Math.PI * (3 - Math.sqrt(5));

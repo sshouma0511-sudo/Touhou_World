@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "FBF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "touhou_world:badge_fragment_halloween"
+    },
+    "B": {
+      "item": "touhou_world:rumia_badge_halloween"
+    }
+  },
+  "result": {
+    "item": "touhou_world:rumia_badge_halloween",
+    "count": 2
+  }
+}

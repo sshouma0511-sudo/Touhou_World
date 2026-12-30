@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "FBF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "touhou_world:badge_fragment_winter"
+    },
+    "B": {
+      "item": "touhou_world:rumia_badge_winter"
+    }
+  },
+  "result": {
+    "item": "touhou_world:rumia_badge_winter",
+    "count": 2
+  }
+}

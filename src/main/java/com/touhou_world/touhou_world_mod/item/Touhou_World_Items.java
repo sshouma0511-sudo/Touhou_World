@@ -4,10 +4,7 @@ import com.touhou_world.touhou_world_mod.armorItem.CirnoSClothesArmorItem;
 import com.touhou_world.touhou_world_mod.armorItem.RumiaSClothesArmorItem;
 import com.touhou_world.touhou_world_mod.block.Touhou_World_Blocks;
 import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
-import com.touhou_world.touhou_world_mod.item.Levatein.Levatein;
-import com.touhou_world.touhou_world_mod.item.Magatama.HealMagatama;
-import com.touhou_world.touhou_world_mod.item.Magatama.RecoveryMagicalMagatama;
-import com.touhou_world.touhou_world_mod.item.Magatama.SpeedMagatama;
+import com.touhou_world.touhou_world_mod.item.character.Flandre.Levatein;
 import com.touhou_world.touhou_world_mod.item.character.Cirno.*;
 import com.touhou_world.touhou_world_mod.item.character.Flandre.*;
 import com.touhou_world.touhou_world_mod.item.character.Meirin.*;
@@ -15,20 +12,18 @@ import com.touhou_world.touhou_world_mod.item.character.Patchouli.*;
 import com.touhou_world.touhou_world_mod.item.character.Remilia.*;
 import com.touhou_world.touhou_world_mod.item.character.Rumia.*;
 import com.touhou_world.touhou_world_mod.item.character.Sakuya.*;
-import com.touhou_world.touhou_world_mod.item.SpearTheGungnir.SpearTheGungnir;
+import com.touhou_world.touhou_world_mod.item.character.Remilia.SpearTheGungnir;
+import com.touhou_world.touhou_world_mod.item.Magatama.HealMagatama;
+import com.touhou_world.touhou_world_mod.item.Magatama.RecoveryMagicalMagatama;
+import com.touhou_world.touhou_world_mod.item.Magatama.SpeedMagatama;
 import com.touhou_world.touhou_world_mod.material.CirnoArmorMaterials;
 import com.touhou_world.touhou_world_mod.material.RumiaArmorMaterials;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
-import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -48,10 +43,10 @@ public class Touhou_World_Items {
             ITEMS.register("mini_bagua_furnace_winter", () -> new Item(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> FAIRYDUST =
-            ITEMS.register("fairy_dust", () -> new FairyDust(new Item.Properties().stacksTo(64)));
+            ITEMS.register("fairy_dust", () -> new Item(new Item.Properties().stacksTo(64)));
 
     public static final RegistryObject<Item> TICKETOFGACHA =
-            ITEMS.register("ticket_of_gacha", () -> new TicketOfGacha(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+            ITEMS.register("ticket_of_gacha", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
 
     //FOOD
@@ -138,7 +133,7 @@ public class Touhou_World_Items {
 
     //Soul
     public static final RegistryObject<Item> SOULFRAGMENT =
-            ITEMS.register("soul_fragment", () -> new SoulFragment(new Item.Properties().stacksTo(64)));
+            ITEMS.register("soul_fragment", () -> new Item(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> SOUL =
             ITEMS.register("soul", () -> new Soul(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> Soul_Clump =
@@ -163,45 +158,96 @@ public class Touhou_World_Items {
             ITEMS.register("soul_flandre", () -> new SoulFlandre(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     //Badge
     public static final RegistryObject<Item> BADGE_FRAGMENT =
-            ITEMS.register("badge_fragment", () -> new BadgeFragment(new Item.Properties().stacksTo(64)));
+            ITEMS.register("badge_fragment", () -> new Item(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> BADGE_FRAGMENT_SUMMER =
+            ITEMS.register("badge_fragment_summer", () -> new Item(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> BADGE_FRAGMENT_HALLOWEEN =
+            ITEMS.register("badge_fragment_halloween", () -> new Item(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> BADGE_FRAGMENT_WINTER =
+            ITEMS.register("badge_fragment_winter", () -> new Item(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> REIMU_BADGE =
-            ITEMS.register("reimu_badge", () -> new ReimuBadge(new Item.Properties().stacksTo(64)));
+            ITEMS.register("reimu_badge", () -> new Item(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> MARISA_BADGE =
-            ITEMS.register("marisa_badge", () -> new MarisaBadge(new Item.Properties().stacksTo(64)));
+            ITEMS.register("marisa_badge", () -> new Item(new Item.Properties().stacksTo(64)));
+    /// RUMIA
     public static final RegistryObject<Item> RUMIA_BADGE =
-            ITEMS.register("rumia_badge", () -> new RumiaBadge(new Item.Properties().stacksTo(64)));
+            ITEMS.register("rumia_badge", () -> new Item(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> RUMIA_BADGE_HALLOWEEN =
-            ITEMS.register("rumia_badge_halloween", () -> new RumiaBadgeHalloween(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
+            ITEMS.register("rumia_badge_halloween", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> RUMIA_BADGE_WINTER =
-            ITEMS.register("rumia_badge_winter", () -> new RumiaBadgeWinter(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
+            ITEMS.register("rumia_badge_winter", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> RUMIA_FRIENDLY_BADGE =
             ITEMS.register("rumia_friendly_badge", () -> new RumiaFriendlyBadge(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    /// CIRNO
     public static final RegistryObject<Item> CIRNO_BADGE =
-            ITEMS.register("cirno_badge", () -> new CirnoBadge(new Item.Properties().stacksTo(64)));
+            ITEMS.register("cirno_badge", () -> new Item(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> CIRNO_BADGE_HALLOWEEN =
-            ITEMS.register("cirno_badge_halloween", () -> new CirnoBadgeHalloween(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
+            ITEMS.register("cirno_badge_halloween", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> CIRNO_BADGE_WINTER =
-            ITEMS.register("cirno_badge_winter", () -> new CirnoBadgeWinter(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
+            ITEMS.register("cirno_badge_winter", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> CIRNO_FRIENDLY_BADGE =
+            ITEMS.register("cirno_friendly_badge", () -> new CirnoFriendlyBadge(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    /// MEIRIN
     public static final RegistryObject<Item> MEIRIN_BADGE =
-            ITEMS.register("meirin_badge", () -> new MeirinBadge(new Item.Properties().stacksTo(64)));
+            ITEMS.register("meirin_badge", () -> new Item(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> MEIRIN_FRIENDLY_BADGE =
+            ITEMS.register("meirin_friendly_badge", () -> new MeirinFriendlyBadge(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    /// PATCHOULI
     public static final RegistryObject<Item> PATCHOULI_BADGE =
-            ITEMS.register("patchouli_badge", () -> new PatchouliBadge(new Item.Properties().stacksTo(64)));
+            ITEMS.register("patchouli_badge", () -> new Item(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> PATCHOULI_FRIENDLY_BADGE =
+            ITEMS.register("patchouli_friendly_badge", () -> new PatchouliFriendlyBadge(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    /// SAKUYA
     public static final RegistryObject<Item> SAKUYA_BADGE =
-            ITEMS.register("sakuya_badge", () -> new SakuyaBadge(new Item.Properties().stacksTo(64)));
+            ITEMS.register("sakuya_badge", () -> new Item(new Item.Properties().stacksTo(64)));
+    /// REMILIA
     public static final RegistryObject<Item> REMILIA_BADGE =
-            ITEMS.register("remilia_badge", () -> new RemiliaBadge(new Item.Properties().stacksTo(64)));
+            ITEMS.register("remilia_badge", () -> new Item(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> REMILIA_FRIENDLY_BADGE =
+            ITEMS.register("remilia_friendly_badge", () -> new RemiliaFriendlyBadge(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    /// FlANDRE
     public static final RegistryObject<Item> FlANDRE_BADGE =
-            ITEMS.register("flandre_badge", () -> new FlandreBadge(new Item.Properties().stacksTo(64)));
+            ITEMS.register("flandre_badge", () -> new Item(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> FlANDRE_FRIENDLY_BADGE =
+            ITEMS.register("flandre_friendly_badge", () -> new FlandreFriendlyBadge(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     //Trophy
     public static final RegistryObject<Item> DOLL =
-            ITEMS.register("doll", () -> new Doll(new Item.Properties().stacksTo(64)));
+            ITEMS.register("doll", () -> new Item(new Item.Properties().stacksTo(64)));
 
-    public static final RegistryObject<Item> RUMIA_TROPHY =
-            ITEMS.register("rumia_trophy", () -> new RumiaTrophy(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
-    public static final RegistryObject<Item> CIRNO_TROPHY =
-            ITEMS.register("cirno_trophy", () -> new CirnoTrophy(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final RegistryObject<Item> REIMU_TROPHY =
             ITEMS.register("reimu_trophy", () -> new ReimuTrophy(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> MARISA_TROPHY =
+            ITEMS.register("marisa_trophy", () -> new MarisaTrophy(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    /// RUMIA
+    public static final RegistryObject<Item> RUMIA_TROPHY =
+            ITEMS.register("rumia_trophy", () -> new RumiaTrophy(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> RUMIA_TROPHY_SUMMER =
+            ITEMS.register("rumia_trophy_summer", () -> new RumiaTrophySummer(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> RUMIA_TROPHY_HALLOWEEN =
+            ITEMS.register("rumia_trophy_halloween", () -> new RumiaTrophyHalloween(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> RUMIA_TROPHY_WINTER =
+            ITEMS.register("rumia_trophy_winter", () -> new RumiaTrophyWinter(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    /// CIRNO
+    public static final RegistryObject<Item> CIRNO_TROPHY =
+            ITEMS.register("cirno_trophy", () -> new CirnoTrophy(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> CIRNO_TROPHY_SUMMER =
+            ITEMS.register("cirno_trophy_summer", () -> new CirnoTrophySummer(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> CIRNO_TROPHY_HALLOWEEN =
+            ITEMS.register("cirno_trophy_halloween", () -> new CirnoTrophyHalloween(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> CIRNO_TROPHY_WINTER =
+            ITEMS.register("cirno_trophy_winter", () -> new CirnoTrophyWinter(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
+    public static final RegistryObject<Item> MEIRIN_TROPHY =
+            ITEMS.register("meirin_trophy", () -> new MeirinTrophy(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> PATCHOULI_TROPHY =
+            ITEMS.register("patchouli_trophy", () -> new PatchouliTrophy(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> SAKUYA_TROPHY =
+            ITEMS.register("sakuya_trophy", () -> new SakuyaTrophy(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> REMILIA_TROPHY =
+            ITEMS.register("remilia_trophy", () -> new RemiliaTrophy(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> FlANDRE_TROPHY =
+            ITEMS.register("flandre_trophy", () -> new FlandreTrophy(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
 
     public static final RegistryObject<Item> MAROON =
             ITEMS.register("maroon", () -> new Maroon(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
