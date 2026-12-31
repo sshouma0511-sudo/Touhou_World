@@ -311,7 +311,7 @@ public class Sakuya extends Monster implements ISakuyaSpellCardUsed {
     public void onAddedToWorld() {
         super.onAddedToWorld();
 
-        int[] temper = {1, -1, 0, 0, 0, -1, 1};
+        int[] temper = {1, 0, -1, 0, 0, 0, 1};
         if (!this.level().isClientSide) {
             this.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
                 for (int i = 0; i < 7; i++) {

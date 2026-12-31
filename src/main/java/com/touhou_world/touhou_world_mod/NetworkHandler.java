@@ -3,10 +3,7 @@ package com.touhou_world.touhou_world_mod;
 import com.touhou_world.touhou_world_mod.gacha.RequestGachaPacket;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.AllPacket.*;
-import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoPacket;
-import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
-import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaPacket;
-import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
+import com.touhou_world.touhou_world_mod.network.Compatibility.*;
 import com.touhou_world.touhou_world_mod.network.Temperament.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.NetworkDirection;
@@ -111,6 +108,18 @@ public class NetworkHandler {
         );
 
         INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityReimuPacket.class,
+                SyncCompatibilityReimuPacket::encode,
+                SyncCompatibilityReimuPacket::decode,
+                SyncCompatibilityReimuPacket::handle
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityMarisaPacket.class,
+                SyncCompatibilityMarisaPacket::encode,
+                SyncCompatibilityMarisaPacket::decode,
+                SyncCompatibilityMarisaPacket::handle
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
                 SyncCompatibilityRumiaPacket.class,
                 SyncCompatibilityRumiaPacket::encode,
                 SyncCompatibilityRumiaPacket::decode,
@@ -122,6 +131,37 @@ public class NetworkHandler {
                 SyncCompatibilityCirnoPacket::decode,
                 SyncCompatibilityCirnoPacket::handle
         );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityMeirinPacket.class,
+                SyncCompatibilityMeirinPacket::encode,
+                SyncCompatibilityMeirinPacket::decode,
+                SyncCompatibilityMeirinPacket::handle
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityPatchouliPacket.class,
+                SyncCompatibilityPatchouliPacket::encode,
+                SyncCompatibilityPatchouliPacket::decode,
+                SyncCompatibilityPatchouliPacket::handle
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilitySakuyaPacket.class,
+                SyncCompatibilitySakuyaPacket::encode,
+                SyncCompatibilitySakuyaPacket::decode,
+                SyncCompatibilitySakuyaPacket::handle
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityRemiliaPacket.class,
+                SyncCompatibilityRemiliaPacket::encode,
+                SyncCompatibilityRemiliaPacket::decode,
+                SyncCompatibilityRemiliaPacket::handle
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityFlandrePacket.class,
+                SyncCompatibilityFlandrePacket::encode,
+                SyncCompatibilityFlandrePacket::decode,
+                SyncCompatibilityFlandrePacket::handle
+        );
+
         INSTANCE.registerMessage(id.getAndIncrement(),
                 SyncSpellSlotPacket.class,
                 SyncSpellSlotPacket::encode,
@@ -236,6 +276,20 @@ public class NetworkHandler {
                 .add();
 
         INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityReimuToClientPacket.class,
+                SyncCompatibilityReimuToClientPacket::encode,
+                SyncCompatibilityReimuToClientPacket::decode,
+                SyncCompatibilityReimuToClientPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityMarisaToClientPacket.class,
+                SyncCompatibilityMarisaToClientPacket::encode,
+                SyncCompatibilityMarisaToClientPacket::decode,
+                SyncCompatibilityMarisaToClientPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
                 SyncCompatibilityRumiaToClientPacket.class,
                 SyncCompatibilityRumiaToClientPacket::encode,
                 SyncCompatibilityRumiaToClientPacket::decode,
@@ -249,6 +303,42 @@ public class NetworkHandler {
                 SyncCompatibilityCirnoToClientPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT)
         );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityMeirinToClientPacket.class,
+                SyncCompatibilityMeirinToClientPacket::encode,
+                SyncCompatibilityMeirinToClientPacket::decode,
+                SyncCompatibilityMeirinToClientPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityPatchouliToClientPacket.class,
+                SyncCompatibilityPatchouliToClientPacket::encode,
+                SyncCompatibilityPatchouliToClientPacket::decode,
+                SyncCompatibilityPatchouliToClientPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilitySakuyaToClientPacket.class,
+                SyncCompatibilitySakuyaToClientPacket::encode,
+                SyncCompatibilitySakuyaToClientPacket::decode,
+                SyncCompatibilitySakuyaToClientPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityRemiliaToClientPacket.class,
+                SyncCompatibilityRemiliaToClientPacket::encode,
+                SyncCompatibilityRemiliaToClientPacket::decode,
+                SyncCompatibilityRemiliaToClientPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        INSTANCE.registerMessage(id.getAndIncrement(),
+                SyncCompatibilityFlandreToClientPacket.class,
+                SyncCompatibilityFlandreToClientPacket::encode,
+                SyncCompatibilityFlandreToClientPacket::decode,
+                SyncCompatibilityFlandreToClientPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+
         INSTANCE.registerMessage(id.getAndIncrement(),
                 SyncSeasonPacket.class,
                 SyncSeasonPacket::encode,

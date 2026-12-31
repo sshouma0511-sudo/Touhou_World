@@ -137,6 +137,16 @@ public class PlayerStatusScreen extends Screen {
 
             player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capS -> {
                 String soul = capS.getSoul();
+                if ("Reimu".equals(soul)) {
+                    float comValue = cap.getCompatibilityReimu();
+                    Component textC = Component.translatable("gui.touhou_world.player_status.compatibility_reimu").append(": ").append(Integer.toString((int) Math.floor(comValue))).append("%");
+                    graphics.drawCenteredString(this.font, textC, this.width / 2, YE - 20, 0x00FF00);
+                }
+                if ("Marisa".equals(soul)) {
+                    float comValue = cap.getCompatibilityMarisa();
+                    Component textC = Component.translatable("gui.touhou_world.player_status.compatibility_marisa").append(": ").append(Integer.toString((int) Math.floor(comValue))).append("%");
+                    graphics.drawCenteredString(this.font, textC, this.width / 2, YE - 20, 0x00FF00);
+                }
                 if ("Rumia".equals(soul)) {
                     float comValue = cap.getCompatibilityRumia();
                     Component textC = Component.translatable("gui.touhou_world.player_status.compatibility_rumia").append(": ").append(Integer.toString((int) Math.floor(comValue))).append("%");
@@ -145,6 +155,31 @@ public class PlayerStatusScreen extends Screen {
                 if ("Cirno".equals(soul)) {
                     float comValue = cap.getCompatibilityCirno();
                     Component textC = Component.translatable("gui.touhou_world.player_status.compatibility_cirno").append(": ").append(Integer.toString((int) Math.floor(comValue))).append("%");
+                    graphics.drawCenteredString(this.font, textC, this.width / 2, YE - 20, 0x00FF00);
+                }
+                if ("Meirin".equals(soul)) {
+                    float comValue = cap.getCompatibilityMeirin();
+                    Component textC = Component.translatable("gui.touhou_world.player_status.compatibility_meirin").append(": ").append(Integer.toString((int) Math.floor(comValue))).append("%");
+                    graphics.drawCenteredString(this.font, textC, this.width / 2, YE - 20, 0x00FF00);
+                }
+                if ("Patchouli".equals(soul)) {
+                    float comValue = cap.getCompatibilityPatchouli();
+                    Component textC = Component.translatable("gui.touhou_world.player_status.compatibility_patchouli").append(": ").append(Integer.toString((int) Math.floor(comValue))).append("%");
+                    graphics.drawCenteredString(this.font, textC, this.width / 2, YE - 20, 0x00FF00);
+                }
+                if ("Sakuya".equals(soul)) {
+                    float comValue = cap.getCompatibilitySakuya();
+                    Component textC = Component.translatable("gui.touhou_world.player_status.compatibility_sakuya").append(": ").append(Integer.toString((int) Math.floor(comValue))).append("%");
+                    graphics.drawCenteredString(this.font, textC, this.width / 2, YE - 20, 0x00FF00);
+                }
+                if ("Remilia".equals(soul)) {
+                    float comValue = cap.getCompatibilityRemilia();
+                    Component textC = Component.translatable("gui.touhou_world.player_status.compatibility_remilia").append(": ").append(Integer.toString((int) Math.floor(comValue))).append("%");
+                    graphics.drawCenteredString(this.font, textC, this.width / 2, YE - 20, 0x00FF00);
+                }
+                if ("Flandre".equals(soul)) {
+                    float comValue = cap.getCompatibilityFlandre();
+                    Component textC = Component.translatable("gui.touhou_world.player_status.compatibility_flandre").append(": ").append(Integer.toString((int) Math.floor(comValue))).append("%");
                     graphics.drawCenteredString(this.font, textC, this.width / 2, YE - 20, 0x00FF00);
                 }
             });

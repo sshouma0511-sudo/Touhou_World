@@ -8,8 +8,7 @@ import com.touhou_world.touhou_world_mod.capability.Temperament.TemperamentCapab
 import com.touhou_world.touhou_world_mod.client.ClientEvents;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.AllPacket.*;
-import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
-import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
+import com.touhou_world.touhou_world_mod.network.Compatibility.*;
 import com.touhou_world.touhou_world_mod.network.Temperament.SyncEffectTemperamentMinusToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Temperament.SyncEffectTemperamentPlusToClientPacket;
 import com.touhou_world.touhou_world_mod.network.Temperament.SyncTemperamentToClientPacket;
@@ -96,6 +95,23 @@ public class ClientPacketHandlers {
             cap.setStatus(msg.slot, msg.value);
         });
     }
+    /// Compatibility
+    public static void handleCompatibilityReimu(SyncCompatibilityReimuToClientPacket msg) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) return;
+
+        player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+            cap.setCompatibilityReimu(msg.value);
+        });
+    }
+    public static void handleCompatibilityMarisa(SyncCompatibilityMarisaToClientPacket msg) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) return;
+
+        player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+            cap.setCompatibilityMarisa(msg.value);
+        });
+    }
     public static void handleCompatibilityRumia(SyncCompatibilityRumiaToClientPacket msg) {
         Player player = Minecraft.getInstance().player;
         if (player == null) return;
@@ -112,7 +128,47 @@ public class ClientPacketHandlers {
             cap.setCompatibilityCirno(msg.value);
         });
     }
+    public static void handleCompatibilityMeirin(SyncCompatibilityMeirinToClientPacket msg) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) return;
 
+        player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+            cap.setCompatibilityMeirin(msg.value);
+        });
+    }
+    public static void handleCompatibilityPatchouli(SyncCompatibilityPatchouliToClientPacket msg) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) return;
+
+        player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+            cap.setCompatibilityPatchouli(msg.value);
+        });
+    }
+    public static void handleCompatibilitySakuya(SyncCompatibilitySakuyaToClientPacket msg) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) return;
+
+        player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+            cap.setCompatibilitySakuya(msg.value);
+        });
+    }
+    public static void handleCompatibilityRemilia(SyncCompatibilityRemiliaToClientPacket msg) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) return;
+
+        player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+            cap.setCompatibilityRemilia(msg.value);
+        });
+    }
+    public static void handleCompatibilityFlandre(SyncCompatibilityFlandreToClientPacket msg) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) return;
+
+        player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(cap -> {
+            cap.setCompatibilityFlandre(msg.value);
+        });
+    }
+    /// Temperament
     public static void handleTemperament(SyncTemperamentToClientPacket msg) {
         Player player = Minecraft.getInstance().player;
         if (player == null) return;

@@ -6,8 +6,7 @@ import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapabil
 import com.touhou_world.touhou_world_mod.entity.*;
 import com.touhou_world.touhou_world_mod.entity.bullet.*;
 import com.touhou_world.touhou_world_mod.item.character.Rumia.Maroon;
-import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
-import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
+import com.touhou_world.touhou_world_mod.network.Compatibility.*;
 import com.touhou_world.touhou_world_mod.network.SyncMagicalPowerPacket;
 import com.touhou_world.touhou_world_mod.sound.Touhou_World_Sounds;
 import net.minecraft.network.FriendlyByteBuf;
@@ -224,22 +223,54 @@ public class ShootBulletPacket {
             });
 
             if (shoot) {
+                float upCom = 0.15F;
                 player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capS -> {
                     String soul = capS.getSoul();
-                    if ("None".equals(soul)) tem = "Mu";
-                    if ("Rumia".equals(soul)) tem = "Getu";
-                    if ("Cirno".equals(soul)) tem = "Sui";
-                    if ("Reimu".equals(soul)) tem = "Niti";
                     player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(capP -> {
+                        if ("Reimu".equals(soul)) {
+                            capP.setCompatibilityReimu(capP.getCompatibilityReimu() + upCom);
+                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player),
+                                    new SyncCompatibilityReimuToClientPacket(capP.getCompatibilityReimu() + upCom));
+                        }
+                        if ("Marisa".equals(soul)) {
+                            capP.setCompatibilityMarisa(capP.getCompatibilityMarisa() + upCom);
+                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player),
+                                    new SyncCompatibilityMarisaToClientPacket(capP.getCompatibilityMarisa() + upCom));
+                        }
                         if ("Rumia".equals(soul)) {
-                            capP.setCompatibilityRumia(capP.getCompatibilityRumia() + 0.15F);
-                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) player),
-                                    new SyncCompatibilityRumiaToClientPacket(capP.getCompatibilityRumia() + 0.15F));
+                            capP.setCompatibilityRumia(capP.getCompatibilityRumia() + upCom);
+                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player),
+                                    new SyncCompatibilityRumiaToClientPacket(capP.getCompatibilityRumia() + upCom));
                         }
                         if ("Cirno".equals(soul)) {
-                            capP.setCompatibilityCirno(capP.getCompatibilityCirno() + 0.15F);
-                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) player),
-                                    new SyncCompatibilityCirnoToClientPacket(capP.getCompatibilityCirno() + 0.15F));
+                            capP.setCompatibilityCirno(capP.getCompatibilityCirno() + upCom);
+                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player),
+                                    new SyncCompatibilityCirnoToClientPacket(capP.getCompatibilityCirno() + upCom));
+                        }
+                        if ("Meirin".equals(soul)) {
+                            capP.setCompatibilityMeirin(capP.getCompatibilityMeirin() + upCom);
+                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player),
+                                    new SyncCompatibilityMeirinToClientPacket(capP.getCompatibilityMeirin() + upCom));
+                        }
+                        if ("Patchouli".equals(soul)) {
+                            capP.setCompatibilityPatchouli(capP.getCompatibilityPatchouli() + upCom);
+                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player),
+                                    new SyncCompatibilityPatchouliToClientPacket(capP.getCompatibilityPatchouli() + upCom));
+                        }
+                        if ("Sakuya".equals(soul)) {
+                            capP.setCompatibilitySakuya(capP.getCompatibilitySakuya() + upCom);
+                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player),
+                                    new SyncCompatibilitySakuyaToClientPacket(capP.getCompatibilitySakuya() + upCom));
+                        }
+                        if ("Remilia".equals(soul)) {
+                            capP.setCompatibilityRemilia(capP.getCompatibilityRemilia() + upCom);
+                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player),
+                                    new SyncCompatibilityRemiliaToClientPacket(capP.getCompatibilityRemilia() + upCom));
+                        }
+                        if ("Flandre".equals(soul)) {
+                            capP.setCompatibilityFlandre(capP.getCompatibilityFlandre() + upCom);
+                            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player),
+                                    new SyncCompatibilityFlandreToClientPacket(capP.getCompatibilityFlandre() + upCom));
                         }
                     });
                 });

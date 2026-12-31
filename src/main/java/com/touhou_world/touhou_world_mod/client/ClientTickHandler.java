@@ -1,5 +1,6 @@
 package com.touhou_world.touhou_world_mod.client;
 
+import com.touhou_world.touhou_world_mod.capability.PlayerStatus.PlayerStatusCapability;
 import com.touhou_world.touhou_world_mod.capability.SpellPoint.SpellPointCapability;
 import com.touhou_world.touhou_world_mod.effect.Touhou_World_Effects;
 import net.minecraft.client.Minecraft;
@@ -19,6 +20,19 @@ public class ClientTickHandler {
         if (event.phase == TickEvent.Phase.END && event.player != null && event.player.level().isClientSide) {
             event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(cap -> {
                 String soul = cap.getSoul();
+                if ("Reimu".equals(cap.getSoul())) {
+                    event.player.getCapability(PlayerStatusCapability.INSTANCE).ifPresent(capP -> {
+                        if (capP.getCompatibilityReimu() >= 100.0F) {
+                            event.player.removeEffect(Touhou_World_Effects.TEMPERAMENT_DOWN_SUN.get());
+                            event.player.removeEffect(Touhou_World_Effects.TEMPERAMENT_DOWN_MOON.get());
+                            event.player.removeEffect(Touhou_World_Effects.TEMPERAMENT_DOWN_FIRE.get());
+                            event.player.removeEffect(Touhou_World_Effects.TEMPERAMENT_DOWN_WATER.get());
+                            event.player.removeEffect(Touhou_World_Effects.TEMPERAMENT_DOWN_TREE.get());
+                            event.player.removeEffect(Touhou_World_Effects.TEMPERAMENT_DOWN_GOLD.get());
+                            event.player.removeEffect(Touhou_World_Effects.TEMPERAMENT_DOWN_DIRT.get());
+                        }
+                    });
+                }
                 if ("Rumia".equals(soul)) {
                     if (event.player.hasEffect(MobEffects.DARKNESS)) {
                         event.player.removeEffect(MobEffects.DARKNESS);

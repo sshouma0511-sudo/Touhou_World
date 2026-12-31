@@ -9,8 +9,7 @@ import com.touhou_world.touhou_world_mod.entity.boss.*;
 import com.touhou_world.touhou_world_mod.entity.friendly.*;
 import com.touhou_world.touhou_world_mod.network.*;
 import com.touhou_world.touhou_world_mod.network.AllPacket.*;
-import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityCirnoToClientPacket;
-import com.touhou_world.touhou_world_mod.network.Compatibility.SyncCompatibilityRumiaToClientPacket;
+import com.touhou_world.touhou_world_mod.network.Compatibility.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -74,8 +73,15 @@ public class PlayerEvents {
                 for (int i = 0; i < 8; i++) {
                     newCap.setStatus(i, oldCap.getStatus(i));
                 }
+                newCap.setCompatibilityReimu(oldCap.getCompatibilityReimu());
+                newCap.setCompatibilityMarisa(oldCap.getCompatibilityMarisa());
                 newCap.setCompatibilityRumia(oldCap.getCompatibilityRumia());
                 newCap.setCompatibilityCirno(oldCap.getCompatibilityCirno());
+                newCap.setCompatibilityMeirin(oldCap.getCompatibilityMeirin());
+                newCap.setCompatibilityPatchouli(oldCap.getCompatibilityPatchouli());
+                newCap.setCompatibilitySakuya(oldCap.getCompatibilitySakuya());
+                newCap.setCompatibilityRemilia(oldCap.getCompatibilityRemilia());
+                newCap.setCompatibilityFlandre(oldCap.getCompatibilityFlandre());
             });
         });
 
@@ -111,9 +117,23 @@ public class PlayerEvents {
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncPlayerStatusAllPacket(status));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityReimuToClientPacket(cap.getCompatibilityReimu()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityMarisaToClientPacket(cap.getCompatibilityMarisa()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityMeirinToClientPacket(cap.getCompatibilityMeirin()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityPatchouliToClientPacket(cap.getCompatibilityPatchouli()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilitySakuyaToClientPacket(cap.getCompatibilitySakuya()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityRemiliaToClientPacket(cap.getCompatibilityRemilia()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityFlandreToClientPacket(cap.getCompatibilityFlandre()));
             });
             //Temperament
             serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
@@ -162,9 +182,23 @@ public class PlayerEvents {
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncPlayerStatusAllPacket(status));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityReimuToClientPacket(cap.getCompatibilityReimu()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityMarisaToClientPacket(cap.getCompatibilityMarisa()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityMeirinToClientPacket(cap.getCompatibilityMeirin()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityPatchouliToClientPacket(cap.getCompatibilityPatchouli()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilitySakuyaToClientPacket(cap.getCompatibilitySakuya()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityRemiliaToClientPacket(cap.getCompatibilityRemilia()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityFlandreToClientPacket(cap.getCompatibilityFlandre()));
             });
             //Temperament
             serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
@@ -230,9 +264,23 @@ public class PlayerEvents {
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncPlayerStatusAllPacket(status));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityReimuToClientPacket(cap.getCompatibilityReimu()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityMarisaToClientPacket(cap.getCompatibilityMarisa()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
                 NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                         new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityMeirinToClientPacket(cap.getCompatibilityMeirin()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityPatchouliToClientPacket(cap.getCompatibilityPatchouli()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilitySakuyaToClientPacket(cap.getCompatibilitySakuya()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityRemiliaToClientPacket(cap.getCompatibilityRemilia()));
+                NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                        new SyncCompatibilityFlandreToClientPacket(cap.getCompatibilityFlandre()));
             });
             //Temperament
             serverPlayer.getCapability(TemperamentCapability.INSTANCE).ifPresent(cap -> {
@@ -279,9 +327,23 @@ public class PlayerEvents {
             NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                     new SyncPlayerStatusAllPacket(status));
             NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncCompatibilityReimuToClientPacket(cap.getCompatibilityReimu()));
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncCompatibilityMarisaToClientPacket(cap.getCompatibilityMarisa()));
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                     new SyncCompatibilityRumiaToClientPacket(cap.getCompatibilityRumia()));
             NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
                     new SyncCompatibilityCirnoToClientPacket(cap.getCompatibilityCirno()));
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncCompatibilityMeirinToClientPacket(cap.getCompatibilityMeirin()));
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncCompatibilityPatchouliToClientPacket(cap.getCompatibilityPatchouli()));
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncCompatibilitySakuyaToClientPacket(cap.getCompatibilitySakuya()));
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncCompatibilityRemiliaToClientPacket(cap.getCompatibilityRemilia()));
+            NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new SyncCompatibilityFlandreToClientPacket(cap.getCompatibilityFlandre()));
         });
 
         //Temperament

@@ -49,8 +49,8 @@ public class TouhouSpawnRules {
         int y = pos.getY();
         boolean validHeight = y >= 64;
 
-        // 10%
-        if (RAND.nextInt(100) > 20) {
+        // 50%
+        if (RAND.nextInt(100) > 50) {
             return false;
         }
 
@@ -91,6 +91,11 @@ public class TouhouSpawnRules {
         int y = pos.getY();
         boolean validHeight = y >= 64;
 
+        // 50%
+        if (RAND.nextInt(100) > 50) {
+            return false;
+        }
+
         return isForest && isDark && validGround && validHeight;
     }
 
@@ -121,6 +126,11 @@ public class TouhouSpawnRules {
         // ★ 高さ条件
         int y = pos.getY();
         boolean validHeight = y >= 60;
+
+        // 10%
+        if (RAND.nextInt(100) > 20) {
+            return false;
+        }
 
         return isLake && isDay && validHeight && validIce;
     }

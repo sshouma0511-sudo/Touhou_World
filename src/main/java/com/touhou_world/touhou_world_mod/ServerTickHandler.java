@@ -453,6 +453,10 @@ public class ServerTickHandler {
                 soulS.replaceAll((uuid, value) -> "Patchouli");
                 setPlayerTemperament(event, 0, 0, 1, 1, 1, 1, 1);//日, 月, 火, 水, 木, 金, 土
             }
+            if ("Sakuya".equals(soul)) {
+                soulS.replaceAll((uuid, value) -> "Sakuya");
+                setPlayerTemperament(event, 1, 0, -1, 0, 0, 0, 1);//日, 月, 火, 水, 木, 金, 土
+            }
             if ("Remilia".equals(soul)) {
                 soulS.replaceAll((uuid, value) -> "Remilia");
                 setPlayerTemperament(event, -1, 1, -1, 0, 0, -1, 1);//日, 月, 火, 水, 木, 金, 土
@@ -472,9 +476,15 @@ public class ServerTickHandler {
             event.player.getCapability(SpellPointCapability.INSTANCE).ifPresent(capS -> {
                 if (event.player instanceof ServerPlayer sp) {
                     if (sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE || sp.gameMode.getGameModeForPlayer() == GameType.SPECTATOR ||
-                        "Reimu".equals(capS.getSoul()) ||
-                        ("Rumia".equals(capS.getSoul()) && capP.getCompatibilityRumia() >= 100.0F) ||
-                        ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F)
+                            "Reimu".equals(capS.getSoul()) ||
+                            ("Marisa".equals(capS.getSoul()) && capP.getCompatibilityMarisa() >= 100.0F) ||
+                            ("Rumia".equals(capS.getSoul()) && capP.getCompatibilityRumia() >= 100.0F) ||
+                            ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F) ||
+                            ("Meirin".equals(capS.getSoul()) && capP.getCompatibilityMeirin() >= 100.0F) ||
+                            ("Patchouli".equals(capS.getSoul()) && capP.getCompatibilityPatchouli() >= 100.0F) ||
+                            ("Sakuya".equals(capS.getSoul()) && capP.getCompatibilitySakuya() >= 100.0F) ||
+                            ("Remilia".equals(capS.getSoul()) && capP.getCompatibilityRemilia() >= 100.0F) ||
+                            ("Flandre".equals(capS.getSoul()) && capP.getCompatibilityFlandre() >= 100.0F)
                     ) {
                         if (sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE || sp.gameMode.getGameModeForPlayer() == GameType.SPECTATOR ||
                             "Reimu".equals(capS.getSoul())
@@ -484,8 +494,14 @@ public class ServerTickHandler {
                         event.player.getCapability(MagicalPowerCapability.INSTANCE).ifPresent(capM -> {
                             if ((
                                     sp.gameMode.getGameModeForPlayer() != GameType.CREATIVE && sp.gameMode.getGameModeForPlayer() != GameType.SPECTATOR) && (
+                                    ("Marisa".equals(capS.getSoul()) && capP.getCompatibilityMarisa() >= 100.0F) ||
                                     ("Rumia".equals(capS.getSoul()) && capP.getCompatibilityRumia() >= 100.0F) ||
-                                    ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F)
+                                    ("Cirno".equals(capS.getSoul()) && capP.getCompatibilityCirno() >= 100.0F) ||
+                                    ("Meirin".equals(capS.getSoul()) && capP.getCompatibilityMeirin() >= 100.0F) ||
+                                    ("Patchouli".equals(capS.getSoul()) && capP.getCompatibilityPatchouli() >= 100.0F) ||
+                                    ("Sakuya".equals(capS.getSoul()) && capP.getCompatibilitySakuya() >= 100.0F) ||
+                                    ("Remilia".equals(capS.getSoul()) && capP.getCompatibilityRemilia() >= 100.0F) ||
+                                    ("Flandre".equals(capS.getSoul()) && capP.getCompatibilityFlandre() >= 100.0F)
                             )) {
                                 if (capM.getMagicalPower() < 10) {
                                     sp.getAbilities().mayfly = false;
